@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
+import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 const load = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const evidence = load('../data/market-memo-q1-2026/sources/cortec-bic-one-20261130.json');
 const baseline = load('./fixtures/cortec-grant-before-20261130.json');
@@ -41,6 +42,18 @@ test('the exact-source link shows the signed date as a real time element with th
     assert.match(context.textContent, /Event date Apr 6, 2023/);
     assert.match(context.textContent, /grant agreement.*signed/i);
     assert.doesNotMatch(context.textContent, /Date unverified/);
+  } finally { dom.window.close(); }
+});
+
+test('the corrected 2023 grant remains visible as a dated record beside the unchanged plotting window', () => {
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  try {
+    const cards = [...dom.window.document.querySelectorAll('[data-milestone-outside-years] a')];
+    const grant = cards.find(card => card.getAttribute('href') === baseline.sourceUrl);
+    assert.ok(grant, 'The dated grant must stay accessible outside the 2024–2026 plot');
+    assert.match(grant.textContent, /CorTec.*grant/);
+    assert.match(grant.textContent, /Apr 6, 2023/);
+    assert.doesNotMatch(grant.getAttribute('aria-label') ?? '', /date unknown/);
   } finally { dom.window.close(); }
 });
 
