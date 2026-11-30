@@ -682,7 +682,7 @@ export function MilestoneTimeline() {
           {outsideRecords.length > 0 && (
             <section data-milestone-outside-years aria-label="Outside visible years" className="mt-3 border-t border-dashed border-border pt-3">
               <h3 className="text-[12px] font-semibold text-foreground">Outside visible years</h3>
-              <p className="mt-1 text-[12px] text-muted">Dated records outside {YEARS[0]}–{YEARS[YEARS.length - 1]}. Not plotted or included in visible-year totals.</p>
+              <p className="mt-1 text-[12px] text-muted">Dated records outside the {YEARS[0]}–{YEARS[YEARS.length - 1]} plotting window.</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {outsideRecords.map((m) => (
                   <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target="_blank" rel="noreferrer"
