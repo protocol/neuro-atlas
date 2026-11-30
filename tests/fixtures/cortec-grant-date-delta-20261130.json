@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "baselineSha": "f0dd502e2145fc15a38ce68d8d9727085c3de898",
+  "files": [
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "9c1a4b9ddcfb0d03cebb8458911acdbaafaa1365567ae25d56c6f9ddcf448375",
+      "afterSha256": "feabff158a5d50d9807d2d45136bfd5ef02dbe4761e4ea138a124f67b7788e8d",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 128,
+            "afterLength": 128,
+            "edits": [
+              {
+                "beforeIndex": 122,
+                "afterIndex": 122,
+                "before": [
+                  "CorTec,cortec,grant,capital,,,window,\"CORDIS records a €2.5m net EU contribution to CorTec for BIC ONE, the grant component of EIC Accelerator blended finance. The award and announcement dates are unresolved; December 31, 2024 is the registry update date. The record remains on the undated shelf. Any equity component and payment schedule are undisclosed. The native grant allocation is preserved; its USD comparison is unknown because no financing date is established.\",https://cordis.europa.eu/project/id/190118958,bci,unverified,"
+                ],
+                "after": [
+                  "CorTec,cortec,grant,capital,,2023-04-06,day,\"CORDIS records a €2.5m EU grant allocation to CorTec for BIC ONE. The grant agreement was signed on April 6, 2023. Project period: November 1, 2022–October 31, 2024. December 31, 2024 is the registry update date. The EIC Accelerator record uses blended finance; equity terms and payment dates remain undisclosed. Amount retained in euros.\",https://cordis.europa.eu/project/id/190118958,bci,event,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "3642a6902c15483e13718c0ec5b67e842ecda3d360e1ac87e6d06502edcb03bf",
+      "afterSha256": "7d10da353da5be5c89f052ad0d8bb2154d9fa4146f842fca39d96d712c345dba",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 126,
+            "afterLength": 126,
+            "edits": [
+              {
+                "beforeIndex": 121,
+                "afterIndex": 121,
+                "before": [
+                  {
+                    "company": "CorTec",
+                    "slug": "cortec",
+                    "activity": "grant",
+                    "stage": "capital",
+                    "amountUsdM": null,
+                    "date": null,
+                    "datePrecision": "window",
+                    "dateBasis": "unverified",
+                    "note": "CORDIS records a €2.5m net EU contribution to CorTec for BIC ONE, the grant component of EIC Accelerator blended finance. The award and announcement dates are unresolved; December 31, 2024 is the registry update date. The record remains on the undated shelf. Any equity component and payment schedule are undisclosed. The native grant allocation is preserved; its USD comparison is unknown because no financing date is established.",
+                    "sourceUrl": "https://cordis.europa.eu/project/id/190118958",
+                    "logo": "/logos/cortec.png",
+                    "scope": "bci"
+                  }
+                ],
+                "after": [
+                  {
+                    "company": "CorTec",
+                    "slug": "cortec",
+                    "activity": "grant",
+                    "stage": "capital",
+                    "amountUsdM": null,
+                    "date": "2023-04-06",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "note": "CORDIS records a €2.5m EU grant allocation to CorTec for BIC ONE. The grant agreement was signed on April 6, 2023. Project period: November 1, 2022–October 31, 2024. December 31, 2024 is the registry update date. The EIC Accelerator record uses blended finance; equity terms and payment dates remain undisclosed. Amount retained in euros.",
+                    "sourceUrl": "https://cordis.europa.eu/project/id/190118958",
+                    "logo": "/logos/cortec.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "6b3652b611833f114f11d8acb7f0b5e21e22e0c6db5a8a9483ead616aa6b2d23",
+      "afterSha256": "bbf32def3a7c4279fa400964f4cf3872254056b4b52d71fed27390c204ae31e5",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 275,
+            "afterLength": 275,
+            "edits": [
+              {
+                "beforeIndex": 266,
+                "afterIndex": 266,
+                "before": [
+                  [
+                    "https://cordis.europa.eu/project/id/190118958",
+                    "CorTec — financing disclosure: grant ()"
+                  ]
+                ],
+                "after": [
+                  [
+                    "https://cordis.europa.eu/project/id/190118958",
+                    "CorTec — BIC ONE €2.5m grant agreement signed (2023-04-06)"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/milestone-timeline.tsx",
+      "beforeSha256": "60c1c323f5d3ffdb53c8713cea4ba502720f96f58f541417a352b319900f56d2",
+      "afterSha256": "aa259654f01f589a7a84b1587112de67896ec46dffc9b919899b47e9f6af8506",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 799,
+            "afterLength": 821,
+            "edits": [
+              {
+                "beforeIndex": 8,
+                "afterIndex": 8,
+                "before": [
+                  "// (acronyms carry a tooltip; ✕ collapses). Undated milestones sit in a",
+                  "// \"date TBD\" shelf."
+                ],
+                "after": [
+                  "// (acronyms carry a tooltip; ✕ collapses). Dated records outside these years",
+                  "// and genuinely undated milestones have separate shelves."
+                ]
+              },
+              {
+                "beforeIndex": 219,
+                "afterIndex": 219,
+                "before": [
+                  "  const { lanes, totalH, undated, periodRecords } = useMemo(() => {"
+                ],
+                "after": [
+                  "  const { lanes, totalH, undated, periodRecords, outsideRecords } = useMemo(() => {"
+                ]
+              },
+              {
+                "beforeIndex": 240,
+                "afterIndex": 240,
+                "before": [
+                  "    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated, periodRecords };"
+                ],
+                "after": [
+                  "    const outsideRecords = MILESTONES.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));",
+                  "    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated, periodRecords, outsideRecords };"
+                ]
+              },
+              {
+                "beforeIndex": 680,
+                "afterIndex": 681,
+                "before": [],
+                "after": [
+                  "          {outsideRecords.length > 0 && (",
+                  "            <section data-milestone-outside-years aria-label=\"Outside visible years\" className=\"mt-3 border-t border-dashed border-border pt-3\">",
+                  "              <h3 className=\"text-[12px] font-semibold text-foreground\">Outside visible years</h3>",
+                  "              <p className=\"mt-1 text-[12px] text-muted\">Dated records outside the {YEARS[0]}–{YEARS[YEARS.length - 1]} plotting window.</p>",
+                  "              <div className=\"mt-2 flex flex-wrap gap-2\">",
+                  "                {outsideRecords.map((m) => (",
+                  "                  <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target=\"_blank\" rel=\"noreferrer\"",
+                  "                    onMouseEnter={(e) => showTip(e, m)} onMouseLeave={() => setTip(null)}",
+                  "                    onFocus={(e) => showTip(e, m)} onBlur={() => setTip(null)}",
+                  "                    onKeyDown={(e) => { if (e.key === \"Escape\") setTip(null); }}",
+                  "                    aria-describedby={tip?.m === m ? `${filterId}-detail` : undefined}",
+                  "                    aria-label={`${m.company} — ${m.activity} · ${milestoneDateLabel(m)}`}",
+                  "                    className=\"flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-dashed border-border-strong bg-surface px-2 py-1.5 text-[12px] focus-visible:outline-2 focus-visible:outline-accent\">",
+                  "                    <FirmLogo src={m.logo} name={m.company} size={LOGO} />",
+                  "                    <span className=\"min-w-0\"><span className=\"font-semibold\">{m.company}</span> · {m.activity}<span className=\"block text-muted\">{milestoneDateLabel(m)}</span></span>",
+                  "                  </a>",
+                  "                ))}",
+                  "              </div>",
+                  "            </section>",
+                  "          )}",
+                  ""
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

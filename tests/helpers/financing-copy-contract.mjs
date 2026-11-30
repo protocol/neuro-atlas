@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { currentNeuronFileHash, withoutCurrentNeuronStudies } from './neuron-reference-current.mjs';
+import { currentCorTecDateFileHash, projectCurrentCorTecDate } from './cortec-date-current.mjs';
 
 // Raw-only contract. No historical reader imports, including transitively.
 // Checkpoints and the independent parent projection are pinned separately from
@@ -54,7 +55,8 @@ export function projectNonprose(text, file) {
   // Only these ten explicitly reviewed canonical/generated schemas participate.
   assert.ok([...FINANCE_PATHS, 'data/funding-index/foundings.csv', 'data/funding-index/milestones.csv'].includes(file));
   const parsed = file.endsWith('.csv') ? parseCsv(text.toString()) : JSON.parse(text);
-  const value = file === 'src/data/methodology-sources.json' ? withoutCurrentNeuronStudies(parsed) : parsed;
+  const corrected = projectCurrentCorTecDate(parsed, file);
+  const value = file === 'src/data/methodology-sources.json' ? withoutCurrentNeuronStudies(corrected) : corrected;
   for (const route of PROSE_PATHS[file] ?? []) {
     const visit = (parent, offset) => {
       if (parent === null || typeof parent !== 'object') return;
@@ -100,7 +102,7 @@ export function validateCurrentContract(lock, read) {
   assert.equal(union.length, 53); assert.equal(copy.files.length, 49);
   inventory(Object.keys(lock.files), union);
   for (const [file, hash] of Object.entries(lock.files)) {
-    digest(hash); assert.equal(sha256(read(file)), currentNeuronFileHash(file, hash), file + ': raw frozen M bytes plus exact approved neuron feature');
+    digest(hash); assert.equal(sha256(read(file)), currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash)), file + ': raw frozen M bytes plus exact approved neuron feature and CorTec signing-date correction');
   }
   const composite = validateReviewedFilesFixture(load('financing-copy-composite'));
   const bridge = validateReviewedFilesFixture(load('merge-financing-over-copy'));
@@ -146,7 +148,7 @@ export function validateCurrentContract(lock, read) {
     assert.equal(file.recordCount, old.recordCount);
     assert.deepEqual(file.changes.map(c => c.id), old.changes.map(c => c.id), 'Original 68/53 correction identities and order');
     assert.equal(file.changes.length, file.path.includes('funding-index') ? 68 : 53);
-    const rows = parseCsv(read(file.path).toString()); assert.equal(rows.length, file.recordCount);
+    const rows = projectCurrentCorTecDate(parseCsv(read(file.path).toString()), file.path); assert.equal(rows.length, file.recordCount);
     const keys = file.path.includes('funding-index') ? ['company_slug', 'announced_on', 'stage', 'source_url'] : ['company', 'date', 'activity', 'source_url'];
     for (const [i, change] of file.changes.entries()) {
       exact(change, ['id', 'before', 'after']);
