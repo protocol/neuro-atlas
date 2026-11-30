@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeSelectedConnectomicsFile } from './helpers/connectomics-selected-studies-baseline.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.mjs';
@@ -6,7 +7,7 @@ import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { NEURON_CURRENT_DELTA, NEURON_SINGLE_TOGGLE_DELTA, currentNeuronFileHash, withoutCurrentNeuronStudies } from './helpers/neuron-reference-current.mjs';
 import { restoreBeforeNeuronTogglesFile } from './helpers/neuron-reference-baseline.mjs';
 import { restoreBeforeCorTecDateFile } from './helpers/cortec-date-baseline.mjs';
-const read = file => restoreBeforeCorTecDateFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
+const read = file => restoreBeforeCorTecDateFile(beforeSelectedConnectomicsFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file), file);
 const fixture = name => JSON.parse(read('tests/fixtures/' + name));
 
 test('exact neuron delta edges reconstruct frozen main and PR154 source bytes while rejecting unlisted mutations', () => {

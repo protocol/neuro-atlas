@@ -1,6 +1,7 @@
 import raw from "./draft-chart-evidence.json";
 import { RECORDING_HOURS_REFERENCES, RECORDING_HOURS_COVERAGE } from "./recording-hours-coverage";
 import { CONNECTOMICS_BACKFILL, CONNECTOMICS_CURATION_SOURCE, connectomicsCheckpoints } from "./connectomics-backfill";
+import { selectedConnectomicsCheckpoints } from "./connectomics-selected-studies";
 import type { DraftChartEvidence, DraftPlot } from "@/lib/draft-chart-types";
 
 // New public-source checkpoint; the archived provider corpus remains immutable.
@@ -236,7 +237,7 @@ export const DRAFT_CHART_EVIDENCE: Record<string, DraftChartEvidence> = Object.f
     ...summaries[title],
     plots: evidence.plots.map(plot => {
       const copy = plotCopy[plot.id];
-      const additions = connectomicsCheckpoints(plot.id);
+      const additions = [...connectomicsCheckpoints(plot.id), ...selectedConnectomicsCheckpoints(plot.id)];
       if (!copy && !additions.length) return plot;
       return {
         ...plot,

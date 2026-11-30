@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { beforeSelectedConnectomicsFile } from './helpers/connectomics-selected-studies-baseline.mjs';
 import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.mjs';
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 const current = await import('./helpers/cortec-date-current.mjs').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
 });
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+// CorTec's frozen endpoints predate the separately exact-validated study additions.
+const read = file => beforeSelectedConnectomicsFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
 
 test('CorTec extends only exact pre-correction hashes; immutable old endpoints cannot be replaced by regenerated allowances', () => {
   assert.equal(typeof current.currentCorTecDateFileHash, 'function', 'An independently pinned current-only CorTec acceptance is required');

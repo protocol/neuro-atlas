@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeSelectedConnectomicsStudies } from './helpers/connectomics-selected-studies-baseline.mjs';
 import assert from 'node:assert/strict';
 import React, { act } from 'react';
 import { DraftChartPanel } from '../src/components/draft-chart-panel.tsx';
@@ -6,7 +7,8 @@ import { DRAFT_CHART_EVIDENCE } from '../src/data/draft-chart-observations.ts';
 import { mount } from './modal-helpers.mjs';
 
 globalThis.React = React;
-const source = DRAFT_CHART_EVIDENCE['Brain tissue mapped over time'].plots[0];
+// Keep this legacy selector regression at its frozen data checkpoint; current study links have dedicated mounted-chart acceptance.
+const source = beforeSelectedConnectomicsStudies(DRAFT_CHART_EVIDENCE)['Brain tissue mapped over time'].plots[0];
 // Rehearse missing provenance links by omitting only a real observation's URL;
 // coordinates, reported values, source title and quotation remain unchanged.
 for (const sourceUrl of [undefined, '']) test(`a ${sourceUrl === undefined ? 'missing' : 'blank'} observation URL renders plain provenance, never a fabricated source link`, async () => {

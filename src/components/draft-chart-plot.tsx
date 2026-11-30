@@ -322,8 +322,14 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   // The wider anatomical domain clusters card marks. Keep each concentric step
   // at the shared stroke width so rings cannot grow into the reference labels.
   const ringStep = preview && anatomicalReferences.length ? CHART_PRESENTATION.markerStrokeWidth : baseRadius;
-  const markerRadius = (index: number) => baseRadius + ringStep * plot.points.slice(index + 1)
-    .filter(point => overlaps[index].includes(point)).length;
+  const markerRadius = (index: number) => {
+    const radius = baseRadius + ringStep * plot.points.slice(index + 1)
+      .filter(point => overlaps[index].includes(point)).length;
+    // Additional study rings keep the compact anatomical labels clear while
+    // their centers retain the exact source coordinates.
+    const clearance = compactAnatomy ? y(plot.points[index].y) - Math.max(...anatomicalLabels.map(ref => ref.labelY)) - 1.5 : radius;
+    return Math.max(baseRadius, Math.min(radius, clearance));
+  };
   const overlapNote = overlaps.some(points => points.length > 0)
     ? "Rings keep overlapping observations visible at their source positions." : undefined;
   // Only callouts move. Search bounded slots for the closest free 20px badge;

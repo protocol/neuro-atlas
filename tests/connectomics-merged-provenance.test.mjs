@@ -23,8 +23,8 @@ const golden = { draft: 'c231dfa219a15927b66ddafe492b3975d2457c8dab1b76082b1e109
 const addedIds = ['malecns-neurons-2025', 'eyewire-ii-neurons-2026', 'white-1986-canonical-neurons', 'helmstaedter-2013-retina-neurons', 'ryan-2016-ciona-cns-neurons', 'helmstaedter-2013-retina-volume'];
 
 for (const [plotId, count, pointId] of [
-  ['largest-connectome-neurons', 10, 'flywire-neurons'],
-  ['tissue-cm3', 8, 'flywire-fly-neuropil-2024-01-01'],
+  ['largest-connectome-neurons', 10 + 1, 'flywire-neurons'],
+  ['tissue-cm3', 8 + 1, 'flywire-fly-neuropil-2024-01-01'],
 ]) test(`${plotId}: primary, supporting and discovery provenance coexist in Sources, JSON and SVG metadata`, async () => {
   const plot = selected(METRIC_CHART_EVIDENCE, plotId);
   const point = observed(METRIC_CHART_EVIDENCE, pointId);

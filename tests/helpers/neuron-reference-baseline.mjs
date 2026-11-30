@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { beforeSelectedConnectomicsFile } from './connectomics-selected-studies-baseline.mjs';
 import { readFileSync } from 'node:fs';
 
 const approved = JSON.parse(readFileSync(new URL('../fixtures/whole-brain-neuron-references.json', import.meta.url), 'utf8'));
@@ -25,7 +26,7 @@ assert.equal(fileDelta.baselineSha, 'df97d0d70736465657ac50bc9569bbc1b60e6095');
 assert.deepEqual(fileDelta.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/data/metric-chart-visibility.ts', 'src/data/methodology-sources.json']);
 
 /** Exact additive code/catalog reversal for opt-in historical byte goldens only. */
-export const restoreBeforeNeuronTogglesFile = (text, file) => restoreReviewedFile(restoreReviewedFile(text, NEURON_SINGLE_TOGGLE_DELTA, file), toggleDelta, file);
+export const restoreBeforeNeuronTogglesFile = (text, file) => restoreReviewedFile(restoreReviewedFile(beforeSelectedConnectomicsFile(text, file), NEURON_SINGLE_TOGGLE_DELTA, file), toggleDelta, file);
 export const restoreBeforeNeuronLinesFile = (text, file) => restoreReviewedFile(restoreBeforeNeuronTogglesFile(text, file), fileDelta, file);
 
 export function readBeforeNeuronLinesFileSync(file, options) {

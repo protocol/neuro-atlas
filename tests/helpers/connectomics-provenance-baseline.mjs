@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { beforeSelectedConnectomicsStudies } from './connectomics-selected-studies-baseline.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { beforeNeuronReferences } from './neuron-reference-baseline.mjs';
@@ -39,7 +40,8 @@ export function reverseFafbAttribution(evidence, mode) {
 // date, note and presentation fields still reach the original full goldens.
 export function withoutConnectomicsBackfill(evidence) {
   const metric = evidence['Neural recording hours collected over time']?.plots.some(plot => plot.id === 'recording-hours');
-  const restored = beforeRecordingCoverage(metric ? beforeNeuronReferences(evidence) : evidence);
+  const selected = beforeSelectedConnectomicsStudies(evidence);
+  const restored = beforeRecordingCoverage(metric ? beforeNeuronReferences(selected) : selected);
   const plots = Object.values(restored).flatMap(entry => entry.plots);
   for (const change of delta.backfill.points) {
     const plot = one(plots, change.plotId);

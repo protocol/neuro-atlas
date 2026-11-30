@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {currentSelectedStudyFileHash} from './helpers/connectomics-selected-studies-current.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
@@ -12,7 +13,7 @@ const fixture=validateReviewedFilesFixture(JSON.parse(readFileSync(new URL('./fi
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const root=new URL('../',import.meta.url);
 test('site-wide reader copy matches every independently reviewed exact source and generated file',()=>{
- for(const [file,digest] of Object.entries(lock.files))assert.equal(sha(readFileSync(new URL(file,root))),currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)),file);
+ for(const [file,digest] of Object.entries(lock.files))assert.equal(sha(readFileSync(new URL(file,root))),currentSelectedStudyFileHash(file,currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest))),file);
 });
 test('M→B restores every immutable original copy after hash before prose-only comparisons',()=>{
  for(const file of fixture.files)assert.equal(sha(restoreCopyMainFile(readFileSync(new URL(file.path,root),'utf8'),file.path)),file.afterSha256,file.path);
