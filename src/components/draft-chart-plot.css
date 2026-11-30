@@ -275,6 +275,8 @@
 .metrics-index .pc-modal-header { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1rem 1.25rem; margin-bottom: 0; border-radius: 1rem 1rem 0 0; }
 .metrics-index .pc-modal-header h2 { flex: 1 1 16rem; min-width: 0; margin: 0; line-height: 1.3; letter-spacing: -.01em; }
 .metrics-index .pc-modal-header .mx-actions { display: flex; flex: none; min-width: 0; }
+.metrics-index .pc-modal-header .mx-actions:has(> .exploration-export-note) { flex-direction: column; align-items: flex-start; max-width: 100%; }
+.metrics-index .pc-modal-header .mx-actions > .exploration-export-note { margin: .5rem 0 0; text-align: left; }
 .metrics-index .pc-modal-header .mx-actions:empty { display: none; }
 .metrics-index .pc-modal-header .chart-actions { position: relative; margin: 0; width: auto; grid-template-columns: repeat(3, max-content); }
 .metrics-index .pc-modal-header .chart-actions > :is(.pc-share, .draft-chart-share) button { min-height: 32px; padding: .3rem .8rem; font-size: 13px; font-weight: 500; background: var(--surface); color: var(--foreground); border: 1px solid var(--border-strong); border-radius: 999px; }
