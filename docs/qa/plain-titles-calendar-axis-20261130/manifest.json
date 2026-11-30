@@ -1,0 +1,13 @@
+{
+  "source": "bc1839412201bfdbf0f085f5e0a4f2feab5ca821",
+  "deploymentId": "dpl_H5FxmYQsHigSnqZifPBbY4jcPAsT",
+  "preview": "https://neuro-atlas-b14t3mtag-protocol.vercel.app/neuro-atlas/field-velocity#latency-compression",
+  "images": [
+    "before-latency-explore-1440.png",
+    "after-latency-explore-1440.png",
+    "after-latency-explore-320.png",
+    "latency-download.png"
+  ],
+  "protectedBlobsUnchanged": 272,
+  "productionUnchangedFromIntake": true
+}
