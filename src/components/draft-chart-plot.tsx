@@ -14,7 +14,7 @@ import { ChartActions } from "@/components/chart-actions";
 import { ModalData, ModalSources, ModalSlotsContext, InlineChartDetail } from "@/components/chart-modal-slots";
 import { PointTooltip, usePointTooltip } from "@/components/point-source-tooltip";
 import { ChartYearGuides, annualYears } from "@/components/chart-year-guides";
-import { CHART_PRESENTATION } from "@/lib/chart-presentation";
+import { CHART_CATEGORY_COLORS, CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from "@/lib/chart-presentation";
 import { chartYAxisHelp } from "@/lib/chart-axis-help";
 import { neuroaiEnergyAxis } from "@/lib/neuroai-energy-axis";
 import { brainBenchmarkContext, brainImageVoxels, tissueBenchmark } from "@/lib/connectomics-brain-benchmarks";
@@ -27,7 +27,7 @@ import { recordingAverages, recordingBar, recordingReferences, validRecordingCou
 import { RETINAL_OUTPUT, humanRetinalScenario, retinalScenarioLabel, retinalScenarioAssumptions } from "@/data/sensory-context";
 import { ALL_NEURON_REFERENCES } from "@/lib/neuron-reference-url";
 
-const GROUP_COLORS = ["var(--accent)", "#cd732f", "#9275ca", "#238e91", "#cb6285", "#647d3d"];
+const GROUP_COLORS = CHART_CATEGORICAL_PALETTE;
 const SPECIES_COLORS: Record<string, string> = { Mouse: "#3b8b62", "Partial mouse cortex": "#3b8b62", Human: "#9275ca", "Fruit fly": "#cd732f" };
 const exactNumber = (value: number) => {
   const formatted = value.toLocaleString("en-US", { maximumFractionDigits: 20 });
@@ -201,7 +201,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const benchmarkReveal = benchmarkProgress === 1 ? 1 : Math.max(0, (benchmarkProgress - .8) / .2);
   const observationBasis = voxels ? "Modeled equivalents" : plot.observationBasis ?? "Source-reported";
   const groups = [...new Set(plot.points.map(point => point.group ?? "Other observations"))];
-  const groupColor = ({ group = "Other observations", color }: Pick<DraftObservation, "group" | "color">) => color ?? SPECIES_COLORS[group]
+  const groupColor = ({ group = "Other observations", color }: Pick<DraftObservation, "group" | "color">) => color ?? CHART_CATEGORY_COLORS[plot.id]?.[group] ?? SPECIES_COLORS[group]
     ?? GROUP_COLORS[groups.indexOf(group) % GROUP_COLORS.length];
   const legend = plot.legend ?? (groups.length > 1 ? groups.map(group => {
     const point = plot.points.find(point => (point.group ?? "Other observations") === group);
@@ -504,7 +504,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </g>}
       {!numericX && <ChartYearGuides years={annualYears(xMin, xMax)} x={x} top={top} bottom={bottom} />}
       {yTicks.map(tick => <g key={tick} opacity={benchmarkProgress > 0 ? (Math.log10(tick) < minPower || Math.log10(tick) > maxPower ? 0 : baselineYTicks.includes(tick) && targetYTicks.includes(tick) ? 1 : baselineYTicks.includes(tick) ? 1 - benchmarkProgress : Math.max(0, (benchmarkProgress - .4) / .6)) : undefined}>
-        {(energyAxis?.segments ?? [{ start: left, end: right }]).map((segment, index) => <line key={index} className="draft-plot-gridline" x1={segment.start} x2={segment.end} y1={y(displayedValue(tick))} y2={y(displayedValue(tick))} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />)}
+        {(energyAxis?.segments ?? [{ start: left, end: right }]).map((segment, index) => <line key={index} className="draft-plot-gridline" x1={segment.start} x2={segment.end} y1={y(displayedValue(tick))} y2={y(displayedValue(tick))} stroke="var(--border)" {...CHART_STROKES.grid} strokeDasharray="3 5" />)}
         <text data-acquisition-y-tick={acquisition ? displayedValue(tick) : undefined} data-preview-y-tick={preview ? displayedValue(tick) : undefined} className="draft-plot-tick" x={left - (costMetric ? 8 : 10)} y={y(displayedValue(tick)) + 4} textAnchor="end">{acquisition ? acquisitionAxisTick(displayedValue(tick), acquisitionMetric) : axisLabel(tick)}</text>
       </g>)}
       {energyAxis ? <>
@@ -520,8 +520,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </text>}
       {referenceTrendlines.map(referenceTrendline => <polyline key={referenceTrendline.id ?? plot.id} data-reference-trendline={referenceTrendline.id ?? plot.id}
         points={referenceTrendline.points.map(point => `${x(point.x)},${y(point.y)}`).join(" ")}
-        fill="none" stroke={referenceTrendline.color} strokeWidth={2} vectorEffect="non-scaling-stroke"
-        data-export-stroke-width={2} pointerEvents="none" aria-label={referenceTrendline.label}>
+        fill="none" stroke={referenceTrendline.color} {...CHART_STROKES.fit} pointerEvents="none" aria-label={referenceTrendline.label}>
         <title>{referenceTrendline.note}</title>
       </polyline>)}
       {fittedLabels.map((line, index) => <text key={line.id} data-fit-direct-label={line.id} x={compactAcquisition ? index * width / 2 : 0} y={fitLabelTop + (compactAcquisition ? 0 : fitTextLines.slice(0, index).flat().length * 16) - 4} textAnchor="start" fill={line.color} stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" fontSize={CHART_PRESENTATION.labelFontSize} data-export-font-size={CHART_PRESENTATION.labelFontSize}>{acquisition ? fitTextLines[index].map((text, row) => <tspan key={row} x={compactAcquisition ? index * width / 2 : 0} dy={row ? 16 : 0}>{text}{row < fitTextLines[index].length - 1 ? " " : ""}</tspan>) : line.directLabel ?? line.label}</text>)}
@@ -532,29 +531,29 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         <text x={labelX} y={labelY + 4} textAnchor="middle">{index + 1}</text>
       </g>)}
       {connections.map(series => <polyline key={series.id} data-observation-series={series.id} points={series.points.map(point => `${x(point.x)},${y(point.y)}`).join(" ")}
-        fill="none" stroke={groupColor(series.points[0])} strokeWidth={1.5} vectorEffect="non-scaling-stroke" pointerEvents="none" aria-hidden="true" />)}
+        fill="none" stroke={groupColor(series.points[0])} {...CHART_STROKES.series} pointerEvents="none" aria-hidden="true" />)}
       {benchmark && benchmarkProgress > 0 && benchmark.references.map(ref => {
         const position = y(ref.value);
         const room = Math.max(0, Math.min(1, (Math.min(position - top, bottom - position) - 12) / 4));
         return <g key={ref.id} opacity={room * benchmarkReveal} pointerEvents="none">
           <line data-brain-scale-reference={ref.id} data-value={ref.value} x1={left} x2={right} y1={position} y2={position}
-            stroke="var(--muted)" strokeOpacity={.45} strokeWidth={1} strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
+            stroke="var(--muted)" strokeOpacity={.45} {...CHART_STROKES.reference} strokeDasharray="2 5" />
           <text x={right - 4} y={position - 6} textAnchor="end" fontSize={CHART_PRESENTATION.labelFontSize} data-export-font-size={CHART_PRESENTATION.labelFontSize}
             fill="var(--muted)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">{ref.label}</text>
         </g>;
       })}
       {showSensory && <g pointerEvents="none">
         <line data-sensory-reference="retinal-output" data-value={humanRetinalScenario} x1={left} x2={right} y1={y(humanRetinalScenario)} y2={y(humanRetinalScenario)}
-          stroke="var(--muted)" strokeWidth={1} strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
+          stroke="var(--muted)" {...CHART_STROKES.reference} strokeDasharray="2 5" />
         <text data-sensory-reference-label x={left + 4} y={sensoryLabelY}
           fontSize={CHART_PRESENTATION.labelFontSize} data-export-font-size={CHART_PRESENTATION.labelFontSize} fill="var(--muted)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">
           {sensoryLabel.map((line, index) => <tspan key={index} x={left + 4} dy={index ? 16 : 0}>{line}{index < sensoryLabel.length - 1 ? " " : ""}</tspan>)}
         </text>
       </g>}
       {fits.map(fit => <g key={fit.label} pointerEvents="none">
-        <polyline data-exploration-fit-window={fit.label} points={fit.points.map(p => `${x(p.x)},${y(displayedValue(p.y))}`).join(" ")} fill="none" stroke={fit.color} strokeWidth={2} />
+        <polyline data-exploration-fit-window={fit.label} points={fit.points.map(p => `${x(p.x)},${y(displayedValue(p.y))}`).join(" ")} fill="none" stroke={fit.color} {...CHART_STROKES.fit} />
         <polyline data-exploration-fit-line={fit.label} data-fit-n={fit.n} points={`${x(fit.window[1])},${y(displayedValue(fit.points[1].y))} ${x(fit.end)},${y(displayedValue(fit.last))}`}
-          fill="none" stroke={fit.color} strokeWidth={2} strokeDasharray="6 4" />
+          fill="none" stroke={fit.color} {...CHART_STROKES.fit} strokeDasharray="6 4" />
       </g>)}
       {anatomicalLabels.map(ref => <g key={ref.id} pointerEvents="none" aria-label={`Whole-brain anatomical estimate: ${ref.label}`}>
         <line data-anatomical-reference={ref.id} data-value={ref.value} x1={left} x2={right} y1={ref.position} y2={ref.position}
@@ -646,7 +645,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     </section>}
     {referenceTrendlines.map(referenceTrendline => <p key={referenceTrendline.id ?? plot.id} className="draft-plot-qualifications" data-reference-trendline-key title={referenceTrendline.note}>
       <svg width={22} height={12} viewBox="0 0 22 12" aria-hidden="true" style={{ display: "inline-block", verticalAlign: "middle", marginRight: 4 }}>
-        <line x1={0} x2={22} y1={6} y2={6} stroke={referenceTrendline.color} strokeWidth={2} />
+        <line x1={0} x2={22} y1={6} y2={6} stroke={referenceTrendline.color} {...CHART_STROKES.fit} />
       </svg>{referenceTrendline.label}
       {referenceTrendline.methodologyUrl && <> · <a data-fit-methodology href={referenceTrendline.methodologyUrl} target="_blank" rel="noreferrer">{referenceTrendline.methodologyLabel ?? "Data and fit code ↗"}</a></>}
     </p>)}
@@ -751,7 +750,7 @@ export function DraftEventTimeline({ timeline, preview = false, shareAnchor }: {
       <ChartYearGuides years={annualYears(first, last)} x={x} top={45} bottom={baseHeight - 70} />
       {stages.map(stage => <g key={stage}>
         <text className="draft-plot-axis-title" x={0} y={y(stage) - 45}>{wrapLabel(stage, width - 12).map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < wrapLabel(stage, width - 12).length - 1 ? " " : ""}</tspan>)}</text>
-        <line className="draft-plot-gridline" x1={28} x2={width - 28} y1={y(stage)} y2={y(stage)} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
+        <line className="draft-plot-gridline" x1={28} x2={width - 28} y1={y(stage)} y2={y(stage)} stroke="var(--border)" {...CHART_STROKES.grid} strokeDasharray="3 5" />
       </g>)}
       {timeline.events.map(event => <circle key={event.id} data-source-event={event.id} cx={x(event.year)} cy={y(event.stage)} r={preview ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius} fill="var(--accent)" stroke="var(--surface)" strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"><title>{`${event.label} · ${event.dateLabel} · ${event.stage}`}</title></circle>)}
       {ticks.map(year => <text key={year} className="draft-plot-tick" x={x(year)} y={baseHeight - 45} textAnchor="middle">{year}</text>)}

@@ -23,12 +23,12 @@ import { useCardExporting } from '@/lib/field-velocity/card-export';
 import { usePreviewFont } from '@/components/use-preview-font';
 import { PointTooltip, usePointTooltip } from '@/components/point-source-tooltip';
 import { ChartYearGuides, annualDateYears } from '@/components/chart-year-guides';
-import { CHART_PRESENTATION } from '@/lib/chart-presentation';
+import { CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from '@/lib/chart-presentation';
 import { navigatePerformance, usePerformanceHash } from '@/lib/field-velocity/navigation';
 
 type Group = TrendsData & { id: string; title: string; sourceUrl: string; rawSha256: string };
 
-const colors = ['var(--accent)', '#087f8c'];
+const colors = CHART_CATEGORICAL_PALETTE;
 
 function TrendPlot({ group, compact = false, link, intro }: { group: Group; compact?: boolean; link?: React.ReactNode; intro?: React.ReactNode }) {
   const exploration = useContext(ChartExplorationContext);
@@ -79,7 +79,7 @@ function TrendPlot({ group, compact = false, link, intro }: { group: Group; comp
     {compact && <span className="gt-preview-axis">Worldwide · Weekly index · 0–100</span>}
     <svg ref={presentationRef} data-metric-preview-extra={compact ? previewExtra : undefined} style={compact ? undefined : { fontSize }} data-export-font-size={CHART_PRESENTATION.labelFontSize} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${group.title}: weekly Google Trends index, 0–100. Complete weeks only; source values available in the expanded chart.`}>
       <ChartYearGuides years={annualDateYears(start, end)} x={year => x(`${year}-01-01`)} top={y(100)} bottom={y(0)} />
-      {[0, 50, 100].map(tick => <g key={tick}><line x1={48} x2={right} y1={y(tick)} y2={y(tick)} stroke="var(--border-strong)" strokeDasharray="3 5" /><text data-trends-axis="y" x={38} y={y(tick) + 5} textAnchor="end">{tick}</text></g>)}
+      {[0, 50, 100].map(tick => <g key={tick}><line x1={48} x2={right} y1={y(tick)} y2={y(tick)} stroke="var(--border)" {...CHART_STROKES.grid} strokeDasharray="3 5" /><text data-trends-axis="y" x={38} y={y(tick) + 5} textAnchor="end">{tick}</text></g>)}
       {group.terms.map((term, index) => {
         if (!visible(term)) return null;
         let gap = true;
@@ -89,7 +89,7 @@ function TrendPlot({ group, compact = false, link, intro }: { group: Group; comp
           const command = gap ? 'M' : 'L'; gap = false;
           return `${command}${x(row.date).toFixed(2)},${y(value).toFixed(2)}`;
         }).join(' ');
-        return <path key={term} data-trend-line={term} d={path} fill="none" stroke={colors[index]} strokeWidth={2.5} strokeDasharray={index ? '7 3' : undefined} />;
+        return <path key={term} data-trend-line={term} d={path} fill="none" stroke={colors[index]} {...CHART_STROKES.series} strokeDasharray={index ? '7 3' : undefined} />;
       })}
       {!compact && rows.flatMap(row => row.values.map((value, i) => {
         if (value === null || !visible(group.terms[i])) return null;

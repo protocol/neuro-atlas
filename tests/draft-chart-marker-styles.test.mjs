@@ -195,7 +195,7 @@ test('mixed coincident markers keep outlined outer glyphs, true centers and boun
   } finally { await cleanup(); delete globalThis.ResizeObserver; }
 });
 
-test('omitting styles retains existing circle selectors and palette colors', () => {
+test('omitting styles retains species colors and circle selectors with the shared categorical fallback', () => {
   const defaults = { ...plot, points: plot.points.map((point, index) => ({ ...point, group: ['Human', 'Mouse', 'Other dataset'][index] })) };
   const dom = render(defaults);
   try {
@@ -204,7 +204,7 @@ test('omitting styles retains existing circle selectors and palette colors', () 
     for (const [index, point] of defaults.points.entries()) {
       const circle = marker(document, point.id);
       assert.equal(circle.getAttribute('r'), '6', 'Expanded circles use the shared presentation base');
-      assert.equal(circle.getAttribute('fill'), ['#9275ca', '#3b8b62', '#9275ca'][index]);
+      assert.equal(circle.getAttribute('fill'), ['#9275ca', '#3b8b62', '#cd732f'][index]);
       assert.equal(circle.getAttribute('stroke'), 'var(--surface)');
       assert.equal(circle.getAttribute('role'), 'button');
       assert.equal(circle.getAttribute('tabindex'), '0');

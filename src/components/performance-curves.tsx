@@ -20,7 +20,7 @@ import { DraftChartShare } from "@/components/draft-chart-share";
 import { useExtrapolationMotion } from "@/components/use-extrapolation-motion";
 import { usePreviewFont } from "@/components/use-preview-font";
 import { ChartYearGuides, annualDateYears } from "@/components/chart-year-guides";
-import { CHART_PRESENTATION } from "@/lib/chart-presentation";
+import { CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES, CHART_TRACK_COLORS } from "@/lib/chart-presentation";
 import type { PerformanceData } from "@/lib/field-velocity/performance";
 import { HISTORICAL_RECORDING, HISTORICAL_RECORDING_FIT, HISTORICAL_RECORDING_FIT_NOTE, HISTORICAL_RECORDING_SOURCE, historicalYearDate } from "@/data/historical-recording";
 import { recordingViewCsv } from "@/lib/recording-source-export";
@@ -36,7 +36,8 @@ import { CardPngButton } from "@/components/card-png-button";
 import { useCardExporting } from "@/lib/field-velocity/card-export";
 
 const number = (value: number) => new Intl.NumberFormat("en", { maximumSignificantDigits: 7 }).format(value);
-const colors = ["var(--accent)", "#087f8c", "#c16b0b", "#cc507b", "#438537", "#8a62bc", "#447dc4"];
+const colors = CHART_CATEGORICAL_PALETTE;
+const trackColor = (id: string, index: number) => CHART_TRACK_COLORS[id] ?? colors[index % colors.length];
 export function pointDate(point: MeasurementPoint) {
   return point.datePrecision === "year" ? point.date.slice(0, 4) : point.datePrecision === "month" ? point.date.slice(0, 7) : point.date;
 }
@@ -220,7 +221,7 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
     unit: ` ${data.unit}`,
     series: connections.map(series => {
       const track = data.tracks.find(item => item.id === series.id)!;
-      return { id: series.id, name: track.label, color: colors[data.tracks.indexOf(track) % colors.length],
+      return { id: series.id, name: track.label, color: trackColor(track.id, data.tracks.indexOf(track)),
         points: points.filter(point => point.track === series.id).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).map(point => ({
           x: g.x(point.date), y: g.y(point.value), value: point.value, year: Number(point.date.slice(0, 4)),
           label: yearOnly ? point.date.slice(0, 4) : point.date.slice(0, 10),
@@ -237,7 +238,7 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
       const root = plotRef.current!;
       const detail = root.closest(".pc-detail")!;
       return { svg: root.querySelector("svg")!, title: data.title, anchor: shareAnchor, recordingView: data.recordingView, captionNotes: data.exportCaptionNotes, pointKey: data.exportPointKey, pointKeyNote: data.exportPointKeyNote,
-        legend: [...data.tracks.filter(t => !track || t.id === track).map(t => ({ label: t.label, color: colors[data.tracks.indexOf(t) % colors.length] })), ...(data.historicalFit ? [{ label: `Historical fit · N=${data.historicalFit.n} · R²(log10)=${data.historicalFit.rSquaredLog10!.toFixed(3)} · doubling ≈${data.historicalFit.doublingYears!.toFixed(1)} y`, color: "#087f8c", marker: "line" as const }] : [])],
+        legend: [...data.tracks.filter(t => !track || t.id === track).map(t => ({ label: t.label, color: trackColor(t.id, data.tracks.indexOf(t)) })), ...(data.historicalFit ? [{ label: `Historical fit · N=${data.historicalFit.n} · R²(log10)=${data.historicalFit.rSquaredLog10!.toFixed(3)} · doubling ≈${data.historicalFit.doublingYears!.toFixed(1)} y`, color: colors[1], marker: "line" as const }] : [])],
         notes: [
           ...(data.exportNotes ?? []),
         ...points.flatMap(point => point.qualifiedValueLabel ? [point.qualifiedValueLabel] : []),
@@ -279,26 +280,26 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
         <text x={0} y={compact ? Math.max(16, previewFontSize * 1.2) : 16}>{compact && data.historicalFit ? "Neurons · log" : `${data.unit} · ${scale} scale`}</text>
         <ChartYearGuides years={data.historicalFit ? historicalYears : annualDateYears(original.minTime, original.maxTime)} x={year => g.x(`${year}-01-01`)} top={g.y(g.ticks.at(-1)!)} bottom={g.y(g.ticks[0])} />
         {ticks.map(tick => <g key={tick} opacity={tickOpacity(tick)}>
-          <line className="pc-gridline" x1={g.left} x2={g.width - g.right} y1={tickY(tick)} y2={tickY(tick)} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
+          <line className="pc-gridline" x1={g.left} x2={g.width - g.right} y1={tickY(tick)} y2={tickY(tick)} stroke="var(--border)" {...CHART_STROKES.grid} strokeDasharray="3 5" />
           <text x={g.left - 9} y={tickY(tick) + 4} textAnchor="end">{scenario || compact ? new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: 3 }).format(tick) : number(tick)}</text>
         </g>)}
         {measurementVisible && data.historicalFit && <g data-historical-fit>
-          <polyline points={data.historicalFit.points.map(p => `${g.x(historicalYearDate(p.x))},${g.y(p.y)}`).join(" ")} fill="none" stroke="#087f8c" strokeWidth={2} vectorEffect="non-scaling-stroke" data-export-stroke-width={2} />
-          <text data-historical-fit-label x={compact ? 0 : g.left} y={g.y(g.ticks.at(-1)!) - 12 * unitsPerPixel} textAnchor="start" fill="#087f8c" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">{compact ? "≈" : "Fit · ≈"}{data.historicalFit.doublingYears!.toFixed(1)}{compact ? " y/2×" : " y doubling"}</text>
+          <polyline points={data.historicalFit.points.map(p => `${g.x(historicalYearDate(p.x))},${g.y(p.y)}`).join(" ")} fill="none" stroke={colors[1]} {...CHART_STROKES.fit} />
+          <text data-historical-fit-label x={compact ? 0 : g.left} y={g.y(g.ticks.at(-1)!) - 12 * unitsPerPixel} textAnchor="start" fill={colors[1]} stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">{compact ? "≈" : "Fit · ≈"}{data.historicalFit.doublingYears!.toFixed(1)}{compact ? " y/2×" : " y doubling"}</text>
         </g>}
-        {connections.map(series => <polyline key={series.id} data-curve-series={series.id} data-frontier-line={data.line || undefined} points={series.points.map(p => `${g.x(p.date)},${g.y(p.value)}`).join(" ")} fill="none" stroke={colors[series.points[0].trackIndex % colors.length]} strokeWidth={1.5} vectorEffect="non-scaling-stroke" pointerEvents="none" />)}
+        {connections.map(series => <polyline key={series.id} data-curve-series={series.id} data-frontier-line={data.line || undefined} points={series.points.map(p => `${g.x(p.date)},${g.y(p.value)}`).join(" ")} fill="none" stroke={trackColor(series.points[0].track, series.points[0].trackIndex)} {...CHART_STROKES.series} pointerEvents="none" />)}
         {scenario && future && <g className="pc-extrapolation-overlay" opacity={moving ? reveal : undefined}>
           {scenario.targets.map(target => <g key={target.id}>
-            <line data-target-line={target.id} x1={g.left} x2={g.width - g.right} y1={enteringY(target.value)} y2={enteringY(target.value)} stroke="var(--muted)" strokeDasharray="4 4" />
+            <line data-target-line={target.id} x1={g.left} x2={g.width - g.right} y1={enteringY(target.value)} y2={enteringY(target.value)} stroke="var(--muted)" {...CHART_STROKES.reference} strokeDasharray="4 4" />
             <text className="pc-target-label" x={g.left + 8} y={enteringY(target.value) - 25}>
               <tspan x={g.left + 8}>{target.label}</tspan>
               <tspan x={g.left + 8} dy={15}>{crossingLabel(target.crossing, scenario.kind)}</tspan>
             </text>
           </g>)}
-          {scenario.samples.length > 0 && <polyline data-extrapolation-line={scenario.kind} points={scenario.samples.map(p => `${enteringX(p.year)},${enteringY(p.value)}`).join(" ")} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeDasharray="8 5" />}
+          {scenario.samples.length > 0 && <polyline data-extrapolation-line={scenario.kind} points={scenario.samples.map(p => `${enteringX(p.year)},${enteringY(p.value)}`).join(" ")} fill="none" stroke="var(--accent)" {...CHART_STROKES.fit} strokeDasharray="8 5" />}
         </g>}
-        {points.filter(p => p.lo != null && p.hi != null).map(p => <line key={`interval:${p.date}`} data-confidence={compact ? undefined : p.date} x1={g.x(p.date)} x2={g.x(p.date)} y1={g.y(p.lo!)} y2={g.y(p.hi!)} stroke="var(--accent)" strokeWidth={compact ? 2 : 3} opacity={.4} />)}
-        {points.map((p, i) => <circle key={`${p.track}:${p.date}:${i}`} data-curve-point={compact ? undefined : `${p.track}:${p.date}`} data-value={compact ? undefined : p.value} cx={g.x(p.date)} cy={g.y(p.value)} r={(compact ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius) * unitsPerPixel} data-under-indexed={p.reliable === false || undefined} fill={p.reliable === false ? "var(--surface)" : colors[p.trackIndex % colors.length]} stroke={p.reliable === false ? colors[p.trackIndex % colors.length] : "var(--surface)"} strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"
+        {points.filter(p => p.lo != null && p.hi != null).map(p => <line key={`interval:${p.date}`} data-confidence={compact ? undefined : p.date} x1={g.x(p.date)} x2={g.x(p.date)} y1={g.y(p.lo!)} y2={g.y(p.hi!)} stroke="var(--accent)" {...CHART_STROKES.interval} opacity={.4} />)}
+        {points.map((p, i) => <circle key={`${p.track}:${p.date}:${i}`} data-curve-point={compact ? undefined : `${p.track}:${p.date}`} data-value={compact ? undefined : p.value} cx={g.x(p.date)} cy={g.y(p.value)} r={(compact ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius) * unitsPerPixel} data-under-indexed={p.reliable === false || undefined} fill={p.reliable === false ? "var(--surface)" : trackColor(p.track, p.trackIndex)} stroke={p.reliable === false ? trackColor(p.track, p.trackIndex) : "var(--surface)"} strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"
           data-export-r={CHART_PRESENTATION.expandedRadius} tabIndex={compact ? undefined : 0} role={compact ? undefined : inspectOnActivate ? "button" : "img"} aria-label={compact ? undefined : p.label}
           {...(!compact ? tooltip.pointProps(p) : {})} />)}
         {measure.marks}
@@ -328,7 +329,7 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
     </div>}
     {!compact && <p className="pc-chart-note">{data.line ? "Lines connect selected frontier checkpoints." : data.connectTracks?.length ? "Lines connect successive reliable observations within each measurement series; other source observations remain separate." : "Separate source observations; overlapping markers retain their coordinates."}</p>}
     {!compact && <ul className="pc-legend">{data.tracks.map((t, i) => {
-      const key = <><span aria-hidden="true" style={{ background: colors[i % colors.length] }} />{t.label}</>;
+      const key = <><span aria-hidden="true" style={{ background: trackColor(t.id, i) }} />{t.label}</>;
       return <li key={t.id}>{interactive ? <SeriesButton id={t.id} visible={measurementVisible} toggle={() => {
         tooltip.clear(); exploration.update({ hidden: toggleSeries(hidden, t.id) });
       }}>{key}</SeriesButton> : key}</li>;
@@ -405,7 +406,7 @@ export function MeasurementCard({ series, provenance, anchor = series.id, previe
       <p>{series.description}</p>
       <p className="pc-caveat">{series.caveat}</p>
       <p>Source checked {series.checkedAt}. Dates retain their stated year, month or day precision; each marker is a source observation.</p>
-      <dl className="pc-track-notes">{series.tracks.map((t, index) => <div key={t.id} data-track-note><dt><span data-track-note-key aria-hidden="true" style={{ backgroundColor: colors[index % colors.length] }} />{t.label}</dt><dd>{t.definition}</dd></div>)}</dl>
+      <dl className="pc-track-notes">{series.tracks.map((t, index) => <div key={t.id} data-track-note><dt><span data-track-note-key aria-hidden="true" style={{ backgroundColor: trackColor(t.id, index) }} />{t.label}</dt><dd>{t.definition}</dd></div>)}</dl>
     </section></ModalReading>
     <ModalTable summary={<>Sources &amp; chart data · {points.length} observations</>}><div className="pc-table-scroll" role="region" aria-label={`${series.title} source data`} tabIndex={0}>
       <table>
@@ -432,7 +433,7 @@ function recordingPlot(view: RecordingView): PlotData {
     recordingView: view.id,
     xLabel: view.id === "historical" ? "Publication year · tracker month convention" : "Source publication / disclosure date",
     historicalFit: view.id === "historical" ? HISTORICAL_RECORDING_FIT : undefined,
-    exportPointKey: view.id === "historical" ? view.points.filter(p => ["stevenson-r145", "stevenson-r154"].includes(p.id)).map(p => ({ label: `${p.label} · ${pointValue(p)} · ${p.id === "stevenson-r145" ? "isolated neonatal mouse retina" : "average units per session"}`, color: "#1266f1" })) : undefined,
+    exportPointKey: view.id === "historical" ? view.points.filter(p => ["stevenson-r145", "stevenson-r154"].includes(p.id)).map(p => ({ label: `${p.label} · ${pointValue(p)} · ${p.id === "stevenson-r145" ? "isolated neonatal mouse retina" : "average units per session"}`, color: colors[0] })) : undefined,
     exportPointKeyNote: view.id === "historical" ? "Selected tracker qualifications · mixed preparations and source-defined count criteria" : undefined,
     yearLabels: view.id === "historical",
     tracks: [{ id: view.id, label: view.id === "historical" ? "Historical electrical tracker · mixed preparations · first 10 papers/count" : view.label }],

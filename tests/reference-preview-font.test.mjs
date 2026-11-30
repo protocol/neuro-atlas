@@ -82,6 +82,9 @@ function assertGeometry() {
     for (const guide of normalized.querySelectorAll('[data-year-guide]')) guide.parentElement.remove();
     for (const path of normalized.querySelectorAll('[data-curve-series]')) {
       if (!path.hasAttribute('data-frontier-line')) { path.remove(); continue; }
+      assert.equal(path.getAttribute('stroke-width'), '2');
+      assert.equal(path.getAttribute('data-export-stroke-width'), '2');
+      path.removeAttribute('data-export-stroke-width');
       path.removeAttribute('data-curve-series');
       path.removeAttribute('vector-effect');
       path.removeAttribute('pointer-events');
@@ -100,7 +103,27 @@ function assertGeometry() {
       mark.setAttribute('data-export-r', '5'); // Restore the former canonical presentation radius only.
       mark.removeAttribute('vector-effect');
     }
+    // PR144 style tokens add canonical export widths, not scientific geometry.
+    for (const interval of normalized.querySelectorAll('line[opacity="0.4"]')) {
+      assert.equal(interval.getAttribute('stroke-width'), '2');
+      assert.equal(interval.getAttribute('vector-effect'), 'non-scaling-stroke');
+      assert.equal(interval.getAttribute('data-export-stroke-width'), '2');
+      interval.removeAttribute('vector-effect');
+      interval.removeAttribute('data-export-stroke-width');
+    }
+    const oldCategoricalPaint = { '#238e91': '#087f8c', '#cd732f': '#c16b0b', '#9275ca': '#cc507b', '#cb6285': '#438537', '#647d3d': '#8a62bc' };
+    for (const mark of normalized.querySelectorAll('circle')) for (const attribute of ['fill', 'stroke']) {
+      const old = oldCategoricalPaint[mark.getAttribute(attribute)];
+      if (old) mark.setAttribute(attribute, old);
+    }
+    for (const fit of normalized.querySelectorAll('[data-historical-fit] polyline, [data-historical-fit-label]')) {
+      const attribute = fit.localName === 'text' ? 'fill' : 'stroke';
+      assert.equal(fit.getAttribute(attribute), '#238e91');
+      fit.setAttribute(attribute, '#087f8c');
+    }
     for (const line of normalized.querySelectorAll('.pc-gridline')) {
+      assert.equal(line.getAttribute('data-export-stroke-width'), '1');
+      line.removeAttribute('data-export-stroke-width');
       line.removeAttribute('class');
       line.removeAttribute('stroke-width');
       line.removeAttribute('vector-effect');

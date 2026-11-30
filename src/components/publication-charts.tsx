@@ -16,7 +16,7 @@ import { usePreviewFont } from "@/components/use-preview-font";
 import { useMetricPreviewSpace } from "@/components/use-metric-preview-space";
 import { PointTooltip, usePointTooltip } from "@/components/point-source-tooltip";
 import { ChartYearGuides, annualYears } from "@/components/chart-year-guides";
-import { CHART_PRESENTATION } from "@/lib/chart-presentation";
+import { CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from "@/lib/chart-presentation";
 import { metricSizingVisibility } from "@/components/metric-sizing-visibility";
 import { usePublicationSource, usePublicationProvenance, type PublicationProvenance } from "@/components/publication-source-provider";
 import { parsePublicationSnapshot, selectPublicationCharts, PUBLICATION_ANCHORS, PUBLICATION_GROWTH_GROUPS, PUBLICATION_SECTORS, type PublicationSnapshot, type PublicationAnchor, type PublicationChartData, type PublicationTable } from "@/lib/publication-data";
@@ -30,7 +30,8 @@ const number = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits:
 const percent = (n: number | null) => n === null ? "No 2022 denominator" : `${n > 0 ? "+" : ""}${number(n)}%`;
 const titles = ["Neurotech papers per year", "Publication growth by group", "Researchers by publication sector", "Researchers’ first and latest affiliations"];
 export const PUBLICATION_SEARCH_TEXT = `${titles.join(" ")} publication papers output science baseline OpenAlex bioRxiv growth method brain-computer interface BCI venue region institution career citation researchers sectors universities companies hospitals labs nonprofits first latest affiliation changes`;
-const blue = "#115ef7", teal = "#138a7a", gray = "#a6b0bf";
+const [blue, teal] = CHART_CATEGORICAL_PALETTE;
+const gray = "#a6b0bf";
 const short = (s: string) => s.replace(/ \(.*\)$/, "");
 type Inspect = (text: string) => ReturnType<ReturnType<typeof usePointTooltip<string>>["pointProps"]>;
 /** Real movement, keyboard focus and touch/click select points; a stationary pointer never preselects. */
@@ -82,11 +83,11 @@ function AnnualPlot({ data, compact, inspect, activeInspection, previewHeight, h
     {hasScience && <><text data-annual-axis="science" x={compact ? 840 : right} y={fontSize * 1.5} textAnchor="end" fill={teal} style={{fill:teal}}>{compact ? "Science index" : "Science index · 2022 = 100"}</text>{compact && <text data-annual-index-unit x={840} y={fontSize * 2.8} textAnchor="end" style={{fill:teal}}>2022 = 100</text>}</>}
     </g>
     <ChartYearGuides years={annualYears(2010, 2025)} x={x} top={top} bottom={bottom} />
-    {[0,1,2,3,4].map(i => <g key={i}><line x1={left} x2={right} y1={y(i*step)} y2={y(i*step)} stroke="var(--border)"/><text data-annual-paper-tick={i*step} x={left-12} y={y(i*step)+4} textAnchor="end" style={{fill:blue}}>{number(i*step)}</text></g>)}
+    {[0,1,2,3,4].map(i => <g key={i}><line x1={left} x2={right} y1={y(i*step)} y2={y(i*step)} stroke="var(--border)" {...CHART_STROKES.grid}/><text data-annual-paper-tick={i*step} x={left-12} y={y(i*step)+4} textAnchor="end" style={{fill:blue}}>{number(i*step)}</text></g>)}
     {indexTicks.map(tick=><text key={tick} data-annual-index-tick={tick} x={right+12} y={scienceY(tick)+4} style={{fill:teal}}>{number(tick)}</text>)}
     {hasScience && bandOn && <polygon data-science-context fill={gray} fillOpacity=".3" points={[...data.baseline.map(row => `${x(row.year)},${scienceY(index(row.high))}`), ...[...data.baseline].reverse().map(row => `${x(row.year)},${scienceY(index(row.low))}`)].join(" ")}/>}
-    {hasScience && allOn && <polyline data-science-context fill="none" stroke={teal} strokeWidth="3" points={line(data.baseline.map(row => ({year:row.year,value:index(row.all)})), scienceY)}/>}
-    {neuroOn && <polyline fill="none" stroke={blue} strokeWidth="3" points={line(data.annual.map(row => ({year:row.year,value:row.papers})))}/>}
+    {hasScience && allOn && <polyline data-science-context fill="none" stroke={teal} {...CHART_STROKES.series} points={line(data.baseline.map(row => ({year:row.year,value:index(row.all)})), scienceY)}/>}
+    {neuroOn && <polyline fill="none" stroke={blue} {...CHART_STROKES.series} points={line(data.annual.map(row => ({year:row.year,value:row.papers})))}/>}
     {neuroOn && data.annual.map(row => <circle key={row.year} data-publication-mark data-year={row.year} data-value={row.papers} cx={x(row.year)} cy={y(row.papers)} data-export-r={CHART_PRESENTATION.expandedRadius} r={radius} fill={blue} {...yearEvents(row.year)}/>)}
     {inspect && hasScience && allOn && data.baseline.map(row => <circle key={row.year} data-publication-mark data-science-year={row.year} cx={x(row.year)} cy={scienceY(index(row.all))} data-export-r={CHART_PRESENTATION.expandedRadius} r={radius} fill={teal} {...yearEvents(row.year)}/>)}
     {(compact?[2010,2025]:[2010,2013,2016,2019,2022,2025]).map(year => <text key={year} x={x(year)} y={bottom+fontSize*1.6} textAnchor={year===2010?"start":year===2025?"end":"middle"}>{year}</text>)}
@@ -118,7 +119,8 @@ function growthInspection(row: GrowthRow) {
     : `${n} Reference unavailable.`;
 }
 type GrowthBaseline = "science" | "matched";
-const growthColors = { above: blue, within: "#98a2b3", below: "#e8a132", unavailable: "#98a2b3" };
+// Status is a scientific comparison, not a categorical series or theme accent.
+const growthColors = { above: "#115ef7", within: "#98a2b3", below: "#e8a132", unavailable: "#98a2b3" };
 function GrowthMarks({row,data,x,y,radius,labelGap,inspect,baseline="science"}:{row:GrowthRow;data:PublicationChartData;x:(n:number)=>number;y:number;radius:number;labelGap:number;inspect?:Inspect;baseline?:GrowthBaseline}) {
   const range=baseline==="science"?data.scienceGrowth:row.referenceGrowth===null?null:{low:row.referenceGrowth,high:row.referenceGrowth};
   const status=row.growth===null||!range?"unavailable":row.growth>range.high?"above":row.growth<range.low?"below":"within";
@@ -127,9 +129,9 @@ function GrowthMarks({row,data,x,y,radius,labelGap,inspect,baseline="science"}:{
   const inspection=`${growthInspection(row)} ${selected}`;
   return <g data-publication-mark data-growth-row={row.id} data-group={row.group} data-value={row.growth ?? "unavailable"} data-baseline-status={status} {...pointEvents(inspection,inspect)}>
     <title>{inspection}</title>
-    {baseline==="matched"&&row.referenceGrowth!==null&&<line data-growth-reference-tick data-value={row.referenceGrowth} x1={x(row.referenceGrowth)} x2={x(row.referenceGrowth)} y1={y-10} y2={y+10} stroke={gray} strokeWidth="3"><title>{`Category baseline: ${percent(row.referenceGrowth)}`}</title></line>}
+    {baseline==="matched"&&row.referenceGrowth!==null&&<line data-growth-reference-tick data-value={row.referenceGrowth} x1={x(row.referenceGrowth)} x2={x(row.referenceGrowth)} y1={y-10} y2={y+10} stroke={gray} {...CHART_STROKES.referenceTick}><title>{`Category baseline: ${percent(row.referenceGrowth)}`}</title></line>}
     {row.growth===null?<text data-growth-label="neurotech" x={x(0)+12} y={y} dominantBaseline="middle">No 2022 base</text>:<>
-      <line data-growth-stem="neurotech" x1={x(0)} x2={x(row.growth)} y1={y} y2={y} stroke={color} strokeWidth="2"/>
+      <line data-growth-stem="neurotech" x1={x(0)} x2={x(row.growth)} y1={y} y2={y} stroke={color} {...CHART_STROKES.series}/>
       <circle data-growth-series="neurotech" data-reference-unavailable={!range?"":undefined} cx={x(row.growth)} cy={y} r={radius} data-export-r={CHART_PRESENTATION.expandedRadius} vectorEffect="non-scaling-stroke" fill={status==="unavailable"?"var(--surface)":color} stroke={status==="unavailable"?color:"var(--surface)"} strokeWidth="1.5"/>
       <text data-growth-label="neurotech" x={x(row.growth)+radius+labelGap} y={y} dominantBaseline="middle" fontWeight="600" stroke="var(--surface)" strokeWidth="4" paintOrder="stroke" style={{fill:status==="within"||status==="unavailable"?"var(--foreground)":color}}>{percent(row.growth)}</text>
     </>}
@@ -149,7 +151,7 @@ function GrowthContext({data,x,top,bottom,baseline="science",fontSize=14.5,compa
       <rect data-science-context data-low={data.scienceGrowth.low} data-high={data.scienceGrowth.high} x={x(data.scienceGrowth.low)} y={top} width={x(data.scienceGrowth.high)-x(data.scienceGrowth.low)} height={bottom-top} fill={gray} fillOpacity=".28"><title>{`All-science context: four-domain growth range ${percent(data.scienceGrowth.low)} to ${percent(data.scienceGrowth.high)}; independently acquired global context`}</title></rect>
       <text data-growth-science-label x={compact?8:x(data.scienceGrowth.low)+(x(data.scienceGrowth.high)-x(data.scienceGrowth.low))/2} y={top-fontSize*.55} textAnchor={compact?"start":"middle"} fontWeight="600" style={{fill:"var(--muted)"}}>Science baseline</text>
     </>}
-    {data.neurotechGrowth!==null&&<line data-neurotech-average data-value={data.neurotechGrowth} x1={x(data.neurotechGrowth)} x2={x(data.neurotechGrowth)} y1={top} y2={bottom} stroke="var(--foreground)" strokeWidth="1.5" strokeDasharray="5 5"><title>{`All neurotech: ${percent(data.neurotechGrowth)}; NT10 wider paper corpus`}</title></line>}
+    {data.neurotechGrowth!==null&&<line data-neurotech-average data-value={data.neurotechGrowth} x1={x(data.neurotechGrowth)} x2={x(data.neurotechGrowth)} y1={top} y2={bottom} stroke="var(--foreground)" {...CHART_STROKES.reference} strokeDasharray="5 5"><title>{`All neurotech: ${percent(data.neurotechGrowth)}; NT10 wider paper corpus`}</title></line>}
   </g>;
 }
 function GrowthLegend({fontSize,compact=false,unavailable=false,matched=false}:{fontSize:number;compact?:boolean;unavailable?:boolean;matched?:boolean}) {
@@ -160,7 +162,7 @@ function GrowthLegend({fontSize,compact=false,unavailable=false,matched=false}:{
       const x=compact?8+(i%columns)*fontSize*(columns===2?6.3:6.1):[8,198,300,400][i],y=fontSize*(5.1+(compact?Math.floor(i/columns)*1.5:0));
       return <g key={status}><circle data-growth-legend-swatch={status} cx={x+5} cy={y-4} r="5.5" fill={status==="unavailable"?"var(--surface)":growthColors[status]} stroke={status==="unavailable"?growthColors[status]:"none"} strokeWidth="1.5"/><text x={x+18} y={y}>{label}</text></g>;
     })}
-    {matched&&<g data-growth-reference-key><line x1="630" x2="630" y1={fontSize*5.1-12} y2={fontSize*5.1+2} stroke={gray} strokeWidth="3"/><text x="644" y={fontSize*5.1}>Category baseline</text></g>}
+    {matched&&<g data-growth-reference-key><line x1="630" x2="630" y1={fontSize*5.1-12} y2={fontSize*5.1+2} stroke={gray} {...CHART_STROKES.referenceTick}/><text x="644" y={fontSize*5.1}>Category baseline</text></g>}
   </g>;
 }
 function GrowthAxis({data,x,low,high,fontSize=14.5,y=0,compact=false,baseline="science"}:{data:PublicationChartData;x:(n:number)=>number;low:number;high:number;fontSize?:number;y?:number;compact?:boolean;baseline?:GrowthBaseline}) {
@@ -170,7 +172,7 @@ function GrowthAxis({data,x,low,high,fontSize=14.5,y=0,compact=false,baseline="s
   return <g data-growth-axis transform={`translate(0 ${y})`}>
     <title>Growth, 2022–2025</title>
     {visibleTicks.map(tick=><g key={tick}>
-      <line x1={x(tick)} x2={x(tick)} y1="0" y2={fontSize*.45} stroke="var(--border)"/>
+      <line x1={x(tick)} x2={x(tick)} y1="0" y2={fontSize*.45} stroke="var(--border)" {...CHART_STROKES.grid}/>
       <text data-growth-tick x={x(tick)} y={fontSize*1.65} textAnchor="middle" style={{fill:"var(--muted)"}}>{percent(tick)}</text>
     </g>)}
     <text data-growth-total-label x={data.neurotechGrowth===null?8:compact?Math.max(fontSize*5.3,Math.min(400-fontSize*5.3,totalX)):totalX} y={fontSize*3.3} textAnchor={data.neurotechGrowth===null?"start":"middle"} fontWeight="700">{data.neurotechGrowth===null?"All neurotech: no 2022 base":`All neurotech ${percent(data.neurotechGrowth)}`}</text>
@@ -186,7 +188,7 @@ function GrowthPreview({data}:{data:PublicationChartData}) {
     <svg ref={ref} data-export-font-size={CHART_PRESENTATION.labelFontSize} viewBox={`0 0 400 ${height}`} role="img" aria-label="21 growth groups; neurotech, global science baseline and all-neurotech growth; scroll vertically" style={{fontSize}}>
       <GrowthContext data={data} x={x} top={fontSize*1.5} bottom={cursor} fontSize={fontSize} compact/>
       {sections.map(({section,heading},sectionIndex)=><g key={section.table}>
-        {sectionIndex>0&&<line data-growth-section-separator x1="8" x2="392" y1={heading-fontSize*1.1} y2={heading-fontSize*1.1} stroke="var(--border)" strokeWidth=".75" vectorEffect="non-scaling-stroke" aria-hidden="true" pointerEvents="none"/>}
+        {sectionIndex>0&&<line data-growth-section-separator x1="8" x2="392" y1={heading-fontSize*1.1} y2={heading-fontSize*1.1} stroke="var(--border)" {...CHART_STROKES.separator} aria-hidden="true" pointerEvents="none"/>}
         <text data-growth-section x="8" y={heading} fontWeight="700" style={{fill:"var(--muted)"}}>{section.label.toUpperCase()}</text>
         {data.growth.filter(row=>row.table===section.table).map((row,index)=>{
           const y=heading+(1.6+index*3.6)*fontSize;
@@ -214,9 +216,9 @@ function GrowthPlot({data,inspect,baseline="science"}:{data:PublicationChartData
     <svg ref={ref} data-export-font-size={CHART_PRESENTATION.labelFontSize} data-growth-export data-baseline-mode={baseline} viewBox={`0 0 820 ${height}`} role="img" aria-label={`Publication growth 2022–2025; ${baseline==="science"?"general science baseline":"category-specific baselines; unavailable comparisons shown as hollow dots"}; all-neurotech growth`} style={{fontSize}}>
       <title>{`Neurotech publication growth; ${baseline==="science"?"general science baseline":"matched category baselines"}`}</title>
       <GrowthContext data={data} x={x} top={28} bottom={cursor} fontSize={fontSize} baseline={baseline}/>
-      {growthTicks(low,high).map(tick=><line key={tick} x1={x(tick)} x2={x(tick)} y1="28" y2={cursor} stroke="var(--border)"/>)}
+      {growthTicks(low,high).map(tick=><line key={tick} x1={x(tick)} x2={x(tick)} y1="28" y2={cursor} stroke="var(--border)" {...CHART_STROKES.grid}/>)}
       {layout.map(({section,heading,items},sectionIndex)=><g key={section.table}>
-        {sectionIndex>0&&<line data-growth-section-separator x1="8" x2="808" y1={heading-18} y2={heading-18} stroke="var(--border)" strokeWidth=".75" vectorEffect="non-scaling-stroke" aria-hidden="true" pointerEvents="none"/>}
+        {sectionIndex>0&&<line data-growth-section-separator x1="8" x2="808" y1={heading-18} y2={heading-18} stroke="var(--border)" {...CHART_STROKES.separator} aria-hidden="true" pointerEvents="none"/>}
         <text data-growth-section x="8" y={heading} fontWeight="700" letterSpacing="1" style={{fill:"var(--muted)"}}>{section.label.toUpperCase()}</text>
         {items.map(row=><g key={row.id}>
           <text data-growth-name x={left-15} y={row.y+4} textAnchor="end">{row.id==="government-facility"?<><tspan x={left-15} dy="-4">Government agencies</tspan><tspan x={left-15} dy="16">and research facilities</tspan></>:growthLabel(row)}</text>

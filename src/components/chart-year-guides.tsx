@@ -1,3 +1,5 @@
+import { CHART_STROKES } from "@/lib/chart-presentation";
+
 /** Calendar divisions, not observation indices; numeric scatter axes never use these. */
 export function annualYears(min: number, max: number) {
   if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return [];
@@ -16,5 +18,5 @@ export function ChartYearGuides({ years, x, top, bottom }: {
 }) {
   return <g aria-hidden="true" pointerEvents="none">{years.map(year => <line key={year} data-year-guide={year}
     x1={x(year)} x2={x(year)} y1={top} y2={bottom}
-    stroke="var(--border)" strokeWidth={1} vectorEffect="non-scaling-stroke" pointerEvents="none" />)}</g>;
+    stroke="var(--border)" {...CHART_STROKES.grid} pointerEvents="none" />)}</g>;
 }

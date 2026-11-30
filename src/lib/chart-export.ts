@@ -6,6 +6,7 @@ import { readStandaloneChartSettings, standaloneChartParams, standaloneChartStat
 import { acquisitionMetricQuery, type AcquisitionMetricSelection } from "@/lib/chart-toggle-url";
 import { neuronReferenceQuery, neuronReferenceTarget, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
 import { EXPORT_BLUE, PL_RESEARCH_LOGO } from "@/lib/chart-export-brand";
+import { CHART_STROKES } from "./chart-presentation";
 
 export type ChartLegendEntry = { label: string; color: string; marker?: "circle" | "square" | "triangle" | "diamond" | "line" | "dashed" };
 type PointKeyBar = { fraction: number; lowerBound: boolean };
@@ -312,7 +313,7 @@ export function buildChartImage(chart: ChartExport, currentUrl: string): ChartIm
   const legendMarker = (entry: ChartLegendEntry, left: number, cy: number) => {
     const color = escape(exportPaint(entry.color, source, palette) || ink);
     return entry.marker === "line" || entry.marker === "dashed"
-      ? `<line x1="${left}" x2="${left + 22}" y1="${cy}" y2="${cy}" stroke="${color}" stroke-width="3"${entry.marker === "dashed" ? ' stroke-dasharray="7 3"' : ""}/>`
+      ? `<line x1="${left}" x2="${left + 22}" y1="${cy}" y2="${cy}" stroke="${color}" stroke-width="${CHART_STROKES.series.strokeWidth}"${entry.marker === "dashed" ? ' stroke-dasharray="7 3"' : ""}/>`
       : entry.marker === "square" ? `<rect x="${left + 2}" y="${cy - 6}" width="12" height="12" fill="${color}"/>`
       : entry.marker === "triangle" ? `<polygon points="${left + 8},${cy - 7} ${left + 15},${cy + 6} ${left + 1},${cy + 6}" fill="${color}"/>`
       : entry.marker === "diamond" ? `<polygon points="${left + 8},${cy - 7} ${left + 15},${cy} ${left + 8},${cy + 7} ${left + 1},${cy}" fill="${color}"/>`
