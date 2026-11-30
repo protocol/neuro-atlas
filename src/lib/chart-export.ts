@@ -418,36 +418,26 @@ export async function chartPng(image: ChartImage): Promise<Blob> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-async function richHtml(png: Blob, image: ChartImage) {
-  const bytes = new Uint8Array(await png.arrayBuffer());
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return new Blob([`<p><img src="data:image/png;base64,${btoa(binary)}" alt="${escape(image.title)}" /></p><p><a href="${escape(image.url)}">${escape(image.title)} — Neuro Atlas</a></p>`], { type: "text/html" });
-}
-
-/** Start the native write in the gesture, with promise-valued representations (Safari). */
+/** Copy only PNG so receiving editors cannot prefer a competing URL/HTML format.
+ * Start the native write in the gesture, with a promise-valued image (Safari). */
 export async function copyChartImage(image: ChartImage) {
-  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write || (ClipboardItem.supports && (!ClipboardItem.supports("image/png") || !ClipboardItem.supports("text/plain")))) throw new Error("Image clipboard unavailable");
+  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write || (ClipboardItem.supports && !ClipboardItem.supports("image/png"))) throw new Error("Image clipboard unavailable");
   const png = chartPng(image);
-  const data: Record<string, Blob | Promise<Blob>> = { "image/png": png, "text/plain": new Blob([image.url], { type: "text/plain" }) };
-  if (!ClipboardItem.supports || ClipboardItem.supports("text/html")) data["text/html"] = png.then(blob => richHtml(blob, image));
   // A denied write can reject before the deferred image. Always consume rejections.
-  for (const value of Object.values(data)) if (value instanceof Promise) void value.catch(() => {});
-  await navigator.clipboard.write([new ClipboardItem(data)]);
+  void png.catch(() => {});
+  await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
 }
 
 /** Same clipboard payload as copyChartImage, for an image that is still being prepared.
  * The write starts synchronously inside the click, so transient activation is kept. */
 export async function copyDeferredChartImage(image: Promise<ChartImage>) {
-  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write || (ClipboardItem.supports && (!ClipboardItem.supports("image/png") || !ClipboardItem.supports("text/plain")))) {
+  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write || (ClipboardItem.supports && !ClipboardItem.supports("image/png"))) {
     void image.catch(() => {});
     throw new Error("Image clipboard unavailable");
   }
   const png = image.then(chartPng);
-  const data: Record<string, Promise<Blob>> = { "image/png": png, "text/plain": image.then(ready => new Blob([ready.url], { type: "text/plain" })) };
-  if (!ClipboardItem.supports || ClipboardItem.supports("text/html")) data["text/html"] = Promise.all([png, image]).then(([blob, ready]) => richHtml(blob, ready));
-  for (const value of Object.values(data)) void value.catch(() => {});
-  await navigator.clipboard.write([new ClipboardItem(data)]);
+  void png.catch(() => {});
+  await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
 }
 
 export async function downloadChartImage(image: ChartImage) {

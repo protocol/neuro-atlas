@@ -32,7 +32,7 @@ export function ChartShare({ anchor, title, getChart, disabled = false }: {
     try {
       const image = buildChartImage(captureChart(), window.location.href);
       if (download) { await downloadChartImage(image); setStatus("PNG downloaded."); }
-      else { await copyChartImage(image); setStatus("Chart copied. The app you paste into chooses the clipboard format."); }
+      else { await copyChartImage(image); setStatus("PNG copied."); }
     } catch {
       setStatus(download ? "PNG download failed. Try again, or use Copy link." : "Chart copy failed. Use Download PNG and Copy link.");
     } finally { pending.current = false; setBusy(false); }

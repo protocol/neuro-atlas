@@ -9,6 +9,7 @@ import { atlasPath } from '../src/lib/atlas-path.ts';
 // Only browser raster/clipboard boundaries are fixtures. Real components, SVG
 // geometry, export serialization and MIME payload construction run unchanged.
 const exportEvidence = doc => (doc.querySelector('svg > desc')?.textContent ?? '').replace(/\s+/g, ' ');
+const exportUrl = svg => [...new window.DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('[data-export-footer] > text:not([data-export-info])')].map(node => node.textContent).join('');
 const pngBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWQAAAABJRU5ErkJggg==', 'base64');
 function browserBoundaries(win, { rejectWrite = false, unsupported = false } = {}) {
   const writes = [], svgs = [], downloads = [], objects = new Map();
@@ -48,7 +49,7 @@ async function openPanel(panel) {
   return modal;
 }
 
-test('each curated numeric panel offers a single-item PNG + absolute chart URL + safe rich HTML, without writes on render', async () => {
+test('each curated numeric panel copies only PNG, retaining its chart URL inside the image, without writes on render', async () => {
   globalThis.React = React;
   let boundary;
   const cleanup = await mount(React.createElement(StrictMode, null, React.createElement(DraftChartsSection)), '', win => {
@@ -78,14 +79,11 @@ test('each curated numeric panel offers a single-item PNG + absolute chart URL +
     assert.equal(boundary.writes.length, 1);
     const items = boundary.writes[0];
     assert.equal(items.length, 1, 'One item, not competing image and URL items');
-    assert.deepEqual(items[0].types.sort(), ['image/png', 'text/html', 'text/plain']);
-    for (const mime of items[0].types) assert.equal((await items[0].getType(mime)).type, mime);
-    const link = await (await items[0].getType('text/plain')).text();
-    assert.equal(link, `https://atlas.example/neuro-atlas/field-velocity/${canonicalPerformanceAnchor(panel.querySelector('.metric-anchor').id)}`);
-    const html = await (await items[0].getType('text/html')).text();
-    assert.match(html, /<img[^>]+src="data:image\/png;base64,/);
-    assert.ok(html.includes(`href="${link}"`));
-    assert.doesNotMatch(html, /private|token=|<script|onerror/);
+    assert.deepEqual(items[0].types, ['image/png']);
+    assert.equal((await items[0].getType('image/png')).type, 'image/png');
+    const link = `https://atlas.example/neuro-atlas/field-velocity/${canonicalPerformanceAnchor(panel.querySelector('.metric-anchor').id)}`;
+    assert.equal(exportUrl(boundary.svgs[0]), link);
+    assert.doesNotMatch(boundary.svgs[0], /private|token=|<script|onerror/);
     assert.ok(boundary.svgs[0].includes(title));
     assert.match(boundary.svgs[0], /Neuro Atlas/);
     assert.doesNotMatch(boundary.svgs[0], /Hover, tap|Data and sources|Bounded evidence|<foreignObject/);
@@ -129,7 +127,8 @@ for (const id of ['simultaneously-recorded-neurons', 'tissue-mapped', 'neural-re
       assert.match(exported.window.document.documentElement.textContent, /Sources?:/);
       assert.match(exported.window.document.documentElement.textContent, id.startsWith('google-trends') ? /0–100.*weekly|weekly.*0–100/i : /scale/);
       assert.ok(exported.window.document.documentElement.textContent.includes(modal.querySelector('h2').textContent));
-      assert.equal(await (await boundary.writes[0][0].getType('text/plain')).text(), `https://atlas.example/field-velocity${fieldVelocityGraph(id) ? "/" : "#"}${canonicalPerformanceAnchor(id)}`);
+      assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
+      assert.equal(exportUrl(serialized), `https://atlas.example/field-velocity${fieldVelocityGraph(id) ? "/" : "#"}${canonicalPerformanceAnchor(id)}`);
       assert.ok(modal.querySelector('[aria-label^="Copy link"]'));
       exported.window.close();
     } finally { await cleanup(); boundary.restore(); }
@@ -266,16 +265,16 @@ test('all 15 curated images keep exact geometry, refer to Atlas, and retain sour
   } finally { await cleanup(); boundary.restore(); }
 });
 
-test('optional rich HTML is omitted only when unsupported; PNG and URL stay in one ClipboardItem', async () => {
+test('PNG copying does not require text or HTML clipboard support', async () => {
   globalThis.React = React;
   let boundary;
   const cleanup = await mount(React.createElement(DraftChartsSection), '', win => { boundary = browserBoundaries(win); });
   try {
-    ClipboardItem.supports = type => type !== 'text/html';
+    ClipboardItem.supports = type => type === 'image/png';
     await openPanel(document.querySelector('[data-draft-panel]'));
     await click(document.querySelector('[data-copy-chart]'));
     assert.equal(boundary.writes[0].length, 1);
-    assert.deepEqual(boundary.writes[0][0].types, ['image/png', 'text/plain']);
+    assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
   } finally { await cleanup(); boundary.restore(); }
 });
 
@@ -370,7 +369,8 @@ test('unified recording-hours export has one generic chart URL, all 13 marks and
     assert.deepEqual([...card.querySelectorAll('[data-copy-draft-link]')].map(button => button.dataset.copyDraftLink), ['metric-recording-hours']);
     assert.equal(card.querySelectorAll('.draft-chart-share a').length, 0, 'Copy link replaces duplicate Direct link');
     await click(card.querySelector('[data-copy-chart]'));
-    assert.equal(await (await boundary.writes[0][0].getType('text/plain')).text(), 'https://atlas.example/field-velocity/neural-recording-hours-selected-datasets');
+    assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
+    assert.equal(exportUrl(boundary.svgs[0]), 'https://atlas.example/field-velocity/neural-recording-hours-selected-datasets');
     const exported = new JSDOM(boundary.svgs[0], { contentType: 'image/svg+xml' });
     const doc = exported.window.document;
     assert.deepEqual([...doc.querySelectorAll('[data-source-observation]')].map(n => n.getAttribute('data-source-observation')), [...card.querySelectorAll('[data-source-observation]')].map(n => n.dataset.sourceObservation));
@@ -403,7 +403,8 @@ test('NeuroAI clipboard export uses the corrected performance–cost title with 
     assert.equal(boundary.writes.length, 1);
     assert.match(boundary.svgs[0], /NeuroAI performance–cost frontier/);
     assert.doesNotMatch(boundary.svgs[0], /frontier over time/);
-    assert.equal(await (await boundary.writes[0][0].getType('text/plain')).text(), 'https://atlas.example/field-velocity/neuroai-performance-cost-frontier');
+    assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
+    assert.equal(exportUrl(boundary.svgs[0]), 'https://atlas.example/field-velocity/neuroai-performance-cost-frontier');
   } finally { await cleanup(); boundary.restore(); }
 });
 
@@ -441,7 +442,8 @@ for (const view of RECORDING_VIEWS) test(`recording ${view.id}: actual Copy char
     await click(modal.querySelector('[data-copy-chart]'));
     assert.equal(boundary.writes.length, 1, modal.textContent);
     const url = `https://atlas.example/field-velocity/simultaneous-neural-recordings?recordingView=${view.id}`;
-    assert.equal(await (await boundary.writes[0][0].getType('text/plain')).text(), url);
+    assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
+    assert.equal(exportUrl(boundary.svgs[0]), url);
     await click(modal.querySelector('[data-download-chart]'));
     assert.equal(boundary.downloads.length, 1);
     assert.equal(boundary.svgs.length, 2);
@@ -524,7 +526,8 @@ test('route exportAll, concurrent single export and a card copy serialize withou
       assert.equal(document.querySelector('#metric-category-1-toggle').getAttribute('aria-expanded'), 'false');
       assert.equal(document.querySelector('dialog, [data-graph-export-host]'), null);
       assert.equal(boundary.writes.length, 1);
-      assert.equal(await (await boundary.writes[0][0].getType('text/plain')).text(), 'https://atlas.example' + atlasPath('/field-velocity/citation-latency'));
+      assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
+      assert.equal(exportUrl(boundary.svgs.at(-1)), 'https://atlas.example' + atlasPath('/field-velocity/citation-latency'));
       assert.equal(api.charts().filter(chart => chart.open).length, 0);
     } finally { observer.disconnect(); }
   } finally { await cleanup(); boundary.restore(); }
