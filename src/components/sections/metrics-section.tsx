@@ -200,6 +200,12 @@ export function MetricsSection({ performance, references, engagementPreview }: {
             </> : <DraftChartsSection flat category={group.name} query={groupQuery} showGaps={false} featuredTitle={group.preview ?? undefined} />}
             {group.id === 3 && <div className="metric-chart-fragment" {...metricSizingVisibility(!!groupQuery && !neuronText.includes(groupQuery))}>{references?.recording}</div>}
           </div>
+          {group.id === 0 && <p className="metric-related-tools">
+            <span>Related tools</span>{" "}
+            <a href="https://atlas.neuro2.ai/" target="_blank" rel="noopener noreferrer">
+              Multimodal Brain Map — explore brain anatomy, activity, and connectivity in 3D (external) <span aria-hidden="true">↗</span><span className="sr-only"> — opens in a new tab</span>
+            </a>
+          </p>}
         </div>
       </section>;
     })}
