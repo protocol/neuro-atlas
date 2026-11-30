@@ -5,6 +5,7 @@ import { sha256 } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { createFinancingFixesReader, validateFinancingFixesFixture, FINANCING_FIXES_REVIEWABLE_PATHS } from './financing-fixes-reader.mjs';
 import { restoreMerged151Copy } from './sitewide-copy-baseline.mjs';
 import { restoreBeforeNeuronLinesFile } from './neuron-reference-baseline.mjs';
+import { restoreBeforeCorTecDateFile } from './cortec-date-baseline.mjs';
 
 // Preserve the original A allowance as audit evidence. Active archived reads
 // traverse the explicitly named integrated M→F composite instead.
@@ -18,7 +19,10 @@ for (const file of FINANCING_COPY_COMPOSITE.files) assert.equal(file.afterSha256
 export const COPY_ONLY_LEGACY_CSV_PATHS = Object.freeze(['data/funding-index/foundings.csv', 'data/funding-index/milestones.csv']);
 const fallback = (value, file) => COPY_ONLY_LEGACY_CSV_PATHS.includes(file) ? restoreMerged151Copy(value, file) : value;
 const reader = createFinancingFixesReader(FINANCING_COPY_COMPOSITE, fileURLToPath(new URL('../../', import.meta.url)), fallback,
-  (text, file) => file === 'src/data/methodology-sources.json' ? restoreBeforeNeuronLinesFile(text, file) : text);
+  (text, file) => {
+    const previous = restoreBeforeCorTecDateFile(text, file);
+    return file === 'src/data/methodology-sources.json' ? restoreBeforeNeuronLinesFile(previous, file) : previous;
+  });
 export const beforeFinancingFixesFile = reader.beforeFile;
 export const readFinancingFixesBaselineFileSync = reader.readFileSync;
 export const readFinancingFixesBaselineFile = reader.readFile;

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseCsv, buildFundingIndex, loadFundingIndexSources } from '../scripts/lib/funding-index.mjs';
 import { countedCapital } from '../src/lib/funding-capital.mjs';
 import { buildCompanyRows } from '../src/lib/funding-index.ts';
+import { projectCurrentCorTecDate } from './helpers/cortec-date-current.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/financing-copy-current-assertions-20261125.json', import.meta.url)));
 const funding = () => JSON.parse(readFileSync(new URL('../src/data/funding-index.json', import.meta.url)));
@@ -11,7 +12,10 @@ const timeline = () => JSON.parse(readFileSync(new URL('../src/data/milestones.j
 const filter = { query: '', scope: 'All', modality: 'All' };
 
 for (const file of fixture.files) {
-  const actual = parseCsv(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'));
+  // Preserve the archived November 25 field assertions through the exact, raw-only
+  // CorTec signing-date projection. Current source/date checks below and in
+  // cortec-grant-date.test.mjs continue to read the real corrected payload.
+  const actual = projectCurrentCorTecDate(parseCsv(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8')), file.path);
   for (const change of file.changes) {
     test('financing correction ' + change.id + ' matches every approved canonical field', () => {
       const r = change.after;

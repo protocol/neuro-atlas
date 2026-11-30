@@ -7,6 +7,7 @@ const boundary = await import('./helpers/financing-copy-import-boundary.mjs').ca
   throw error;
 });
 const historicalNames = [
+  'cortec-date-baseline',
   'financing-fixes-reader', 'financing-fixes-baseline', 'financing-merge-baseline',
   'china-funding-baseline', 'paradromics-funding-baseline', 'sitewide-copy-baseline',
   'sitewide-copy-data', 'sitewide-copy-scientific', 'sitewide-copy-svg',
@@ -16,7 +17,11 @@ const historical = historicalNames.map(name => 'tests/helpers/' + name + '.mjs')
 const allowlist = {
   'tests/helpers/connectomics-provenance-baseline.mjs': ['recording-hours-coverage-baseline'],
   'tests/helpers/paradromics-funding-baseline.mjs': ['financing-merge-baseline'],
-  'tests/helpers/financing-fixes-baseline.mjs': ['financing-fixes-reader', 'sitewide-copy-baseline'],
+  'tests/helpers/financing-fixes-baseline.mjs': ['financing-fixes-reader', 'sitewide-copy-baseline', 'cortec-date-baseline'],
+  'tests/helpers/sitewide-copy-baseline.mjs': ['cortec-date-baseline'],
+  'tests/neuron-reference-lines.test.mjs': ['cortec-date-baseline'],
+  'tests/neuron-reference-ledgers.test.mjs': ['cortec-date-baseline'],
+  'tests/cortec-date-compatibility.test.mjs': ['cortec-date-baseline'],
   'tests/helpers/china-funding-baseline.mjs': ['financing-merge-baseline', 'financing-fixes-baseline'],
   'tests/helpers/sitewide-copy-data.mjs': ['sitewide-copy-baseline'],
   'tests/helpers/sitewide-copy-svg.mjs': ['sitewide-copy-baseline'],
@@ -47,7 +52,7 @@ const allowlist = {
   'tests/recording-hours-coverage.test.mjs': ['recording-hours-coverage-baseline'],
   'tests/coherence-seed-history.test.mjs': ['sitewide-copy-data'],
   'tests/sitewide-copy.test.mjs': ['sitewide-copy-baseline'],
-  'tests/financing-copy-mutations.test.mjs': ['financing-fixes-baseline', 'sitewide-copy-baseline'],
+  'tests/financing-copy-mutations.test.mjs': ['financing-fixes-baseline', 'sitewide-copy-baseline', 'cortec-date-baseline'],
 };
 const fullAllowlist = Object.fromEntries(Object.entries(allowlist).map(([file, names]) => [file, names.map(name => 'tests/helpers/' + name + '.mjs')]));
 const native = [
@@ -61,6 +66,7 @@ const native = [
   'tests/source-audit-funding-ui.test.mjs', 'tests/funding-investor-evidence-ui.test.mjs',
   'tests/funding-feedback-ui.test.mjs', 'tests/link-repairs.test.mjs',
   'tests/milestones-visible-window.test.mjs',
+  'tests/cortec-grant-date.test.mjs', 'tests/milestones-outside-visible-years.test.mjs',
 ];
 
 test('import boundary rejects direct, transitive, dynamic and alias historical reads in native code and helper cycles', () => {

@@ -34,7 +34,7 @@ const headerContract = html => {
 };
 
 test('Milestones page badge matches the native 2024–26 plotting window while source coverage counts only dated years', async () => {
-  assert.ok(rows.some(row => !row.date), 'real undated disclosure remains in the raw source inventory');
+  assert.ok(rows.some(row => row.sourceUrl === 'https://cordis.europa.eu/project/id/190118958' && row.date === '2023-04-06'), 'the former undated CorTec disclosure now has its documented signing date');
   assert.ok([...knownYears].some(year => Number(year) < 2024), 'raw source coverage is wider than the visible plotting horizon');
   const html = renderToStaticMarkup(await MilestonesPage());
   headerContract(html);

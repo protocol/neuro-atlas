@@ -6,9 +6,10 @@ import { restoreReviewedFile, sha256 } from '../scripts/qa/build-reviewed-delta.
 import { FINANCING_COPY_COMPOSITE, beforeFinancingFixesFile } from './helpers/financing-fixes-baseline.mjs';
 import { FINANCING_OVER_COPY, SITEWIDE_COPY_DELTA, restoreCopyMainFile, restoreMerged151Copy } from './helpers/sitewide-copy-baseline.mjs';
 import { restoreBeforeNeuronLinesFile } from './helpers/neuron-reference-baseline.mjs';
+import { restoreBeforeCorTecDateFile } from './helpers/cortec-date-baseline.mjs';
 
 const read = file => {
-  const text = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const text = restoreBeforeCorTecDateFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
   return file === 'src/data/methodology-sources.json' ? restoreBeforeNeuronLinesFile(text, file) : text;
 };
 const at = (value, keys) => keys.reduce((parent, key) => parent[key], value);
@@ -94,7 +95,8 @@ test('wrong-checkpoint order cannot pass: original copy on M, composite on B/C, 
   for (const file of ['data/funding-index/rounds.csv', 'data/market-memo-q1-2026/milestones.csv', 'src/data/funding-index.json', 'src/data/milestones.json']) {
     const raw = read(file);
     assert.throws(() => restoreReviewedFile(raw, SITEWIDE_COPY_DELTA, file), assert.AssertionError, file + ': original copy requires B, not M');
-    const b = restoreCopyMainFile(raw, file), c = restoreMerged151Copy(raw, file);
+    const live = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    const b = restoreCopyMainFile(live, file), c = restoreMerged151Copy(live, file);
     for (const historic of [b, c]) assert.throws(() => beforeFinancingFixesFile(historic, file), assert.AssertionError, file + ': composite requires M, not B/C');
   }
   for (const file of ['data/funding-index/foundings.csv', 'data/funding-index/milestones.csv']) {

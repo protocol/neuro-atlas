@@ -5,7 +5,8 @@ import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { NEURON_CURRENT_DELTA, NEURON_SINGLE_TOGGLE_DELTA, currentNeuronFileHash, withoutCurrentNeuronStudies } from './helpers/neuron-reference-current.mjs';
 import { restoreBeforeNeuronTogglesFile } from './helpers/neuron-reference-baseline.mjs';
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+import { restoreBeforeCorTecDateFile } from './helpers/cortec-date-baseline.mjs';
+const read = file => restoreBeforeCorTecDateFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
 const fixture = name => JSON.parse(read('tests/fixtures/' + name));
 
 test('exact neuron delta edges reconstruct frozen main and PR154 source bytes while rejecting unlisted mutations', () => {
