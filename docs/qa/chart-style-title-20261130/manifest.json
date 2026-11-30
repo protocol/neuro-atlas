@@ -1,0 +1,23 @@
+{
+  "deploymentId": "dpl_7ZW6GjbcWAA32uULSGkFa8M6LXou",
+  "source": "9433d84b8671e79e6a856e788cf2acf2578f5549",
+  "preview": "https://neuro-atlas-rjic1eaeu-protocol.vercel.app/neuro-atlas/field-velocity",
+  "screenshots": [
+    "before-trends-1440.png",
+    "after-trends-1440.png",
+    "after-publications-1440.png",
+    "after-citation-1440.png",
+    "selected-explore-320.png",
+    "selected-page-320.png"
+  ],
+  "productionUnchangedFromIntake": true,
+  "testSummary": [
+    "not ok 13 - all default and preview plot SVGs match pinned main plus the isolated acquisition display baseline",
+    "not ok 132 - all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output",
+    "# tests 338",
+    "# pass 336",
+    "# fail 2",
+    "# cancelled 0",
+    "# duration_ms 162491.60662"
+  ]
+}
