@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 import {restoreMerged151Copy} from './sitewide-copy-baseline.mjs';
+import {restoreCopyRuntimeSource} from './pr144-main-integration.mjs';
 const require=createRequire(import.meta.url);
 const root=new URL('../../',import.meta.url);
 function evaluate(source,path,resolve=require) {
@@ -17,8 +18,9 @@ const historicalAxis=evaluate(restoreMerged151Copy(axisSource,axisPath),axisPath
 const rendererPath='src/components/draft-chart-plot.tsx';
 const rendererSource=readFileSync(new URL(rendererPath,root),'utf8');
 const rendererRequire=createRequire(new URL(rendererPath,root));
-const historical=evaluate(rendererSource,rendererPath,id=>id==='@/lib/neuroai-energy-axis'?historicalAxis:rendererRequire(id));
-// This dependency-only historical-copy projection cannot change any observation,
-// coordinate, formatter, source, qualifier, or other renderer implementation.
+export const DraftChartPlotBeforeRuntimeStyles=evaluate(restoreCopyRuntimeSource(rendererSource,rendererPath),rendererPath,rendererRequire).DraftChartPlot;
+const historical=evaluate(restoreCopyRuntimeSource(rendererSource,rendererPath),rendererPath,id=>id==='@/lib/neuroai-energy-axis'?historicalAxis:rendererRequire(id));
+// Exact accepted runtime-code reversal precedes the dependency-only axis-copy
+// projection. No plot data or unlisted renderer lines are normalized.
 assert.equal(typeof historical.DraftChartPlot,'function');
 export const DraftChartPlotBeforeAxisCopy=historical.DraftChartPlot;

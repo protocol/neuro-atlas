@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {PR144_MAIN_INTEGRATION,restorePr144Integration} from './helpers/pr144-main-integration.mjs';
+import {PR144_CURRENT_MAIN_INTEGRATION,PR144_COPY_RUNTIME_DELTA,currentPublicationCopyHash,restorePr144Integration} from './helpers/pr144-main-integration.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
@@ -13,7 +13,18 @@ const fixture=validateReviewedFilesFixture(JSON.parse(readFileSync(new URL('./fi
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const root=new URL('../',import.meta.url);
 test('site-wide reader copy matches every independently reviewed exact source and generated file',()=>{
- for(const [file,digest] of Object.entries(lock.files))assert.equal(sha(readFileSync(new URL(file,root))),currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)),file);
+ for(const [file,digest] of Object.entries(lock.files)) {
+  const current=readFileSync(new URL(file,root),'utf8');
+  const expected=currentPublicationCopyHash(file,currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)));
+  const integration=PR144_CURRENT_MAIN_INTEGRATION.files.find(entry=>entry.path===file);
+  if(integration)assert.equal(integration.beforeSha256,expected,file+': independent current-main endpoint');
+  const runtime=PR144_COPY_RUNTIME_DELTA.files.find(entry=>entry.path===file);
+  if(runtime)assert.equal(runtime.beforeSha256,integration?.afterSha256??expected,file+': exact frozen-runtime parent endpoint');
+  // The one exact inherited source credit has its own row/count/byte assertion;
+  // all other files are checked raw, before historical normalization.
+  const raw=file==='src/data/methodology-sources.json'?restorePr144Integration(current,file):current;
+  assert.equal(sha(raw),runtime?.afterSha256??integration?.afterSha256??expected,file+': raw accepted-parent composition');
+ }
 });
 test('M→B restores every immutable original copy after hash before prose-only comparisons',()=>{
  for(const file of fixture.files)assert.equal(sha(restoreCopyMainFile(readFileSync(new URL(file.path,root),'utf8'),file.path)),file.afterSha256,file.path);

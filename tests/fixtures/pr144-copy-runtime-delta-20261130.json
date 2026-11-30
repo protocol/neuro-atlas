@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "baselineSha": "bb8b49293c5f7722f7fb880931d64a60054f5888",
+  "files": [
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "7dc3fc2557551bc84014037126cb264953222fa5c00e6e7155189176ca41810a",
+      "afterSha256": "1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 767,
+            "afterLength": 768,
+            "edits": [
+              {
+                "beforeIndex": 16,
+                "afterIndex": 16,
+                "before": [
+                  "import { CHART_PRESENTATION } from \"@/lib/chart-presentation\";"
+                ],
+                "after": [
+                  "import { CHART_CATEGORY_COLORS, CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from \"@/lib/chart-presentation\";"
+                ]
+              },
+              {
+                "beforeIndex": 27,
+                "afterIndex": 27,
+                "before": [],
+                "after": [
+                  "import { ALL_NEURON_REFERENCES } from \"@/lib/neuron-reference-url\";"
+                ]
+              },
+              {
+                "beforeIndex": 28,
+                "afterIndex": 29,
+                "before": [
+                  "const GROUP_COLORS = [\"var(--accent)\", \"#cd732f\", \"#9275ca\", \"#238e91\", \"#cb6285\", \"#647d3d\"];"
+                ],
+                "after": [
+                  "const GROUP_COLORS = CHART_CATEGORICAL_PALETTE;"
+                ]
+              },
+              {
+                "beforeIndex": 202,
+                "afterIndex": 203,
+                "before": [
+                  "  const groupColor = ({ group = \"Other observations\", color }: Pick<DraftObservation, \"group\" | \"color\">) => color ?? SPECIES_COLORS[group]"
+                ],
+                "after": [
+                  "  const groupColor = ({ group = \"Other observations\", color }: Pick<DraftObservation, \"group\" | \"color\">) => color ?? CHART_CATEGORY_COLORS[plot.id]?.[group] ?? SPECIES_COLORS[group]"
+                ]
+              },
+              {
+                "beforeIndex": 442,
+                "afterIndex": 443,
+                "before": [
+                  "  return <figure ref={figure} className=\"draft-plot\" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? \"animating\" : benchmarkEnabled ? \"on\" : \"off\" : undefined} aria-labelledby={`${id}-title`}>"
+                ],
+                "after": [
+                  "  return <figure ref={figure} className=\"draft-plot\" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-neuron-reference-state={referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : \"none\" : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? \"animating\" : benchmarkEnabled ? \"on\" : \"off\" : undefined} aria-labelledby={`${id}-title`}>"
+                ]
+              },
+              {
+                "beforeIndex": 446,
+                "afterIndex": 447,
+                "before": [],
+                "after": [
+                  "      neuronReferences: referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : \"none\" : undefined,"
+                ]
+              },
+              {
+                "beforeIndex": 504,
+                "afterIndex": 506,
+                "before": [
+                  "        {(energyAxis?.segments ?? [{ start: left, end: right }]).map((segment, index) => <line key={index} className=\"draft-plot-gridline\" x1={segment.start} x2={segment.end} y1={y(displayedValue(tick))} y2={y(displayedValue(tick))} stroke=\"var(--border)\" strokeWidth={1} strokeDasharray=\"3 5\" vectorEffect=\"non-scaling-stroke\" />)}"
+                ],
+                "after": [
+                  "        {(energyAxis?.segments ?? [{ start: left, end: right }]).map((segment, index) => <line key={index} className=\"draft-plot-gridline\" x1={segment.start} x2={segment.end} y1={y(displayedValue(tick))} y2={y(displayedValue(tick))} stroke=\"var(--border)\" {...CHART_STROKES.grid} strokeDasharray=\"3 5\" />)}"
+                ]
+              },
+              {
+                "beforeIndex": 520,
+                "afterIndex": 522,
+                "before": [
+                  "        fill=\"none\" stroke={referenceTrendline.color} strokeWidth={2} vectorEffect=\"non-scaling-stroke\"",
+                  "        data-export-stroke-width={2} pointerEvents=\"none\" aria-label={referenceTrendline.label}>"
+                ],
+                "after": [
+                  "        fill=\"none\" stroke={referenceTrendline.color} {...CHART_STROKES.fit} pointerEvents=\"none\" aria-label={referenceTrendline.label}>"
+                ]
+              },
+              {
+                "beforeIndex": 532,
+                "afterIndex": 533,
+                "before": [
+                  "        fill=\"none\" stroke={groupColor(series.points[0])} strokeWidth={1.5} vectorEffect=\"non-scaling-stroke\" pointerEvents=\"none\" aria-hidden=\"true\" />)}"
+                ],
+                "after": [
+                  "        fill=\"none\" stroke={groupColor(series.points[0])} {...CHART_STROKES.series} pointerEvents=\"none\" aria-hidden=\"true\" />)}"
+                ]
+              },
+              {
+                "beforeIndex": 538,
+                "afterIndex": 539,
+                "before": [
+                  "            stroke=\"var(--muted)\" strokeOpacity={.45} strokeWidth={1} strokeDasharray=\"2 5\" vectorEffect=\"non-scaling-stroke\" />"
+                ],
+                "after": [
+                  "            stroke=\"var(--muted)\" strokeOpacity={.45} {...CHART_STROKES.reference} strokeDasharray=\"2 5\" />"
+                ]
+              },
+              {
+                "beforeIndex": 545,
+                "afterIndex": 546,
+                "before": [
+                  "          stroke=\"var(--muted)\" strokeWidth={1} strokeDasharray=\"2 5\" vectorEffect=\"non-scaling-stroke\" />"
+                ],
+                "after": [
+                  "          stroke=\"var(--muted)\" {...CHART_STROKES.reference} strokeDasharray=\"2 5\" />"
+                ]
+              },
+              {
+                "beforeIndex": 552,
+                "afterIndex": 553,
+                "before": [
+                  "        <polyline data-exploration-fit-window={fit.label} points={fit.points.map(p => `${x(p.x)},${y(displayedValue(p.y))}`).join(\" \")} fill=\"none\" stroke={fit.color} strokeWidth={2} />"
+                ],
+                "after": [
+                  "        <polyline data-exploration-fit-window={fit.label} points={fit.points.map(p => `${x(p.x)},${y(displayedValue(p.y))}`).join(\" \")} fill=\"none\" stroke={fit.color} {...CHART_STROKES.fit} />"
+                ]
+              },
+              {
+                "beforeIndex": 554,
+                "afterIndex": 555,
+                "before": [
+                  "          fill=\"none\" stroke={fit.color} strokeWidth={2} strokeDasharray=\"6 4\" />"
+                ],
+                "after": [
+                  "          fill=\"none\" stroke={fit.color} {...CHART_STROKES.fit} strokeDasharray=\"6 4\" />"
+                ]
+              },
+              {
+                "beforeIndex": 646,
+                "afterIndex": 647,
+                "before": [
+                  "        <line x1={0} x2={22} y1={6} y2={6} stroke={referenceTrendline.color} strokeWidth={2} />"
+                ],
+                "after": [
+                  "        <line x1={0} x2={22} y1={6} y2={6} stroke={referenceTrendline.color} {...CHART_STROKES.fit} />"
+                ]
+              },
+              {
+                "beforeIndex": 751,
+                "afterIndex": 752,
+                "before": [
+                  "        <line className=\"draft-plot-gridline\" x1={28} x2={width - 28} y1={y(stage)} y2={y(stage)} stroke=\"var(--border)\" strokeWidth={1} strokeDasharray=\"3 5\" vectorEffect=\"non-scaling-stroke\" />"
+                ],
+                "after": [
+                  "        <line className=\"draft-plot-gridline\" x1={28} x2={width - 28} y1={y(stage)} y2={y(stage)} stroke=\"var(--border)\" {...CHART_STROKES.grid} strokeDasharray=\"3 5\" />"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/draft-chart-plot.css",
+      "beforeSha256": "01fd9d76e29a3719c118d3056fe1042c6f50b8a5c6921643fa111a75d61bb273",
+      "afterSha256": "e0e681d8b0610c61523d9cd9304e770467f484f54101923be6b190529a6d692b",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 422,
+            "afterLength": 424,
+            "edits": [
+              {
+                "beforeIndex": 277,
+                "afterIndex": 277,
+                "before": [],
+                "after": [
+                  ".metrics-index .pc-modal-header .mx-actions:has(> .exploration-export-note) { flex-direction: column; align-items: flex-start; max-width: 100%; }",
+                  ".metrics-index .pc-modal-header .mx-actions > .exploration-export-note { margin: .5rem 0 0; text-align: left; }"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/performance-curves.tsx",
+      "beforeSha256": "6401d337056b6f862aa4779392d09610310f0a49f67c66f7f031b42820cc3956",
+      "afterSha256": "e40061d567a6f9e1aee76dde0cd5ff9327934d8f28db061dcaf5514f6e060da7",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 572,
+            "afterLength": 573,
+            "edits": [
+              {
+                "beforeIndex": 22,
+                "afterIndex": 22,
+                "before": [
+                  "import { CHART_PRESENTATION } from \"@/lib/chart-presentation\";"
+                ],
+                "after": [
+                  "import { CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES, CHART_TRACK_COLORS } from \"@/lib/chart-presentation\";"
+                ]
+              },
+              {
+                "beforeIndex": 38,
+                "afterIndex": 38,
+                "before": [
+                  "const colors = [\"var(--accent)\", \"#087f8c\", \"#c16b0b\", \"#cc507b\", \"#438537\", \"#8a62bc\", \"#447dc4\"];"
+                ],
+                "after": [
+                  "const colors = CHART_CATEGORICAL_PALETTE;",
+                  "const trackColor = (id: string, index: number) => CHART_TRACK_COLORS[id] ?? colors[index % colors.length];"
+                ]
+              },
+              {
+                "beforeIndex": 222,
+                "afterIndex": 223,
+                "before": [
+                  "      return { id: series.id, name: track.label, color: colors[data.tracks.indexOf(track) % colors.length],"
+                ],
+                "after": [
+                  "      return { id: series.id, name: track.label, color: trackColor(track.id, data.tracks.indexOf(track)),"
+                ]
+              },
+              {
+                "beforeIndex": 239,
+                "afterIndex": 240,
+                "before": [
+                  "        legend: [...data.tracks.filter(t => !track || t.id === track).map(t => ({ label: t.label, color: colors[data.tracks.indexOf(t) % colors.length] })), ...(data.historicalFit ? [{ label: `Historical fit · N=${data.historicalFit.n} · R²(log10)=${data.historicalFit.rSquaredLog10!.toFixed(3)} · doubling ≈${data.historicalFit.doublingYears!.toFixed(1)} y`, color: \"#087f8c\", marker: \"line\" as const }] : [])],"
+                ],
+                "after": [
+                  "        legend: [...data.tracks.filter(t => !track || t.id === track).map(t => ({ label: t.label, color: trackColor(t.id, data.tracks.indexOf(t)) })), ...(data.historicalFit ? [{ label: `Historical fit · N=${data.historicalFit.n} · R²(log10)=${data.historicalFit.rSquaredLog10!.toFixed(3)} · doubling ≈${data.historicalFit.doublingYears!.toFixed(1)} y`, color: colors[1], marker: \"line\" as const }] : [])],"
+                ]
+              },
+              {
+                "beforeIndex": 281,
+                "afterIndex": 282,
+                "before": [
+                  "          <line className=\"pc-gridline\" x1={g.left} x2={g.width - g.right} y1={tickY(tick)} y2={tickY(tick)} stroke=\"var(--border)\" strokeWidth={1} strokeDasharray=\"3 5\" vectorEffect=\"non-scaling-stroke\" />"
+                ],
+                "after": [
+                  "          <line className=\"pc-gridline\" x1={g.left} x2={g.width - g.right} y1={tickY(tick)} y2={tickY(tick)} stroke=\"var(--border)\" {...CHART_STROKES.grid} strokeDasharray=\"3 5\" />"
+                ]
+              },
+              {
+                "beforeIndex": 285,
+                "afterIndex": 286,
+                "before": [
+                  "          <polyline points={data.historicalFit.points.map(p => `${g.x(historicalYearDate(p.x))},${g.y(p.y)}`).join(\" \")} fill=\"none\" stroke=\"#087f8c\" strokeWidth={2} vectorEffect=\"non-scaling-stroke\" data-export-stroke-width={2} />",
+                  "          <text data-historical-fit-label x={compact ? 0 : g.left} y={g.y(g.ticks.at(-1)!) - 12 * unitsPerPixel} textAnchor=\"start\" fill=\"#087f8c\" stroke=\"var(--surface)\" strokeWidth={3} paintOrder=\"stroke\">{compact ? \"≈\" : \"Fit · ≈\"}{data.historicalFit.doublingYears!.toFixed(1)}{compact ? \" y/2×\" : \" y doubling\"}</text>"
+                ],
+                "after": [
+                  "          <polyline points={data.historicalFit.points.map(p => `${g.x(historicalYearDate(p.x))},${g.y(p.y)}`).join(\" \")} fill=\"none\" stroke={colors[1]} {...CHART_STROKES.fit} />",
+                  "          <text data-historical-fit-label x={compact ? 0 : g.left} y={g.y(g.ticks.at(-1)!) - 12 * unitsPerPixel} textAnchor=\"start\" fill={colors[1]} stroke=\"var(--surface)\" strokeWidth={3} paintOrder=\"stroke\">{compact ? \"≈\" : \"Fit · ≈\"}{data.historicalFit.doublingYears!.toFixed(1)}{compact ? \" y/2×\" : \" y doubling\"}</text>"
+                ]
+              },
+              {
+                "beforeIndex": 288,
+                "afterIndex": 289,
+                "before": [
+                  "        {connections.map(series => <polyline key={series.id} data-curve-series={series.id} data-frontier-line={data.line || undefined} points={series.points.map(p => `${g.x(p.date)},${g.y(p.value)}`).join(\" \")} fill=\"none\" stroke={colors[series.points[0].trackIndex % colors.length]} strokeWidth={1.5} vectorEffect=\"non-scaling-stroke\" pointerEvents=\"none\" />)}"
+                ],
+                "after": [
+                  "        {connections.map(series => <polyline key={series.id} data-curve-series={series.id} data-frontier-line={data.line || undefined} points={series.points.map(p => `${g.x(p.date)},${g.y(p.value)}`).join(\" \")} fill=\"none\" stroke={trackColor(series.points[0].track, series.points[0].trackIndex)} {...CHART_STROKES.series} pointerEvents=\"none\" />)}"
+                ]
+              },
+              {
+                "beforeIndex": 291,
+                "afterIndex": 292,
+                "before": [
+                  "            <line data-target-line={target.id} x1={g.left} x2={g.width - g.right} y1={enteringY(target.value)} y2={enteringY(target.value)} stroke=\"var(--muted)\" strokeDasharray=\"4 4\" />"
+                ],
+                "after": [
+                  "            <line data-target-line={target.id} x1={g.left} x2={g.width - g.right} y1={enteringY(target.value)} y2={enteringY(target.value)} stroke=\"var(--muted)\" {...CHART_STROKES.reference} strokeDasharray=\"4 4\" />"
+                ]
+              },
+              {
+                "beforeIndex": 297,
+                "afterIndex": 298,
+                "before": [
+                  "          {scenario.samples.length > 0 && <polyline data-extrapolation-line={scenario.kind} points={scenario.samples.map(p => `${enteringX(p.year)},${enteringY(p.value)}`).join(\" \")} fill=\"none\" stroke=\"var(--accent)\" strokeWidth={2.5} strokeDasharray=\"8 5\" />}"
+                ],
+                "after": [
+                  "          {scenario.samples.length > 0 && <polyline data-extrapolation-line={scenario.kind} points={scenario.samples.map(p => `${enteringX(p.year)},${enteringY(p.value)}`).join(\" \")} fill=\"none\" stroke=\"var(--accent)\" {...CHART_STROKES.fit} strokeDasharray=\"8 5\" />}"
+                ]
+              },
+              {
+                "beforeIndex": 299,
+                "afterIndex": 300,
+                "before": [
+                  "        {points.filter(p => p.lo != null && p.hi != null).map(p => <line key={`interval:${p.date}`} data-confidence={compact ? undefined : p.date} x1={g.x(p.date)} x2={g.x(p.date)} y1={g.y(p.lo!)} y2={g.y(p.hi!)} stroke=\"var(--accent)\" strokeWidth={compact ? 2 : 3} opacity={.4} />)}",
+                  "        {points.map((p, i) => <circle key={`${p.track}:${p.date}:${i}`} data-curve-point={compact ? undefined : `${p.track}:${p.date}`} data-value={compact ? undefined : p.value} cx={g.x(p.date)} cy={g.y(p.value)} r={(compact ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius) * unitsPerPixel} data-under-indexed={p.reliable === false || undefined} fill={p.reliable === false ? \"var(--surface)\" : colors[p.trackIndex % colors.length]} stroke={p.reliable === false ? colors[p.trackIndex % colors.length] : \"var(--surface)\"} strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect=\"non-scaling-stroke\""
+                ],
+                "after": [
+                  "        {points.filter(p => p.lo != null && p.hi != null).map(p => <line key={`interval:${p.date}`} data-confidence={compact ? undefined : p.date} x1={g.x(p.date)} x2={g.x(p.date)} y1={g.y(p.lo!)} y2={g.y(p.hi!)} stroke=\"var(--accent)\" {...CHART_STROKES.interval} opacity={.4} />)}",
+                  "        {points.map((p, i) => <circle key={`${p.track}:${p.date}:${i}`} data-curve-point={compact ? undefined : `${p.track}:${p.date}`} data-value={compact ? undefined : p.value} cx={g.x(p.date)} cy={g.y(p.value)} r={(compact ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius) * unitsPerPixel} data-under-indexed={p.reliable === false || undefined} fill={p.reliable === false ? \"var(--surface)\" : trackColor(p.track, p.trackIndex)} stroke={p.reliable === false ? trackColor(p.track, p.trackIndex) : \"var(--surface)\"} strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect=\"non-scaling-stroke\""
+                ]
+              },
+              {
+                "beforeIndex": 330,
+                "afterIndex": 331,
+                "before": [
+                  "      const key = <><span aria-hidden=\"true\" style={{ background: colors[i % colors.length] }} />{t.label}</>;"
+                ],
+                "after": [
+                  "      const key = <><span aria-hidden=\"true\" style={{ background: trackColor(t.id, i) }} />{t.label}</>;"
+                ]
+              },
+              {
+                "beforeIndex": 407,
+                "afterIndex": 408,
+                "before": [
+                  "      <dl className=\"pc-track-notes\">{series.tracks.map((t, index) => <div key={t.id} data-track-note><dt><span data-track-note-key aria-hidden=\"true\" style={{ backgroundColor: colors[index % colors.length] }} />{t.label}</dt><dd>{t.definition}</dd></div>)}</dl>"
+                ],
+                "after": [
+                  "      <dl className=\"pc-track-notes\">{series.tracks.map((t, index) => <div key={t.id} data-track-note><dt><span data-track-note-key aria-hidden=\"true\" style={{ backgroundColor: trackColor(t.id, index) }} />{t.label}</dt><dd>{t.definition}</dd></div>)}</dl>"
+                ]
+              },
+              {
+                "beforeIndex": 434,
+                "afterIndex": 435,
+                "before": [
+                  "    exportPointKey: view.id === \"historical\" ? view.points.filter(p => [\"stevenson-r145\", \"stevenson-r154\"].includes(p.id)).map(p => ({ label: `${p.label} · ${pointValue(p)} · ${p.id === \"stevenson-r145\" ? \"isolated neonatal mouse retina\" : \"average units per session\"}`, color: \"#1266f1\" })) : undefined,"
+                ],
+                "after": [
+                  "    exportPointKey: view.id === \"historical\" ? view.points.filter(p => [\"stevenson-r145\", \"stevenson-r154\"].includes(p.id)).map(p => ({ label: `${p.label} · ${pointValue(p)} · ${p.id === \"stevenson-r145\" ? \"isolated neonatal mouse retina\" : \"average units per session\"}`, color: colors[0] })) : undefined,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/publication-charts.tsx",
+      "beforeSha256": "fd90b89ff1d5f7bc1774e661ca529b24985ddb8bed1dcf1322f9883afb36ff6d",
+      "afterSha256": "2b7c6fd131b509118db100fdb55a5b23838f916ee20794674bd865836256451d",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 410,
+            "afterLength": 412,
+            "edits": [
+              {
+                "beforeIndex": 18,
+                "afterIndex": 18,
+                "before": [
+                  "import { CHART_PRESENTATION } from \"@/lib/chart-presentation\";"
+                ],
+                "after": [
+                  "import { CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from \"@/lib/chart-presentation\";"
+                ]
+              },
+              {
+                "beforeIndex": 32,
+                "afterIndex": 32,
+                "before": [
+                  "const blue = \"#115ef7\", teal = \"#138a7a\", gray = \"#a6b0bf\";"
+                ],
+                "after": [
+                  "const [blue, teal] = CHART_CATEGORICAL_PALETTE;",
+                  "const gray = \"#a6b0bf\";"
+                ]
+              },
+              {
+                "beforeIndex": 84,
+                "afterIndex": 85,
+                "before": [
+                  "    {[0,1,2,3,4].map(i => <g key={i}><line x1={left} x2={right} y1={y(i*step)} y2={y(i*step)} stroke=\"var(--border)\"/><text data-annual-paper-tick={i*step} x={left-12} y={y(i*step)+4} textAnchor=\"end\" style={{fill:blue}}>{number(i*step)}</text></g>)}"
+                ],
+                "after": [
+                  "    {[0,1,2,3,4].map(i => <g key={i}><line x1={left} x2={right} y1={y(i*step)} y2={y(i*step)} stroke=\"var(--border)\" {...CHART_STROKES.grid}/><text data-annual-paper-tick={i*step} x={left-12} y={y(i*step)+4} textAnchor=\"end\" style={{fill:blue}}>{number(i*step)}</text></g>)}"
+                ]
+              },
+              {
+                "beforeIndex": 87,
+                "afterIndex": 88,
+                "before": [
+                  "    {hasScience && allOn && <polyline data-science-context fill=\"none\" stroke={teal} strokeWidth=\"3\" points={line(data.baseline.map(row => ({year:row.year,value:index(row.all)})), scienceY)}/>}",
+                  "    {neuroOn && <polyline fill=\"none\" stroke={blue} strokeWidth=\"3\" points={line(data.annual.map(row => ({year:row.year,value:row.papers})))}/>}"
+                ],
+                "after": [
+                  "    {hasScience && allOn && <polyline data-science-context fill=\"none\" stroke={teal} {...CHART_STROKES.series} points={line(data.baseline.map(row => ({year:row.year,value:index(row.all)})), scienceY)}/>}",
+                  "    {neuroOn && <polyline fill=\"none\" stroke={blue} {...CHART_STROKES.series} points={line(data.annual.map(row => ({year:row.year,value:row.papers})))}/>}"
+                ]
+              },
+              {
+                "beforeIndex": 120,
+                "afterIndex": 121,
+                "before": [
+                  "const growthColors = { above: blue, within: \"#98a2b3\", below: \"#e8a132\", unavailable: \"#98a2b3\" };"
+                ],
+                "after": [
+                  "// Status is a scientific comparison, not a categorical series or theme accent.",
+                  "const growthColors = { above: \"#115ef7\", within: \"#98a2b3\", below: \"#e8a132\", unavailable: \"#98a2b3\" };"
+                ]
+              },
+              {
+                "beforeIndex": 129,
+                "afterIndex": 131,
+                "before": [
+                  "    {baseline===\"matched\"&&row.referenceGrowth!==null&&<line data-growth-reference-tick data-value={row.referenceGrowth} x1={x(row.referenceGrowth)} x2={x(row.referenceGrowth)} y1={y-10} y2={y+10} stroke={gray} strokeWidth=\"3\"><title>{`Category baseline: ${percent(row.referenceGrowth)}`}</title></line>}"
+                ],
+                "after": [
+                  "    {baseline===\"matched\"&&row.referenceGrowth!==null&&<line data-growth-reference-tick data-value={row.referenceGrowth} x1={x(row.referenceGrowth)} x2={x(row.referenceGrowth)} y1={y-10} y2={y+10} stroke={gray} {...CHART_STROKES.referenceTick}><title>{`Category baseline: ${percent(row.referenceGrowth)}`}</title></line>}"
+                ]
+              },
+              {
+                "beforeIndex": 131,
+                "afterIndex": 133,
+                "before": [
+                  "      <line data-growth-stem=\"neurotech\" x1={x(0)} x2={x(row.growth)} y1={y} y2={y} stroke={color} strokeWidth=\"2\"/>"
+                ],
+                "after": [
+                  "      <line data-growth-stem=\"neurotech\" x1={x(0)} x2={x(row.growth)} y1={y} y2={y} stroke={color} {...CHART_STROKES.series}/>"
+                ]
+              },
+              {
+                "beforeIndex": 151,
+                "afterIndex": 153,
+                "before": [
+                  "    {data.neurotechGrowth!==null&&<line data-neurotech-average data-value={data.neurotechGrowth} x1={x(data.neurotechGrowth)} x2={x(data.neurotechGrowth)} y1={top} y2={bottom} stroke=\"var(--foreground)\" strokeWidth=\"1.5\" strokeDasharray=\"5 5\"><title>{`All neurotech: ${percent(data.neurotechGrowth)}; NT10 wider paper corpus`}</title></line>}"
+                ],
+                "after": [
+                  "    {data.neurotechGrowth!==null&&<line data-neurotech-average data-value={data.neurotechGrowth} x1={x(data.neurotechGrowth)} x2={x(data.neurotechGrowth)} y1={top} y2={bottom} stroke=\"var(--foreground)\" {...CHART_STROKES.reference} strokeDasharray=\"5 5\"><title>{`All neurotech: ${percent(data.neurotechGrowth)}; NT10 wider paper corpus`}</title></line>}"
+                ]
+              },
+              {
+                "beforeIndex": 162,
+                "afterIndex": 164,
+                "before": [
+                  "    {matched&&<g data-growth-reference-key><line x1=\"630\" x2=\"630\" y1={fontSize*5.1-12} y2={fontSize*5.1+2} stroke={gray} strokeWidth=\"3\"/><text x=\"644\" y={fontSize*5.1}>Category baseline</text></g>}"
+                ],
+                "after": [
+                  "    {matched&&<g data-growth-reference-key><line x1=\"630\" x2=\"630\" y1={fontSize*5.1-12} y2={fontSize*5.1+2} stroke={gray} {...CHART_STROKES.referenceTick}/><text x=\"644\" y={fontSize*5.1}>Category baseline</text></g>}"
+                ]
+              },
+              {
+                "beforeIndex": 172,
+                "afterIndex": 174,
+                "before": [
+                  "      <line x1={x(tick)} x2={x(tick)} y1=\"0\" y2={fontSize*.45} stroke=\"var(--border)\"/>"
+                ],
+                "after": [
+                  "      <line x1={x(tick)} x2={x(tick)} y1=\"0\" y2={fontSize*.45} stroke=\"var(--border)\" {...CHART_STROKES.grid}/>"
+                ]
+              },
+              {
+                "beforeIndex": 188,
+                "afterIndex": 190,
+                "before": [
+                  "        {sectionIndex>0&&<line data-growth-section-separator x1=\"8\" x2=\"392\" y1={heading-fontSize*1.1} y2={heading-fontSize*1.1} stroke=\"var(--border)\" strokeWidth=\".75\" vectorEffect=\"non-scaling-stroke\" aria-hidden=\"true\" pointerEvents=\"none\"/>}"
+                ],
+                "after": [
+                  "        {sectionIndex>0&&<line data-growth-section-separator x1=\"8\" x2=\"392\" y1={heading-fontSize*1.1} y2={heading-fontSize*1.1} stroke=\"var(--border)\" {...CHART_STROKES.separator} aria-hidden=\"true\" pointerEvents=\"none\"/>}"
+                ]
+              },
+              {
+                "beforeIndex": 216,
+                "afterIndex": 218,
+                "before": [
+                  "      {growthTicks(low,high).map(tick=><line key={tick} x1={x(tick)} x2={x(tick)} y1=\"28\" y2={cursor} stroke=\"var(--border)\"/>)}"
+                ],
+                "after": [
+                  "      {growthTicks(low,high).map(tick=><line key={tick} x1={x(tick)} x2={x(tick)} y1=\"28\" y2={cursor} stroke=\"var(--border)\" {...CHART_STROKES.grid}/>)}"
+                ]
+              },
+              {
+                "beforeIndex": 218,
+                "afterIndex": 220,
+                "before": [
+                  "        {sectionIndex>0&&<line data-growth-section-separator x1=\"8\" x2=\"808\" y1={heading-18} y2={heading-18} stroke=\"var(--border)\" strokeWidth=\".75\" vectorEffect=\"non-scaling-stroke\" aria-hidden=\"true\" pointerEvents=\"none\"/>}"
+                ],
+                "after": [
+                  "        {sectionIndex>0&&<line data-growth-section-separator x1=\"8\" x2=\"808\" y1={heading-18} y2={heading-18} stroke=\"var(--border)\" {...CHART_STROKES.separator} aria-hidden=\"true\" pointerEvents=\"none\"/>}"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/lib/chart-export.ts",
+      "beforeSha256": "3d5f50f7e87abc5884af10cdd33ba903a89fac72efdf9e39284db938229df3cd",
+      "afterSha256": "d568d2bfe40eef3ace32ef4068823cd755d3c1d642394aa8aa126026b89862a9",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 450,
+            "afterLength": 461,
+            "edits": [
+              {
+                "beforeIndex": 6,
+                "afterIndex": 6,
+                "before": [
+                  "import { neuronReferenceQuery, neuronReferencesFromUrl, neuronReferenceToken } from \"@/lib/neuron-reference-url\";"
+                ],
+                "after": [
+                  "import { neuronReferenceQuery, neuronReferenceTarget, neuronReferencesFromUrl, neuronReferenceToken } from \"@/lib/neuron-reference-url\";"
+                ]
+              },
+              {
+                "beforeIndex": 8,
+                "afterIndex": 8,
+                "before": [],
+                "after": [
+                  "import { CHART_STROKES } from \"./chart-presentation\";"
+                ]
+              },
+              {
+                "beforeIndex": 19,
+                "afterIndex": 20,
+                "before": [
+                  "export type ChartExport = { svg: SVGSVGElement; title: string; anchor: string; notes: string[]; chartState?: string; acquisitionMetric?: AcquisitionMetricSelection; recordingView?: RecordingViewId; captionNotes?: string[]; datasetCredit?: string; legend?: ChartLegendEntry[]; pointKey?: ChartPointKeyEntry[]; pointKeyNote?: string; pointKeyScaleNote?: string };"
+                ],
+                "after": [
+                  "export type ChartExport = { svg: SVGSVGElement; title: string; anchor: string; notes: string[]; chartState?: string; acquisitionMetric?: AcquisitionMetricSelection; neuronReferences?: string; recordingView?: RecordingViewId; captionNotes?: string[]; datasetCredit?: string; legend?: ChartLegendEntry[]; pointKey?: ChartPointKeyEntry[]; pointKeyNote?: string; pointKeyScaleNote?: string };"
+                ]
+              },
+              {
+                "beforeIndex": 262,
+                "afterIndex": 263,
+                "before": [],
+                "after": [
+                  "  if (entry?.target === neuronReferenceTarget) {",
+                  "    const expectedReferences = neuronReferencesFromUrl(new URL(currentUrl), anchor);",
+                  "    const renderedReferences = source.closest(\"[data-neuron-reference-state]\")?.getAttribute(\"data-neuron-reference-state\") ?? undefined;",
+                  "    // A queued URL, registration and live SVG owner must describe one view.",
+                  "    // Legacy default-only SVGs cannot claim an enabled reference selection.",
+                  "    if ((chart.neuronReferences !== undefined || renderedReferences !== undefined || expectedReferences !== \"none\")",
+                  "      && (chart.neuronReferences !== expectedReferences || renderedReferences !== chart.neuronReferences)) {",
+                  "      throw new Error(\"Neuron reference state changed or is not ready. Retry export.\");",
+                  "    }",
+                  "  }"
+                ]
+              },
+              {
+                "beforeIndex": 304,
+                "afterIndex": 315,
+                "before": [
+                  "      ? `<line x1=\"${left}\" x2=\"${left + 22}\" y1=\"${cy}\" y2=\"${cy}\" stroke=\"${color}\" stroke-width=\"3\"${entry.marker === \"dashed\" ? ' stroke-dasharray=\"7 3\"' : \"\"}/>`"
+                ],
+                "after": [
+                  "      ? `<line x1=\"${left}\" x2=\"${left + 22}\" y1=\"${cy}\" y2=\"${cy}\" stroke=\"${color}\" stroke-width=\"${CHART_STROKES.series.strokeWidth}\"${entry.marker === \"dashed\" ? ' stroke-dasharray=\"7 3\"' : \"\"}/>`"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

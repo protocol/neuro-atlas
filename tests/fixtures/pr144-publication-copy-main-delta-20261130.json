@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "baselineSha": "df97d0d70736465657ac50bc9569bbc1b60e6095",
+  "files": [
+    {
+      "path": "src/components/publication-charts.tsx",
+      "beforeSha256": "4391985c9ec7baec017e598a4939073faf317ba1e9a8dcc479ecb29a58387013",
+      "afterSha256": "23fc1ad92ac74765f088fc27b4d33823483ce1cc622d757e2c149764092aed26",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 384,
+            "afterLength": 385,
+            "edits": [
+              {
+                "beforeIndex": 17,
+                "afterIndex": 17,
+                "before": [
+                  "import { usePublicationSource } from \"@/components/publication-source-provider\";"
+                ],
+                "after": [
+                  "import { usePublicationSource, usePublicationProvenance, type PublicationProvenance } from \"@/components/publication-source-provider\";"
+                ]
+              },
+              {
+                "beforeIndex": 305,
+                "afterIndex": 305,
+                "before": [
+                  "function PublicationDetails({index,snapshot,data,anchor}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;anchor:PublicationAnchor}) {"
+                ],
+                "after": [
+                  "function PublicationDetails({index,snapshot,data,anchor,provenance}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;anchor:PublicationAnchor;provenance?:PublicationProvenance}) {"
+                ]
+              },
+              {
+                "beforeIndex": 314,
+                "afterIndex": 314,
+                "before": [
+                  "  const download={chart:anchor,snapshotSchemaVersion:snapshot.schemaVersion,source:snapshot.source,tables:selected,audit:snapshot.audit,...(index===1&&snapshot.matchedGrowth?{matchedGrowth:snapshot.matchedGrowth}:{})};"
+                ],
+                "after": [
+                  "  const download={chart:anchor,snapshotSchemaVersion:snapshot.schemaVersion,source:snapshot.source,tables:selected,audit:snapshot.audit,...(index===1&&snapshot.matchedGrowth?{matchedGrowth:snapshot.matchedGrowth}:{}),...provenance};"
+                ]
+              },
+              {
+                "beforeIndex": 347,
+                "afterIndex": 347,
+                "before": [
+                  "        <a download={`neuro-atlas-${anchor}-source.json`} href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(download,null,2))}`}>Download source JSON</a>"
+                ],
+                "after": [
+                  "        <a download={`neuro-atlas-${anchor}-source.json`} aria-disabled={!provenance||undefined} href={provenance?`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(download,null,2))}`:undefined}>{provenance?\"Download source JSON\":\"Preparing source JSON…\"}</a>"
+                ]
+              },
+              {
+                "beforeIndex": 351,
+                "afterIndex": 351,
+                "before": [
+                  "function PublicationCard({index,snapshot,data}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData}) {"
+                ],
+                "after": [
+                  "function PublicationCard({index,snapshot,data,provenance}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;provenance?:PublicationProvenance}) {"
+                ]
+              },
+              {
+                "beforeIndex": 371,
+                "afterIndex": 371,
+                "before": [
+                  "    {(open||exporting)&&<ChartModal id={anchor} title={titles[index]} returnFocus={trigger} offscreen={!open}><PublicationDetails key={`${anchor}:${snapshot.source.sourceHash}`} index={index} snapshot={snapshot} data={data} anchor={anchor}/></ChartModal>}"
+                ],
+                "after": [
+                  "    {(open||exporting)&&<ChartModal id={anchor} title={titles[index]} returnFocus={trigger} offscreen={!open}><PublicationDetails key={`${anchor}:${snapshot.source.sourceHash}`} index={index} snapshot={snapshot} data={data} anchor={anchor} provenance={provenance}/></ChartModal>}"
+                ]
+              },
+              {
+                "beforeIndex": 379,
+                "afterIndex": 379,
+                "before": [],
+                "after": [
+                  "  const provenance=usePublicationProvenance(selected as PublicationSnapshot);"
+                ]
+              },
+              {
+                "beforeIndex": 381,
+                "afterIndex": 382,
+                "before": [
+                  "  return <>{PUBLICATION_ANCHORS.map((anchor,index)=><div key={anchor} className=\"metric-chart-fragment\" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data}/></div>)}</>;"
+                ],
+                "after": [
+                  "  return <>{PUBLICATION_ANCHORS.map((anchor,index)=><div key={anchor} className=\"metric-chart-fragment\" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data} provenance={provenance}/></div>)}</>;"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

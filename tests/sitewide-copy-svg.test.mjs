@@ -8,7 +8,7 @@ import {JSDOM} from 'jsdom';
 import {DraftChartPlot} from '../src/components/draft-chart-plot.tsx';
 import {METRIC_CHART_EVIDENCE} from '../src/data/metric-chart-visibility.ts';
 import {beforeScientificCopy} from './helpers/sitewide-copy-scientific.mjs';
-import {DraftChartPlotBeforeAxisCopy} from './helpers/sitewide-copy-svg.mjs';
+import {DraftChartPlotBeforeAxisCopy,DraftChartPlotBeforeRuntimeStyles} from './helpers/sitewide-copy-svg.mjs';
 const frozen=JSON.parse(readFileSync(new URL('./fixtures/bci-sensory-default-svg.json',import.meta.url),'utf8'));
 const plot=Object.values(beforeScientificCopy(METRIC_CHART_EVIDENCE)).flatMap(x=>x.plots??[]).find(x=>x.id==='neuroai-imagenet');
 const svg=(component,plot,preview)=>renderToStaticMarkup(React.createElement(component,{plot,preview})).match(/<svg[^>]*class="draft-plot-svg"[\s\S]*?<\/svg>/)[0];
@@ -17,13 +17,23 @@ for(const preview of [false,true])test(`NeuroAI historical axis-copy projection 
  const historic=svg(DraftChartPlotBeforeAxisCopy,plot,preview);
  assert.equal(hash(historic),frozen[`neuroai-imagenet:${preview?'preview':'default'}`]);
  const current=new JSDOM(svg(DraftChartPlot,plot,preview),{contentType:'image/svg+xml'});
+ const beforeStyles=new JSDOM(svg(DraftChartPlotBeforeRuntimeStyles,plot,preview),{contentType:'image/svg+xml'});
  const old=new JSDOM(historic,{contentType:'image/svg+xml'});
  try {
   const marks=doc=>[...doc.querySelectorAll('[data-source-observation]')].map(e=>Object.fromEntries([...e.attributes].map(a=>[a.name,a.value])));
-  assert.deepEqual(marks(current.window.document),marks(old.window.document),'Copy projection preserves actual mark geometry, identities, values and qualifiers');
+  const liveMarks=marks(current.window.document),copyMarks=marks(beforeStyles.window.document);
+  // The accepted categorical-style edge changes exactly this one baseline
+  // category's paint. Assert it before comparing every other mark attribute;
+  // do not ignore arbitrary colors or any quantitative/source attributes.
+  const baselineMark=liveMarks.find(mark=>mark['data-source-observation']==='sdt-5');
+  assert.equal(baselineMark.fill,'#238e91');
+  assert.equal(copyMarks.find(mark=>mark['data-source-observation']==='sdt-5').fill,'#cd732f');
+  baselineMark.fill='#cd732f';
+  assert.deepEqual(liveMarks,copyMarks,'Only the exact approved category paint differs before copy comparisons');
+  assert.deepEqual(copyMarks,marks(old.window.document),'Copy projection preserves actual mark geometry, identities, values and qualifiers');
   assert.match(current.window.document.documentElement.textContent,/unobserved 6–40 mJ\/image/);
   assert.match(old.window.document.documentElement.textContent,/6–40 mJ\/image omitted \(no observations\)/);
- } finally {current.window.close();old.window.close();}
+ } finally {current.window.close();beforeStyles.window.close();old.window.close();}
  for (const [field,value] of [['y',plot.points[0].y+1],['x',plot.points[0].x+1],['id','unreviewed-observation']]) {
   const mutated=structuredClone(plot);mutated.points[0][field]=value;
   assert.notEqual(hash(svg(DraftChartPlotBeforeAxisCopy,mutated,preview)),frozen[`neuroai-imagenet:${preview?'preview':'default'}`],`Unlisted scientific ${field} mutation fails the unchanged original full SVG golden`);

@@ -1,4 +1,4 @@
-import {restorePr144Integration} from './pr144-main-integration.mjs';
+import {restoreBeforePublicationCopyMain,restorePr144Integration} from './pr144-main-integration.mjs';
 import assert from 'node:assert/strict';
 import { restoreBeforeNeuronLinesFile } from './neuron-reference-baseline.mjs';
 import { restoreBeforeCorTecDateFile } from './cortec-date-baseline.mjs';
@@ -35,5 +35,5 @@ assert.equal(sha256(bridgeText), lock.artifacts['tests/fixtures/merge-financing-
 export const FINANCING_OVER_COPY = validateCopyBridge(JSON.parse(bridgeText));
 // Historical-only entrypoints, not a generic normalization stack. Original
 // copy expects B, while archived finance expects F through a different edge.
-export const restoreCopyMainFile = (text, file) => restoreReviewedFile(restoreBeforeNeuronLinesFile(restoreBeforeCorTecDateFile(restorePr144Integration(text, file), file), file), FINANCING_OVER_COPY, file);
+export const restoreCopyMainFile = (text, file) => restoreReviewedFile(restoreBeforeNeuronLinesFile(restoreBeforeCorTecDateFile(restoreBeforePublicationCopyMain(restorePr144Integration(text, file), file), file), file), FINANCING_OVER_COPY, file);
 export const restoreMerged151Copy = (text, file) => restoreReviewedFile(restoreCopyMainFile(text, file), SITEWIDE_COPY_DELTA, file);

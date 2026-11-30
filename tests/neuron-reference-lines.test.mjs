@@ -161,6 +161,8 @@ test('both newly introduced primary-source URLs are inventoried and classified a
 
 import { createHash } from 'node:crypto';
 import { beforeNeuronReferences } from './helpers/neuron-reference-baseline.mjs';
+import { restorePr144Integration } from './helpers/pr144-main-integration.mjs';
+
 import { restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.mjs';
 const financeCatalogDelta = JSON.parse(readFileSync(new URL('./fixtures/neuron-financing-catalog-delta.json', import.meta.url), 'utf8'));
 const baseline = JSON.parse(readFileSync(new URL('./fixtures/neuron-reference-baseline.json', import.meta.url), 'utf8'));
@@ -223,7 +225,7 @@ test('historical byte reconstruction reverses only the three exact neuron featur
   assert.equal(delta.baselineSha, baseline.base);
   assert.deepEqual(delta.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/data/metric-chart-visibility.ts', 'src/data/methodology-sources.json']);
   for (const file of delta.files) {
-    const current = restoreBeforeCorTecDateFile(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'), file.path);
+    const current = restoreBeforeCorTecDateFile(restorePr144Integration(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'), file.path), file.path);
     const withoutToggles = helpers.restoreBeforeNeuronTogglesFile(current, file.path);
     // Concurrent financing adds its own exact catalog delta; do not erase it or refresh this original fixture.
     const reviewedCurrent = restoreReviewedFile(withoutToggles, financeCatalogDelta, file.path);
