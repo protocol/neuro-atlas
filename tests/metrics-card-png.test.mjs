@@ -57,7 +57,7 @@ test('card Copy PNG mounts the pop-out chart off-screen, never opens a dialog or
     assert.equal(document.querySelector('dialog'), null, 'No pop-out opens');
     assert.equal(window.location.hash, '', 'The URL is untouched');
     assert.equal(writes.length, 1, 'One clipboard write starts within the click');
-    assert.deepEqual(Object.keys(writes[0][0].data).slice(0, 2), ['image/png', 'text/plain']);
+    assert.deepEqual(Object.keys(writes[0][0].data), ['image/png']);
   } finally {
     await cleanup();
     if (previousItem === undefined) delete globalThis.ClipboardItem; else globalThis.ClipboardItem = previousItem;
