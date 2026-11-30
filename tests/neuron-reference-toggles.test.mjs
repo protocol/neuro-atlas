@@ -46,7 +46,7 @@ test('one default-off switch below the SVG shows and hides all three references 
       const top = Math.min(...[...svg.querySelectorAll('.draft-plot-gridline')].map(n => Number(n.getAttribute('y1'))));
       const mapY = value => bottom - (Math.log10(value) - min) / (max - min) * (bottom - top);
       for (const p of plot.points) assert.ok(Math.abs(Number(svg.querySelector(`[data-source-observation="${p.id}"]`).getAttribute('cy')) - mapY(p.y)) < 1e-9, p.id + ': selected domain');
-      assert.equal(svg.querySelectorAll('[data-source-observation]').length, 10);
+      assert.equal(svg.querySelectorAll('[data-source-observation]').length, 10 + 1);
       assert.equal(document.querySelector('dialog tbody').outerHTML, rows);
       assert.equal(document.querySelector('[data-draft-preview] svg').outerHTML, preview);
       if (!enabled) assert.equal(svg.outerHTML, offSvg, 'Turning off exactly restores the observation-only SVG');

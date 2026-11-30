@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "baselineSha": "a5931c3951a486ff6d2fab2393fc55f971589882",
+  "files": [
+    {
+      "path": "src/data/draft-chart-observations.ts",
+      "beforeSha256": "3650a852f29d84ab97bec8ed2513e9be8eb1925bddb334399bbea81728d84c29",
+      "afterSha256": "e5e94ea7b9771723ae8a37b44a7e21e42fedbd6474059296639142106fcd7e3f",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 268,
+            "afterLength": 269,
+            "edits": [
+              {
+                "beforeIndex": 3,
+                "afterIndex": 3,
+                "before": [],
+                "after": [
+                  "import { selectedConnectomicsCheckpoints } from \"./connectomics-selected-studies\";"
+                ]
+              },
+              {
+                "beforeIndex": 238,
+                "afterIndex": 239,
+                "before": [
+                  "      const additions = connectomicsCheckpoints(plot.id);"
+                ],
+                "after": [
+                  "      const additions = [...connectomicsCheckpoints(plot.id), ...selectedConnectomicsCheckpoints(plot.id)];"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "bf8735ca236461ebf9968e5e633afd7ee503d214068194735456c4615bd0eb5f",
+      "afterSha256": "0360ea34672678308f66bd2eb7455628a433115dcf32138d3af0a38bd2fabb38",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "studies"
+            ],
+            "beforeLength": 267,
+            "afterLength": 270,
+            "edits": [
+              {
+                "beforeIndex": 0,
+                "afterIndex": 0,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.nature.com/articles/s41586-026-10735-w",
+                    "Bates et al. (2026) — BANC brain-and-cord connectome; combined proofread/roughly proofread neurons and synapses_v2 detected links"
+                  ],
+                  [
+                    "https://www.nature.com/articles/s41586-024-07088-7",
+                    "Kuan et al. (2024) — mouse PPC structure–function matches during decision-making"
+                  ],
+                  [
+                    "https://www.nature.com/articles/s41586-022-05471-w",
+                    "Nguyen et al. (2022 online; 2023 issue) — partial mouse cerebellum EM volume and analyzed synapses"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "c79ee5bf793267e54934611212bcece468a4159807b5d1b306f860794f421b55",
+      "afterSha256": "7f4e95b647579ffb914ea4fd2eaea52403f2e8add7cbb8dc7022b34ee27f87f2",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 687,
+            "afterLength": 693,
+            "edits": [
+              {
+                "beforeIndex": 324,
+                "afterIndex": 324,
+                "before": [
+                  "  const markerRadius = (index: number) => baseRadius + ringStep * plot.points.slice(index + 1)",
+                  "    .filter(point => overlaps[index].includes(point)).length;"
+                ],
+                "after": [
+                  "  const markerRadius = (index: number) => {",
+                  "    const radius = baseRadius + ringStep * plot.points.slice(index + 1)",
+                  "      .filter(point => overlaps[index].includes(point)).length;",
+                  "    // Additional study rings keep the compact anatomical labels clear while",
+                  "    // their centers retain the exact source coordinates.",
+                  "    const clearance = compactAnatomy ? y(plot.points[index].y) - Math.max(...anatomicalLabels.map(ref => ref.labelY)) - 1.5 : radius;",
+                  "    return Math.max(baseRadius, Math.min(radius, clearance));",
+                  "  };"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

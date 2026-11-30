@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeSelectedConnectomicsStudies } from './helpers/connectomics-selected-studies-baseline.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -22,7 +23,8 @@ const raw = JSON.parse(bytes);
 const legacyMetricEvidence = Object.fromEntries(Object.entries(METRIC_CHART_EVIDENCE).filter(([title]) => title !== 'BCI communication rates over time'));
 const unchangedMetricEvidence = Object.fromEntries(Object.entries(legacyMetricEvidence).filter(([title]) => title !== 'Connectomics imaging cost efficiency'));
 const charts = METRIC_CHARTS.filter(chart => chart.title !== 'BCI communication rates over time' && isVisibleMetric(chart));
-const plots = charts.flatMap(chart => METRIC_CHART_EVIDENCE[chart.title].plots);
+const previousSelectedStudies = beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE);
+const plots = charts.flatMap(chart => previousSelectedStudies[chart.title].plots);
 const plot = id => plots.find(item => item.id === id);
 const point = id => plots.flatMap(item => item.points).find(item => item.id === id);
 const omit = (object, fields) => Object.fromEntries(Object.entries(object).filter(([key]) => !fields.includes(key)));

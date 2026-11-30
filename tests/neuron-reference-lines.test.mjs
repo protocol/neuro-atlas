@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeSelectedConnectomicsStudies } from './helpers/connectomics-selected-studies-baseline.mjs';
 import assert from 'node:assert/strict';
 import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
 import { DRAFT_CHART_EVIDENCE } from '../src/data/draft-chart-observations.ts';
@@ -16,7 +17,7 @@ test('only the selected neuron chart receives three exact anatomical references,
   assert.equal(plot.horizontalReferences?.length, 3, 'Three anatomical reference lines are attached to the selected neuron chart');
   assert.deepEqual(plot.horizontalReferences.map(r => [r.id, r.value, r.label, r.sourceUrl]), expected);
   const archive = Object.values(DRAFT_CHART_EVIDENCE).flatMap(e => e.plots).find(p => p.id === plotId);
-  assert.equal(plot.points.length, 10);
+  assert.equal(plot.points.length, 10 + 1, 'Ten preserved checkpoints plus BANC');
   assert.deepEqual(plot.points, archive.points);
   assert.equal(archive.horizontalReferences, undefined);
   assert.deepEqual(plots.filter(p => p.horizontalReferences).map(p => p.id), [plotId]);
@@ -74,7 +75,7 @@ function checkReferences(svg) {
     assert.ok(x + 20 < box.left || x > box.right || y + 20 < box.top || y > box.bottom, `Observation badges avoid anatomical labels: ${JSON.stringify({ width: svg.getAttribute('viewBox'), box, key: { x, y } })}`);
   }
   for (let i = 1; i < boxes.length; i++) assert.ok(boxes[i].bottom + 4 <= boxes[i - 1].top, 'Direct labels remain separated');
-  assert.equal(svg.querySelectorAll('[data-source-observation]').length, 10);
+  assert.equal(svg.querySelectorAll('[data-source-observation]').length, 10 + 1);
 }
 
 test('preview and full modal draw static anatomical lines using the observation log axis at desktop and narrow widths', async () => {
@@ -107,8 +108,8 @@ test('native Sources and selected-data disclosure retain anatomical population, 
     const sources = dialog.querySelector('[data-anatomical-sources]');
     assert.ok(sources, 'Anatomical context belongs in the native Sources column');
     assert.ok(sources.closest('.mx-sources'), 'Native modal source slot');
-    assert.equal(dialog.querySelectorAll('tbody tr').length, 10);
-    assert.match(dialog.querySelector('.draft-plot-data summary').textContent, /Data and sources \(10\)/);
+    assert.equal(dialog.querySelectorAll('tbody tr').length, 10 + 1);
+    assert.match(dialog.querySelector('.draft-plot-data summary').textContent, /Data and sources \(11\)/);
     assert.deepEqual([...sources.querySelectorAll('a')].map(a => a.href), expected.map(r => r[3]));
     for (const [index, ref] of plot.horizontalReferences.entries()) {
       const item = sources.querySelectorAll('li')[index];
@@ -140,7 +141,7 @@ test('existing full-chart PNG serialization includes all reference lines, readab
         assert.ok(doc.querySelector('desc').textContent.includes(url));
         assert.ok(doc.querySelector('desc').textContent.includes(value.toLocaleString('en-US')));
       }
-      assert.equal(doc.querySelectorAll('[data-source-observation]').length, 10);
+      assert.equal(doc.querySelectorAll('[data-source-observation]').length, 10 + 1);
       assert.ok(doc.querySelector('desc').textContent.includes('Macaca mulatta'));
       assert.ok(doc.querySelector('desc').textContent.includes('NeuN-positive'));
     } finally { image.window.close(); }
@@ -170,12 +171,12 @@ const normalize = s => s.replace(/_r_[^" ]+/g, 'CHART_ID').replace(/_R_[^" ]+/g,
 test('every source/presentation value except the exact new context field matches the independent current-main baseline', () => {
   assert.equal(baseline.base, 'df97d0d70736465657ac50bc9569bbc1b60e6095');
   assert.equal(Object.keys(baseline.plots).length, 15);
-  assert.equal(hash(JSON.stringify(beforeNeuronReferences(METRIC_CHART_EVIDENCE))), baseline.evidence);
-  for (const item of plots) assert.equal(hash(JSON.stringify(item.points)), baseline.plots[item.id].points, `${item.id}: exact observations`);
+  assert.equal(hash(JSON.stringify(beforeNeuronReferences(beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE)))), baseline.evidence);
+  for (const item of Object.values(beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE)).flatMap(e => e.plots)) assert.equal(hash(JSON.stringify(item.points)), baseline.plots[item.id].points, `${item.id}: exact observations`);
 });
 
 test('all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output', async () => {
-  for (const item of plots.filter(p => p.id !== plotId)) {
+  for (const item of Object.values(beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE)).flatMap(e => e.plots).filter(p => p.id !== plotId)) {
     const frozen = baseline.plots[item.id];
     assert.equal(hash(JSON.stringify(item)), frozen.data, item.id);
     for (const preview of [true, false]) {
@@ -191,7 +192,8 @@ test('all unrelated preview/modal markup and registered image exports preserve e
 });
 
 test('neuron observation source table remains byte-identical to current main', async () => {
-  const cleanup = await mount(React.createElement(DraftChartPlot, { plot, shareAnchor: anchor }));
+  const historical = Object.values(beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE)).flatMap(e => e.plots).find(p => p.id === plotId);
+  const cleanup = await mount(React.createElement(DraftChartPlot, { plot: historical, shareAnchor: anchor }));
   try { assert.equal(hash(document.querySelector('tbody').outerHTML), baseline.plots[plotId].observationRows); }
   finally { await cleanup(); }
 });

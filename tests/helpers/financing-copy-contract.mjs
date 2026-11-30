@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { currentSelectedStudyFileHash, withoutSelectedStudyCatalog } from './connectomics-selected-studies-current.mjs';
 import { sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { currentNeuronFileHash, withoutCurrentNeuronStudies } from './neuron-reference-current.mjs';
@@ -56,7 +57,7 @@ export function projectNonprose(text, file) {
   assert.ok([...FINANCE_PATHS, 'data/funding-index/foundings.csv', 'data/funding-index/milestones.csv'].includes(file));
   const parsed = file.endsWith('.csv') ? parseCsv(text.toString()) : JSON.parse(text);
   const corrected = projectCurrentCorTecDate(parsed, file);
-  const value = file === 'src/data/methodology-sources.json' ? withoutCurrentNeuronStudies(corrected) : corrected;
+  const value = file === 'src/data/methodology-sources.json' ? withoutCurrentNeuronStudies(withoutSelectedStudyCatalog(corrected)) : corrected;
   for (const route of PROSE_PATHS[file] ?? []) {
     const visit = (parent, offset) => {
       if (parent === null || typeof parent !== 'object') return;
@@ -102,7 +103,7 @@ export function validateCurrentContract(lock, read) {
   assert.equal(union.length, 53); assert.equal(copy.files.length, 49);
   inventory(Object.keys(lock.files), union);
   for (const [file, hash] of Object.entries(lock.files)) {
-    digest(hash); assert.equal(sha256(read(file)), currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash)), file + ': raw frozen M bytes plus exact approved neuron feature and CorTec signing-date correction');
+    digest(hash); assert.equal(sha256(read(file)), currentSelectedStudyFileHash(file, currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash))), file + ': raw frozen M bytes plus exact approved neuron feature and CorTec signing-date correction');
   }
   const composite = validateReviewedFilesFixture(load('financing-copy-composite'));
   const bridge = validateReviewedFilesFixture(load('merge-financing-over-copy'));

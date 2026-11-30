@@ -167,7 +167,7 @@ test('tissue-mapped opens eight source observations in the curated popup and ret
     assert.deepEqual(scrolled, []);
     assert.equal(modal.querySelectorAll('svg.draft-plot-svg').length, 1);
     assert.deepEqual([...modal.querySelectorAll('[data-source-observation]')].map(n => n.dataset.sourceObservation), DRAFT_CHART_EVIDENCE['Brain tissue mapped over time'].plots.flatMap(plot => plot.points.map(p => p.id)));
-    assert.equal(modal.querySelectorAll('[data-source-observation]').length, 8, 'seven preserved observations plus the source-qualified Helmstaedter retina volume');
+    assert.equal(modal.querySelectorAll('[data-source-observation]').length, 8 + 1, 'eight preserved observations plus the source-qualified Nguyen cerebellum volume');
     assert.equal(modal.querySelectorAll('[data-source-observation="helmstaedter-2013-retina-volume"]').length, 1);
     assert.equal(tissue.querySelector('a[href="#tissue-mapped"]'), null);
     assert.doesNotMatch(document.body.textContent, /reference views?/i);

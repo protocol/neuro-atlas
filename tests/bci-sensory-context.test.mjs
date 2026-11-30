@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeSelectedConnectomicsStudies } from './helpers/connectomics-selected-studies-baseline.mjs';
 import { DraftChartPlotBeforeAxisCopy } from './helpers/sitewide-copy-svg.mjs';
 import assert from 'node:assert/strict';
 import React from 'react';
@@ -159,7 +160,7 @@ test('all default and preview plot SVGs match pinned main plus the isolated acqu
   const expected = { ...frozenMain, ...acquisition.hashes };
   // Remove only the exact fixture-checked addition, preserving the independent
   // historical SVG goldens and every pre-existing recording observation.
-  const plots = [...new Map(Object.values(beforeBrainGateAddition(beforeNeuronReferences(METRIC_CHART_EVIDENCE))).flatMap(evidence => evidence.plots ?? []).map(plot => [plot.id, plot])).values()];
+  const plots = [...new Map(Object.values(beforeBrainGateAddition(beforeNeuronReferences(beforeSelectedConnectomicsStudies(METRIC_CHART_EVIDENCE)))).flatMap(evidence => evidence.plots ?? []).map(plot => [plot.id, plot])).values()];
   const actual = {};
   for (const plot of plots) for (const preview of [false, true]) {
     const renderer = plot.id === 'neuroai-imagenet' ? DraftChartPlotBeforeAxisCopy : DraftChartPlot;
