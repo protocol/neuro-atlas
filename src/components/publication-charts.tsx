@@ -15,7 +15,7 @@ import { PointTooltip, usePointTooltip } from "@/components/point-source-tooltip
 import { ChartYearGuides, annualYears } from "@/components/chart-year-guides";
 import { CHART_PRESENTATION } from "@/lib/chart-presentation";
 import { metricSizingVisibility } from "@/components/metric-sizing-visibility";
-import { usePublicationSource } from "@/components/publication-source-provider";
+import { usePublicationSource, usePublicationProvenance, type PublicationProvenance } from "@/components/publication-source-provider";
 import { parsePublicationSnapshot, selectPublicationCharts, PUBLICATION_ANCHORS, PUBLICATION_GROWTH_GROUPS, PUBLICATION_SECTORS, type PublicationSnapshot, type PublicationAnchor, type PublicationChartData, type PublicationTable } from "@/lib/publication-data";
 import { MetricCardScope } from "@/components/metric-card-scope";
 import { useChartMeasure } from "@/components/chart-measure";
@@ -303,7 +303,7 @@ const tableNames=(index:number)=>index===0?["nt_yearly"]:index===1?["nt_yearly",
 function SourceTable({name,table}:{name:string;table:PublicationTable}) {
   return <div className="pc-table-scroll" role="region" aria-label={`${name} source values`} tabIndex={0}><table><caption>{name}</caption><thead><tr>{table.columns.map(col=><th key={col.name} scope="col">{col.name}</th>)}</tr></thead><tbody>{table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}>{cell===null?"—":String(cell)}</td>)}</tr>)}</tbody></table></div>;
 }
-function PublicationDetails({index,snapshot,data,anchor}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;anchor:PublicationAnchor}) {
+function PublicationDetails({index,snapshot,data,anchor,provenance}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;anchor:PublicationAnchor;provenance?:PublicationProvenance}) {
   const tooltip=usePointTooltip<string>();
   const [baseline,setBaseline]=useState<GrowthBaseline>("science");
   const available=data.growth.filter(row=>row.referenceGrowth!==null).length;
@@ -312,7 +312,7 @@ function PublicationDetails({index,snapshot,data,anchor}:{index:number;snapshot:
   const notes=publicationExportNotes(index,snapshot,data,baseline);
   const hasScience=annualScienceAvailable(data);
   const selected=Object.fromEntries(tableNames(index).filter(name=>snapshot.tables[name]).map(name=>[name,snapshot.tables[name]]));
-  const download={chart:anchor,snapshotSchemaVersion:snapshot.schemaVersion,source:snapshot.source,tables:selected,audit:snapshot.audit,...(index===1&&snapshot.matchedGrowth?{matchedGrowth:snapshot.matchedGrowth}:{})};
+  const download={chart:anchor,snapshotSchemaVersion:snapshot.schemaVersion,source:snapshot.source,tables:selected,audit:snapshot.audit,...(index===1&&snapshot.matchedGrowth?{matchedGrowth:snapshot.matchedGrowth}:{}),...provenance};
   return <>
     <ChartActions anchor={anchor} title={titles[index]}><ChartShare anchor={anchor} title={titles[index]} disabled={index===3&&!data.endpointTransitions} getChart={()=>({svg:plot.current!.querySelector("svg")!,title:titles[index],anchor,notes,legend:index===0?[{label:"Neurotech · left axis: papers",color:blue},...(hasScience?[{label:"All research · right axis: science index (2022 = 100)",color:teal},{label:"Global science context · four-domain band: science index (2022 = 100)",color:gray}]:[])]:[]})}/></ChartActions>
     <ModalSources><p className="publication-scope mx-scope-line" data-change-subtitle={index===3?"":undefined}>{index===3?changesSubtitle(data):scope(index,snapshot)}</p></ModalSources>
@@ -345,11 +345,11 @@ function PublicationDetails({index,snapshot,data,anchor}:{index:number;snapshot:
         {Object.entries(selected).map(([name,table])=><SourceTable key={name} name={name} table={table}/>)}
         <p>Coverage: wider corpus {number(snapshot.audit.paperCohort.works)} indexed works, 2010–2025; two-topic cohort {number(snapshot.audit.authorCohort.works)} works and {number(snapshot.audit.authorCohort.authors)} identified authors, 2000–2025. Unidentified byline slots: {number(snapshot.audit.authorCohort.unidentifiedBylineSlots)}.</p>
         {index===1&&<div className="pc-table-scroll" role="region" aria-label="Quarterly affiliation and profile coverage" tabIndex={0}><table><caption>Quarterly known coverage · author-fractional output</caption><thead><tr><th scope="col">Dimension / quarter</th><th scope="col">Total</th><th scope="col">Unknown</th><th scope="col">Known share</th><th scope="col">Scale</th></tr></thead><tbody>{snapshot.audit.coverage.map(row=><tr key={`${row.dimension}:${row.year}:${row.quarter}`}><th scope="row">{row.dimension} {row.year} Q{row.quarter}</th><td>{number(row.total)}</td><td>{number(row.unknown)}</td><td>{number(row.knownShare*100)}%</td><td>{row.scale===null?"—":number(row.scale)}</td></tr>)}</tbody></table><p>Source JSON includes raw and scaled author fractions, omitted known groups and Unknown.</p></div>}
-        <a download={`neuro-atlas-${anchor}-source.json`} href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(download,null,2))}`}>Download source JSON</a>
+        <a download={`neuro-atlas-${anchor}-source.json`} aria-disabled={!provenance||undefined} href={provenance?`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(download,null,2))}`:undefined}>{provenance?"Download source JSON":"Preparing source JSON…"}</a>
       </details></ModalData>
   </>;
 }
-function PublicationCard({index,snapshot,data}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData}) {
+function PublicationCard({index,snapshot,data,provenance}:{index:number;snapshot:PublicationSnapshot;data:PublicationChartData;provenance?:PublicationProvenance}) {
   const anchor=PUBLICATION_ANCHORS[index], hash=usePerformanceHash(), open=hash===`#${canonicalPerformanceAnchor(anchor)}`, trigger=useRef<HTMLButtonElement>(null);
   const exporting=useCardExporting(anchor);
   const hasScience=annualScienceAvailable(data);
@@ -369,7 +369,7 @@ function PublicationCard({index,snapshot,data}:{index:number;snapshot:Publicatio
       <DraftChartShare anchor={anchor} label={titles[index]} className="pc-share"/>
       <CardPngButton anchor={anchor} title={titles[index]} disabled={index===3&&!data.endpointTransitions}/>
     </div>
-    {(open||exporting)&&<ChartModal id={anchor} title={titles[index]} returnFocus={trigger} offscreen={!open}><PublicationDetails key={`${anchor}:${snapshot.source.sourceHash}`} index={index} snapshot={snapshot} data={data} anchor={anchor}/></ChartModal>}
+    {(open||exporting)&&<ChartModal id={anchor} title={titles[index]} returnFocus={trigger} offscreen={!open}><PublicationDetails key={`${anchor}:${snapshot.source.sourceHash}`} index={index} snapshot={snapshot} data={data} anchor={anchor} provenance={provenance}/></ChartModal>}
   </article>;
 }
 /** Anonymous compiled aggregates only. No network access, author records or production fallback. */
@@ -377,7 +377,8 @@ export function PublicationCharts({snapshot,query="",allowTestFixture=false}:{sn
   const latest=usePublicationSource();
   const selected=allowTestFixture?snapshot:(latest??snapshot);
   const validated=useMemo(()=>parsePublicationSnapshot(selected,{allowTestFixture}),[selected,allowTestFixture]);
+  const provenance=usePublicationProvenance(selected as PublicationSnapshot);
   const data=useMemo(()=>selectPublicationCharts(validated),[validated]);
   const term=query.trim().toLocaleLowerCase();
-  return <>{PUBLICATION_ANCHORS.map((anchor,index)=><div key={anchor} className="metric-chart-fragment" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data}/></div>)}</>;
+  return <>{PUBLICATION_ANCHORS.map((anchor,index)=><div key={anchor} className="metric-chart-fragment" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data} provenance={provenance}/></div>)}</>;
 }
