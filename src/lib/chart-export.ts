@@ -4,7 +4,7 @@ import { fieldVelocityLink, graphPath, type FieldVelocityGraph } from "@/data/fi
 import { recordingViewQuery, recordingViewToken, type RecordingViewId } from "@/lib/recording-view";
 import { readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
 import { acquisitionMetricQuery, type AcquisitionMetricSelection } from "@/lib/chart-toggle-url";
-import { neuronReferenceQuery, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
+import { neuronReferenceQuery, neuronReferenceTarget, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
 import { EXPORT_BLUE, PL_RESEARCH_LOGO } from "@/lib/chart-export-brand";
 
 export type ChartLegendEntry = { label: string; color: string; marker?: "circle" | "square" | "triangle" | "diamond" | "line" | "dashed" };
@@ -17,7 +17,7 @@ export type ChartPointKeyEntry = ChartLegendEntry & {
   bars?: readonly [PointKeyBar | null, PointKeyBar | null];
   barLabels?: readonly [string, string];
 };
-export type ChartExport = { svg: SVGSVGElement; title: string; anchor: string; notes: string[]; chartState?: string; acquisitionMetric?: AcquisitionMetricSelection; recordingView?: RecordingViewId; captionNotes?: string[]; datasetCredit?: string; legend?: ChartLegendEntry[]; pointKey?: ChartPointKeyEntry[]; pointKeyNote?: string; pointKeyScaleNote?: string };
+export type ChartExport = { svg: SVGSVGElement; title: string; anchor: string; notes: string[]; chartState?: string; acquisitionMetric?: AcquisitionMetricSelection; neuronReferences?: string; recordingView?: RecordingViewId; captionNotes?: string[]; datasetCredit?: string; legend?: ChartLegendEntry[]; pointKey?: ChartPointKeyEntry[]; pointKeyNote?: string; pointKeyScaleNote?: string };
 export type ChartImage = { svg: string; width: number; height: number; url: string; title: string; filename: string };
 const NS = "http://www.w3.org/2000/svg";
 const tags = new Set(["svg", "g", "path", "line", "polyline", "polygon", "rect", "circle", "ellipse", "text", "tspan", "title", "desc"]);
@@ -260,6 +260,16 @@ export function buildChartImage(chart: ChartExport, currentUrl: string): ChartIm
     chart.acquisitionMetric !== (settings.acquisitionMetric ?? "voxels-per-dollar") ||
     source.closest("[data-acquisition-metric-state]")?.getAttribute("data-acquisition-metric-state") !== chart.acquisitionMetric
   )) throw new Error("Acquisition state changed or is not ready. Retry export.");
+  if (entry?.target === neuronReferenceTarget) {
+    const expectedReferences = neuronReferencesFromUrl(new URL(currentUrl), anchor);
+    const renderedReferences = source.closest("[data-neuron-reference-state]")?.getAttribute("data-neuron-reference-state") ?? undefined;
+    // A queued URL, registration and live SVG owner must describe one view.
+    // Legacy default-only SVGs cannot claim an enabled reference selection.
+    if ((chart.neuronReferences !== undefined || renderedReferences !== undefined || expectedReferences !== "none")
+      && (chart.neuronReferences !== expectedReferences || renderedReferences !== chart.neuronReferences)) {
+      throw new Error("Neuron reference state changed or is not ready. Retry export.");
+    }
+  }
   // A registration can lag the committed SVG, and a queued URL can lag both.
   // Validate all three in the same synchronous step that serializes the plot.
   if (recordingView !== undefined && (

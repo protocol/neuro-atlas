@@ -25,6 +25,7 @@ import { useAcquisitionMetric, useChartToggle, useNeuronReferences } from "@/lib
 import { useBrainScaleMotion } from "./use-brain-scale-motion";
 import { recordingAverages, recordingBar, recordingReferences, validRecordingCount } from "@/data/recording-hours-coverage";
 import { RETINAL_OUTPUT, humanRetinalScenario, retinalScenarioLabel, retinalScenarioAssumptions } from "@/data/sensory-context";
+import { ALL_NEURON_REFERENCES } from "@/lib/neuron-reference-url";
 
 const GROUP_COLORS = ["var(--accent)", "#cd732f", "#9275ca", "#238e91", "#cb6285", "#647d3d"];
 const SPECIES_COLORS: Record<string, string> = { Mouse: "#3b8b62", "Partial mouse cortex": "#3b8b62", Human: "#9275ca", "Fruit fly": "#cd732f" };
@@ -440,10 +441,11 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const fitToggle = interactive && <button className="exploration-pill" type="button" role="switch" aria-checked={extrapolate} data-exploration-fit-toggle onClick={() => {
     tooltip.clear(); exploration.update({ extrapolate: !extrapolate });
   }}>Extrapolation <span aria-hidden="true">{extrapolate ? "On" : "Off"}</span></button>;
-  return <figure ref={figure} className="draft-plot" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? "animating" : benchmarkEnabled ? "on" : "off" : undefined} aria-labelledby={`${id}-title`}>
+  return <figure ref={figure} className="draft-plot" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-neuron-reference-state={referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : "none" : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? "animating" : benchmarkEnabled ? "on" : "off" : undefined} aria-labelledby={`${id}-title`}>
     {!preview && shareAnchor && <ChartActions anchor={shareAnchor} title={plot.title}><ChartShare anchor={shareAnchor} title={plot.title} disabled={benchmarkMoving} getChart={() => ({
       svg: figure.current!.querySelector("svg")!, title: plot.title, anchor: shareAnchor,
       acquisitionMetric: acquisition ? acquisitionMetric : undefined,
+      neuronReferences: referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : "none" : undefined,
       legend: exportLegend,
       datasetCredit: plot.datasetCredit,
       pointKey: recordingPoints.length ? recordingPoints.map(point => ({
