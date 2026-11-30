@@ -74,6 +74,23 @@ export function fiveYearLabels(first: number, last: number) {
   return years;
 }
 
+/** Round calendar intervals for the fixed full-chart frame; endpoints keep their space. */
+function calendarYearLabels(g: Pick<ReturnType<typeof chartGeometry>, "minTime" | "maxTime" | "x" | "left" | "right" | "width">) {
+  const first = new Date(g.minTime).getUTCFullYear(), last = new Date(g.maxTime).getUTCFullYear();
+  if (last - first < 2) return [];
+  const targetStep = (last - first) / 6;
+  const magnitude = 10 ** Math.floor(Math.log10(targetStep));
+  const step = Math.max(1, [1, 2, 5, 10].find(multiplier => multiplier * magnitude >= targetStep)! * magnitude);
+  const years: number[] = [];
+  for (let year = Math.ceil((first + 1) / step) * step; year < last; year += step) {
+    const date = `${year}-01-01`, x = g.x(date);
+    // Reserve a full endpoint plus half a centered four-digit label and a gap,
+    // including at the existing 560px internal plot minimum. Do not move marks.
+    if (Date.parse(date) > g.minTime && Date.parse(date) < g.maxTime && x - g.left >= 64 && g.width - g.right - x >= 64) years.push(year);
+  }
+  return years;
+}
+
 /** A compact coordinate frame keeps card ticks readable without changing full-chart geometry. */
 function compactChartGeometry(data: PlotData, extraHeight = 0, width = 360) {
   const full = chartGeometry(data);
@@ -310,8 +327,8 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
           {future.yearTicks.map(year => <text key={year} x={enteringX(year)} y={g.height - 20} textAnchor="middle" opacity={tickReveal}>{year}</text>)}
         </> : future ? future.yearTicks.map(year => <text key={year} x={future.xYear(year)} y={g.height - 20} textAnchor="middle">{year}</text>) : recordingDateTicks ? recordingDateTicks.map(tick => <text key={tick.date} x={g.x(tick.date)} y={g.height - 20} textAnchor="middle">{tick.label}</text>) : <>
           <text x={g.left} y={g.height - 20}>{new Date(g.minTime).getUTCFullYear()}</text>
-          {/* Expanded multi-decade charts get five-year labels between the endpoints. */}
-          {!compact && data.yearLabels && (data.historicalFit ? historicalYears : fiveYearLabels(new Date(g.minTime).getUTCFullYear(), new Date(g.maxTime).getUTCFullYear())).map(year => <text key={year} data-year-label={year} x={g.x(`${year}-01-01`)} y={g.height - 20} textAnchor="middle">{year}</text>)}
+          {/* Full charts label round calendar intervals; specialized historical/citation axes retain their ticks. */}
+          {!compact && (data.historicalFit ? historicalYears : data.yearLabels ? fiveYearLabels(new Date(g.minTime).getUTCFullYear(), new Date(g.maxTime).getUTCFullYear()) : calendarYearLabels(g)).map(year => <text key={year} data-year-label={year} x={g.x(`${year}-01-01`)} y={g.height - 20} textAnchor="middle">{year}</text>)}
           <text x={g.width - g.right} y={g.height - 20} textAnchor="end">{new Date(g.maxTime).getUTCFullYear()}</text>
         </>}
         {!compact && <text x={0} y={g.height - 3} textAnchor="start">{scenario ? "Year · historical observations + conditional continuation" : (data.xLabel ?? (data.line ? "Year · historical frontier" : "Date · source basis varies"))}</text>}
