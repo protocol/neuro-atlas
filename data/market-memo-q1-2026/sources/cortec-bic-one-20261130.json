@@ -1,0 +1,32 @@
+{
+  "sourceUrl": "https://cordis.europa.eu/project/id/190118958?format=json",
+  "retrievedAt": "2026-11-30T08:37:05.155055+00:00",
+  "responseSha256": "fcb2a625b8bc6e7e0fa4bbe51ad5ccb42bbab8d58da6573ab1a7aca25d45a27f",
+  "fields": {
+    "id": "190118958",
+    "acronym": "BIC ONE",
+    "title": "Brain Interchange ONE SR—the implantable neuromodulation technology for stroke rehabilitation",
+    "startDate": "2022-11-01",
+    "endDate": "2024-10-31",
+    "ecSignatureDate": "2023-04-06",
+    "ecMaxContribution": "2500000",
+    "sourceUpdateDate": "2024-12-31 09:30:22",
+    "contentCreationDate": "2023-07-11 15:33:10",
+    "contentUpdateDate": "2024-12-31 09:30:22",
+    "lastUpdateDate": "2026-02-18 16:58:25"
+  },
+  "coordinator": {
+    "id": "952734486",
+    "legalName": "CORTEC GMBH",
+    "attributes": {
+      "ecContribution": "2500000",
+      "sme": "true",
+      "source": "corda",
+      "type": "coordinator",
+      "netEcContribution": "2500000",
+      "totalCost": "3675427.5",
+      "terminated": "false",
+      "order": "1"
+    }
+  }
+}
