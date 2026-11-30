@@ -11,16 +11,16 @@ const MilestonesPage = PageModule.default?.default ?? PageModule.default;
 
 globalThis.React = React;
 
-test('an undated grant source renders its actual unknown date without a fabricated time value', () => {
-  const row = rows.find(r => r.date === null);
-  assert.ok(row, 'Use an actual source-backed undated record');
+test('the CorTec grant source renders its documented signing date', () => {
+  const row = rows.find(r => r.sourceUrl === 'https://cordis.europa.eu/project/id/190118958');
+  assert.ok(row, 'Use the actual source-backed CorTec grant');
   const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneSourceContext, { source: row.sourceUrl })));
   try {
     const context = dom.window.document.querySelector('#source-context');
     assert.ok(context.textContent.includes(row.company));
     assert.ok(context.textContent.includes(row.note));
-    assert.match(context.textContent, /Date unverified/);
-    assert.equal(context.querySelector('time'), null);
+    assert.match(context.textContent, /Event date Apr 6, 2023/);
+    assert.equal(context.querySelector('time')?.getAttribute('datetime'), '2023-04-06');
     assert.equal(context.querySelector('a').href, row.sourceUrl);
   } finally { dom.window.close(); }
 });
