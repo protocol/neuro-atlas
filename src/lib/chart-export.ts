@@ -4,6 +4,7 @@ import { fieldVelocityLink, graphPath, type FieldVelocityGraph } from "@/data/fi
 import { recordingViewQuery, recordingViewToken, type RecordingViewId } from "@/lib/recording-view";
 import { readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
 import { acquisitionMetricQuery, type AcquisitionMetricSelection } from "@/lib/chart-toggle-url";
+import { neuronReferenceQuery, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
 import { EXPORT_BLUE, PL_RESEARCH_LOGO } from "@/lib/chart-export-brand";
 
 export type ChartLegendEntry = { label: string; color: string; marker?: "circle" | "square" | "triangle" | "diamond" | "line" | "dashed" };
@@ -75,12 +76,14 @@ export function chartShareUrl(current: string, anchor: string) {
   if (!/^https?:$/.test(url.protocol)) throw new Error("Chart links require HTTP(S)");
   const recordingView = link.graph?.renderer === "recording" ? recordingViewToken(url) : undefined;
   const settings = link.graph ? standaloneChartParams(link as FieldVelocityGraph, readStandaloneChartSettings(url, link as FieldVelocityGraph)) : new URLSearchParams();
+  const neuronRefs = neuronReferenceToken(neuronReferencesFromUrl(url, anchor));
   const base = mountedBase(url);
   url.pathname = base + (link.graph ? graphPath(link as FieldVelocityGraph) : "/field-velocity");
   url.hash = link.graph ? "" : link.slug;
   url.username = ""; url.password = ""; url.search = "";
   if (recordingView) url.searchParams.set(recordingViewQuery, recordingView);
   settings.forEach((value, key) => url.searchParams.set(key, value));
+  if (neuronRefs) url.searchParams.set(neuronReferenceQuery, neuronRefs);
   return url.href;
 }
 

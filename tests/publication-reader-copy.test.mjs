@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import React, { act } from 'react';
 import { PublicationCharts, publicationExportNotes } from '../src/components/publication-charts.tsx';
 import { parsePublicationSnapshot, selectPublicationCharts, PUBLICATION_ANCHORS, PUBLICATION_GROWTH_GROUPS } from '../src/lib/publication-data.ts';
@@ -17,6 +18,7 @@ for (const [index, anchor] of PUBLICATION_ANCHORS.entries()) test(`${anchor}: so
     const payload = JSON.parse(decodeURIComponent(modal.querySelector('a[download$="-source.json"]').href.split(',')[1]));
     assert.deepEqual(payload, {
       chart: anchor, snapshotSchemaVersion: snapshot.schemaVersion, source: snapshot.source,
+      revision: null, snapshotSha256: createHash('sha256').update(JSON.stringify(snapshot, null, 2) + '\n').digest('hex'),
       tables: Object.fromEntries(names.map(name => [name, snapshot.tables[name]])), audit: snapshot.audit,
       ...(index === 1 ? { matchedGrowth: snapshot.matchedGrowth } : {}),
     });
@@ -120,6 +122,7 @@ test('complete affiliation copy preserves topic scope, full-origin denominator a
     const download = JSON.parse(decodeURIComponent(modal.querySelector('a[download$="-source.json"]').href.split(',')[1]));
     assert.deepEqual(download, {
       chart: 'researcher-sector-changes', snapshotSchemaVersion: snapshot.schemaVersion,
+      revision: null, snapshotSha256: createHash('sha256').update(JSON.stringify(snapshot, null, 2) + '\n').digest('hex'),
       source: snapshot.source, tables: { nt_talent_moves: snapshot.tables.nt_talent_moves, nt_talent_endpoints: snapshot.tables.nt_talent_endpoints }, audit: snapshot.audit,
     });
   } finally { await cleanup(); }
