@@ -142,13 +142,13 @@ test('selecting either series shows one shared-year tooltip, colored keys and a 
     assert.equal(tooltip.dataset.annualTooltip, '2023');
     for (const expected of ['2023', 'Neurotech papers', '230', 'All research index', '103.6', 'Four-domain index', '102.3–105.5', '2022 = 100']) assert.ok(tooltip.textContent.includes(expected), expected);
     const keys = [...tooltip.querySelectorAll('[data-annual-tooltip-key]')];
-    assert.deepEqual(keys.map(key => key.getAttribute('fill')), ['#115ef7', '#138a7a', '#a6b0bf']);
+    assert.deepEqual(keys.map(key => key.getAttribute('fill')), ['var(--accent)', '#238e91', '#a6b0bf']);
     const guide = svg.querySelector('[data-annual-year-guide]');
     assert.equal(guide.getAttribute('x1'), mark.getAttribute('cx'));
     assert.equal(guide.getAttribute('x2'), mark.getAttribute('cx'));
     assert.ok(guide.getAttribute('stroke-dasharray'));
     assert.match(document.querySelector('dialog [data-publication-inspector]').textContent, /2023.*230.*103.6.*102.3–105.5/);
-    const science = [...svg.querySelectorAll('circle[data-publication-mark]')].find(point => point.getAttribute('fill') === '#138a7a' && point.getAttribute('cx') === mark.getAttribute('cx'));
+    const science = [...svg.querySelectorAll('circle[data-publication-mark]')].find(point => point.getAttribute('fill') === '#238e91' && point.getAttribute('cx') === mark.getAttribute('cx'));
     await act(async () => science.dispatchEvent(new window.MouseEvent('click', { bubbles: true })));
     assert.equal(document.querySelector('dialog [data-annual-tooltip]').textContent, tooltip.textContent);
     assert.equal(svg.querySelectorAll('circle > title').length, 0, 'Per-series native popovers must not compete with the year tooltip');
@@ -223,8 +223,9 @@ test('axis colors remain tied to their series despite shared SVG text theme rule
  try {
   const style=document.createElement('style');style.textContent='.publication-full-plot svg text, .publication-preview svg text {fill:var(--foreground)}';document.head.append(style);
   for(const svg of [annualSvg(),document.querySelector('.publication-preview-0 svg')]) {
-   assert.equal(getComputedStyle(svg.querySelector('[data-annual-axis="neurotech"]')).fill,'rgb(17, 94, 247)');
-   assert.equal(getComputedStyle(svg.querySelector('[data-annual-axis="science"]')).fill,'rgb(19, 138, 122)');
+   assert.equal(svg.querySelector('[data-annual-axis="neurotech"]').style.fill,'var(--accent)');
+   assert.equal(getComputedStyle(svg.querySelector('[data-annual-axis="neurotech"]')).fill,'var(--accent)');
+   assert.equal(getComputedStyle(svg.querySelector('[data-annual-axis="science"]')).fill,'rgb(35, 142, 145)');
   }
  } finally {await cleanup();}
 });

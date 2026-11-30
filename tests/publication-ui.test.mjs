@@ -339,7 +339,7 @@ test('native growth exports snapshot the selected baseline with one self-contain
    if(baseline==='matched') {
     assert.match(plot.textContent,/Baseline unavailable/);assert.match(plot.textContent,/Category baseline/);
     assert.doesNotMatch(plot.textContent,/Science baseline/);
-    assert.equal([...plot.querySelectorAll('line')].filter(line=>line.getAttribute('stroke-width')==='3').length,10,'Nine row references plus the tick legend');
+    assert.equal([...plot.querySelectorAll('line')].filter(line=>line.getAttribute('stroke-width')==='2' && line.getAttribute('stroke')==='#a6b0bf' && line.getAttribute('x1')===line.getAttribute('x2')).length,10,'Nine quiet gray row references plus the matching 2px tick legend');
    }else assert.match(plot.textContent,/Science baseline/);
   }
   assert.equal(snapshots.length,2);
