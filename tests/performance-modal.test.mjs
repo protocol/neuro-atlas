@@ -24,9 +24,12 @@ test('chart opens in a named modal, locks scroll, traps focus, closes visibly an
     assert.equal(document.body.style.overflow, 'hidden');
     const close = dialog.querySelector('button[aria-label^="Close"]');
     assert.equal(document.activeElement, close);
-    await act(async () => close.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })));
+    const titleLink = dialog.querySelector('h2 a');
+    assert.ok(titleLink, 'The title is now the first native keyboard link');
+    titleLink.focus();
+    await act(async () => titleLink.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })));
     assert.ok(dialog.contains(document.activeElement));
-    assert.notEqual(document.activeElement, close, 'Shift-Tab wraps to last dialog control');
+    assert.notEqual(document.activeElement, titleLink, 'Shift-Tab wraps from the first heading link to the last dialog control');
     await click(close); await settle();
     assert.equal(document.querySelector('dialog[open]'), null);
     assert.equal(document.activeElement, trigger);

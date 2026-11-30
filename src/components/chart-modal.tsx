@@ -7,6 +7,8 @@ import { fieldVelocityGraph } from "@/data/field-velocity-links";
 import { ChartExplorationProvider } from "@/components/chart-exploration-provider";
 import { lockModalScroll } from "@/lib/field-velocity/modal-scroll";
 import { closePerformance, takePerformanceFocusReturn } from "@/lib/field-velocity/navigation";
+import { graphNavigationHref } from "@/lib/field-velocity/graph-navigation";
+import { captureOverviewDeparture } from "@/lib/field-velocity/overview-return";
 
 /** Match native Tab visibility, especially the contents of closed source disclosures. */
 function isVisibleControl(control: HTMLElement) {
@@ -55,6 +57,7 @@ export function ChartModal({ id, title, children, returnFocus, offscreen = false
   const slotRef = (kind: keyof ModalSlots) => slotRefs.current[kind] ??= (node: HTMLElement | null) => setSlots(previous => previous[kind] === node ? previous : { ...previous, [kind]: node });
   const route = useContext(FieldVelocityRouteContext);
   const entry = fieldVelocityGraph(id.replace(/-popout$/, ""));
+  const titleHref = entry ? graphNavigationHref(entry.target, route || undefined) : undefined;
   const content = route !== null && entry && !offscreen
     ? <ChartExplorationProvider entry={entry}>{children}</ChartExplorationProvider> : children;
   const body = <ModalSlotsContext.Provider value={slots}>
@@ -117,7 +120,17 @@ export function ChartModal({ id, title, children, returnFocus, offscreen = false
     }}>
     <div className="pc-modal-panel">
       {/* Close stays the header's first button; the chart's actions follow it in the same row. */}
-      <header className="pc-modal-header"><h2 id={`${id}-title`}>{title}</h2><button ref={closeRef} type="button" className="pc-modal-close" aria-label={`Close ${title}`} onClick={closePerformance}>
+      <header className="pc-modal-header"><h2 id={`${id}-title`}>{titleHref && entry ? <a href={titleHref}
+        title="Double-click to open the chart page, or focus and press Enter."
+        onClick={event => {
+          // Pointer activation is deliberately double-click only. Keep native
+          // detail=0 activation for keyboard and assistive-technology users.
+          if (event.detail > 0) { event.preventDefault(); return; }
+          const href = graphNavigationHref(entry.target, window.location.href)!;
+          event.currentTarget.href = href;
+          captureOverviewDeparture(window, href, entry.target);
+        }}
+        onDoubleClick={event => { event.preventDefault(); event.currentTarget.click(); }}>{title}</a> : title}</h2><button ref={closeRef} type="button" className="pc-modal-close" aria-label={`Close ${title}`} onClick={closePerformance}>
         {/* A CSS-drawn cross: geometrically centred, and no extra SVG inside the chart dialog. */}
         <span className="pc-modal-close-icon" aria-hidden="true" />
         <span className="pc-modal-close-label">Close</span>
