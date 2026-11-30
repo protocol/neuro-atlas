@@ -62,6 +62,25 @@ test('Explore title ignores one mouse click, opens the exact selected chart on d
 });
 
 
+test('Explore title looks like its ordinary heading, not a single-click hyperlink', async () => {
+  const cleanup = await mount(React.createElement('div', { className: 'performance-curves' },
+    React.createElement(FieldVelocityRoutes, null, React.createElement(DraftChartPanel, { plot, anchor }))), '', win => {
+    win.history.replaceState({}, '', `${overview}#${slug}`);
+    const style = win.document.createElement('style');
+    style.textContent = readFileSync('src/components/performance-curves.css', 'utf8') + '\n.pc-modal-header h2 { color: rgb(12, 12, 14); }';
+    win.document.head.append(style);
+  });
+  try {
+    const link = title();
+    assert.ok(link?.getAttribute('href'), 'Keep native link semantics and keyboard access');
+    const paint = getComputedStyle(link);
+    assert.equal(paint.cursor, 'text', 'The title must not invite a one-click link action');
+    assert.equal(paint.color, getComputedStyle(link.parentElement).color, 'Inherit ordinary heading color');
+    assert.equal(paint.textDecorationLine || paint.textDecoration, 'none');
+    assert.equal(link.getAttribute('tabindex'), null, 'Native keyboard focus remains available');
+  } finally { await cleanup(); }
+});
+
 const feed = JSON.parse(readFileSync(new URL('../src/data/field-velocity/neurotech.snapshot.json', import.meta.url)));
 const provenance = JSON.parse(readFileSync(new URL('../src/data/field-velocity/neurotech.snapshot.json.provenance.json', import.meta.url)));
 const publication = { ...syntheticPublicationSnapshot(), matchedGrowth: syntheticMatchedGrowth() };
