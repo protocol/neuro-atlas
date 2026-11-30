@@ -95,7 +95,7 @@
     {
       "path": "src/data/methodology-sources.json",
       "beforeSha256": "6b3652b611833f114f11d8acb7f0b5e21e22e0c6db5a8a9483ead616aa6b2d23",
-      "afterSha256": "bbf32def3a7c4279fa400964f4cf3872254056b4b52d71fed27390c204ae31e5",
+      "afterSha256": "bf8735ca236461ebf9968e5e633afd7ee503d214068194735456c4615bd0eb5f",
       "encoding": "json",
       "beforeFormat": {
         "space": 2,
@@ -113,7 +113,7 @@
               "disclosures"
             ],
             "beforeLength": 275,
-            "afterLength": 275,
+            "afterLength": 276,
             "edits": [
               {
                 "beforeIndex": 266,
@@ -128,6 +128,10 @@
                   [
                     "https://cordis.europa.eu/project/id/190118958",
                     "CorTec — BIC ONE €2.5m grant agreement signed (2023-04-06)"
+                  ],
+                  [
+                    "https://cordis.europa.eu/project/id/190118958?format=json",
+                    "European Commission CORDIS — BIC ONE structured grant-agreement record"
                   ]
                 ]
               }

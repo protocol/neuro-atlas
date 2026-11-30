@@ -10,7 +10,7 @@ import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 // 2775c61. Generation is not approval.
 const deltaText = readFileSync(new URL('../fixtures/cortec-grant-date-delta-20261130.json', import.meta.url), 'utf8');
 export function validateCorTecDateDelta(text) {
-  assert.equal(sha256(text), 'f0497e4d2cd7f76d6c9f5bef0c787744940386d9081b5696f0030e93a6cb13ed', 'Exact reviewed CorTec signing-date correction, not a regenerated allowance');
+  assert.equal(sha256(text), '71956537158ed57250ffd8a7dc63f7c3db11d99e8214bb477aebbc819cc9f256', 'Exact reviewed CorTec signing-date correction, not a regenerated allowance');
   const delta = validateReviewedFilesFixture(JSON.parse(text));
   assert.equal(delta.baselineSha, 'f0dd502e2145fc15a38ce68d8d9727085c3de898');
   assert.deepEqual(delta.files.map(file => file.path), [
@@ -50,7 +50,8 @@ export function projectCurrentCorTecDate(value, file) {
   assert.ok(Array.isArray(rows), file + ': exact reviewed row array');
   assert.equal(rows.filter(row => sourceOf(row) === SOURCE).length, 1, file + ': CorTec source occurs once');
   const record = row => csv ? parseCsv(CSV_HEADER + '\n' + row)[0] : row;
-  assert.deepEqual(rows[index], record(edit.after[0]), file + ': entire exact current CorTec row/label and position');
-  rows[index] = structuredClone(record(edit.before[0]));
+  const expected = edit.after.map(record);
+  assert.deepEqual(rows.slice(index, index + expected.length), expected, file + ': entire exact current CorTec row/label and structured-source entry at the reviewed position');
+  rows.splice(index, expected.length, ...edit.before.map(row => structuredClone(record(row))));
   return result;
 }
