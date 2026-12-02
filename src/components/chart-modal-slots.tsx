@@ -48,6 +48,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
           </header>
           {children}
         </div>
+        <div className="graph-inspector-column" data-graph-inspector-column hidden={hidden}>
         <aside id={`${id}-inspector`} className="graph-inspector" data-deep-inspector data-graph-inspector hidden={hidden} aria-label="Sources & context">
           <div className="graph-inspector-heading"><h2>Sources &amp; context</h2>
             <button ref={hide} type="button" aria-label="Hide sources panel" onClick={() => { focusAfterToggle.current = true; setHidden(true); }}>×</button>
@@ -71,6 +72,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
             <div className={item.kind === "sources" ? "mx-sources" : "mx-left"} ref={slotRef(item.kind)} />
           </section>)}
         </aside>
+        </div>
         <details className="graph-data" data-graph-data hidden={!slots.data}>
           <summary>Data</summary>
           <div className="mx-data" data-graph-data-content ref={slotRef("data")} />

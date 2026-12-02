@@ -26,8 +26,8 @@ test('dedicated Data is one closed native full-width row after main and inspecto
     const data = layout.querySelector('details[data-graph-data]');
     assert.ok(data, 'A native Data disclosure exists outside the supporting rail');
     assert.equal(data.parentElement, layout);
-    assert.equal(data.previousElementSibling, rail);
-    assert.equal(rail.previousElementSibling, main);
+    assert.equal(data.previousElementSibling, rail.parentElement);
+    assert.equal(rail.parentElement.previousElementSibling, main);
     assert.ok(data.compareDocumentPosition(document.querySelector('.graph-related')) & window.Node.DOCUMENT_POSITION_FOLLOWING);
     assert.equal(data.open, false);
     assert.equal(data.hidden, false);
@@ -164,13 +164,23 @@ test('live publication-provider replacement updates the existing wide source tab
   } finally { await cleanup(); }
 });
 
-test('opening wide Data releases the sticky inspector so it cannot paint over source columns', () => {
-  const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
-  for (const open of [false, true]) {
-    const dom = new JSDOM(`<style>${css}</style><div class="graph-deep-layout"><aside class="graph-inspector"></aside><details class="graph-data"${open ? ' open' : ''}><summary>Data</summary></details></div>`);
+test('the sticky inspector is contained by the first chart row, clear of both collapsed and expanded Data', async () => {
+  const cleanup = await mount(detail('latency-compression'));
+  try {
+    const rail = document.querySelector('[data-graph-inspector]');
+    const column = rail.parentElement;
+    assert.ok(column.hasAttribute('data-graph-inspector-column'), 'Sticky evidence needs a first-row containing block, not the whole Data-spanning grid');
+    assert.ok(column.previousElementSibling.hasAttribute('data-graph-main'));
+    assert.ok(column.nextElementSibling.hasAttribute('data-graph-data'));
+    await click(rail.querySelector('[aria-label="Hide sources panel"]'));
+    assert.equal(column.hidden, true, 'The empty containing column must release the hidden rail track');
+    await click(document.querySelector('[data-inspector-reopen]'));
+    assert.equal(column.hidden, false);
+    const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
+    const dom = new JSDOM(`<style>${css}</style><div class="graph-deep-layout"><div class="graph-inspector-column"><aside class="graph-inspector"></aside></div><details class="graph-data"><summary>Data</summary></details></div>`);
     try {
-      const inspector = dom.window.document.querySelector('.graph-inspector');
-      assert.equal(dom.window.getComputedStyle(inspector).position, open ? 'static' : 'sticky', 'Expanded table is a separate full-width reading surface; closed chart view retains its sticky support rail');
+      assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.graph-inspector-column')).alignSelf, 'stretch');
+      assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.graph-inspector')).position, 'sticky', 'Chart support stays sticky within its own row');
     } finally { dom.window.close(); }
-  }
+  } finally { await cleanup(); }
 });
