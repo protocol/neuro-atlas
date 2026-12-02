@@ -25,9 +25,15 @@ Remove only the latest-week paragraph from the shared Trends detail renderer and
 
 Other similar-looking text has a distinct role:
 
-- **Citation latency:** a dated reading (`10.0 years (2023)`) with units, repeated in its methodology. Potential copy simplification, not an unlabeled count.
+- **Citation latency:** a dated reading (`10.0 years (2023)`) with units, repeated in its methodology. Another redundant latest-reading candidate; left unchanged rather than broadening this targeted Trends removal.
 - **Recording hours, chronic recipients, BCI communication rates, image/resource footprints, tissue volumes, neuron counts, EM acquisition rates and proofreading effort:** visible observation-specific approximation/lower-bound keys (`≈`, `>`, `≥`). Some are wordy, especially BCI rates and tissue volumes; deleting them would erase qualifications from the resting chart. Preserved.
 - **Synapse counts and acquisition efficiency:** compact all-approximate notices; acquisition efficiency also identifies prospective PEEM and the ExA-SPIM author estimate. Preserved.
 - **Fit keys, units, axis-break descriptions, legends and source links:** meaningful chart context, not stray readings. Preserved.
 
-No further equivalent orphan latest-week summaries were found in the other public renderer families. This is a scoped readout audit, not a claim that every aspect of chart design is defect-free.
+Other than the Citation latency repeat, no further equivalent orphan latest-reading summaries were found in the other public renderer families. This is a scoped readout audit, not a claim that every aspect of chart design is defect-free.
+
+## Test/review closure
+
+`test-summary.json` records the executed checks. The full repository suite has **2,013 passes and 67 failures out of 2,080 tests**. Every one of those 67 failed cases was replayed on the untouched baseline revision and failed with the equivalent assertion payload; no new failed cases were found. Diagnostic comparison excludes only root/line locations, stack frames, timing and a random React fiber property suffix. The focused Trends/point-detail run has 160 passes and three baseline-reproduced failures (one held-branch configuration expectation and two focus-wrap expectations). No failing expectations were relaxed.
+
+Both new readout regressions passed after failing correctly on the original renderer. Production webpack build and TypeScript passed, as did changed-component ESLint. The initial Turbopack attempt could not resolve the external symlinked dependency tree; webpack used that same installed dependency set without any source/configuration change. Independent code review returned PASS with no P0/P1 findings; native screenshot inspection also passed the scoped removal bar.
