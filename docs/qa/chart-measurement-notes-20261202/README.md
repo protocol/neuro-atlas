@@ -4,8 +4,9 @@
 
 Follow-up to merged PR #166. Lukas asked for the other detached chart readouts to be fixed in a **new PR**.
 
-- Immutable main baseline: `4a0e7128b2a5bc9ec1316a02f2006e53fbc94919` (merged #166).
-- Final application code: `62a1c84b8dd74b9fe1a2f11e2a8af4f74eb46cfd`.
+- Initial baseline: `4a0e7128b2a5bc9ec1316a02f2006e53fbc94919` (merged #166).
+- Final current-main baseline: `9d9dce70b120ea89c2fd11dce2182b3032ec3cac` (newly merged #165, integrated before delivery).
+- Final application code: `269fb2c2b02b6612ba4d9c34a9d922bdf7851ea6`.
 - Screenshots are actual local production builds mounted at `/neuro-atlas`, not hosted-preview captures. The native PNG correctly contains the loopback origin used to exercise the export.
 - No data, source records, published URLs, methodology, chart export code, or access/indexing settings changed. No merge or production deployment is authorized by this work.
 
@@ -30,16 +31,16 @@ The preexisting concise all-approximate branch is unchanged. Approximation/lower
 ## Verification
 
 - Production build succeeds; affected-component ESLint and `git diff --check` pass.
-- **19 focused tests pass**, including source-qualified table values, citations, accessible point labels, the source-table shortcut/focus behavior, and actual chart export registration.
+- **88 focused cleanup/inspector/evidence tests pass** after integration with current main, including source-qualified values, citations, accessible point labels, source-table shortcut/focus behavior, hide/reopen, and export registration. The inspector shortcut selects the actual dedicated Data tab rather than scrolling to a hidden table.
 - **27 production-browser cases:** nine affected charts at 1440, 390, and 320px. Exact source table rows/links/downloads and plotted point identities/geometry are compared with untouched immutable main. All pass.
 - **Nine standalone routes** open their intended titles and cleaned content. Legacy fragment routes still work. The source-table shortcut does not alter URL/history or background scroll.
-- **24 fresh resting previews:** eight affected previews at the same three widths. No detached mixed-qualification note remains. Every plotted mark and SVG text box matches baseline geometry within 0.15 CSS pixels. The replay moves only the document and horizontal rail; inner clipping ancestors stay at `scrollTop = 0`.
+- **24 fresh resting previews:** eight affected previews at the same three widths, no detached mixed-qualification notes and no inner-figure scrolling. The initial pre-#165 strict geometry comparison passed. After #165 integration, all mark identities/text inventories still match and final native screenshots were inspected, but the strict preview pixel comparison is **not certified**: the baseline sometimes retained an initial 560-unit viewBox while the candidate had reflowed to the measured card width. Actual measured differences are retained in `fresh-preview-geometry.json`; they are not normalized away or described as an exact pixel pass. Full-chart point geometry/source parity was rerun successfully against current main.
 - **Eight real Download PNG actions** exercised and decoded. Eyewire II's `>25,000` neurons, Neuralink's `>50,000` hours, and POYO's `>100` hours remain in the native images.
 - Independent source/UI review and final exact-fixture closure: **PASS, no P0/P1 findings**. The historical inverse fixture is pinned to raw Git bytes at the baseline and final code revisions; original scientific goldens are not regenerated or relaxed.
 
 ### Test-suite caveat
 
-The repository-wide suite is **not green**, and this PR does not claim otherwise.
+The broad test runs below predate #165 integration; the final integration reran the 88 focused tests and native matrix, not another full repository suite. The repository-wide suite is **not green**, and this PR does not claim otherwise.
 
 - Initial full run: **2,014 pass / 70 fail** out of 2,084 tests.
 - Final isolated replay of all affected helpers, changed tests, and prior failing files: **376 pass / 67 fail** out of 443 tests.
@@ -56,6 +57,7 @@ An intermediate design put a symbol key above the compact SVG. Native review fou
 - `compact-after-mobile.png`: final compact preview, with calendar labels in their original position and no additional prose row.
 - `citation-after-desktop.png`: Citation latency without the duplicate methodology reading.
 - `connectome-native-export.png`: real native PNG, including the Eyewire II bound.
+- `dedicated-data-after-mobile.png`: actual Data tab revealed by the shortcut after the inspector was hidden.
 - `fresh-preview-geometry.json`: all 24 final fresh resting previews.
 - `modal-matrix.json`: all 27 affected chart/width cases.
 - `test-summary.json`: actual run totals, baseline failure inventory, and diagnostic differences.

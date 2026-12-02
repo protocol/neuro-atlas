@@ -1,135 +1,145 @@
 {
-  "codeRevision": "62a1c84b8dd74b9fe1a2f11e2a8af4f74eb46cfd",
-  "baselineRevision": "4a0e7128b2a5bc9ec1316a02f2006e53fbc94919",
-  "initialFullSuite": {
-    "tests": 2084,
-    "pass": 2014,
-    "fail": 70,
-    "cancelled": 0,
-    "skipped": 0,
-    "duration_ms": 672581.267762
-  },
-  "finalAffectedReplay": {
-    "tests": 443,
-    "pass": 376,
-    "fail": 67,
-    "cancelled": 0,
-    "skipped": 0,
-    "duration_ms": 259265.6882
-  },
-  "baselineFailedCaseReplay": {
-    "tests": 70,
-    "pass": 3,
-    "fail": 67,
-    "cancelled": 0,
-    "skipped": 0,
-    "duration_ms": 134098.089117
-  },
-  "focused": {
-    "tests": 19,
-    "pass": 19,
-    "fail": 0,
-    "cancelled": 0,
-    "skipped": 0,
-    "duration_ms": 4076.605019
-  },
-  "newFailedTestNames": [],
-  "baselineFailedTestNames": [
-    "CHINA_OVER_PARADROMICS preserves exact reviewed parent bytes and exact merged candidate bytes",
-    "China backfill and the retained PR source credit leave no source-directory gaps or unmatched entries",
-    "CorTec extends only exact pre-correction hashes; immutable old endpoints cannot be replaced by regenerated allowances",
-    "Metrics is one full-rail-default, keyboard-native index in the five-group order",
-    "M\u2192B restores every immutable original copy after hash before prose-only comparisons",
-    "Notables 66 adds only its eleven source-directory links, retaining every prior classification",
-    "PARADROMICS_OVER_CHINA preserves exact reviewed parent bytes and exact merged candidate bytes",
-    "a blank observation URL renders plain provenance, never a fabricated source link",
-    "a missing observation URL renders plain provenance, never a fabricated source link",
-    "acquisition preview and details use voxels per dollar with the exact unit conversion",
-    "all 15 curated images keep exact geometry, refer to Atlas, and retain source evidence without painting a footnote",
-    "all captured real financing and copy files match the frozen integrated checkpoint and independent parents",
-    "all default and preview plot SVGs match pinned main plus the isolated acquisition display baseline",
-    "all pre-addition canonical bytes and generated milestone objects retain their base hashes",
-    "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output",
-    "annual legend matches the blue neurotech series",
-    "app config suppresses approved feed and held feature branches while retaining normal app deployment defaults",
-    "application configuration suppresses the approved feeds and every explicitly held feature branch",
-    "approved isolated data feeds and all held feature branches are suppressed without disabling main",
-    "archived source snapshots and provenance remain byte-identical to base",
-    "both exact branch deltas restore original full runtime goldens and normalization is non-mutating",
-    "canonical source bytes and unmodified tissue chart are preserved",
-    "composite M\u2192F: complete inverse and deterministic forward bytes, never a root-value replacement",
-    "composite M\u2192F: every actual scalar/slice/row field rejects mutation, deletion, extra field and structural movement",
-    "confirmed supporting references carry distinct roles through rendered details, sources, accessibility and export metadata",
-    "coordinated allowance regeneration cannot authorize economics or widen the independently frozen prose schema",
-    "cost and throughput retain acquisition boundaries, estimates, resolution and prospective scope",
-    "current conservation projects only the exact reviewed CorTec row, retaining all unrelated data and order",
-    "draft acquisition economics belongs to Cost and automation with reciprocal units and preserved source evidence",
-    "duplicate exact URLs retain the principal citation and one confirmed supporting link without promoting candidates",
-    "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection",
-    "every reviewed copy edit reverses to the exact merged-151 bytes without refreshing a historical golden",
-    "every reviewed current file reconstructs the exact pinned historical bytes without a runtime git lookup",
-    "exact neuron delta edges reconstruct frozen main and PR154 source bytes while rejecting unlisted mutations",
-    "five ordered groups default to all charts, with independent collapsed/full states",
-    "fresh recording query recordingView=optical%20 resolves only an exact unambiguous view",
-    "frozen M current contract has exact schemas, original inventories, edge bindings and independent A projections",
-    "full rails have no chart expansion action or obsolete circular-action layout",
-    "historical endpoints are named and disjoint: M\u2192F and M\u2192B\u2192C",
-    "hours opt-in switches to log scale, keeps TUSZ-only dates scoped, suppresses unsupported tracks and restores linear geometry",
-    "hours scenarios expose the old flat tail beside the chart and remove optimistic dates under plateau",
-    "largest-connectome-neurons: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
-    "largest-connectome-synapses: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
-    "legacy single-source output remains unchanged, including unlinked unresolved sources and export titles",
-    "metric acquisition economics belongs to Cost and automation with reciprocal units and preserved source evidence",
-    "metric-panel-pathfinder-nerl: methodology names the plotted axes",
-    "neurotech flat deep link opens sourced modal with complete points, partial rows clearly excluded and downloadable values",
-    "neurotech standalone deep link opens sourced modal with complete points, partial rows clearly excluded and downloadable values",
-    "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline",
-    "original shared snapshot and provenance retain initial-main byte hashes",
-    "plot previews open source-qualified detail without a paragraph wall above the SVG",
-    "preview cards avoid generic source-status labels while retaining scope, qualifiers and full chart notes",
-    "proofreading-effort: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
-    "public-data-size: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
-    "publication primary series use PL R&D blue without erasing categorical colors",
-    "recording evidence separates audited electrical units, human implant channels and optical signals",
-    "rendered metric cards omit the generic Bounded evidence eyebrow, retaining observed counts and scientific caveats",
-    "repository historical imports stay on an exact explicit allowlist; all native/runtime/source graphs remain raw",
-    "retired panels are unmounted, with every other source observation retained exactly once",
-    "site-wide reader copy matches every independently reviewed exact source and generated file",
-    "the actual Field velocity page contains readings, not Markets or channel-count placeholders",
-    "the classified directory covers the exact external evidence inventory",
-    "the exact CorTec inverse reconstructs every original byte and deterministic forward endpoint without replacing a JSON root",
-    "the public source catalog registers the exact interview and preserves previous historical goldens",
-    "the public source catalog registers this correction without reclassifying other evidence",
-    "the reviewed financing delta restores the exact merged baseline and composes through both older histories",
-    "tissue-cm3: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit"
-  ],
-  "notes": [
-    "Inherited test suite is not green. Three already-failing raw markup/file hash diagnostics change intentionally with this UI cleanup; React Fiber diagnostics also contain nondeterministic instance keys.",
-    "Scientific source rows/URLs/downloads and plotted identities/geometry independently compared against immutable main in production browser across 27 full-chart cases and 24 fresh resting previews.",
-    "An intermediate preview-key-above-plot attempt was rejected because it displaced calendar labels under the existing cap. Final compact previews omit that note; full-chart key and exact values remain."
-  ],
-  "diagnosticChangedFailureNames": [
-    "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline",
-    "full rails have no chart expansion action or obsolete circular-action layout",
-    "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output",
-    "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection"
-  ],
-  "diagnosticDifferences": {
-    "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline": {
-      "baseline": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '7c4671a2216aa6a47b6bfbee9942dc657bcd8c2b233b8dd96b5603efe653cbae'\n  - '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482'\n  \n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7c4671a2216aa6a47b6bfbee9942dc657bcd8c2b233b8dd96b5603efe653cbae',\n    expected: '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
-      "candidate": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '507c6f766b00652e8caec07d548cec00554ff95159bad0157c1a04728eaa367d'\n  - '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482'\n  \n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '507c6f766b00652e8caec07d548cec00554ff95159bad0157c1a04728eaa367d',\n    expected: '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+  "preIntegrationEvidence": {
+    "codeRevision": "62a1c84b8dd74b9fe1a2f11e2a8af4f74eb46cfd",
+    "baselineRevision": "4a0e7128b2a5bc9ec1316a02f2006e53fbc94919",
+    "initialFullSuite": {
+      "tests": 2084,
+      "pass": 2014,
+      "fail": 70,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 672581.267762
     },
-    "full rails have no chart expansion action or obsolete circular-action layout": {
-      "baseline": "AssertionError [ERR_ASSERTION]: No blank action slot beside or below the rail\n  + actual - expected\n  ... Skipped lines\n  \n    [\n      <ref *1> HTMLDivElement {\n        '__reactFiber$sv3krghcwx': <ref *49> FiberNode {\n          _debugHookTypes: null,\n          _debugInfo: null,\n  ...\n      },\n  +   [HTMLParagraphElement]\n    ]\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ {}, {} ],\n    expected: [ {} ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }",
-      "candidate": "AssertionError [ERR_ASSERTION]: No blank action slot beside or below the rail\n  + actual - expected\n  ... Skipped lines\n  \n    [\n      <ref *1> HTMLDivElement {\n        '__reactFiber$ymdh2ryrgn': <ref *49> FiberNode {\n          _debugHookTypes: null,\n          _debugInfo: null,\n  ...\n      },\n  +   [HTMLParagraphElement]\n    ]\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ {}, {} ],\n    expected: [ {} ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }"
+    "finalAffectedReplay": {
+      "tests": 443,
+      "pass": 376,
+      "fail": 67,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 259265.6882
     },
-    "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output": {
-      "baseline": "AssertionError [ERR_ASSERTION]: tissue-cm3: markup\n  + actual - expected\n  \n  + 'cb8b320ddc104f4a22264f720cac2f485c94e273100c41bf33bfeabfaf919030'\n  - '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 'cb8b320ddc104f4a22264f720cac2f485c94e273100c41bf33bfeabfaf919030',\n    expected: '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
-      "candidate": "AssertionError [ERR_ASSERTION]: tissue-cm3: markup\n  + actual - expected\n  \n  + '91bd47f92fc04ab744fb92254f00e3dff7f8c449ea55d0be70c2f140c2734232'\n  - '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '91bd47f92fc04ab744fb92254f00e3dff7f8c449ea55d0be70c2f140c2734232',\n    expected: '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+    "baselineFailedCaseReplay": {
+      "tests": 70,
+      "pass": 3,
+      "fail": 67,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 134098.089117
     },
-    "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection": {
-      "baseline": "AssertionError [ERR_ASSERTION]: src/components/draft-chart-plot.css: independently composed raw endpoint\n  + actual - expected\n  \n  + '7e23751b98450d36d8012ec2d8fd7781768855ed6c954b4b5968e1c095649163'\n  - 'e0e681d8b0610c61523d9cd9304e770467f484f54101923be6b190529a6d692b'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '7e23751b98450d36d8012ec2d8fd7781768855ed6c954b4b5968e1c095649163',\n    expected: 'e0e681d8b0610c61523d9cd9304e770467f484f54101923be6b190529a6d692b',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
-      "candidate": "AssertionError [ERR_ASSERTION]: src/components/draft-chart-plot.tsx: independently composed raw endpoint\n  + actual - expected\n  \n  + '802756bdd0a33d59b021646e3b0a8e3f34f6a53af3bb594ada317418058e945f'\n  - '1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '802756bdd0a33d59b021646e3b0a8e3f34f6a53af3bb594ada317418058e945f',\n    expected: '1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+    "focused": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 4076.605019
+    },
+    "newFailedTestNames": [],
+    "baselineFailedTestNames": [
+      "CHINA_OVER_PARADROMICS preserves exact reviewed parent bytes and exact merged candidate bytes",
+      "China backfill and the retained PR source credit leave no source-directory gaps or unmatched entries",
+      "CorTec extends only exact pre-correction hashes; immutable old endpoints cannot be replaced by regenerated allowances",
+      "Metrics is one full-rail-default, keyboard-native index in the five-group order",
+      "M\u2192B restores every immutable original copy after hash before prose-only comparisons",
+      "Notables 66 adds only its eleven source-directory links, retaining every prior classification",
+      "PARADROMICS_OVER_CHINA preserves exact reviewed parent bytes and exact merged candidate bytes",
+      "a blank observation URL renders plain provenance, never a fabricated source link",
+      "a missing observation URL renders plain provenance, never a fabricated source link",
+      "acquisition preview and details use voxels per dollar with the exact unit conversion",
+      "all 15 curated images keep exact geometry, refer to Atlas, and retain source evidence without painting a footnote",
+      "all captured real financing and copy files match the frozen integrated checkpoint and independent parents",
+      "all default and preview plot SVGs match pinned main plus the isolated acquisition display baseline",
+      "all pre-addition canonical bytes and generated milestone objects retain their base hashes",
+      "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output",
+      "annual legend matches the blue neurotech series",
+      "app config suppresses approved feed and held feature branches while retaining normal app deployment defaults",
+      "application configuration suppresses the approved feeds and every explicitly held feature branch",
+      "approved isolated data feeds and all held feature branches are suppressed without disabling main",
+      "archived source snapshots and provenance remain byte-identical to base",
+      "both exact branch deltas restore original full runtime goldens and normalization is non-mutating",
+      "canonical source bytes and unmodified tissue chart are preserved",
+      "composite M\u2192F: complete inverse and deterministic forward bytes, never a root-value replacement",
+      "composite M\u2192F: every actual scalar/slice/row field rejects mutation, deletion, extra field and structural movement",
+      "confirmed supporting references carry distinct roles through rendered details, sources, accessibility and export metadata",
+      "coordinated allowance regeneration cannot authorize economics or widen the independently frozen prose schema",
+      "cost and throughput retain acquisition boundaries, estimates, resolution and prospective scope",
+      "current conservation projects only the exact reviewed CorTec row, retaining all unrelated data and order",
+      "draft acquisition economics belongs to Cost and automation with reciprocal units and preserved source evidence",
+      "duplicate exact URLs retain the principal citation and one confirmed supporting link without promoting candidates",
+      "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection",
+      "every reviewed copy edit reverses to the exact merged-151 bytes without refreshing a historical golden",
+      "every reviewed current file reconstructs the exact pinned historical bytes without a runtime git lookup",
+      "exact neuron delta edges reconstruct frozen main and PR154 source bytes while rejecting unlisted mutations",
+      "five ordered groups default to all charts, with independent collapsed/full states",
+      "fresh recording query recordingView=optical%20 resolves only an exact unambiguous view",
+      "frozen M current contract has exact schemas, original inventories, edge bindings and independent A projections",
+      "full rails have no chart expansion action or obsolete circular-action layout",
+      "historical endpoints are named and disjoint: M\u2192F and M\u2192B\u2192C",
+      "hours opt-in switches to log scale, keeps TUSZ-only dates scoped, suppresses unsupported tracks and restores linear geometry",
+      "hours scenarios expose the old flat tail beside the chart and remove optimistic dates under plateau",
+      "largest-connectome-neurons: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
+      "largest-connectome-synapses: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
+      "legacy single-source output remains unchanged, including unlinked unresolved sources and export titles",
+      "metric acquisition economics belongs to Cost and automation with reciprocal units and preserved source evidence",
+      "metric-panel-pathfinder-nerl: methodology names the plotted axes",
+      "neurotech flat deep link opens sourced modal with complete points, partial rows clearly excluded and downloadable values",
+      "neurotech standalone deep link opens sourced modal with complete points, partial rows clearly excluded and downloadable values",
+      "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline",
+      "original shared snapshot and provenance retain initial-main byte hashes",
+      "plot previews open source-qualified detail without a paragraph wall above the SVG",
+      "preview cards avoid generic source-status labels while retaining scope, qualifiers and full chart notes",
+      "proofreading-effort: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
+      "public-data-size: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit",
+      "publication primary series use PL R&D blue without erasing categorical colors",
+      "recording evidence separates audited electrical units, human implant channels and optical signals",
+      "rendered metric cards omit the generic Bounded evidence eyebrow, retaining observed counts and scientific caveats",
+      "repository historical imports stay on an exact explicit allowlist; all native/runtime/source graphs remain raw",
+      "retired panels are unmounted, with every other source observation retained exactly once",
+      "site-wide reader copy matches every independently reviewed exact source and generated file",
+      "the actual Field velocity page contains readings, not Markets or channel-count placeholders",
+      "the classified directory covers the exact external evidence inventory",
+      "the exact CorTec inverse reconstructs every original byte and deterministic forward endpoint without replacing a JSON root",
+      "the public source catalog registers the exact interview and preserves previous historical goldens",
+      "the public source catalog registers this correction without reclassifying other evidence",
+      "the reviewed financing delta restores the exact merged baseline and composes through both older histories",
+      "tissue-cm3: actual reader evidence exposes the confirmed credit and exports only the compact paired dataset credit"
+    ],
+    "notes": [
+      "Inherited test suite is not green. Three already-failing raw markup/file hash diagnostics change intentionally with this UI cleanup; React Fiber diagnostics also contain nondeterministic instance keys.",
+      "Scientific source rows/URLs/downloads and plotted identities/geometry independently compared against immutable main in production browser across 27 full-chart cases and 24 fresh resting previews.",
+      "An intermediate preview-key-above-plot attempt was rejected because it displaced calendar labels under the existing cap. Final compact previews omit that note; full-chart key and exact values remain."
+    ],
+    "diagnosticChangedFailureNames": [
+      "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline",
+      "full rails have no chart expansion action or obsolete circular-action layout",
+      "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output",
+      "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection"
+    ],
+    "diagnosticDifferences": {
+      "only the two supported full plots offer a default-off accessible switch; unchanged public-data SVGs match the independent baseline": {
+        "baseline": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '7c4671a2216aa6a47b6bfbee9942dc657bcd8c2b233b8dd96b5603efe653cbae'\n  - '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482'\n  \n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7c4671a2216aa6a47b6bfbee9942dc657bcd8c2b233b8dd96b5603efe653cbae',\n    expected: '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
+        "candidate": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '507c6f766b00652e8caec07d548cec00554ff95159bad0157c1a04728eaa367d'\n  - '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482'\n  \n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '507c6f766b00652e8caec07d548cec00554ff95159bad0157c1a04728eaa367d',\n    expected: '5f685a0387cb23d85d4a83b6e807bc7afc416b70b84d927fdf50894858211482',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+      },
+      "full rails have no chart expansion action or obsolete circular-action layout": {
+        "baseline": "AssertionError [ERR_ASSERTION]: No blank action slot beside or below the rail\n  + actual - expected\n  ... Skipped lines\n  \n    [\n      <ref *1> HTMLDivElement {\n        '__reactFiber$sv3krghcwx': <ref *49> FiberNode {\n          _debugHookTypes: null,\n          _debugInfo: null,\n  ...\n      },\n  +   [HTMLParagraphElement]\n    ]\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ {}, {} ],\n    expected: [ {} ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }",
+        "candidate": "AssertionError [ERR_ASSERTION]: No blank action slot beside or below the rail\n  + actual - expected\n  ... Skipped lines\n  \n    [\n      <ref *1> HTMLDivElement {\n        '__reactFiber$ymdh2ryrgn': <ref *49> FiberNode {\n          _debugHookTypes: null,\n          _debugInfo: null,\n  ...\n      },\n  +   [HTMLParagraphElement]\n    ]\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ {}, {} ],\n    expected: [ {} ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }"
+      },
+      "all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output": {
+        "baseline": "AssertionError [ERR_ASSERTION]: tissue-cm3: markup\n  + actual - expected\n  \n  + 'cb8b320ddc104f4a22264f720cac2f485c94e273100c41bf33bfeabfaf919030'\n  - '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 'cb8b320ddc104f4a22264f720cac2f485c94e273100c41bf33bfeabfaf919030',\n    expected: '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
+        "candidate": "AssertionError [ERR_ASSERTION]: tissue-cm3: markup\n  + actual - expected\n  \n  + '91bd47f92fc04ab744fb92254f00e3dff7f8c449ea55d0be70c2f140c2734232'\n  - '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '91bd47f92fc04ab744fb92254f00e3dff7f8c449ea55d0be70c2f140c2734232',\n    expected: '79fed8540b6841454244fe9e6237871d3493a44eb952f79255b8b65855320520',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+      },
+      "every Nov30 PR/code and publication-provenance allowance checks exact lines and inventory before historical projection": {
+        "baseline": "AssertionError [ERR_ASSERTION]: src/components/draft-chart-plot.css: independently composed raw endpoint\n  + actual - expected\n  \n  + '7e23751b98450d36d8012ec2d8fd7781768855ed6c954b4b5968e1c095649163'\n  - 'e0e681d8b0610c61523d9cd9304e770467f484f54101923be6b190529a6d692b'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '7e23751b98450d36d8012ec2d8fd7781768855ed6c954b4b5968e1c095649163',\n    expected: 'e0e681d8b0610c61523d9cd9304e770467f484f54101923be6b190529a6d692b',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
+        "candidate": "AssertionError [ERR_ASSERTION]: src/components/draft-chart-plot.tsx: independently composed raw endpoint\n  + actual - expected\n  \n  + '802756bdd0a33d59b021646e3b0a8e3f34f6a53af3bb594ada317418058e945f'\n  - '1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7'\n  \n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '802756bdd0a33d59b021646e3b0a8e3f34f6a53af3bb594ada317418058e945f',\n    expected: '1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+      }
     }
-  }
+  },
+  "finalCodeRevision": "269fb2c2b02b6612ba4d9c34a9d922bdf7851ea6",
+  "finalBaselineRevision": "9d9dce70b120ea89c2fd11dce2182b3032ec3cac",
+  "integratedFocusedTests": {
+    "tests": 88,
+    "pass": 88,
+    "fail": 0
+  },
+  "note": "Full-suite baseline reconciliation predates merged #165. After integration, 88 targeted cleanup/inspector/evidence tests and the complete affected modal/source/download matrix were rerun; no new full-suite-green claim."
 }

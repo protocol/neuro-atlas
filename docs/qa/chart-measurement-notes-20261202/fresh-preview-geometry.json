@@ -182,7 +182,611 @@
         "height": 10.01727294921875
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": [
+      {
+        "id": null,
+        "text": "Recording hours \u00b7 log",
+        "dimension": "y",
+        "baseline": 70.50732421875,
+        "candidate": 73.81234741210938
+      },
+      {
+        "id": null,
+        "text": "Recording hours \u00b7 log",
+        "dimension": "width",
+        "baseline": 57.23052978515625,
+        "candidate": 117.64059448242188
+      },
+      {
+        "id": null,
+        "text": "Recording hours \u00b7 log",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "100",
+        "dimension": "x",
+        "baseline": 27.5928955078125,
+        "candidate": 40.94952392578125
+      },
+      {
+        "id": null,
+        "text": "100",
+        "dimension": "y",
+        "baseline": 125.7724609375,
+        "candidate": 188.00930786132812
+      },
+      {
+        "id": null,
+        "text": "100",
+        "dimension": "width",
+        "baseline": 10.956298828125,
+        "candidate": 21.640625
+      },
+      {
+        "id": null,
+        "text": "100",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16.000030517578125
+      },
+      {
+        "id": null,
+        "text": "1,000",
+        "dimension": "x",
+        "baseline": 22.9522705078125,
+        "candidate": 31.32452392578125
+      },
+      {
+        "id": null,
+        "text": "1,000",
+        "dimension": "y",
+        "baseline": 112.19856262207031,
+        "candidate": 159.9609375
+      },
+      {
+        "id": null,
+        "text": "1,000",
+        "dimension": "width",
+        "baseline": 15.599639892578125,
+        "candidate": 31.265625
+      },
+      {
+        "id": null,
+        "text": "1,000",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "10,000",
+        "dimension": "x",
+        "baseline": 19.4678955078125,
+        "candidate": 24.12139892578125
+      },
+      {
+        "id": null,
+        "text": "10,000",
+        "dimension": "y",
+        "baseline": 98.62466430664062,
+        "candidate": 131.91256713867188
+      },
+      {
+        "id": null,
+        "text": "10,000",
+        "dimension": "width",
+        "baseline": 19.0777587890625,
+        "candidate": 38.46875
+      },
+      {
+        "id": null,
+        "text": "10,000",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "100,000",
+        "dimension": "x",
+        "baseline": 15.9835205078125,
+        "candidate": 16.91827392578125
+      },
+      {
+        "id": null,
+        "text": "100,000",
+        "dimension": "y",
+        "baseline": 85.05078125,
+        "candidate": 103.86418151855469
+      },
+      {
+        "id": null,
+        "text": "100,000",
+        "dimension": "width",
+        "baseline": 22.555908203125,
+        "candidate": 45.671875
+      },
+      {
+        "id": null,
+        "text": "100,000",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "x",
+        "baseline": 35.917266845703125,
+        "candidate": 58.185546875
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "x",
+        "baseline": 151.90133666992188,
+        "candidate": 153.0992431640625
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "width",
+        "baseline": 14.434478759765625,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "x",
+        "baseline": 267.8853759765625,
+        "candidate": 248.012939453125
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "Release / publication / disclosure year",
+        "dimension": "y",
+        "baseline": 149.0419921875,
+        "candidate": 236.09222412109375
+      },
+      {
+        "id": null,
+        "text": "Release / publication / disclosure year",
+        "dimension": "width",
+        "baseline": 105.14443969726562,
+        "candidate": 191.71871948242188
+      },
+      {
+        "id": null,
+        "text": "Release / publication / disclosure year",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 32.02764892578125
+      },
+      {
+        "id": "neuralink-reported-hours-2026-10-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 266.5755615234375,
+        "candidate": 252.6414794921875
+      },
+      {
+        "id": "neuralink-reported-hours-2026-10-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 90.77389526367188,
+        "candidate": 115.29203796386719
+      },
+      {
+        "id": "neuralink-reported-hours-2026-10-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.8477783203125,
+        "candidate": 10.017333984375
+      },
+      {
+        "id": "neuralink-reported-hours-2026-10-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-04-17",
+        "text": null,
+        "dimension": "x",
+        "baseline": 47.19091796875,
+        "candidate": 68.10293579101562
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-04-17",
+        "text": null,
+        "dimension": "y",
+        "baseline": 124.28134155273438,
+        "candidate": 179.52142333984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-04-17",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 20.034576416015625
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-04-17",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-08-04",
+        "text": null,
+        "dimension": "x",
+        "baseline": 54.118194580078125,
+        "candidate": 73.77175903320312
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-08-04",
+        "text": null,
+        "dimension": "y",
+        "baseline": 118.87974548339844,
+        "candidate": 168.35983276367188
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-08-04",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2017-08-04",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 20.034576416015625
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-04-15",
+        "text": null,
+        "dimension": "x",
+        "baseline": 70.2606201171875,
+        "candidate": 81.9730224609375
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-04-15",
+        "text": null,
+        "dimension": "y",
+        "baseline": 117.87471008300781,
+        "candidate": 161.27444458007812
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-04-15",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 30.05181884765625
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-04-15",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 30.051849365234375
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-08-16",
+        "text": null,
+        "dimension": "x",
+        "baseline": 75.65371704101562,
+        "candidate": 93.37860107421875
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-08-16",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.94204711914062,
+        "candidate": 163.16549682617188
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-08-16",
+        "text": null,
+        "dimension": "width",
+        "baseline": 9.695648193359375,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-08-16",
+        "text": null,
+        "dimension": "height",
+        "baseline": 9.695648193359375,
+        "candidate": 20.034576416015625
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-11-14",
+        "text": null,
+        "dimension": "x",
+        "baseline": 83.79739379882812,
+        "candidate": 103.06790161132812
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-11-14",
+        "text": null,
+        "dimension": "y",
+        "baseline": 116.365966796875,
+        "candidate": 168.17413330078125
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-11-14",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2018-11-14",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2019-07-22",
+        "text": null,
+        "dimension": "x",
+        "baseline": 99.68560791015625,
+        "candidate": 116.06979370117188
+      },
+      {
+        "id": "tusz-scalp-eeg-2019-07-22",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.41468811035156,
+        "candidate": 162.07577514648438
+      },
+      {
+        "id": "tusz-scalp-eeg-2019-07-22",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2019-07-22",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-04-23",
+        "text": null,
+        "dimension": "x",
+        "baseline": 114.78271484375,
+        "candidate": 125.399169921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-04-23",
+        "text": null,
+        "dimension": "y",
+        "baseline": 110.99076843261719,
+        "candidate": 157.067138671875
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-04-23",
+        "text": null,
+        "dimension": "width",
+        "baseline": 9.69561767578125,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-04-23",
+        "text": null,
+        "dimension": "height",
+        "baseline": 9.695648193359375,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-05-09",
+        "text": null,
+        "dimension": "x",
+        "baseline": 118.22067260742188,
+        "candidate": 131.23764038085938
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-05-09",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.41468811035156,
+        "candidate": 162.07577514648438
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-05-09",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "tusz-scalp-eeg-2020-05-09",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "ajile12-intracranial-2022-01-27",
+        "text": null,
+        "dimension": "x",
+        "baseline": 158.09075927734375,
+        "candidate": 163.86468505859375
+      },
+      {
+        "id": "ajile12-intracranial-2022-01-27",
+        "text": null,
+        "dimension": "y",
+        "baseline": 112.38027954101562,
+        "candidate": 159.93832397460938
+      },
+      {
+        "id": "ajile12-intracranial-2022-01-27",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "ajile12-intracranial-2022-01-27",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "poyo-primate-training-2023-10-24",
+        "text": null,
+        "dimension": "x",
+        "baseline": 198.44683837890625,
+        "candidate": 196.88946533203125
+      },
+      {
+        "id": "poyo-primate-training-2023-10-24",
+        "text": null,
+        "dimension": "y",
+        "baseline": 127.409423828125,
+        "candidate": 190.9937744140625
+      },
+      {
+        "id": "poyo-primate-training-2023-10-24",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "poyo-primate-training-2023-10-24",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "japaneeg-scalp-eeg-2026-05-31",
+        "text": null,
+        "dimension": "x",
+        "baseline": 258.758544921875,
+        "candidate": 246.24456787109375
+      },
+      {
+        "id": "japaneeg-scalp-eeg-2026-05-31",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.71879577636719,
+        "candidate": 162.70416259765625
+      },
+      {
+        "id": "japaneeg-scalp-eeg-2026-05-31",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "japaneeg-scalp-eeg-2026-05-31",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "braingate-t15-independent-use-2026-06-15",
+        "text": null,
+        "dimension": "x",
+        "baseline": 259.71185302734375,
+        "candidate": 247.024658203125
+      },
+      {
+        "id": "braingate-t15-independent-use-2026-06-15",
+        "text": null,
+        "dimension": "y",
+        "baseline": 105.96560668945312,
+        "candidate": 146.68341064453125
+      },
+      {
+        "id": "braingate-t15-independent-use-2026-06-15",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.017333984375
+      },
+      {
+        "id": "braingate-t15-independent-use-2026-06-15",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01727294921875
+      }
+    ]
   },
   {
     "width": 1440,
@@ -335,7 +939,499 @@
         "height": 10.01727294921875
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": [
+      {
+        "id": null,
+        "text": "People ever implanted",
+        "dimension": "y",
+        "baseline": 70.50645446777344,
+        "candidate": 73.81234741210938
+      },
+      {
+        "id": null,
+        "text": "People ever implanted",
+        "dimension": "width",
+        "baseline": 61.06439208984375,
+        "candidate": 125.59371948242188
+      },
+      {
+        "id": null,
+        "text": "People ever implanted",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "0",
+        "dimension": "x",
+        "baseline": 28.9827880859375,
+        "candidate": 43.851531982421875
+      },
+      {
+        "id": null,
+        "text": "0",
+        "dimension": "y",
+        "baseline": 126.71284484863281,
+        "candidate": 188.00930786132812
+      },
+      {
+        "id": null,
+        "text": "0",
+        "dimension": "width",
+        "baseline": 4,
+        "candidate": 7.21875
+      },
+      {
+        "id": null,
+        "text": "0",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16.000030517578125
+      },
+      {
+        "id": null,
+        "text": "5",
+        "dimension": "x",
+        "baseline": 28.9827880859375,
+        "candidate": 43.851531982421875
+      },
+      {
+        "id": null,
+        "text": "5",
+        "dimension": "y",
+        "baseline": 118.37997436523438,
+        "candidate": 171.1802978515625
+      },
+      {
+        "id": null,
+        "text": "5",
+        "dimension": "width",
+        "baseline": 4,
+        "candidate": 7.21875
+      },
+      {
+        "id": null,
+        "text": "5",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "x",
+        "baseline": 25.4984130859375,
+        "candidate": 36.648406982421875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "y",
+        "baseline": 110.04710388183594,
+        "candidate": 154.35125732421875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "15",
+        "dimension": "x",
+        "baseline": 25.4984130859375,
+        "candidate": 36.648406982421875
+      },
+      {
+        "id": null,
+        "text": "15",
+        "dimension": "y",
+        "baseline": 101.71421813964844,
+        "candidate": 137.522216796875
+      },
+      {
+        "id": null,
+        "text": "15",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "15",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16.000030517578125
+      },
+      {
+        "id": null,
+        "text": "20",
+        "dimension": "x",
+        "baseline": 25.4984130859375,
+        "candidate": 36.648406982421875
+      },
+      {
+        "id": null,
+        "text": "20",
+        "dimension": "y",
+        "baseline": 93.38134765625,
+        "candidate": 120.69320678710938
+      },
+      {
+        "id": null,
+        "text": "20",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "20",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "25",
+        "dimension": "x",
+        "baseline": 25.4984130859375,
+        "candidate": 36.648406982421875
+      },
+      {
+        "id": null,
+        "text": "25",
+        "dimension": "y",
+        "baseline": 85.0484619140625,
+        "candidate": 103.86418151855469
+      },
+      {
+        "id": null,
+        "text": "25",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "25",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2023",
+        "dimension": "x",
+        "baseline": 30.353546142578125,
+        "candidate": 46.665679931640625
+      },
+      {
+        "id": null,
+        "text": "2023",
+        "dimension": "y",
+        "baseline": 135.43804931640625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2023",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2023",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "x",
+        "baseline": 149.11328125,
+        "candidate": 147.33929443359375
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "y",
+        "baseline": 135.43804931640625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84381103515625
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "x",
+        "baseline": 267.873046875,
+        "candidate": 248.012939453125
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "y",
+        "baseline": 135.43804931640625,
+        "candidate": 206.0404052734375
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2027",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "Implantation month / disclosure or publication year",
+        "dimension": "y",
+        "baseline": 149.98007202148438,
+        "candidate": 236.09222412109375
+      },
+      {
+        "id": null,
+        "text": "Implantation month / disclosure or publication year",
+        "dimension": "width",
+        "baseline": 139.0040283203125,
+        "candidate": 196.67184448242188
+      },
+      {
+        "id": null,
+        "text": "Implantation month / disclosure or publication year",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 32.02764892578125
+      },
+      {
+        "id": "braingate-documented-cohort-2023-01-13",
+        "text": null,
+        "dimension": "x",
+        "baseline": 36.843048095703125,
+        "candidate": 57.73382568359375
+      },
+      {
+        "id": "braingate-documented-cohort-2023-01-13",
+        "text": null,
+        "dimension": "y",
+        "baseline": 105.0181884765625,
+        "candidate": 143.87249755859375
+      },
+      {
+        "id": "braingate-documented-cohort-2023-01-13",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847320556640625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "braingate-documented-cohort-2023-01-13",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2024-01-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 94.27069091796875,
+        "candidate": 106.41571044921875
+      },
+      {
+        "id": "neuralink-cumulative-2024-01-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 126.68367004394531,
+        "candidate": 187.62796020507812
+      },
+      {
+        "id": "neuralink-cumulative-2024-01-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2024-01-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8473358154296875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2024-07-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 123.79840087890625,
+        "candidate": 131.44659423828125
+      },
+      {
+        "id": "neuralink-cumulative-2024-07-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 125.01708984375,
+        "candidate": 184.26214599609375
+      },
+      {
+        "id": "neuralink-cumulative-2024-07-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2024-07-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2025-02-05",
+        "text": null,
+        "dimension": "x",
+        "baseline": 159.34454345703125,
+        "candidate": 161.579345703125
+      },
+      {
+        "id": "neuralink-cumulative-2025-02-05",
+        "text": null,
+        "dimension": "y",
+        "baseline": 123.35052490234375,
+        "candidate": 180.8963623046875
+      },
+      {
+        "id": "neuralink-cumulative-2025-02-05",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84735107421875,
+        "candidate": 10.017333984375
+      },
+      {
+        "id": "neuralink-cumulative-2025-02-05",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8473358154296875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2025-06-02",
+        "text": null,
+        "dimension": "x",
+        "baseline": 178.378662109375,
+        "candidate": 177.7147216796875
+      },
+      {
+        "id": "neuralink-cumulative-2025-06-02",
+        "text": null,
+        "dimension": "y",
+        "baseline": 120.01736450195312,
+        "candidate": 174.16473388671875
+      },
+      {
+        "id": "neuralink-cumulative-2025-06-02",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2025-06-02",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2026-01-28",
+        "text": null,
+        "dimension": "x",
+        "baseline": 217.4229736328125,
+        "candidate": 210.81292724609375
+      },
+      {
+        "id": "neuralink-cumulative-2026-01-28",
+        "text": null,
+        "dimension": "y",
+        "baseline": 93.3521728515625,
+        "candidate": 120.31185913085938
+      },
+      {
+        "id": "neuralink-cumulative-2026-01-28",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.8472900390625,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "neuralink-cumulative-2026-01-28",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8473358154296875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "paradromics-connect-one-2026-06-17",
+        "text": null,
+        "dimension": "x",
+        "baseline": 240.19879150390625,
+        "candidate": 230.12017822265625
+      },
+      {
+        "id": "paradromics-connect-one-2026-06-17",
+        "text": null,
+        "dimension": "y",
+        "baseline": 126.68367004394531,
+        "candidate": 187.62796020507812
+      },
+      {
+        "id": "paradromics-connect-one-2026-06-17",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84735107421875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "paradromics-connect-one-2026-06-17",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8473358154296875,
+        "candidate": 10.01727294921875
+      }
+    ]
   },
   {
     "width": 1440,
@@ -544,7 +1640,695 @@
         "height": 7.083282470703125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": [
+      {
+        "id": null,
+        "text": "Text-equivalent / native-task context (bits/s \u00b7 log)",
+        "dimension": "y",
+        "baseline": 70.50732421875,
+        "candidate": 73.81234741210938
+      },
+      {
+        "id": null,
+        "text": "Text-equivalent / native-task context (bits/s \u00b7 log)",
+        "dimension": "width",
+        "baseline": 134.2752685546875,
+        "candidate": 212.015625
+      },
+      {
+        "id": null,
+        "text": "Text-equivalent / native-task context (bits/s \u00b7 log)",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 32.02764892578125
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "x",
+        "baseline": 24.33038330078125,
+        "candidate": 34.22650146484375
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "y",
+        "baseline": 125.7724609375,
+        "candidate": 204.0369873046875
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "width",
+        "baseline": 8.125,
+        "candidate": 16.84375
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 15.999969482421875
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "x",
+        "baseline": 28.97100830078125,
+        "candidate": 43.85150146484375
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "y",
+        "baseline": 105.41162109375,
+        "candidate": 161.96438598632812
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "width",
+        "baseline": 3.484375,
+        "candidate": 7.21875
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "x",
+        "baseline": 25.48663330078125,
+        "candidate": 36.64837646484375
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "y",
+        "baseline": 85.05078125,
+        "candidate": 119.89183044433594
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16.000015258789062
+      },
+      {
+        "id": null,
+        "text": "2000",
+        "dimension": "x",
+        "baseline": 30.34228515625,
+        "candidate": 46.6656494140625
+      },
+      {
+        "id": null,
+        "text": "2000",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2000",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2000",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2005",
+        "dimension": "x",
+        "baseline": 77.85089111328125,
+        "candidate": 86.93511962890625
+      },
+      {
+        "id": null,
+        "text": "2005",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2005",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2005",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2010",
+        "dimension": "x",
+        "baseline": 125.35955810546875,
+        "candidate": 127.20458984375
+      },
+      {
+        "id": null,
+        "text": "2010",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2010",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2010",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2015",
+        "dimension": "x",
+        "baseline": 172.8681640625,
+        "candidate": 167.47406005859375
+      },
+      {
+        "id": null,
+        "text": "2015",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2015",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2015",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2020",
+        "dimension": "x",
+        "baseline": 220.37677001953125,
+        "candidate": 207.7435302734375
+      },
+      {
+        "id": null,
+        "text": "2020",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2020",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2020",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "x",
+        "baseline": 267.8853759765625,
+        "candidate": 248.012939453125
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 222.06805419921875
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2025",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "Year",
+        "dimension": "y",
+        "baseline": 149.0419921875,
+        "candidate": 252.11990356445312
+      },
+      {
+        "id": null,
+        "text": "Year",
+        "dimension": "width",
+        "baseline": 13.64166259765625,
+        "candidate": 25.98638916015625
+      },
+      {
+        "id": null,
+        "text": "Year",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 15.999969482421875
+      },
+      {
+        "id": "bci-slide-kennedy-bakay",
+        "text": null,
+        "dimension": "x",
+        "baseline": 34.87933349609375,
+        "candidate": 56.07891845703125
+      },
+      {
+        "id": "bci-slide-kennedy-bakay",
+        "text": null,
+        "dimension": "y",
+        "baseline": 119.66799926757812,
+        "candidate": 191.02496337890625
+      },
+      {
+        "id": "bci-slide-kennedy-bakay",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.8477783203125,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "bci-slide-kennedy-bakay",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-upper",
+        "text": null,
+        "dimension": "x",
+        "baseline": 174.98126220703125,
+        "candidate": 171.878662109375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-upper",
+        "text": null,
+        "dimension": "y",
+        "baseline": 105.55633544921875,
+        "candidate": 161.8653564453125
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-upper",
+        "text": null,
+        "dimension": "width",
+        "baseline": 9.6956787109375,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-upper",
+        "text": null,
+        "dimension": "height",
+        "baseline": 9.695632934570312,
+        "candidate": 20.0345458984375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-lower",
+        "text": null,
+        "dimension": "x",
+        "baseline": 177.72991943359375,
+        "candidate": 177.55828857421875
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-lower",
+        "text": null,
+        "dimension": "y",
+        "baseline": 109.55535888671875,
+        "candidate": 170.12869262695312
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-lower",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.1983642578125,
+        "candidate": 8.67523193359375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2015-lower",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.512969970703125
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2016",
+        "text": null,
+        "dimension": "x",
+        "baseline": 187.231689453125,
+        "candidate": 185.6121826171875
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2016",
+        "text": null,
+        "dimension": "y",
+        "baseline": 124.08262634277344,
+        "candidate": 200.1470947265625
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2016",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.19830322265625,
+        "candidate": 8.67523193359375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2016",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.512939453125
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2018",
+        "text": null,
+        "dimension": "x",
+        "baseline": 206.235107421875,
+        "candidate": 201.719970703125
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2018",
+        "text": null,
+        "dimension": "y",
+        "baseline": 112.31504821777344,
+        "candidate": 175.8311767578125
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2018",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.1983642578125,
+        "candidate": 8.67523193359375
+      },
+      {
+        "id": "bci-slide-unlabeled-cursor-2018",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.512969970703125
+      },
+      {
+        "id": "bci-slide-pandarinath",
+        "text": null,
+        "dimension": "x",
+        "baseline": 196.40863037109375,
+        "candidate": 192.99505615234375
+      },
+      {
+        "id": "bci-slide-pandarinath",
+        "text": null,
+        "dimension": "y",
+        "baseline": 94.44332885742188,
+        "candidate": 138.9019775390625
+      },
+      {
+        "id": "bci-slide-pandarinath",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "bci-slide-pandarinath",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.017303466796875
+      },
+      {
+        "id": "bci-slide-neuralink",
+        "text": null,
+        "dimension": "x",
+        "baseline": 262.92071533203125,
+        "candidate": 234.34637451171875
+      },
+      {
+        "id": "bci-slide-neuralink",
+        "text": null,
+        "dimension": "y",
+        "baseline": 88.66091918945312,
+        "candidate": 111.9276123046875
+      },
+      {
+        "id": "bci-slide-neuralink",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 40.06915283203125
+      },
+      {
+        "id": "bci-slide-neuralink",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 40.069122314453125
+      },
+      {
+        "id": "bci-slide-stentrode",
+        "text": null,
+        "dimension": "x",
+        "baseline": 234.74029541015625,
+        "candidate": 225.88165283203125
+      },
+      {
+        "id": "bci-slide-stentrode",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.91511535644531,
+        "candidate": 179.13748168945312
+      },
+      {
+        "id": "bci-slide-stentrode",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.19830322265625,
+        "candidate": 8.67523193359375
+      },
+      {
+        "id": "bci-slide-stentrode",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.512969970703125
+      },
+      {
+        "id": "bci-slide-handwriting",
+        "text": null,
+        "dimension": "x",
+        "baseline": 234.41552734375,
+        "candidate": 225.21063232421875
+      },
+      {
+        "id": "bci-slide-handwriting",
+        "text": null,
+        "dimension": "y",
+        "baseline": 89.57904052734375,
+        "candidate": 128.85069274902344
+      },
+      {
+        "id": "bci-slide-handwriting",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01727294921875
+      },
+      {
+        "id": "bci-slide-handwriting",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.017288208007812
+      },
+      {
+        "id": "bci-slide-moses",
+        "text": null,
+        "dimension": "x",
+        "baseline": 235.12548828125,
+        "candidate": 226.6776123046875
+      },
+      {
+        "id": "bci-slide-moses",
+        "text": null,
+        "dimension": "y",
+        "baseline": 105.66824340820312,
+        "candidate": 162.0965576171875
+      },
+      {
+        "id": "bci-slide-moses",
+        "text": null,
+        "dimension": "width",
+        "baseline": 3.42791748046875,
+        "candidate": 7.083251953125
+      },
+      {
+        "id": "bci-slide-moses",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.42791748046875,
+        "candidate": 7.08331298828125
+      },
+      {
+        "id": "bci-slide-willett-speech",
+        "text": null,
+        "dimension": "x",
+        "baseline": 252.41497802734375,
+        "candidate": 239.2437744140625
+      },
+      {
+        "id": "bci-slide-willett-speech",
+        "text": null,
+        "dimension": "y",
+        "baseline": 91.52301025390625,
+        "candidate": 132.8675994873047
+      },
+      {
+        "id": "bci-slide-willett-speech",
+        "text": null,
+        "dimension": "width",
+        "baseline": 6.85589599609375,
+        "candidate": 14.16656494140625
+      },
+      {
+        "id": "bci-slide-willett-speech",
+        "text": null,
+        "dimension": "height",
+        "baseline": 6.8558502197265625,
+        "candidate": 14.166580200195312
+      },
+      {
+        "id": "bci-slide-metzger",
+        "text": null,
+        "dimension": "x",
+        "baseline": 254.12890625,
+        "candidate": 242.785400390625
+      },
+      {
+        "id": "bci-slide-metzger",
+        "text": null,
+        "dimension": "y",
+        "baseline": 91.17298889160156,
+        "candidate": 132.14434814453125
+      },
+      {
+        "id": "bci-slide-metzger",
+        "text": null,
+        "dimension": "width",
+        "baseline": 3.427978515625,
+        "candidate": 7.08331298828125
+      },
+      {
+        "id": "bci-slide-metzger",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.42791748046875,
+        "candidate": 7.083282470703125
+      },
+      {
+        "id": "bci-slide-card-2024",
+        "text": null,
+        "dimension": "x",
+        "baseline": 263.63067626953125,
+        "candidate": 247.29766845703125
+      },
+      {
+        "id": "bci-slide-card-2024",
+        "text": null,
+        "dimension": "y",
+        "baseline": 99.19668579101562,
+        "candidate": 145.18243408203125
+      },
+      {
+        "id": "bci-slide-card-2024",
+        "text": null,
+        "dimension": "width",
+        "baseline": 3.42791748046875,
+        "candidate": 14.16656494140625
+      },
+      {
+        "id": "bci-slide-card-2024",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.42791748046875,
+        "candidate": 14.16656494140625
+      },
+      {
+        "id": "bci-slide-card-home",
+        "text": null,
+        "dimension": "x",
+        "baseline": 273.13238525390625,
+        "candidate": 258.8931884765625
+      },
+      {
+        "id": "bci-slide-card-home",
+        "text": null,
+        "dimension": "y",
+        "baseline": 94.1212158203125,
+        "candidate": 138.23641967773438
+      },
+      {
+        "id": "bci-slide-card-home",
+        "text": null,
+        "dimension": "width",
+        "baseline": 3.42791748046875,
+        "candidate": 7.083251953125
+      },
+      {
+        "id": "bci-slide-card-home",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.42791748046875,
+        "candidate": 7.083282470703125
+      }
+    ]
   },
   {
     "width": 1440,
@@ -681,7 +2465,443 @@
         "height": 7.0831298828125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": [
+      {
+        "id": null,
+        "text": "Resource size (PB) \u00b7 log",
+        "dimension": "y",
+        "baseline": 70.50732421875,
+        "candidate": 73.81201171875
+      },
+      {
+        "id": null,
+        "text": "Resource size (PB) \u00b7 log",
+        "dimension": "width",
+        "baseline": 63.240814208984375,
+        "candidate": 130.09375
+      },
+      {
+        "id": null,
+        "text": "Resource size (PB) \u00b7 log",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "x",
+        "baseline": 17.377288818359375,
+        "candidate": 19.8065185546875
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "y",
+        "baseline": 125.7724609375,
+        "candidate": 188.0068359375
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "width",
+        "baseline": 15.078125,
+        "candidate": 31.265625
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "0.01",
+        "dimension": "x",
+        "baseline": 20.846038818359375,
+        "candidate": 27.0252685546875
+      },
+      {
+        "id": null,
+        "text": "0.01",
+        "dimension": "y",
+        "baseline": 115.592041015625,
+        "candidate": 166.970947265625
+      },
+      {
+        "id": null,
+        "text": "0.01",
+        "dimension": "width",
+        "baseline": 11.609375,
+        "candidate": 24.046875
+      },
+      {
+        "id": null,
+        "text": "0.01",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "x",
+        "baseline": 24.330413818359375,
+        "candidate": 34.2283935546875
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "y",
+        "baseline": 105.41162109375,
+        "candidate": 145.93505859375
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "width",
+        "baseline": 8.125,
+        "candidate": 16.84375
+      },
+      {
+        "id": null,
+        "text": "0.1",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "x",
+        "baseline": 28.971038818359375,
+        "candidate": 43.8533935546875
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "y",
+        "baseline": 95.231201171875,
+        "candidate": 124.899169921875
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "width",
+        "baseline": 3.484375,
+        "candidate": 7.21875
+      },
+      {
+        "id": null,
+        "text": "1",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "x",
+        "baseline": 25.486663818359375,
+        "candidate": 36.6502685546875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "y",
+        "baseline": 85.05078125,
+        "candidate": 103.86328125
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "width",
+        "baseline": 7.4781494140625,
+        "candidate": 14.421875
+      },
+      {
+        "id": null,
+        "text": "10",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "x",
+        "baseline": 30.34228515625,
+        "candidate": 46.6673583984375
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2017",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "x",
+        "baseline": 162.3106689453125,
+        "candidate": 158.52487182617188
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "width",
+        "baseline": 14.434478759765625,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2022",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "x",
+        "baseline": 267.8853759765625,
+        "candidate": 248.0108642578125
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "Report / measurement year",
+        "dimension": "y",
+        "baseline": 149.0419921875,
+        "candidate": 236.0888671875
+      },
+      {
+        "id": null,
+        "text": "Report / measurement year",
+        "dimension": "width",
+        "baseline": 75.44869995117188,
+        "candidate": 155.17446899414062
+      },
+      {
+        "id": null,
+        "text": "Report / measurement year",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": "hildebrand-zebrafish-public-images-2017",
+        "text": null,
+        "dimension": "x",
+        "baseline": 34.879302978515625,
+        "candidate": 56.0806884765625
+      },
+      {
+        "id": "hildebrand-zebrafish-public-images-2017",
+        "text": null,
+        "dimension": "y",
+        "baseline": 123.01795959472656,
+        "candidate": 181.91732788085938
+      },
+      {
+        "id": "hildebrand-zebrafish-public-images-2017",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "hildebrand-zebrafish-public-images-2017",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "fafb-image-download-2018",
+        "text": null,
+        "dimension": "x",
+        "baseline": 61.27301025390625,
+        "candidate": 78.45217895507812
+      },
+      {
+        "id": "fafb-image-download-2018",
+        "text": null,
+        "dimension": "y",
+        "baseline": 116.42291259765625,
+        "candidate": 168.2899169921875
+      },
+      {
+        "id": "fafb-image-download-2018",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 10.017120361328125
+      },
+      {
+        "id": "fafb-image-download-2018",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "hemibrain-v1",
+        "text": null,
+        "dimension": "x",
+        "baseline": 114.38510131835938,
+        "candidate": 123.8662109375
+      },
+      {
+        "id": "hemibrain-v1",
+        "text": null,
+        "dimension": "y",
+        "baseline": 113.00439453125,
+        "candidate": 161.22622680664062
+      },
+      {
+        "id": "hemibrain-v1",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.198333740234375,
+        "candidate": 8.675048828125
+      },
+      {
+        "id": "hemibrain-v1",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.5128173828125
+      },
+      {
+        "id": "h01-2021",
+        "text": null,
+        "dimension": "x",
+        "baseline": 140.45404052734375,
+        "candidate": 145.56668090820312
+      },
+      {
+        "id": "h01-2021",
+        "text": null,
+        "dimension": "y",
+        "baseline": 95.38052368164062,
+        "candidate": 124.80986022949219
+      },
+      {
+        "id": "h01-2021",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "h01-2021",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "microns-2025-size",
+        "text": null,
+        "dimension": "x",
+        "baseline": 246.353515625,
+        "candidate": 235.72369384765625
+      },
+      {
+        "id": "microns-2025-size",
+        "text": null,
+        "dimension": "y",
+        "baseline": 94.79013061523438,
+        "candidate": 123.58995056152344
+      },
+      {
+        "id": "microns-2025-size",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.19830322265625,
+        "candidate": 8.67510986328125
+      },
+      {
+        "id": "microns-2025-size",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.6358642578125,
+        "candidate": 7.5128173828125
+      },
+      {
+        "id": "malecns-jpeg-inventory-2026",
+        "text": null,
+        "dimension": "x",
+        "baseline": 273.13238525390625,
+        "candidate": 258.89117431640625
+      },
+      {
+        "id": "malecns-jpeg-inventory-2026",
+        "text": null,
+        "dimension": "y",
+        "baseline": 110.74337768554688,
+        "candidate": 156.55426025390625
+      },
+      {
+        "id": "malecns-jpeg-inventory-2026",
+        "text": null,
+        "dimension": "width",
+        "baseline": 3.42791748046875,
+        "candidate": 7.0831298828125
+      },
+      {
+        "id": "malecns-jpeg-inventory-2026",
+        "text": null,
+        "dimension": "height",
+        "baseline": 3.42791748046875,
+        "candidate": 7.0831298828125
+      }
+    ]
   },
   {
     "width": 1440,
@@ -834,7 +3054,499 @@
         "height": 10.01708984375
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": [
+      {
+        "id": null,
+        "text": "Tissue volume (cm\u00b3 \u00b7 log)",
+        "dimension": "y",
+        "baseline": 70.50732421875,
+        "candidate": 73.81201171875
+      },
+      {
+        "id": null,
+        "text": "Tissue volume (cm\u00b3 \u00b7 log)",
+        "dimension": "width",
+        "baseline": 66.54315185546875,
+        "candidate": 137.28125
+      },
+      {
+        "id": null,
+        "text": "Tissue volume (cm\u00b3 \u00b7 log)",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "1e-7",
+        "dimension": "x",
+        "baseline": 19.814788818359375,
+        "candidate": 24.8690185546875
+      },
+      {
+        "id": null,
+        "text": "1e-7",
+        "dimension": "y",
+        "baseline": 125.7724609375,
+        "candidate": 188.0068359375
+      },
+      {
+        "id": null,
+        "text": "1e-7",
+        "dimension": "width",
+        "baseline": 13.15911865234375,
+        "candidate": 26.203125
+      },
+      {
+        "id": null,
+        "text": "1e-7",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "1e-6",
+        "dimension": "x",
+        "baseline": 19.814788818359375,
+        "candidate": 24.8690185546875
+      },
+      {
+        "id": null,
+        "text": "1e-6",
+        "dimension": "y",
+        "baseline": 115.592041015625,
+        "candidate": 166.970947265625
+      },
+      {
+        "id": null,
+        "text": "1e-6",
+        "dimension": "width",
+        "baseline": 13.15911865234375,
+        "candidate": 26.203125
+      },
+      {
+        "id": null,
+        "text": "1e-6",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "1e-5",
+        "dimension": "x",
+        "baseline": 19.814788818359375,
+        "candidate": 24.8690185546875
+      },
+      {
+        "id": null,
+        "text": "1e-5",
+        "dimension": "y",
+        "baseline": 105.41162109375,
+        "candidate": 145.93505859375
+      },
+      {
+        "id": null,
+        "text": "1e-5",
+        "dimension": "width",
+        "baseline": 13.15911865234375,
+        "candidate": 26.203125
+      },
+      {
+        "id": null,
+        "text": "1e-5",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "1e-4",
+        "dimension": "x",
+        "baseline": 19.814788818359375,
+        "candidate": 24.8690185546875
+      },
+      {
+        "id": null,
+        "text": "1e-4",
+        "dimension": "y",
+        "baseline": 95.231201171875,
+        "candidate": 124.899169921875
+      },
+      {
+        "id": null,
+        "text": "1e-4",
+        "dimension": "width",
+        "baseline": 13.15911865234375,
+        "candidate": 26.203125
+      },
+      {
+        "id": null,
+        "text": "1e-4",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "x",
+        "baseline": 17.377288818359375,
+        "candidate": 19.8065185546875
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "y",
+        "baseline": 85.05078125,
+        "candidate": 103.86328125
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "width",
+        "baseline": 15.078125,
+        "candidate": 31.265625
+      },
+      {
+        "id": null,
+        "text": "0.001",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2011",
+        "dimension": "x",
+        "baseline": 30.34228515625,
+        "candidate": 46.6673583984375
+      },
+      {
+        "id": null,
+        "text": "2011",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2011",
+        "dimension": "width",
+        "baseline": 13.921875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2011",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2019",
+        "dimension": "x",
+        "baseline": 157.03195190429688,
+        "candidate": 154.050537109375
+      },
+      {
+        "id": null,
+        "text": "2019",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2019",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2019",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "x",
+        "baseline": 267.8853759765625,
+        "candidate": 248.0108642578125
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "y",
+        "baseline": 134.49853515625,
+        "candidate": 206.03759765625
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "width",
+        "baseline": 14.4344482421875,
+        "candidate": 28.84375
+      },
+      {
+        "id": null,
+        "text": "2026",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": null,
+        "text": "Release / publication year",
+        "dimension": "y",
+        "baseline": 149.0419921875,
+        "candidate": 236.0888671875
+      },
+      {
+        "id": null,
+        "text": "Release / publication year",
+        "dimension": "width",
+        "baseline": 71.5423583984375,
+        "candidate": 147.07623291015625
+      },
+      {
+        "id": null,
+        "text": "Release / publication year",
+        "dimension": "height",
+        "baseline": 8,
+        "candidate": 16
+      },
+      {
+        "id": "bock-mouse-imaged-2011-01-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 34.879302978515625,
+        "candidate": 56.0806884765625
+      },
+      {
+        "id": "bock-mouse-imaged-2011-01-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 107.931396484375,
+        "candidate": 150.74383544921875
+      },
+      {
+        "id": "bock-mouse-imaged-2011-01-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "bock-mouse-imaged-2011-01-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "hemibrain-fly-bounds-2020-01-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 177.40521240234375,
+        "candidate": 176.88677978515625
+      },
+      {
+        "id": "hemibrain-fly-bounds-2020-01-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 105.08248901367188,
+        "candidate": 144.85711669921875
+      },
+      {
+        "id": "hemibrain-fly-bounds-2020-01-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.8477783203125,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "hemibrain-fly-bounds-2020-01-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "h01-human-imaged-2021-06-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 197.368896484375,
+        "candidate": 190.85418701171875
+      },
+      {
+        "id": "h01-human-imaged-2021-06-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 84.26383972167969,
+        "candidate": 101.83935546875
+      },
+      {
+        "id": "h01-human-imaged-2021-06-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 9.695648193359375,
+        "candidate": 20.0341796875
+      },
+      {
+        "id": "h01-human-imaged-2021-06-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 9.695632934570312,
+        "candidate": 20.0341796875
+      },
+      {
+        "id": "microns-mouse-imaged-2021-07-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 201.09442138671875,
+        "candidate": 196.96597290039062
+      },
+      {
+        "id": "microns-mouse-imaged-2021-07-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 86.687744140625,
+        "candidate": 106.847900390625
+      },
+      {
+        "id": "microns-mouse-imaged-2021-07-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "microns-mouse-imaged-2021-07-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "flywire-fly-neuropil-2024-01-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 240.75,
+        "candidate": 230.578369140625
+      },
+      {
+        "id": "flywire-fly-neuropil-2024-01-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 104.57435607910156,
+        "candidate": 143.80715942382812
+      },
+      {
+        "id": "flywire-fly-neuropil-2024-01-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "flywire-fly-neuropil-2024-01-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "liconn-mouse-native-2025-01-01",
+        "text": null,
+        "dimension": "x",
+        "baseline": 256.58624267578125,
+        "candidate": 244.00128173828125
+      },
+      {
+        "id": "liconn-mouse-native-2025-01-01",
+        "text": null,
+        "dimension": "y",
+        "baseline": 117.45578002929688,
+        "candidate": 170.42416381835938
+      },
+      {
+        "id": "liconn-mouse-native-2025-01-01",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "liconn-mouse-native-2025-01-01",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.8478240966796875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "malecns-fly-imaged-2025-10-03",
+        "text": null,
+        "dimension": "x",
+        "baseline": 268.51763916015625,
+        "candidate": 254.11444091796875
+      },
+      {
+        "id": "malecns-fly-imaged-2025-10-03",
+        "text": null,
+        "dimension": "y",
+        "baseline": 97.74557495117188,
+        "candidate": 129.69679260253906
+      },
+      {
+        "id": "malecns-fly-imaged-2025-10-03",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.84783935546875,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "malecns-fly-imaged-2025-10-03",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.017074584960938
+      },
+      {
+        "id": "helmstaedter-2013-retina-volume",
+        "text": null,
+        "dimension": "x",
+        "baseline": 66.55172729492188,
+        "candidate": 82.92648315429688
+      },
+      {
+        "id": "helmstaedter-2013-retina-volume",
+        "text": null,
+        "dimension": "y",
+        "baseline": 116.40878295898438,
+        "candidate": 168.2607421875
+      },
+      {
+        "id": "helmstaedter-2013-retina-volume",
+        "text": null,
+        "dimension": "width",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      },
+      {
+        "id": "helmstaedter-2013-retina-volume",
+        "text": null,
+        "dimension": "height",
+        "baseline": 4.847808837890625,
+        "candidate": 10.01708984375
+      }
+    ]
   },
   {
     "width": 1440,
@@ -1003,7 +3715,8 @@
         "height": 10.017486572265625
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 1440,
@@ -1108,7 +3821,8 @@
         "height": 10.01708984375
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 1440,
@@ -1197,7 +3911,8 @@
         "height": 10.01708984375
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -1382,7 +4097,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -1535,7 +4251,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -1744,7 +4461,8 @@
         "height": 7.071075439453125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -1881,7 +4599,8 @@
         "height": 7.071075439453125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -2034,7 +4753,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -2203,7 +4923,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -2308,7 +5029,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 390,
@@ -2397,7 +5119,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -2582,7 +5305,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -2735,7 +5459,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -2944,7 +5669,8 @@
         "height": 7.071075439453125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -3081,7 +5807,8 @@
         "height": 7.071075439453125
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -3234,7 +5961,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -3403,7 +6131,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -3508,7 +6237,8 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   },
   {
     "width": 320,
@@ -3597,6 +6327,7 @@
         "height": 10
       }
     ],
-    "innerScroll": []
+    "innerScroll": [],
+    "baselineGeometryDifferences": []
   }
 ]
