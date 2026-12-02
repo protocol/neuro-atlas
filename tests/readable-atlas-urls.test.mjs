@@ -177,7 +177,7 @@ test('actual copy controls and their denied-clipboard fallback use canonical URL
     const buttons = [...document.querySelectorAll('button[aria-label^="Copy deep link to "]')];
     assert.equal(buttons.length, 25);
     for (const button of buttons) {
-      const title = button.getAttribute('aria-label').slice(13);
+      const title = button.getAttribute('aria-label').slice('Copy deep link to '.length);
       const slug = inventory.find(([name]) => name === title)[1];
       const sender = window.location.href;
       const length = window.history.length;

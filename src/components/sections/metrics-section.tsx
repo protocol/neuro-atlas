@@ -19,6 +19,7 @@ import { RECORDING_VIEWS } from "@/data/recording-evidence";
 import { useMetricCardHeight } from "@/components/use-metric-card-height";
 import PUBLICATIONS from "@/data/publications/publication-charts.snapshot.json";
 import { PublicationCharts, PUBLICATION_SEARCH_TEXT } from "@/components/publication-charts";
+import { revealFocusedTile } from "@/components/metric-rail-focus";
 
 const neuronText = JSON.stringify([SNAPSHOT.records.filter(row => row.instrument === "performance_curves"), HISTORICAL_RECORDING, RECORDING_VIEWS, "Simultaneous neural recordings", "Simultaneously recorded neurons"]).toLocaleLowerCase();
 const engagementPreviewText = JSON.stringify([TRENDS.groups.filter(group => group.id === "neurotech"), "Google Trends Public attention"]).toLocaleLowerCase();
@@ -26,18 +27,7 @@ const engagementMoreText = JSON.stringify([SNAPSHOT.records.filter(row => row.st
 
 const publicationText = JSON.stringify([PUBLICATIONS.tables, PUBLICATION_SEARCH_TEXT]).toLocaleLowerCase();
 type GroupState = "collapsed" | "full";
-function revealFocusedTile(event: React.FocusEvent<HTMLDivElement>) {
-  // Dialogs never move the background; pressed pointer targets must stay put until click.
-  if (event.target.closest("dialog[open]") || event.target.matches(":active")) return;
-  const rail = event.currentTarget;
-  const tile = event.target.closest<HTMLElement>("article");
-  if (!tile || !rail.clientWidth) return;
-  const viewportLeft = rail.getBoundingClientRect().left + rail.clientLeft;
-  const viewportRight = viewportLeft + rail.clientWidth;
-  const bounds = tile.getBoundingClientRect();
-  if (bounds.left < viewportLeft) rail.scrollLeft += bounds.left - viewportLeft;
-  else if (bounds.right > viewportRight) rail.scrollLeft += bounds.right - viewportRight;
-}
+
 /** One signature tone per group, in reading order; used for the group badge, edge and card tabs. */
 const METRIC_GROUP_TONES = ["#115ef7", "#238e91", "#9275ca", "#cd732f", "#cb6285"] as const;
 export type MetricReferences = { recording: React.ReactNode };

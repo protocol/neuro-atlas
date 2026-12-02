@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { GraphPreviewSourceContext } from "@/components/field-velocity-route-context";
 
 import { chartCopiedUrl } from "@/lib/chart-export";
 import { canonicalMetricAnchor } from "@/data/draft-chart-links";
@@ -8,7 +9,8 @@ import { canonicalMetricAnchor } from "@/data/draft-chart-links";
 
 export function DraftChartShare({ anchor: legacyAnchor, label, className = "draft-chart-share" }: { anchor: string; label: string; card?: boolean; className?: string }) {
   const anchor = canonicalMetricAnchor(legacyAnchor);
-  const urlFor = chartCopiedUrl;
+  const previewSource = useContext(GraphPreviewSourceContext);
+  const urlFor = (current: string, target: string) => chartCopiedUrl(previewSource?.(current) ?? current, target);
   // Clipboard feedback belongs to the exact URL that was attempted. A view
   // change must not relabel an old fallback or a late clipboard result.
   const [result, setResult] = useState({ url: "", status: "", fallback: "" });
