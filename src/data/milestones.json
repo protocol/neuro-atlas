@@ -66,7 +66,7 @@
     "dateBasis": "event",
     "note": "Upsized public offering (Nasdaq: COCH): approximately $30m in gross proceeds at closing. Up to $48m in additional proceeds depends on cash exercise of milestone-linked warrants and remains separate from the plotted amount.",
     "sourceUrl": "https://ir.envoymedical.com/news-events/press-releases/detail/80/envoy-medical-announces-closing-of-up-to-78-0-million-upsized-public-offering",
-    "logo": null,
+    "logo": "/logos/envoy-medical.png",
     "scope": "broader"
   },
   {
@@ -220,7 +220,7 @@
     "dateBasis": "unverified",
     "note": "Epia Neuro launched out of stealth (founder Michel Maharbiz, ex-iota Biosciences). The company is developing a minimally invasive implant for post-stroke rehabilitation, with first-in-human use planned later in 2026 at Lenox Hill.",
     "sourceUrl": "https://www.businesswire.com/news/home/20260402282679/en/Epia-Neuro-Launches-to-Develop-Intent-Driven-Neural-Technology-to-Restore-Function-After-Stroke-and-Address-Cognitive-Decline",
-    "logo": null,
+    "logo": "/logos/epianeura.png",
     "scope": "broader"
   },
   {
@@ -783,7 +783,7 @@
     "dateBasis": "event",
     "note": "NeuroPace completed its public common-stock offering on February 18, including the fully exercised underwriters’ option: 7,475,000 shares at $10 each, or $74.75m gross proceeds (reported as approximately $74.8m). Approximately $49.5m of proceeds was used to repurchase KCK’s shares. Gross financing and retained operating funds have different scopes; the repurchase is included in this proceeds figure and is not an additional financing. Funding type: listed-company offering.",
     "sourceUrl": "https://investors.neuropace.com/news/news-details/2025/NeuroPace-Announces-Completion-of-Public-Offering-of-Common-Stock-and-Exercise-in-Full-of-Underwriters-Option-to-Purchase-Additional-Shares-02-18-2025/default.aspx",
-    "logo": null,
+    "logo": "/logos/neuropace.png",
     "scope": "broader"
   },
   {
@@ -825,7 +825,7 @@
     "dateBasis": "reported",
     "note": "SubSense launched with $17m in seed funding for a non-surgical nanoparticle BCI, led by Golden Falcon Capital. February 19 is the BioSpace publication date for the company release; the company archive carries February 18 launch coverage. The later $10m addition takes the reported total to $27m.",
     "sourceUrl": "https://www.biospace.com/press-releases/subsense-emerges-from-stealth-with-17m-in-seed-funding-for-a-non-surgical-brain-computer-interface",
-    "logo": null,
+    "logo": "/logos/subsense.png",
     "scope": "bci"
   },
   {
@@ -853,7 +853,7 @@
     "dateBasis": "announcement",
     "note": "Coherence Neuro announced a $10m seed round co-led by Artesian and Topology Ventures. The founder’s post was published November 3, 2025; MassDevice reported it November 4. The funding disclosure is separate from the company’s later $45m Series A.",
     "sourceUrl": "https://www.linkedin.com/posts/elise-jenkins-_coherence-neuro-has-raised-a-10m-seed-round-activity-7391232963549487105-N1eH/",
-    "logo": null,
+    "logo": "/logos/coherence-neuro.png",
     "scope": "broader"
   },
   {
@@ -867,7 +867,7 @@
     "dateBasis": "reported",
     "note": "SubSense disclosed $10m of additional financing from Golden Falcon Capital, bringing its reported total funding to $27m. HIT Consultant published this report December 11; BioSpace carried the issuer release December 12. The additional $10m is counted once, with the earlier $17m seed shown separately.",
     "sourceUrl": "https://hitconsultant.net/2025/12/11/subsense-raises-10m-to-replace-brain-implants-with-nasal-nanoparticles/",
-    "logo": null,
+    "logo": "/logos/subsense.png",
     "scope": "bci"
   },
   {
@@ -881,7 +881,7 @@
     "dateBasis": "announcement",
     "note": "NeuroBionics announced completion of a combined $10m seed financing. The second close was led by Future Ventures, with Vanedge Capital, LionHeart Ventures, Gaingels and Opus 44. The first $5m close was announced January 21, led by Dolby Family Ventures, with Future Ventures, GreyMatter Capital, Focalpoint Partners, Lionheart Ventures, Jumpspace Ventures and Dr. Thomas Insel participating. The combined seed is counted once. A November 25 first-sale filing reports $4,249,990; its precise relationship to the rounded seed figures remains unresolved.",
     "sourceUrl": "https://neurobionics.io/press/news/neurobionics-announces-oversubscribed-10m-seed-round-with-second-close-led-by-future-ventures/",
-    "logo": null,
+    "logo": "/logos/neurobionics.png",
     "scope": "broader"
   },
   {
@@ -895,7 +895,7 @@
     "dateBasis": "reported",
     "note": "$4m seed for MouthPad, an intraoral wearable BCI alternative",
     "sourceUrl": "https://www.forbes.com/sites/naveenrao/2024/10/23/is-the-future-of-bci-right-under-our-nose/",
-    "logo": null,
+    "logo": "/logos/augmental.png",
     "scope": "broader"
   },
   {
@@ -1247,7 +1247,7 @@
     "dateBasis": "announcement",
     "note": "Announced a $45m Series A co-led by Founders Fund and The OpenAI Startup Fund for cancer-directed therapeutic neurotechnology. The amount is new round capital. Chronic human trials and FDA Breakthrough Device designation are stated future goals.",
     "sourceUrl": "https://coherenceneuro.substack.com/p/inventing-cancer-therapy-that-learns",
-    "logo": null,
+    "logo": "/logos/coherence-neuro.png",
     "scope": "bci"
   },
   {
@@ -1359,7 +1359,7 @@
     "dateBasis": "announcement",
     "note": "Untapped Ventures announced participation in EON Systems' $3.5m seed round led by Protocol Labs for brain emulation and connectomics. December 30 is the investor announcement date. Closing date: unverified.",
     "sourceUrl": "https://untappedventures.substack.com/p/untapped-ventures-invests-in-eon",
-    "logo": null,
+    "logo": "/logos/eon-systems.png",
     "scope": "broader"
   },
   {
@@ -1373,7 +1373,7 @@
     "dateBasis": "announcement",
     "note": "Disclosed $52m aggregate funding across three early-stage rounds (pre-seed, seed and Series A). Protocol Labs is named among investors. Per-round amounts, exact dates, and Protocol Labs' specific round participation are undisclosed. July 15 is the financing-disclosure announcement date. NeuroAI based on noninvasive EEG; the aggregate is kept outside annual USD capital totals and the cumulative capital line.",
     "sourceUrl": "https://www.calcalistech.com/ctechnews/article/rjentgbege",
-    "logo": null,
+    "logo": "/logos/hemispheric.png",
     "scope": "broader"
   },
   {
@@ -1415,7 +1415,7 @@
     "dateBasis": "announcement",
     "note": "Announced a £4.6m ARIA grant (6927) for a 36-month preclinical feasibility project advancing endovascular neuromodulation and evStim validation. The USD figure is an exchange-rate estimate using the Federal Reserve H.10 Nov 5 observation: $1.3483 per GBP (0.7416747014759326 GBP per USD). The rate uses the announcement date because the grant-agreement date is undisclosed; cash received remains unknown. £50m covers the full ARIA program; this award is £4.6m.",
     "sourceUrl": "https://neurobionics.io/press/news/aria-grant-award/",
-    "logo": null,
+    "logo": "/logos/neurobionics.png",
     "scope": "broader"
   },
   {
@@ -1585,7 +1585,7 @@
     "dateBasis": "announcement",
     "note": "Series A+; RMB 300m (≈$43.4m). The company news listing gives February 11, 2026 for this RMB 300m Series A+ announcement. The review used the company news listing. The linked WeChat article required verification to open. The separately indexed August 12, 2025 Series A reports more than RMB 300m; its numeric comparison is a lower bound, not exact proceeds. Closing date: undisclosed. Dollar estimate: Federal Reserve rate of 6.9125 yuan per dollar on February 11, 2026.",
     "sourceUrl": "https://bciflex.com/News",
-    "logo": null,
+    "logo": "/logos/zhiran-medical.png",
     "scope": "bci"
   },
   {
@@ -1613,7 +1613,7 @@
     "dateBasis": "announcement",
     "note": "Series C+; RMB 500m (≈$75.0m). Company announcement dated November 3, 2026, also confirmed by existing investor Caitong. The reported RMB 1bn is a cumulative total. The separately indexed May 6 report gives RMB 300m strategic financing. Mapping its contemporaneous strategic label to the issuer chronology’s Series C remains qualified; the amount is supported, and no extra Series C is inferred. Closing date: undisclosed. Dollar estimate: Federal Reserve rate of 6.6701 yuan per dollar on November 3, 2026.",
     "sourceUrl": "https://www.nanochap.com/news_info/id-105.html",
-    "logo": null,
+    "logo": "/logos/nanochap.png",
     "scope": "bci"
   },
   {
@@ -1697,7 +1697,7 @@
     "dateBasis": "announcement",
     "note": "Angel; RMB 330m (≈$48.8m). Company announcement published on ZiDongHua on August 12, 2026, giving August 3 as the announcement date. A Shanghai government commission publication also confirms the RMB 330m Angel financing. Investor names follow the announcement. Closing date: undisclosed. Dollar estimate: Federal Reserve rate of 6.7657 yuan per dollar on August 3, 2026.",
     "sourceUrl": "https://www.zidonghua.com.cn/news/Finance/270129.html",
-    "logo": null,
+    "logo": "/logos/active-technology.png",
     "scope": "bci"
   },
   {
@@ -1725,7 +1725,7 @@
     "dateBasis": "reported",
     "note": "Angel+; RMB 464m (≈$69.5m). Company announcement published on ZiDongHua on November 4, 2026. The investor list uses the announcement’s names, including 国投先导; that investor identifies itself as 上海国投先导基金. The approximately RMB 800m headline is a cumulative total. Closing date: undisclosed. Dollar estimate: Federal Reserve rate of 6.6731 yuan per dollar on November 4, 2026.",
     "sourceUrl": "https://zidonghua.com.cn/news/Finance/394874.html",
-    "logo": null,
+    "logo": "/logos/active-technology.png",
     "scope": "bci"
   },
   {
@@ -1753,7 +1753,7 @@
     "dateBasis": "reported",
     "note": "Pre-A; RMB 200m (≈$30.0m). Company announcement published October 23, 2026. Earlier September coverage describes the same RMB 200m round; the index records it once, using the company’s publication date. The nearly RMB 300m figure is cumulative. The separately indexed June 9 combined angel/Angel+ disclosure is at the hundred-million-yuan scale; RMB 100m is a comparison anchor, not an exact per-close amount. Closing date: undisclosed. Dollar estimate: Federal Reserve rate of 6.6702 yuan per dollar on October 23, 2026.",
     "sourceUrl": "https://www.bcisonics.com/article/5786479998588415",
-    "logo": null,
+    "logo": "/logos/bci-sonics.png",
     "scope": "bci"
   },
   {
@@ -1881,7 +1881,7 @@
     "dateBasis": "event",
     "note": "NSF SBIR Phase II award of $1,202,116 to NeuroBionics, with award start July 16, 2026. The company announced the award August 25. This is research support with disbursement timing undisclosed; grants remain outside the financing line.",
     "sourceUrl": "https://www.sbir.gov/awards/220776",
-    "logo": null,
+    "logo": "/logos/neurobionics.png",
     "scope": "broader"
   },
   {
@@ -1937,7 +1937,7 @@
     "dateBasis": "event",
     "note": "Envoy’s statutory prospectus records a completed registered direct offering with approximately $2.5m gross proceeds on 2025-09-23. Up to $7.5m of additional warrant proceeds depended on exercise and is excluded from the financing amount. The prospectus is a later retrospective source for this dated offering.",
     "sourceUrl": "https://ir.envoymedical.com/sec-filings/all-sec-filings/content/0001213900-26-015230/ea0276593-424b4_envoy.htm",
-    "logo": null,
+    "logo": "/logos/envoy-medical.png",
     "scope": "broader"
   },
   {
@@ -1951,7 +1951,7 @@
     "dateBasis": "event",
     "note": "Envoy’s statutory prospectus records a completed registered direct offering with approximately $4m gross proceeds on 2025-10-09. Up to $12m of additional warrant proceeds depended on exercise and is excluded from the financing amount. The prospectus is a later retrospective source for this dated offering.",
     "sourceUrl": "https://ir.envoymedical.com/sec-filings/all-sec-filings/content/0001213900-26-015230/ea0276593-424b4_envoy.htm",
-    "logo": null,
+    "logo": "/logos/envoy-medical.png",
     "scope": "broader"
   },
   {
@@ -1980,7 +1980,7 @@
     "dateBasis": "event",
     "note": "NeuroPace’s annual filing records $3.4m gross proceeds from 444,555 shares sold through its ATM program during 2024, with approximately $3.2m after commissions and offering expenses. This is a year-level aggregate of actual sales; individual sale dates are undisclosed. The earlier $50m program capacity is separate. The plotted date carries year precision and represents the 2024 reporting period.",
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1528287/000152828726000011/npce-20251231.htm",
-    "logo": null,
+    "logo": "/logos/neuropace.png",
     "scope": "broader"
   },
   {
@@ -2036,7 +2036,7 @@
     "dateBasis": "reported",
     "note": "Angel + Angel+ (combined); ~RMB 100m angel series (≈$14.8m). BCI-Sonics’ issuer announcement on ZiDongHua describes combined angel-series financing at the hundred-million-yuan scale (亿元人民币). RMB 100m is a comparison anchor rather than an exact per-round cash amount. 经纬创投 led the angel round; 德联资本 and 道远资本 co-led Angel+. Individual allocations and closing dates are undisclosed. Federal Reserve rate: CNY 6.7722 per USD on June 9, 2026.",
     "sourceUrl": "https://www.zidonghua.com.cn/news/Finance/130707.html",
-    "logo": null,
+    "logo": "/logos/bci-sonics.png",
     "scope": "bci"
   },
   {
@@ -2064,7 +2064,7 @@
     "dateBasis": "reported",
     "note": "Strategic round; RMB 300m (≈$44.0m). ChinaVenture’s May 6 report on Tencent describes RMB 300m strategic financing co-led by Legend Capital and unnamed industrial investment institutions, with Harvest Capital, GF Xinde and Caitong participating. Nanochap’s history separately labels a 2026 Series C; this record keeps the contemporaneous strategic-financing label pending exact mapping. Federal Reserve rate: CNY 6.8110 per USD on May 6, 2026.",
     "sourceUrl": "https://news.qq.com/rain/a/20260506A059OH00?media_id=&suid=",
-    "logo": null,
+    "logo": "/logos/nanochap.png",
     "scope": "bci"
   },
   {
@@ -2092,7 +2092,7 @@
     "dateBasis": "reported",
     "note": "Series A; Over RMB 300m (over ≈$41.8m). Zhiran’s issuer archive dates the Series A announcement August 12, 2025 and describes more than RMB 300m. YuanBio’s investor announcement on ByDrug names the round participants, including the social-security fund managed by Legend Capital. The numeric comparison uses the RMB 300m lower bound; actual proceeds exceed it. Federal Reserve rate: CNY 7.1785 per USD on August 12, 2025.",
     "sourceUrl": "https://bciflex.com/News/dpage",
-    "logo": null,
+    "logo": "/logos/zhiran-medical.png",
     "scope": "bci"
   }
 ]
