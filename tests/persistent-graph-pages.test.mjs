@@ -29,7 +29,9 @@ test("each catalog identity has one real statically rendered graph and its evide
       assert.ok(doc.querySelector("[data-graph-page] a[href^='https://']"), slug);
       assert.ok(doc.querySelector("[data-graph-page] table, [data-graph-page] .draft-event-list"), slug);
       assert.ok(doc.querySelector("[data-download-chart]"), slug);
-      assert.equal(doc.querySelectorAll("dialog, [data-metric-tile], [data-performance-card]").length, 0, slug);
+      assert.equal(doc.querySelectorAll("dialog").length, 0, `${slug}: previews never open peer dialogs at rest`);
+      assert.equal(doc.querySelectorAll(".graph-detail [data-metric-tile], .graph-detail [data-performance-card]").length, 0, `${slug}: primary detail remains a single full chart`);
+      assert.ok(doc.querySelector(".graph-related .metric-chart-rail [data-metric-card-body]"), `${slug}: related charts use real preview cards outside the primary detail`);
       assert.match(doc.querySelector("[data-graph-back]").getAttribute("href"), /\/field-velocity#/);
     } finally { dom.window.close(); }
   }
