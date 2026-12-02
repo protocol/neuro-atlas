@@ -10,25 +10,33 @@ import { mount } from './modal-helpers.mjs';
 globalThis.React = React;
 const plots = Object.values(METRIC_CHART_EVIDENCE).flatMap(e => e.plots ?? []);
 
-test('preview and initially empty modal visibly qualify source-bounded observations', () => {
+test('preview and initially empty modal keep a concise qualification key with complete qualified source values', () => {
   for (const plot of plots.filter(p => p.points.some(point => point.qualifier))) {
     for (const preview of [true, false]) {
       const dom = new JSDOM(renderToStaticMarkup(React.createElement(DraftChartPlot, { plot, preview })));
-      const note = dom.window.document.querySelector('[data-visible-qualifications]');
-      assert.ok(note, `${plot.id}: qualification must not depend on inspection or opening sources`);
+      const doc = dom.window.document;
+      const note = doc.querySelector('[data-visible-qualifications]');
+      assert.ok(note, `${plot.id}: qualification key must not depend on inspection or opening sources`);
       assert.equal(note.closest('details, .draft-plot-inspector, [hidden]'), null);
       if (plot.points.every(p => p.qualifier === '≈')) {
         assert.match(note.textContent, /All plotted values are approximate \(≈\)/);
       } else {
+        const symbols = ['≈', '≥', '>'].filter(symbol => plot.points.some(point => point.qualifier === symbol));
+        assert.deepEqual([...note.querySelectorAll('[data-qualification-symbol]')].map(entry => entry.dataset.qualificationSymbol), symbols);
+        assert.ok(!note.querySelector('[data-qualified-observation]'), 'Detailed values belong in the data table, not an orphan paragraph');
+      }
+      if (!preview) {
+        const expectedHeading = plot.points.some(point => point.recordingCoverage) ? 'Recording hours / coverage' : plot.yLabel;
+        assert.ok([...doc.querySelectorAll('thead th')].some(cell => cell.textContent === expectedHeading), `${plot.id}: source value units stay in their column heading`);
         for (const point of plot.points.filter(p => p.qualifier)) {
-          const entry = note.querySelector(`[data-qualified-observation="${point.id}"]`);
-          assert.ok(entry, point.id);
-          assert.ok(entry.textContent.includes(point.label), point.id);
-          assert.ok(entry.textContent.includes(point.qualifier), point.id);
+          const row = [...doc.querySelectorAll('tbody tr')].find(row => row.querySelector('th').textContent.startsWith(point.label));
+          assert.ok(row, point.id);
+          const value = row.querySelectorAll('td')[1].textContent;
+          assert.ok(value.startsWith(point.qualifier), point.id);
           const displayValue = plot.valueSignificantDigits ? Number(point.y.toPrecision(plot.valueSignificantDigits)) : point.y;
-          assert.ok(entry.textContent.includes(displayValue.toLocaleString('en-US', { maximumFractionDigits: 12 })), point.id);
+          // Acquisition uses its existing human-readable voxels/$ formatter.
+          if (plot.id !== 'acquisition-economics') assert.ok(value.includes(displayValue.toLocaleString('en-US', { maximumFractionDigits: 12 })), point.id);
         }
-        assert.ok(note.textContent.includes(plot.yLabel), 'Keep units visible');
       }
       dom.window.close();
     }

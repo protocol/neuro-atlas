@@ -55,8 +55,11 @@ test('the actual chart export shows the Eyewire II lower bound and keeps the Neu
   const cleanup = await mountNeurons();
   let output;
   try {
-    const preview = document.querySelector('[data-draft-preview] [data-qualified-observation="eyewire-ii-neurons-2026"]');
-    assert.match(preview?.textContent, /Eyewire II: >25,000/);
+    const previewKey = document.querySelector('[data-draft-preview] [data-visible-qualifications]');
+    assert.match(previewKey?.textContent, /> Greater than/);
+    const valueRow = [...document.querySelectorAll('dialog[open] tbody tr')].find(row => row.querySelector('th').textContent.includes('Eyewire II'));
+    assert.equal(valueRow.cells[2].textContent, '>25,000');
+    assert.match(document.querySelector('dialog[open] [data-source-observation="eyewire-ii-neurons-2026"]').getAttribute('aria-label'), />25,000/);
     const registration = await whenChartRegistered(anchor);
     const specification = registration.getChart();
     assert.ok(specification.svg === document.querySelector('dialog[open] .draft-plot-svg'));

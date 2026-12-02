@@ -37,7 +37,6 @@ export function PaceReadings({ data, flat = false, detail = false }: { data: Pac
             <p>Reference age tends to rise as a literature ages or gains researchers bringing older foundational citations from adjacent fields.</p>
           </> : <p>{definition.description}</p>}
           {reading ? <>
-            <p className="pc-reading">{record.value}</p>
             <p className="pc-caveat">{vintage ? "Whiskers show source intervals. Hollow markers show under-indexed years; the trend uses the reliable years." : "Selected BCI pathways retain their animal models and human endpoints. The axes show the preclinical report year and the interval to the human milestone."}</p>
           </> : <p>{record.candidateMetric ?? record.reason} {record.blocker}</p>}
         </section></ModalReading>
