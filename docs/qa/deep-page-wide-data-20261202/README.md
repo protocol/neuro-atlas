@@ -1,6 +1,6 @@
 # Full-width Data and an unselected overview return
 
-Runtime: `4f7657347ad3ef4a0a526813319dd89dbf875f1b`. Base: owner-merged #165, `9d9dce70b120ea89c2fd11dce2182b3032ec3cac`.
+Runtime: `40e9d2ec67e562feb9de7e77b886493281824170`. Base: owner-merged #165, `9d9dce70b120ea89c2fd11dce2182b3032ec3cac`.
 
 ## Requested behavior
 
@@ -10,13 +10,14 @@ The explicit **Field velocity** arrow returns to the overview without reopening 
 
 ## Source and behavior custody
 
-The original family component still owns its complete source body. Only its immediate duplicate disclosure becomes a heading in the new Data row; nested meaningful provenance is preserved. Before hydration/no JavaScript, the original usable inline family disclosure remains and the empty portal target stays hidden. No source-data, plot, math, provider, alias, branding, dependencies or PNG implementation changed.
+The original family component still owns its complete source body. Only its immediate duplicate disclosure becomes a heading in the new Data row, except when the original accessible table caption already carries the same title: that caption remains the sole heading. The inner table-card border/radius is removed within wide Data so the disclosure owns the single outer frame. Unique family context and nested meaningful provenance are preserved. Before hydration/no JavaScript, the original usable inline family disclosure remains and the empty portal target stays hidden. No source-data, plot, math, provider, alias, branding, dependencies or PNG implementation changed.
 
 The sticky inspector is bounded inside a stretched first-row containing column, so neither the collapsed Data summary nor its expanded source columns can be covered. The first implementation exposed an expanded-table overlap; an open-only workaround still left the collapsed row covered. Both failed native captures and RED receipts are preserved internally. The final containment fix replaces that workaround and keeps chart support sticky within its own row.
 
 ## Revision-bound verification
 
-* Parent final production build/TypeScript succeeds at `4f76573`.
+* Parent final production build/TypeScript and clean scoped ESLint succeed at `40e9d2e`; 78 changed-source/point/layout/all-family source regressions and 15 configured-base-path Data/navigation regressions pass.
+* Latest single-caption/frame repair: reproduced a real 2-versus-1 heading failure before changing code. Ten actual final native cases across four source-table families, 1600/390px and light/dark, confirm each accessible source caption appears once, no redundant inner card border remains, and latency still has one table/five original pairs. Earlier full-layout, navigation and export receipts retain their source labels below.
 * All 25 SSR snapshots match the immutable base exactly: 686 scientific table rows, 242 unique-per-page source-link references, full original source download payloads and 2,397 SVG geometric nodes.
 * Five vertical implementation RED→GREEN cycles cover placement, original family body custody, Trends keyboard scrolling, clean arrow href and return-ticket/history custody. Two additional located overlap regressions were reproduced and corrected.
 * Original changed-path suite: 98/98 at `dc504c7`; configured base-path selection 13/13. Parent strengthened suite 99/99 at `1fa270f`; final wrapper/point/disclosure/layout selection 25/25 at `4f76573`. The separate 72 affected navigation/export/point regressions passed at `dc504c7`; their unchanged paths retain that evidence, not a claim of a new final aggregate run.
@@ -27,7 +28,7 @@ The sticky inspector is bounded inside a stretched first-row containing column, 
 
 ## Independent review
 
-Full exact-revision review at `1fa270f`: CANDIDATE solely for UI-01, closed-row sticky overlap; no P0/P1 or security concern. Bounded closure at `4f76573`: **PASS**, UI-01 closed, no residual finding or new P0 in the containment delta. The reviewer inspected all five final closed/open/mobile captures, reconciled native geometry (32px rail-to-Data clearance in all four desktop cases), and independently passed 9 targeted portal/focus/hide/disclosure tests. Parent also passed 14 configured-base-path regressions and clean affected-source ESLint at the final runtime. No whole-repository green claim.
+Full exact-revision review at `1fa270f`: CANDIDATE solely for UI-01, closed-row sticky overlap; no P0/P1 or security concern. Bounded closure at `4f76573`: **PASS**, UI-01 closed, no residual finding or new P0 in the containment delta. The reviewer inspected all five final closed/open/mobile captures, reconciled native geometry (32px rail-to-Data clearance in all four desktop cases), and independently passed 9 targeted portal/focus/hide/disclosure tests. Parent also passed 14 configured-base-path regressions and clean affected-source ESLint at that runtime. Final caption/frame-only review at `40e9d2e`: **PASS**, no blocking residual/new P0 in its scope; reviewer opened the reported crop and four corrected desktop/mobile/light/dark images, checked all current ModalTable callers, independently passed 8 focused regressions and five SSR/nondeep/deep boundary probes. Parent final configured-base-path run is 15/15. No whole-repository green claim.
 
 ## Honest boundaries
 
