@@ -47,7 +47,7 @@ test('copy-link recovery and success state cannot outlive the selected recording
     await changeView('electrical');
     await click(document.querySelector('.graph-detail [data-copy-draft-link]'));
     assert.equal(new URL(copied).searchParams.get('recordingView'), 'electrical');
-    assert.equal(document.querySelector('.graph-detail [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, 'Copied');
+    assert.equal(document.querySelector('.graph-detail [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, 'Deep link copied');
     const afterCopy = attempts;
     await changeView('human-channels');
     assert.equal(document.querySelector('.graph-detail [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, '', 'A new view must not claim that its link was already copied');

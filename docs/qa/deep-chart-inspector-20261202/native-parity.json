@@ -1,0 +1,20 @@
+{
+  "sha": "94d6d23591c1aa37df3911121bff1ef3bc91a695",
+  "nativePages": 25,
+  "titleSourceLinksTablesPrimaryRegistrationTooltipCountExact": true,
+  "scientificValuesAndIdentitiesExact": true,
+  "enumeratedAccessibleLabelAddition": [
+    {
+      "label": "Worm-connectome image classifier \u00b7 2023-04-30 \u00b7 publication year \u00b7 AI research demonstration",
+      "source": "application-0",
+      "curve": null,
+      "value": null
+    },
+    {
+      "label": "Connectome-predicted feeding circuitry validated in flies \u00b7 2024 \u00b7 publication year \u00b7 Experimental biological validation",
+      "source": "application-2",
+      "curve": null,
+      "value": null
+    }
+  ]
+}

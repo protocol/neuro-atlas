@@ -1,0 +1,14 @@
+{
+  "base": "http://127.0.0.1:5159/neuro-atlas",
+  "peerDeepLinkDefaultView": true,
+  "peerNativePNGClipboard": {
+    "types": [
+      "image/png"
+    ],
+    "bytes": 378197,
+    "width": 2400,
+    "height": 1860
+  },
+  "sourcePagePreserved": true,
+  "temporaryHostCleaned": true
+}

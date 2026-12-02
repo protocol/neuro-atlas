@@ -12,7 +12,7 @@ test('NeuroAI title describes the performance–cost comparison without implying
   try {
     const card = document.getElementById('draft-neuroai-frontier');
     assert.equal(card.querySelector('figcaption').textContent, 'NeuroAI performance–cost frontier');
-    assert.equal(card.querySelector('[data-copy-draft-link]').getAttribute('aria-label'), 'Copy link to NeuroAI performance–cost frontier');
+    assert.equal(card.querySelector('[data-copy-draft-link]').getAttribute('aria-label'), 'Copy deep link to NeuroAI performance–cost frontier');
     assert.ok(card.querySelector('#metric-neuroai-frontier'));
     assert.ok(card.querySelector('#metric-panel-neuroai-imagenet'));
     assert.doesNotMatch(card.textContent, /frontier over time/);

@@ -25,6 +25,6 @@ export function explorationExportReason(exploration: ChartExploration | null): s
   const settings = exploration?.settings;
   if (settings?.hidden?.length || settings?.extrapolate || settings?.voxels
     || (settings?.sensory && !exploration?.supportsSensoryExport)
-    || (settings?.benchmark && !exploration?.supportsBenchmarkExport)) return "Chart images are unavailable for this exploration. Use Copy link to share this view, or reset the view to export an image.";
+    || (settings?.benchmark && !exploration?.supportsBenchmarkExport)) return "Chart images are unavailable for this exploration. Use Copy deep link to share this view, or reset the view to export an image.";
   return undefined;
 }

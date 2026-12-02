@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { DeepInspectorContext } from "@/components/chart-modal-slots";
 
 type Selection<T> = { point: T; anchor: Element; trigger: Element };
 
 /** Shared source inspection; entry requires movement, never layout-only mouseover. */
 export function usePointTooltip<T>(points?: readonly T[]) {
   const id = useId();
+  const revision = useContext(DeepInspectorContext)?.revision;
+  const [selectionRevision, setSelectionRevision] = useState(revision);
   const [hovered, setHovered] = useState<Selection<T> | null>(null);
   const [focused, setFocused] = useState<Selection<T> | null>(null);
   const [pinned, setPinned] = useState<Selection<T> | null>(null);
@@ -23,6 +26,17 @@ export function usePointTooltip<T>(points?: readonly T[]) {
     }, 300);
   };
   useEffect(() => () => cancelLeave(), []);
+  // Invalidate during render, before committing any obsolete source content.
+  // Retaining only a derived `current` would resurrect an old pin when a filter
+  // returned; effect-driven state cleanup also causes unnecessary paint cycles.
+  if (selectionRevision !== revision) {
+    setSelectionRevision(revision);
+    setHovered(null); setFocused(null); setPinned(null);
+  } else if (points) {
+    if (hovered && !points.includes(hovered.point)) setHovered(null);
+    if (focused && !points.includes(focused.point)) setFocused(null);
+    if (pinned && !points.includes(pinned.point)) setPinned(null);
+  }
   const current = [focused, pinned, hovered].find(selection => selection && (!points || points.includes(selection.point))) ?? null;
   const dismiss = (restoreFocus = false) => {
     dismissed.current = true;
@@ -82,14 +96,16 @@ export function usePointTooltip<T>(points?: readonly T[]) {
 }
 
 /** Portal stays in the native dialog's top layer, outside all chart scrollers. */
-export function PointTooltip({ id, anchor, children, pinned, onDismiss, ...events }: {
-  id: string; anchor: Element | null; children: ReactNode; pinned: boolean; onDismiss: () => void;
+export function PointTooltip({ id, anchor, children, pinned, onDismiss, inspector = true, ...events }: {
+  inspector?: boolean; id: string; anchor: Element | null; children: ReactNode; pinned: boolean; onDismiss: () => void;
   onMouseEnter: () => void; onMouseLeave: () => void; onFocus: () => void; onBlur: (event: FocusEvent<HTMLDivElement>) => void;
 }) {
+  const destination = useContext(DeepInspectorContext);
+  const target = inspector ? destination?.pointTarget : null;
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ left: number; top: number; maxHeight?: number }>({ left: 0, top: 0 });
   useLayoutEffect(() => {
-    if (!anchor || !ref.current) return;
+    if (!anchor || !ref.current || target) return;
     const view = anchor.ownerDocument.defaultView!;
     const update = () => {
       const rect = anchor.getBoundingClientRect();
@@ -146,8 +162,13 @@ export function PointTooltip({ id, anchor, children, pinned, onDismiss, ...event
       view.visualViewport?.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [anchor, children]);
+  }, [anchor, children, target]);
   if (!anchor) return null;
+  if (target) return createPortal(<div id={id} role="region" aria-label={pinned ? "Selected point" : "Point details"}
+    data-point-tooltip data-inspector-point data-pinned={pinned || undefined} className="graph-point-content" {...events}>
+    <header><span>{pinned ? "Selected point" : "Point details"}</span><button type="button" aria-label="Clear point selection" onClick={onDismiss}>Clear</button></header>
+    {children}
+  </div>, target);
   return createPortal(<div ref={ref} id={id} role="tooltip" data-point-tooltip data-pinned={pinned || undefined} className="point-source-tooltip" style={{ position: "fixed", ...position }} {...events}>
     <button type="button" aria-label="Close source details" onClick={onDismiss}>×</button>
     {children}

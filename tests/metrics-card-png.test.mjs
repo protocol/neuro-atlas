@@ -17,7 +17,7 @@ test('an off-screen ChartModal is an inert, hidden export host rather than a dia
   assert.match(html, /inert=""/);
 });
 
-test('every rail card offers Copy PNG next to Copy link', async () => {
+test('every rail card offers Copy PNG next to Copy deep link', async () => {
   const cleanup = await mount(React.createElement(Page));
   try {
     const cards = [...document.querySelectorAll('[data-metric-rail] article')];

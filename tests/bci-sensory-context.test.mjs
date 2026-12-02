@@ -138,7 +138,7 @@ for (const path of ['/field-velocity', '/neuro-atlas/field-velocity']) {
       assert.equal(exported.querySelectorAll('[data-source-observation]').length, plot.points.length);
       assert.equal(dialog.querySelector('tbody').outerHTML, rows, 'Sensory context never becomes canonical BCI source data');
       assert.equal(dialog.querySelector('[data-reference-trendline-key]').textContent, fit, 'The original fit is not recomputed');
-      assert.match(dialog.textContent, /Copy link opens the default chart/);
+      assert.match(dialog.textContent, /Copy deep link opens the default chart/);
       assert.equal(window.location.pathname, path);
       await click(dialog.querySelector('[data-sensory-toggle]'));
       assert.equal(buildChartImage((await whenChartRegistered(anchor)).getChart(), window.location.href).svg, original.svg, 'Default native export bytes are restored');

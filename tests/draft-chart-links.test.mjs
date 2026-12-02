@@ -151,7 +151,7 @@ test("candidate and panel copy controls copy without navigating; failure is visi
   try {
     await click(document.querySelector("[data-expand-metrics]"));
     const buttons = [...document.querySelectorAll('[data-copy-draft-link]')];
-    assert.equal(buttons.length, 21, 'One Copy link per actual plot or timeline, including participants and four publication charts, not per alias');
+    assert.equal(buttons.length, 21, 'One Copy deep link per actual plot or timeline, including participants and four publication charts, not per alias');
     for (const button of buttons) {
       const canonical = button.dataset.copyDraftLink;
       assert.ok(document.getElementById(canonical) ?? document.querySelector(`[data-performance-card="${canonical}"]`), `Share target ${canonical} exists as an inline anchor or modal chart`);
@@ -162,7 +162,7 @@ test("candidate and panel copy controls copy without navigating; failure is visi
       assert.equal(copied, `https://atlas.example/neuro-atlas/field-velocity/${slug}?utm_source=neuro_atlas&utm_medium=share&utm_campaign=chart_share&utm_content=${slug}`);
       assert.equal(window.location.href, sender, "Copy never navigates or rewrites sender queries");
       assert.equal(window.history.length, length);
-      assert.equal(button.parentElement.querySelector("[role=status]").textContent, "Copied");
+      assert.equal(button.parentElement.querySelector("[role=status]").textContent, "Deep link copied");
       assert.equal(window.location.hash, "#metrics");
     }
     globalThis.navigator.clipboard.writeText = async () => { throw new Error("denied"); };

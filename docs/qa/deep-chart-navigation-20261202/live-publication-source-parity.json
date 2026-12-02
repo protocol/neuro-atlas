@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.plneuro.xyz/neuro-atlas/api/publications",
+    "revision": "0f7b7fbc3201db997a43e6444c92a4feca2fb71f",
+    "snapshotSha256": "2f5125f4243450e4c2e4671477c3e54cc75c0c66f94d521df03b02e6e6375536"
+  },
+  {
+    "url": "https://neuro-atlas-ebiocm657-protocol.vercel.app/neuro-atlas/api/publications",
+    "revision": "0f7b7fbc3201db997a43e6444c92a4feca2fb71f",
+    "snapshotSha256": "2f5125f4243450e4c2e4671477c3e54cc75c0c66f94d521df03b02e6e6375536"
+  },
+  {
+    "url": "http://127.0.0.1:5157/neuro-atlas/api/publications",
+    "revision": "0f7b7fbc3201db997a43e6444c92a4feca2fb71f",
+    "snapshotSha256": "2f5125f4243450e4c2e4671477c3e54cc75c0c66f94d521df03b02e6e6375536"
+  }
+]
