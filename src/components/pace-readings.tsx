@@ -9,9 +9,9 @@ import { projectCitationRecord } from "@/lib/field-velocity/citation-latency-fee
 import { atlasPath } from "@/lib/atlas-path";
 import { ModalReading, ModalSources, ModalTable } from "@/components/chart-modal-slots";
 
-export function PaceReadings({ data, flat = false, detail = false }: { data: PaceData; flat?: boolean; detail?: boolean }) {
+export function PaceReadings({ data, flat = false, detail = false, selection }: { data: PaceData; flat?: boolean; detail?: boolean; selection?: readonly string[] }) {
   const citation = useCitationView();
-  const cards = data.records.filter(record => !detail || record.instrument === "idea_vintage").map(sourceRecord => {
+  const cards = data.records.filter(record => (!detail || record.instrument === "idea_vintage") && (!selection || selection.includes(record.instrument))).map(sourceRecord => {
       const record = sourceRecord.instrument === "idea_vintage" && sourceRecord.state === "reading" && citation.data ? projectCitationRecord(citation.data, sourceRecord) : sourceRecord;
       const definition = data.definitions.find(d => d.id === record.instrument)!;
       const reading = record.state === "reading";
