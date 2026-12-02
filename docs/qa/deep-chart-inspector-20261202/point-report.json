@@ -1,0 +1,735 @@
+{
+  "base": "http://127.0.0.1:5159/neuro-atlas",
+  "cases": [
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 1600,
+      "trigger": {
+        "label": "2000: 6 years; source interval 5\u20137 years. OpenAlex (CC0); scripts/velocity/field_velocity_openalex.py",
+        "source": null,
+        "value": "6"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClear2000: 6 years; source interval 5\u20137 years. OpenAlex (CC0); scripts/velocity/field_velocity_openalex.pyOpenAlex (CC0) \u2197scripts/velocity/field_velocity_openalex.py \u2197",
+        "links": [
+          {
+            "text": "OpenAlex (CC0) \u2197",
+            "href": "https://openalex.org"
+          },
+          {
+            "text": "scripts/velocity/field_velocity_openalex.py \u2197",
+            "href": "https://github.com/protocol/plrd.org/blob/0d91734795f7a62394d2047a8f95384bbeae41f4/scripts/velocity/field_velocity_openalex.py"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 28,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Publication year",
+                "width": 160
+              },
+              {
+                "text": "Median reference age (years)",
+                "width": 196.84375
+              },
+              {
+                "text": "Source interval (years)",
+                "width": 168.3125
+              },
+              {
+                "text": "Coverage",
+                "width": 174.84375
+              },
+              {
+                "text": "2000",
+                "width": 160
+              },
+              {
+                "text": "6 years",
+                "width": 196.84375
+              },
+              {
+                "text": "5\u20137",
+                "width": 168.3125
+              },
+              {
+                "text": "Source observation \u00b7 year precision",
+                "width": 174.84375
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 1600,
+      "trigger": {
+        "label": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+        "source": null,
+        "value": "4.38612702519559"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearNeurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.Preclinical report / demo \u2197Human implant evidence \u2197",
+        "links": [
+          {
+            "text": "Preclinical report / demo \u2197",
+            "href": "https://doi.org/10.1097/00001756-199207000-00015"
+          },
+          {
+            "text": "Human implant evidence \u2197",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2574508/"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 6,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Device lineage",
+                "width": 173.515625
+              },
+              {
+                "text": "Preclinical report / demo",
+                "width": 166.453125
+              },
+              {
+                "text": "Human milestone",
+                "width": 168.515625
+              },
+              {
+                "text": "Elapsed years / scope",
+                "width": 191.515625
+              },
+              {
+                "text": "Neurotrophic cone electrodemonkey",
+                "width": 173.515625
+              },
+              {
+                "text": "1992-07month precision \u00b7 publicationPreclinical report / demo \u2197",
+                "width": 166.453125
+              },
+              {
+                "text": "1996-12-04day precision \u00b7 implant event; MH, Table IHuman implant evidence \u2197",
+                "width": 168.515625
+              },
+              {
+                "text": "\u22484.4 years4.35\u20134.43 years \u00b7 date-precision rangeFirst listed neurotrophic electrode (NE) implant: December 4, 1996; June 1, 1998 is the publication date. Earlier rat work is documented; the interval starts at the selected 1992 report.",
+                "width": 191.515625
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 1600,
+      "trigger": {
+        "label": "Review cohort through Dec 2023: 67 participants; 2023-12 (month precision, observation). Patrick-Krueger et al., Nature Reviews Bioengineering",
+        "source": null,
+        "value": "67"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearReview cohort through Dec 2023: 67 participants; 2023-12 (month precision, observation). Patrick-Krueger et al., Nature Reviews BioengineeringPatrick-Krueger et al., Nature Reviews Bioengineering \u2197",
+        "links": [
+          {
+            "text": "Patrick-Krueger et al., Nature Reviews Bioengineering \u2197",
+            "href": "https://www.nature.com/articles/s44222-024-00239-5"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 16,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Dataset / release",
+                "width": 168.140625
+              },
+              {
+                "text": "Date & basis",
+                "width": 153.03125
+              },
+              {
+                "text": "Value (participants)",
+                "width": 142.09375
+              },
+              {
+                "text": "Source & context",
+                "width": 236.734375
+              },
+              {
+                "text": "Review cohort through Dec 2023Identified global review cohort",
+                "width": 168.140625
+              },
+              {
+                "text": "2023-12month precision \u00b7 observation",
+                "width": 153.03125
+              },
+              {
+                "text": "67 participants",
+                "width": 142.09375
+              },
+              {
+                "text": "Patrick-Krueger et al., Nature Reviews Bioengineering \u2197\u201cThese groups have implanted a total of 67 participants\u201d The cohort includes ECoG and endovascular systems; 31 participants were active at the December 2023 cutoff. Annual implant dates remain unspecified in the supplement.",
+                "width": 236.734375
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 1600,
+      "trigger": {
+        "label": "2010: Neurotech papers 4,503; All research index 83.8; Four-domain index band 77.2\u201386.8 (2022 = 100).",
+        "source": null,
+        "value": "4503"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClear2010 Neurotech papers: 4,503 All research index: 83.8 Four-domain index: 77.2\u201386.8Science index \u00b7 2022 = 100Source: OpenAlex \u2197",
+        "links": [
+          {
+            "text": "Source: OpenAlex \u2197",
+            "href": "https://api.openalex.org"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 65,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "year",
+                "width": 117.75
+              },
+              {
+                "text": "series",
+                "width": 309.859375
+              },
+              {
+                "text": "papers",
+                "width": 272.390625
+              },
+              {
+                "text": "2010",
+                "width": 117.75
+              },
+              {
+                "text": "Neurotech papers",
+                "width": 309.859375
+              },
+              {
+                "text": "4503",
+                "width": 272.390625
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 1600,
+      "trigger": {
+        "label": "2023-12-03 \u00b7 neurotechnology: 3",
+        "source": null,
+        "value": "3"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClear2023-12-03 \u00b7 neurotechnology: 3Google Trends weekly index \u00b7 0\u2013100 \u00b7 captured 2026-11-30T08:52:21.103916+00:00Open source query \u2197",
+        "links": [
+          {
+            "text": "Open source query \u2197",
+            "href": "https://trends.google.com/trends/explore?date=2023-11-30+2026-11-30&q=neurotechnology%2Cbrain-computer+interface&hl=en-US"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 159,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Week start (UTC)",
+                "width": 176.296875
+              },
+              {
+                "text": "neurotechnology",
+                "width": 165.28125
+              },
+              {
+                "text": "brain-computer interface",
+                "width": 217.234375
+              },
+              {
+                "text": "Period status",
+                "width": 141.1875
+              },
+              {
+                "text": "2023-11-26",
+                "width": 176.296875
+              },
+              {
+                "text": "4",
+                "width": 165.28125
+              },
+              {
+                "text": "2",
+                "width": 217.234375
+              },
+              {
+                "text": "Partial \u00b7 excluded",
+                "width": 141.1875
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 1600,
+      "trigger": {
+        "label": "Mountcastle, Davies, and Berman (1957): 2 reported neurons; 1957-07 (month precision, publication). Species / preparation unspecified in tracker. Tracker transcription, CSV row 2. Neuron counts follow the tracker; primary-study criteria remain unharmonized. Method note unspecified in tracker. Plot date follows producer: year + (month \u2212 0.5)/12; missing month is 6.5. Mountcastle, Davies, and Berman, Journal of Neurophysiology (1957) \u00b7 tracker entry",
+        "source": null,
+        "value": "2"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearMountcastle, Davies, and Berman (1957): 2 reported neurons; 1957-07 (month precision, publication). Species / preparation unspecified in tracker. Tracker transcription, CSV row 2. Neuron counts follow the tracker; primary-study criteria remain unharmonized. Method note unspecified in tracker. Plot date follows producer: year + (month \u2212 0.5)/12; missing month is 6.5. Mountcastle, Davies, and Berman, Journal of Neurophysiology (1957) \u00b7 tracker entryMountcastle, Davies, and Berman, Journal of Neurophysiology (1957) \u00b7 tracker entry \u2197",
+        "links": [
+          {
+            "text": "Mountcastle, Davies, and Berman, Journal of Neurophysiology (1957) \u00b7 tracker entry \u2197",
+            "href": "https://doi.org/10.1152/jn.1957.20.4.374"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 95,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Study / preparation",
+                "width": 172.546875
+              },
+              {
+                "text": "Date & basis",
+                "width": 154.21875
+              },
+              {
+                "text": "Value & units",
+                "width": 154.609375
+              },
+              {
+                "text": "Source & context",
+                "width": 218.625
+              },
+              {
+                "text": "Mountcastle, Davies, and Berman (1957)Species / preparation unspecified in tracker",
+                "width": 172.546875
+              },
+              {
+                "text": "1957-07month precision \u00b7 publication",
+                "width": 154.21875
+              },
+              {
+                "text": "2 reported neurons",
+                "width": 154.609375
+              },
+              {
+                "text": "Mountcastle, Davies, and Berman, Journal of Neurophysiology (1957) \u00b7 tracker entry \u2197Tracker transcription, CSV row 2. Neuron counts follow the tracker; primary-study criteria remain unharmonized. Method note unspecified in tracker. Plot date follows producer: year + (month \u2212 0.5)/12; missing month is 6.5.Tracker fields: \u201c1957, 7, 2, Mountcastle, Davies, and Berman, Journal of Neurophysiology, , https://doi.org/10.1152/jn.1957.20.4.374\u201d",
+                "width": 218.625
+              }
+            ]
+          },
+          {
+            "rows": 8,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Tracker year",
+                "width": 193.484375
+              },
+              {
+                "text": "Reported neurons",
+                "width": 150.71875
+              },
+              {
+                "text": "Preparation / qualification",
+                "width": 355.796875
+              },
+              {
+                "text": "1957year precision \u00b7 inherited tracker date",
+                "width": 193.484375
+              },
+              {
+                "text": "2",
+                "width": 150.71875
+              },
+              {
+                "text": "Preparation and unit-quality criteria remain unverified in this historical tracker.",
+                "width": 355.796875
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 1600,
+      "trigger": {
+        "label": "Kennedy & Bakay \u00b7 2000 \u00b7 \u22480.24 bits/s \u00b7 Unverified estimate \u00b7 context \u00b7 excluded from fit; Kennedy & Bakay; Cursor / grid control; 2000 \u00b7 publication/disclosure year; source date below; Text-equivalent / native-task context (bits/s \u00b7 log): \u22480.24; Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system",
+        "source": "bci-slide-kennedy-bakay",
+        "value": null
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearKennedy & BakayCursor / grid control2000 \u00b7 publication/disclosure year; source date belowText-equivalent / native-task context (bits/s \u00b7 log): \u22480.24Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system \u2197Unverified estimate. Approximately 0.24 bits/s; source-native numerical rate unverified. The dot retains the approximate visual rate. Publication/disclosure: 2000 (paper publication year). The paper is identified from its metadata and abstract; its full numerical result remains unverified. The dot retains the approximate visual rate. Context; excluded from fit.",
+        "links": [
+          {
+            "text": "Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system \u2197",
+            "href": "https://doi.org/10.1109/86.847815"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": [
+          {
+            "rows": 15,
+            "width": 832,
+            "firstCells": [
+              {
+                "text": "Observation",
+                "width": 149.75
+              },
+              {
+                "text": "Year",
+                "width": 166.390625
+              },
+              {
+                "text": "Text-equivalent / native-task context (bits/s \u00b7 log)",
+                "width": 166.390625
+              },
+              {
+                "text": "Source and scope notes",
+                "width": 349.46875
+              },
+              {
+                "text": "Kennedy & BakayCursor / grid control",
+                "width": 149.75
+              },
+              {
+                "text": "2000 \u00b7 publication/disclosure year; source date below",
+                "width": 166.390625
+              },
+              {
+                "text": "\u22480.24",
+                "width": 166.390625
+              },
+              {
+                "text": "Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system \u2197Our present patient has learned to control the cursor for the production of synthetic speech and typing.Unverified estimate. Approximately 0.24 bits/s; source-native numerical rate unverified. The dot retains the approximate visual rate. Publication/disclosure: 2000 (paper publication year). The paper is identified from its metadata and abstract; its full numerical result remains unverified. The dot retains the approximate visual rate. Context; excluded from fit.",
+                "width": 349.46875
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 1600,
+      "trigger": {
+        "label": "Worm-connectome image classifier \u00b7 2023-04-30 \u00b7 publication year \u00b7 AI research demonstration",
+        "source": "application-0",
+        "value": null
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearWorm-connectome image classifier2023-04-30 \u00b7 publication year \u00b7 AI research demonstrationResearch benchmark using a worm synaptic graph transformed into a directed acyclic graph (DAG), with neurons implemented as convolutional units. Evidence covers performance on the reported benchmark.Caenorhabditis elegans Connectomes of both Sexes as Image Classifiers \u2197For the MNIST classification task, the hermaphrodite network showed 99.6% and the male network showed 99.5% accuracy after roughly 15,000 iterations We used the data from WormWiring, a website hosting the nematode connectome data mapped from electron microscope images [ 13 ]. We downloaded the latest versions of structural connectomes for both hermaphrodite and adult male C. elegans from the website [ 14 ]. The network structures of two sexes",
+        "links": [
+          {
+            "text": "Caenorhabditis elegans Connectomes of both Sexes as Image Classifiers \u2197",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175957/"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 1600,
+          "client": 1585,
+          "scroll": 1585
+        },
+        "tables": []
+      }
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 390,
+      "trigger": {
+        "label": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+        "source": null,
+        "value": "4.38612702519559"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearNeurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.Preclinical report / demo \u2197Human implant evidence \u2197",
+        "links": [
+          {
+            "text": "Preclinical report / demo \u2197",
+            "href": "https://doi.org/10.1097/00001756-199207000-00015"
+          },
+          {
+            "text": "Human implant evidence \u2197",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2574508/"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 390,
+          "client": 375,
+          "scroll": 375
+        },
+        "tables": [
+          {
+            "rows": 6,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Device lineage",
+                "width": 173.515625
+              },
+              {
+                "text": "Preclinical report / demo",
+                "width": 166.453125
+              },
+              {
+                "text": "Human milestone",
+                "width": 168.515625
+              },
+              {
+                "text": "Elapsed years / scope",
+                "width": 191.515625
+              },
+              {
+                "text": "Neurotrophic cone electrodemonkey",
+                "width": 173.515625
+              },
+              {
+                "text": "1992-07month precision \u00b7 publicationPreclinical report / demo \u2197",
+                "width": 166.453125
+              },
+              {
+                "text": "1996-12-04day precision \u00b7 implant event; MH, Table IHuman implant evidence \u2197",
+                "width": 168.515625
+              },
+              {
+                "text": "\u22484.4 years4.35\u20134.43 years \u00b7 date-precision rangeFirst listed neurotrophic electrode (NE) implant: December 4, 1996; June 1, 1998 is the publication date. Earlier rat work is documented; the interval starts at the selected 1992 report.",
+                "width": 191.515625
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 320,
+      "trigger": {
+        "label": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+        "source": null,
+        "value": "4.38612702519559"
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearNeurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.Preclinical report / demo \u2197Human implant evidence \u2197",
+        "links": [
+          {
+            "text": "Preclinical report / demo \u2197",
+            "href": "https://doi.org/10.1097/00001756-199207000-00015"
+          },
+          {
+            "text": "Human implant evidence \u2197",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2574508/"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 320,
+          "client": 305,
+          "scroll": 305
+        },
+        "tables": [
+          {
+            "rows": 6,
+            "width": 700,
+            "firstCells": [
+              {
+                "text": "Device lineage",
+                "width": 173.515625
+              },
+              {
+                "text": "Preclinical report / demo",
+                "width": 166.453125
+              },
+              {
+                "text": "Human milestone",
+                "width": 168.515625
+              },
+              {
+                "text": "Elapsed years / scope",
+                "width": 191.515625
+              },
+              {
+                "text": "Neurotrophic cone electrodemonkey",
+                "width": 173.515625
+              },
+              {
+                "text": "1992-07month precision \u00b7 publicationPreclinical report / demo \u2197",
+                "width": 166.453125
+              },
+              {
+                "text": "1996-12-04day precision \u00b7 implant event; MH, Table IHuman implant evidence \u2197",
+                "width": 168.515625
+              },
+              {
+                "text": "\u22484.4 years4.35\u20134.43 years \u00b7 date-precision rangeFirst listed neurotrophic electrode (NE) implant: December 4, 1996; June 1, 1998 is the publication date. Earlier rat work is documented; the interval starts at the selected 1992 report.",
+                "width": 191.515625
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 390,
+      "trigger": {
+        "label": "Worm-connectome image classifier \u00b7 2023-04-30 \u00b7 publication year \u00b7 AI research demonstration",
+        "source": "application-0",
+        "value": null
+      },
+      "selectedDetails": {
+        "text": "Selected pointClearWorm-connectome image classifier2023-04-30 \u00b7 publication year \u00b7 AI research demonstrationResearch benchmark using a worm synaptic graph transformed into a directed acyclic graph (DAG), with neurons implemented as convolutional units. Evidence covers performance on the reported benchmark.Caenorhabditis elegans Connectomes of both Sexes as Image Classifiers \u2197For the MNIST classification task, the hermaphrodite network showed 99.6% and the male network showed 99.5% accuracy after roughly 15,000 iterations We used the data from WormWiring, a website hosting the nematode connectome data mapped from electron microscope images [ 13 ]. We downloaded the latest versions of structural connectomes for both hermaphrodite and adult male C. elegans from the website [ 14 ]. The network structures of two sexes",
+        "links": [
+          {
+            "text": "Caenorhabditis elegans Connectomes of both Sexes as Image Classifiers \u2197",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175957/"
+          }
+        ],
+        "role": "region"
+      },
+      "nativeKeyboardPin": true,
+      "linkedExactTrigger": true,
+      "firstEscapeClearsAndRestoresFocus": true,
+      "dataLayout": {
+        "documentWidth": {
+          "inner": 390,
+          "client": 375,
+          "scroll": 375
+        },
+        "tables": []
+      }
+    }
+  ]
+}

@@ -156,7 +156,7 @@ test('every real Metrics chart has separately measurable natural content and a f
     for (const card of cards) {
       assert.equal(card.querySelectorAll('[data-metric-card-body]').length, 1, card.textContent.slice(0, 100));
       assert.equal(card.querySelectorAll('[data-metric-card-footer]').length, 1);
-      assert.ok(card.querySelector('[data-metric-card-footer] button[aria-label^="Copy link"]'));
+      assert.ok(card.querySelector('[data-metric-card-footer] button[aria-label^="Copy deep link"]'));
     }
   } finally { await cleanup(); }
 });

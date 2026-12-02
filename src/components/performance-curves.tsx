@@ -31,7 +31,7 @@ import { usePerformanceHash, useChartToggle, navigatePerformance } from "@/lib/f
 import { decimalYear, extrapolationScenario, type Crossing, type ExtrapolationKind, type ExtrapolationMode, type ExtrapolationScenario } from "@/lib/extrapolation";
 import { MetricCardScope } from "@/components/metric-card-scope";
 import { useChartMeasure } from "@/components/chart-measure";
-import { ModalData, ModalReading, ModalSources, ModalTable } from "@/components/chart-modal-slots";
+import { InspectorSources, ModalData, ModalReading, ModalSources, ModalTable } from "@/components/chart-modal-slots";
 import { CardPngButton } from "@/components/card-png-button";
 import { useCardExporting } from "@/lib/field-velocity/card-export";
 
@@ -46,7 +46,7 @@ export function pointValue(point: MeasurementPoint) {
   return `${point.qualifier ? prefix[point.qualifier] : ""}${number(point.value)}`;
 }
 
-type PlotPoint = { date: string; value: number; label: string; track: string; trackIndex: number; lo?: number; hi?: number; reliable?: boolean; qualifiedValueLabel?: string; sourceUrl?: string; sourceLabel?: string };
+type PlotPoint = { date: string; value: number; label: string; track: string; trackIndex: number; lo?: number; hi?: number; reliable?: boolean; qualifiedValueLabel?: string; sourceUrl?: string; sourceLabel?: string; sources?: readonly { url: string; label: string }[] };
 export type PlotData = { xLabel?: string; title: string; unit: string; scale: "log" | "linear"; line: boolean; connectTracks?: readonly string[]; points: PlotPoint[]; tracks: { id: string; label: string }[]; recordingView?: RecordingViewId; historicalFit?: HistoricalLogFit; exportNotes?: string[]; exportCaptionNotes?: string[]; yearLabels?: boolean; exportPointKey?: {label: string; color: string}[]; exportPointKeyNote?: string };
 
 /** Axes always use the full source set; filtering never moves an observation. */
@@ -339,6 +339,7 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
     {!compact && <PointTooltip {...tooltip.tooltipProps}>{active && <>
       <p data-point-description>{active.label}</p>
       {active.sourceUrl && <a href={active.sourceUrl} target="_blank" rel="noreferrer">{active.sourceLabel} ↗</a>}
+      {active.sources?.map(source => <p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a></p>)}
     </>}</PointTooltip>}
     {!compact && measurementVisible && data.historicalFit && <div className="pc-chart-note" data-historical-fit-diagnostics>
       <p>{data.historicalFit.n} selected papers · 1957–2022 · R²(log10)={data.historicalFit.rSquaredLog10!.toFixed(3)} · doubling ≈{data.historicalFit.doublingYears!.toFixed(1)} years.</p>
@@ -437,6 +438,10 @@ export function MeasurementCard({ series, provenance, anchor = series.id, previe
         </tr>))}</tbody>
       </table>
     </div></ModalTable>
+    <InspectorSources>{series.tracks.flatMap(track => track.points.map(point => <article key={`${track.id}:${point.date}`} data-inspector-source={`${track.id}:${point.date}`}>
+      <h3>{point.label}</h3><p>{pointDate(point)} · {track.label}</p>
+      <a href={point.sourceUrl} target="_blank" rel="noreferrer">{point.sourceLabel} ↗</a>
+    </article>))}</InspectorSources>
     {provenance && <ModalSources>{provenance}</ModalSources>}
   </CurveCard>;
 }

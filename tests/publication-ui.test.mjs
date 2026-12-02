@@ -372,7 +372,7 @@ for(const [index,anchor] of ['publication-output','publication-growth','research
  try {
   const modal=document.querySelector('dialog[open]');assert.ok(modal);
   const inspector=modal.querySelector('[data-publication-inspector]');assert.equal(inspector.textContent,'');
-  assert.deepEqual([...modal.querySelector('[data-chart-actions]').querySelectorAll('button')].map(b=>b.textContent),['Copy link','Copy chart','Download PNG']);
+  assert.deepEqual([...modal.querySelector('[data-chart-actions]').querySelectorAll('button')].map(b=>b.textContent),['Copy deep link','Copy chart','Download PNG']);
   const svg=modal.querySelector('.publication-full-plot svg');
   assert.equal(svg.querySelectorAll('[data-publication-mark]').length,[20,21,104,15][index]);
   const image=buildChartImage({svg,title:'Synthetic primary export',anchor,notes:publicationExportNotes(index,parsed,selectPublicationCharts(parsed))},'https://atlas.example/field-velocity?token=excluded');

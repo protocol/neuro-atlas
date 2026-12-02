@@ -380,6 +380,8 @@
   .metrics-index .pc-modal-panel { max-height: calc(100dvh - 1rem); }
   .metrics-index .pc-modal-header { padding: 1rem 3rem 1rem 1rem; }
   .metrics-index .pc-modal-header .mx-actions { flex: 1 1 100%; }
+  .metrics-index .pc-modal-header .chart-actions { grid-template-columns: repeat(2, max-content); }
+  .metrics-index .pc-modal-header .chart-actions > :is(.pc-share, .draft-chart-share) button { grid-area: auto; min-height: 44px; }
   .metrics-index .pc-modal-close { top: 8px; right: 8px; width: 40px; height: 40px; box-shadow: none; }
   .metrics-index .pc-modal .pc-detail { padding: 1rem; }
 }

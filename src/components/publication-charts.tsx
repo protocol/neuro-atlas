@@ -395,7 +395,7 @@ function PublicationCard({index,snapshot,data,provenance}:{index:number;snapshot
   </article>;
 }
 /** Anonymous compiled aggregates only. No network access, author records or production fallback. */
-export function PublicationCharts({snapshot,query="",allowTestFixture=false,detail}:{snapshot:PublicationSnapshot|unknown;query?:string;allowTestFixture?:boolean;detail?:string}) {
+export function PublicationCharts({snapshot,query="",allowTestFixture=false,detail,selection}:{snapshot:PublicationSnapshot|unknown;query?:string;allowTestFixture?:boolean;detail?:string;selection?:readonly string[]}) {
   const latest=usePublicationSource();
   const selected=allowTestFixture?snapshot:(latest??snapshot);
   const validated=useMemo(()=>parsePublicationSnapshot(selected,{allowTestFixture}),[selected,allowTestFixture]);
@@ -407,5 +407,5 @@ export function PublicationCharts({snapshot,query="",allowTestFixture=false,deta
     return anchor ? <PublicationDetails key={`${anchor}:${validated.source.sourceHash}`} index={index} snapshot={validated} data={data} anchor={anchor} provenance={provenance} /> : null;
   }
   const term=query.trim().toLocaleLowerCase();
-  return <>{PUBLICATION_ANCHORS.map((anchor,index)=><div key={anchor} className="metric-chart-fragment" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data} provenance={provenance}/></div>)}</>;
+  return <>{PUBLICATION_ANCHORS.flatMap((anchor,index)=>selection&&!selection.includes(anchor)?[]:[<div key={anchor} className="metric-chart-fragment" {...metricSizingVisibility(!!term&&!JSON.stringify([titles[index],scope(index,validated),PUBLICATION_SEARCH_TEXT,index===1?data.growth:[]]).toLocaleLowerCase().includes(term))}><PublicationCard index={index} snapshot={validated} data={data} provenance={provenance}/></div>])}</>;
 }

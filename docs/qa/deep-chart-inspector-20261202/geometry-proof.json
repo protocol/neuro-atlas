@@ -1,0 +1,27 @@
+{
+  "sha": "94d6d23591c1aa37df3911121bff1ef3bc91a695",
+  "baseline": "7190e789a1f497225707e9a671e1fc0163d17282",
+  "pages": 25,
+  "geometryNodes": 2397,
+  "enumeratedGeometryAttributes": [
+    "viewBox",
+    "d",
+    "x",
+    "y",
+    "cx",
+    "cy",
+    "r",
+    "rx",
+    "ry",
+    "width",
+    "height",
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "transform",
+    "points",
+    "pathLength"
+  ],
+  "exactEquality": true
+}

@@ -1,5 +1,5 @@
 import { CurveCard } from "@/components/performance-curves";
-import { ModalReading, ModalSources, ModalTable } from "@/components/chart-modal-slots";
+import { InspectorSources, ModalReading, ModalSources, ModalTable } from "@/components/chart-modal-slots";
 import { TRANSLATION_EVIDENCE as evidence, reportInterval, translationPlot } from "@/lib/field-velocity/translation-evidence";
 
 const intervalContext: Record<string, string> = {
@@ -21,9 +21,13 @@ const reportBasis: Record<string, string> = {
 
 /** The archived animal-event metric is withdrawn; explicitly name this narrower, source-dated proxy. */
 export function LatencyEvidenceCard({ detail = false }: { detail?: boolean } = {}) {
+  const plot = translationPlot();
+  const sourcedPlot = { ...plot, points: plot.points.map((point, index) => ({ ...point,
+    sources: [evidence.intervals[index].report, evidence.intervals[index].human].map(endpoint => ({ url: endpoint.url, label: endpoint.sourceLabel })),
+  })) };
   return <CurveCard detail={detail} id="latency_compression" title="Latency compression" eyebrow="Reviewed source pairs"
     coverage="Approximate report-to-human intervals · implant and temporary-placement endpoints"
-    plot={translationPlot()} sourceLinks={evidence.previewSources}
+    plot={sourcedPlot} sourceLinks={evidence.previewSources}
     modalIntro={<section className="pc-methodology" data-latency-identity>
       <h3>Selected report-to-human intervals</h3>
       <p>Intervals from selected public preclinical reports to human implants or temporary placements. Each pathway retains its species and endpoint.</p>
@@ -56,6 +60,11 @@ export function LatencyEvidenceCard({ detail = false }: { detail?: boolean } = {
         })}</tbody>
       </table>
     </div></ModalTable>
+    <InspectorSources>{evidence.intervals.map(pair => <article key={pair.id} data-inspector-source={pair.id}>
+      <h3>{pair.label}</h3><p>{pair.report.date} → {pair.human.date}</p>
+      <a href={pair.report.url} target="_blank" rel="noreferrer">{pair.report.sourceLabel} ↗</a>
+      <a href={pair.human.url} target="_blank" rel="noreferrer">{pair.human.sourceLabel} ↗</a>
+    </article>)}</InspectorSources>
     <ModalSources>
       <ul className="pc-sources"><li><a href={evidence.corpusUrl} target="_blank" rel="noreferrer">Endpoint evidence review ↗</a></li></ul>
       <p className="pc-chart-note">Sources checked {evidence.checkedAt}.</p>

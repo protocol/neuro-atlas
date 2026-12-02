@@ -1,0 +1,964 @@
+{
+  "cases": [
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 1600,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 1600,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1600,
+        "client": 1585,
+        "scroll": 1585
+      },
+      "mainWidth": 895,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 1440,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 1440,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 1440,
+        "client": 1425,
+        "scroll": 1425
+      },
+      "mainWidth": 735,
+      "inspectorPosition": "right",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 390,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 390,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 390,
+        "client": 375,
+        "scroll": 375
+      },
+      "mainWidth": 309,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 320,
+      "theme": "light",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "citation",
+      "slug": "citation-latency",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "latency",
+      "slug": "latency-compression",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "participants",
+      "slug": "implanted-bci-participants-over-time",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "publication",
+      "slug": "neurotech-papers-per-year",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "trends",
+      "slug": "neurotech-search-terms",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "recording",
+      "slug": "simultaneous-neural-recordings",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "draft",
+      "slug": "bci-information-transfer-over-time",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    },
+    {
+      "family": "timeline",
+      "slug": "selected-application-events",
+      "width": 320,
+      "theme": "dark",
+      "documentWidth": {
+        "inner": 320,
+        "client": 305,
+        "scroll": 305
+      },
+      "mainWidth": 239,
+      "inspectorPosition": "below",
+      "singlePrimaryRegistration": true,
+      "emptyInitialPoint": true
+    }
+  ]
+}

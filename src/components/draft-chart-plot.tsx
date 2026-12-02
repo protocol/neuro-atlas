@@ -11,7 +11,7 @@ import { BCI_BITRATE_ROWS } from "@/data/bci-bitrate";
 import { ChartShare } from "@/components/chart-share";
 import { ChartNoteList } from "@/components/chart-note-list";
 import { ChartActions } from "@/components/chart-actions";
-import { ModalData, ModalSources, ModalSlotsContext, InlineChartDetail } from "@/components/chart-modal-slots";
+import { DeepInspectorContext, InspectorData, InspectorPlot, InspectorSources, ModalData, ModalSources, ModalSlotsContext, InlineChartDetail } from "@/components/chart-modal-slots";
 import { PointTooltip, usePointTooltip } from "@/components/point-source-tooltip";
 import { ChartYearGuides, annualYears } from "@/components/chart-year-guides";
 import { CHART_CATEGORY_COLORS, CHART_CATEGORICAL_PALETTE, CHART_PRESENTATION, CHART_STROKES } from "@/lib/chart-presentation";
@@ -153,7 +153,9 @@ function wrapLabel(label: string, width: number) {
   return lines;
 }
 
-function usePlotWidth() {
+function usePlotWidth(primary = false) {
+  const inspector = useContext(DeepInspectorContext);
+  const minimumWidth = inspector && primary ? 560 : 120;
   const [width, setWidth] = useState(560);
   const figure = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -161,11 +163,11 @@ function usePlotWidth() {
     const observer = new ResizeObserver(entries => {
       const measured = entries[0]?.contentRect.width;
       // A hidden tab has no width. Keep the last usable coordinate system until reveal.
-      if (Number.isFinite(measured) && measured > 0) setWidth(Math.max(120, Math.round(measured)));
+      if (Number.isFinite(measured) && measured > 0) setWidth(Math.max(minimumWidth, Math.round(measured)));
     });
     observer.observe(figure.current);
     return () => observer.disconnect();
-  }, []);
+  }, [minimumWidth]);
   return { width, figure };
 }
 
@@ -256,7 +258,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const recordingPair = (point: DraftObservation) => point.recordingCoverage
     ? `${qualifiedValue(point)} h · ${recordingCoverageLabel(point.recordingCoverage)}` : undefined;
   const recordingKey = (point: DraftObservation) => `${point.label.split(" · ")[0]} · ${recordingPair(point)}${point.recordingCoverage?.durationSummary ? ` · ${point.recordingCoverage.durationSummary}` : ""}`;
-  const { width, figure } = usePlotWidth();
+  const { width, figure } = usePlotWidth(!preview);
   const previewExtra = useMetricPreviewSpace(figure, preview);
   const yLabel = preview && plot.previewYLabel ? plot.previewYLabel : preview && plot.scale === "log" && !/\blog\b/i.test(plot.yLabel) ? `${plot.yLabel} · log` : plot.yLabel;
   const yTitle = wrapLabel(voxels ? `${yLabel} · ${observationBasis}` : yLabel, width - 12);
@@ -504,7 +506,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </div>
       {benchmarkToggle}
     </div>}
-    <svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}
+    <InspectorPlot enabled={!preview} label={`${plot.title} chart`}><svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}
       data-brain-scale-progress={benchmark ? benchmarkProgress : undefined} data-brain-scale-log-min={benchmark ? minPower : undefined} data-brain-scale-log-max={benchmark ? maxPower : undefined}>
       <text className="draft-plot-axis-title" x={0} y={18}
         {...(!preview && axisHelp ? { "data-erl-axis-help": true, tabIndex: 0, role: "button", "aria-label": `About ${axisHelp.label}`, ...axisTooltip.pointProps(axisHelp.hover) } : {})}>
@@ -584,7 +586,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         data-export-stroke-width={CHART_PRESENTATION.markerStrokeWidth} pointerEvents={markerRadius(index) > baseRadius ? "stroke" : undefined}
         {...(!preview ? inspectProps(point) : {})}
       />)}
-    </svg>
+    </svg></InspectorPlot>
     {referenceControls && <div className="brain-scale-controls">
       <button type="button" role="switch" data-neuron-reference-toggle aria-checked={referencesEnabled}
         onClick={() => { tooltip.clear(); setReferencesEnabled(enabled => !enabled); }}><span className="brain-scale-switch" aria-hidden="true" />Whole-brain references</button>
@@ -615,7 +617,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         <p>{retinalScenarioAssumptions}</p>
         <a href={RETINAL_OUTPUT.source} target="_blank" rel="noreferrer">Koch et al. (2006), How Much the Eye Tells the Brain ↗</a>
       </details>
-      {showSensory && !exploration && <p>Sensory context is local to this view. Copy link opens the default chart.</p>}
+      {showSensory && !exploration && <p>Sensory context is local to this view. Copy deep link opens the default chart.</p>}
     </div>}
     {!preview && (overlapNote || benchmark) && <p className="draft-plot-overlap-note" data-overlap-note={overlapNote ? true : undefined}
       style={benchmark && !overlapNote ? { visibility: "hidden" } : undefined}>
@@ -690,9 +692,18 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         <CalculationSource source={active.calculationSource} />
       </> : null}
     </PointTooltip>
-    {axisHelp && <PointTooltip {...axisTooltip.tooltipProps}>
+    {axisHelp && <PointTooltip {...axisTooltip.tooltipProps} inspector={false}>
       {axisTooltip.active && <p>{axisTooltip.active}</p>}
     </PointTooltip>}
+    <InspectorSources>{tablePlot.points.map(point => {
+      const source = isBitrate ? BCI_BITRATE_ROWS.find(row => row.id === point.id) : undefined;
+      return <article key={point.id} data-inspector-source={point.id}>
+        <h3>{point.label}</h3><p>{source?.sourceDate ? point.dateLabel.replace("; source date below", "") : point.dateLabel}</p>
+        {source?.sourceDate && <p data-inspector-source-date>Publication/disclosure: {source.sourceDate} ({source.sourceDateBasis})</p>}
+        <ObservationSources point={point} />
+        <CandidateSources sources={point.candidateSources} /><CalculationSource source={point.calculationSource} />
+      </article>;
+    })}</InspectorSources>
     <ModalSources modalOnly>
       <p className="mx-scope-line" data-draft-sources-scope>{plot.scope}</p>
       {plot.curationSource && <p className="mx-scope-line">Dataset discovery: <a href={plot.curationSource.url} target="_blank" rel="noreferrer">{plot.curationSource.title} ↗</a></p>}
@@ -730,7 +741,10 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
 /** Categorical lanes carry no ordinal/impact score; positions encode dates only. */
 export function DraftEventTimeline({ timeline, preview = false, shareAnchor }: { timeline: NonNullable<DraftChartEvidence["timeline"]>; preview?: boolean; shareAnchor?: string }) {
   const id = useId();
-  const { width, figure } = usePlotWidth();
+  const inspector = useContext(DeepInspectorContext);
+  const tooltip = usePointTooltip(timeline.events);
+  const active = tooltip.active;
+  const { width, figure } = usePlotWidth(!preview);
   const previewExtra = useMetricPreviewSpace(figure, preview);
   const stages = [...new Set(timeline.events.map(event => event.stage))];
   const years = timeline.events.map(event => event.year);
@@ -752,23 +766,33 @@ export function DraftEventTimeline({ timeline, preview = false, shareAnchor }: {
     <figcaption id={`${id}-title`}>Selected application events</figcaption>
     {!preview && <ModalSources><p className="draft-plot-scope mx-scope-line">{timeline.scope}</p></ModalSources>}
     <p className="draft-plot-legend">● Reported event · Stages identify the type of event</p>
-    <svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" data-draft-event-timeline viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-description`}>
+    <InspectorPlot enabled={!preview} label="Selected application events chart"><svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" data-draft-event-timeline viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-description`}>
       <desc id={`${id}-description`}>Events positioned by year. Full dates, stage labels and sources are listed below.</desc>
       <ChartYearGuides years={annualYears(first, last)} x={x} top={45} bottom={baseHeight - 70} />
       {stages.map(stage => <g key={stage}>
         <text className="draft-plot-axis-title" x={0} y={y(stage) - 45}>{wrapLabel(stage, width - 12).map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < wrapLabel(stage, width - 12).length - 1 ? " " : ""}</tspan>)}</text>
         <line className="draft-plot-gridline" x1={28} x2={width - 28} y1={y(stage)} y2={y(stage)} stroke="var(--border)" {...CHART_STROKES.grid} strokeDasharray="3 5" />
       </g>)}
-      {timeline.events.map(event => <circle key={event.id} data-source-event={event.id} cx={x(event.year)} cy={y(event.stage)} r={preview ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius} fill="var(--accent)" stroke="var(--surface)" strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"><title>{`${event.label} · ${event.dateLabel} · ${event.stage}`}</title></circle>)}
+      {timeline.events.map(event => <circle key={event.id} data-source-event={event.id}
+        {...(inspector && !preview ? { tabIndex: 0, role: "button", "aria-label": `${event.label} · ${event.dateLabel} · ${event.stage}`, ...tooltip.pointProps(event) } : {})}
+        cx={x(event.year)} cy={y(event.stage)} r={preview ? CHART_PRESENTATION.previewRadius : CHART_PRESENTATION.expandedRadius} fill="var(--accent)" stroke="var(--surface)" strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"><title>{`${event.label} · ${event.dateLabel} · ${event.stage}`}</title></circle>)}
       {ticks.map(year => <text key={year} className="draft-plot-tick" x={x(year)} y={baseHeight - 45} textAnchor="middle">{year}</text>)}
       <text className="draft-plot-axis-title" x={0} y={baseHeight - 16} textAnchor="start">{xTitle.map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < xTitle.length - 1 ? " " : ""}</tspan>)}</text>
-    </svg>
-    {!preview && <ul className="draft-event-list">{timeline.events.map(event => <li key={event.id} data-draft-event={event.id}>
+    </svg></InspectorPlot>
+    {!preview && <><PointTooltip {...tooltip.tooltipProps}>{active && <>
+      <strong>{active.label}</strong><p>{active.dateLabel} · {active.stage}</p><p>{active.note}</p>
+      <a href={active.sourceUrl} target="_blank" rel="noreferrer">{active.sourceTitle} ↗</a><blockquote>{active.quote}</blockquote>
+    </>}</PointTooltip>
+    <InspectorSources>{timeline.events.map(event => <article key={event.id} data-inspector-source={event.id}>
+      <h3>{event.label}</h3><p>{event.dateLabel} · {event.stage}</p>
+      <a href={event.sourceUrl} target="_blank" rel="noreferrer">{event.sourceTitle} ↗</a>
+    </article>)}</InspectorSources>
+    <InspectorData><ul className="draft-event-list">{timeline.events.map(event => <li key={event.id} data-draft-event={event.id}>
       <p className="draft-event-date">{event.dateLabel} · {event.stage}</p>
       <strong>{event.label}</strong>
       <p>{event.note}</p>
       <a href={event.sourceUrl} target="_blank" rel="noreferrer">{event.sourceTitle} ↗</a>
       <blockquote>{event.quote}</blockquote>
-    </li>)}</ul>}
+    </li>)}</ul></InspectorData></>}
   </figure>;
 }

@@ -21,9 +21,9 @@ export function useCardExporting(anchor: string) {
   return useSyncExternalStore(subscribe, () => exporting.has(slug), () => false);
 }
 
-export async function withCardExport<T>(anchor: string, run: (getChart: () => ChartExport) => T | Promise<T>): Promise<T> {
+export async function withCardExport<T>(anchor: string, run: (getChart: () => ChartExport) => T | Promise<T>, source = window.location.href): Promise<T> {
   const slug = canonicalPerformanceAnchor(anchor);
-  if (hasGraphExportHost()) return withGraphExport(slug, run);
+  if (hasGraphExportHost()) return withGraphExport(slug, run, source);
   exporting.add(slug);
   emit();
   try {

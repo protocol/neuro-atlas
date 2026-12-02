@@ -40,8 +40,8 @@ function assertActions(modal, supportsImage = true) {
   }
   for (const message of row.querySelectorAll('[role=status]')) assert.equal(getComputedStyle(message).gridColumn, '1 / -1', 'Messages span below the buttons, never between them');
   const labels = [...row.querySelectorAll('button')].map(button => button.textContent);
-  assert.deepEqual(labels, supportsImage ? ['Copy link', 'Copy chart', 'Download PNG'] : ['Copy link']);
-  assert.equal(modal.querySelectorAll('button[aria-label^="Copy link"], button[data-copy-chart], button[data-download-chart]').length, labels.length, 'No duplicate or separated chart actions');
+  assert.deepEqual(labels, supportsImage ? ['Copy deep link', 'Copy chart', 'Download PNG'] : ['Copy deep link']);
+  assert.equal(modal.querySelectorAll('button[aria-label^="Copy deep link"], button[data-copy-chart], button[data-download-chart]').length, labels.length, 'No duplicate or separated chart actions');
   // The row lives in the modal header, beside the title, never inside the chart content.
   const header = modal.querySelector('.pc-modal-header');
   assert.ok(header.contains(row), 'Actions sit in the header row next to the title');
@@ -60,14 +60,14 @@ for (const [name, component, selector] of families) test(`${name}: every discove
       const modal = document.querySelector('dialog[open]');
       assert.ok(modal);
       assertActions(modal, !!modal.querySelector('svg'));
-      assert.ok(trigger.closest('article')?.querySelector('[data-metric-card-footer] button, .draft-chart-share button'), 'Preview Copy link remains available');
+      assert.ok(trigger.closest('article')?.querySelector('[data-metric-card-footer] button, .draft-chart-share button'), 'Preview Copy deep link remains available');
       await click(modal.querySelector('.pc-modal-header button'));
       await settle(); await settle();
     }
   } finally { await cleanup(); }
 });
 
-test('a chart without an exportable plot retains only its top-row Copy link', async () => {
+test('a chart without an exportable plot retains only its top-row Copy deep link', async () => {
   const cleanup = await mount(React.createElement(CurveCard, { id: 'no-plot', title: 'No plot', eyebrow: '', coverage: 'Unavailable' }, React.createElement('p', null, 'Evidence unavailable')), '#no-plot', win => { const style = win.document.createElement('style'); style.textContent = css; win.document.head.append(style); });
   try { assertActions(document.querySelector('dialog[open]'), false); }
   finally { await cleanup(); }
