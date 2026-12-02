@@ -2,6 +2,8 @@
 
 Runtime: `40e9d2ec67e562feb9de7e77b886493281824170`. Base: owner-merged #165, `9d9dce70b120ea89c2fd11dce2182b3032ec3cac`.
 
+**Current-main composition:** `a3071c8fda428d860b6355ded6aac426bac1fc8c` includes separately merged #164 / main `6dd0444c65b5cc7b3bb38bec9abd371205a1e363`. All 39 incoming logo/provenance/data/test/evidence files exactly match that approved main. The complete reviewed deep-page component/app/library files and changed tests remain byte-identical to `40e9d2e`; all 25 scientific SSR/geometry comparisons and the production build pass again. Existing screenshots retain their actual earlier runtime labels; logo-only Milestones changes are not relabeled as these captures.
+
 ## Requested behavior
 
 Data leaves the narrow evidence rail and opens under the chart/supporting layout, above the existing same-category carousel. One native **Data** disclosure starts closed and spans the complete page content width. Sources, Method and point details remain in the right inspector; at narrow widths their established below-chart ordering remains. Hiding the rail does not hide or reset Data. Wide source tables scroll locally on narrow screens, retaining original columns, notes, citations and downloads.
