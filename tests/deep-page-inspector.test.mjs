@@ -78,6 +78,22 @@ test('evidence tabs use roving focus; hide/reopen preserves evidence nodes and r
 });
 
 import { TRANSLATION_EVIDENCE } from '../src/lib/field-velocity/translation-evidence.ts';
+import { BCI_BITRATE_ROWS } from '../src/data/bci-bitrate.ts';
+
+test('BCI Sources cards disclose the actual source date and basis separately from the plotted year', async () => {
+  const cleanup = await mount(detail('bci-information-transfer-over-time'));
+  try {
+    const sources = document.querySelector('[data-inspector-panel="sources"]');
+    const bacher = BCI_BITRATE_ROWS.find(row => row.label === 'Bacher et al.');
+    assert.notEqual(String(bacher.referenceYear), bacher.sourceDate, 'Exercise different graph-year and source-date identities');
+    for (const row of BCI_BITRATE_ROWS.filter(row => row.sourceDate)) {
+      const card = sources.querySelector(`[data-inspector-source="${row.id}"]`);
+      assert.ok(card.textContent.includes(row.sourceDate), `${row.label}: exact source date is visible in Sources`);
+      assert.ok(card.textContent.includes(row.sourceDateBasis), `${row.label}: source-date basis is visible in Sources`);
+      assert.ok(!card.textContent.includes('source date below'), 'No dangling promise to a different, hidden tab');
+    }
+  } finally { await cleanup(); }
+});
 
 test('latency Sources exposes the five real date/source pairs plus review credit; Data opens directly', async () => {
   const cleanup = await mount(detail());
@@ -209,6 +225,35 @@ test('citation point details retain the shared source URLs, rather than leaving 
     for (const link of links) assert.ok(sources.has(link.href), 'Point citations come from the real source record');
   } finally { await cleanup(); }
 });
+
+for (const [id, selector] of [
+  ['latency-compression', '[data-curve-point]'],
+  ['selected-application-events', '[data-source-event]'],
+  ['bci-information-transfer-over-time', '[data-source-observation]'],
+  ['neurotech-search-terms', '[data-trend-point]'],
+  ['neurotech-papers-per-year', '[data-publication-mark]'],
+]) {
+  test(`${id}: hiding a pinned inspector keeps evidence hidden rather than creating a floating popup`, async () => {
+    const cleanup = await mount(detail(id));
+    try {
+      const panel = document.querySelector('[data-graph-inspector]');
+      const mark = document.querySelector(`[data-graph-main] ${selector}`);
+      await act(async () => mark.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+      assert.equal(panel.querySelector('[data-inspector-point]').dataset.pinned, 'true');
+      await click(panel.querySelector('[aria-label="Hide sources panel"]'));
+      assert.equal(panel.hidden, true);
+      assert.equal(!!document.querySelector('body > [data-point-tooltip]'), false, 'Hiding source evidence must not float it over the chart');
+      const reopen = document.querySelector('[data-inspector-reopen]');
+      assert.ok(document.activeElement === reopen, 'Focus returns to the visible reopen action');
+      await click(reopen);
+      assert.equal(panel.hidden, false);
+      assert.equal(panel.querySelector('[data-inspector-point]').dataset.pinned, 'true', 'Reopening retains the chosen observation');
+      await key(panel.querySelector('[aria-label="Hide sources panel"]'), 'Escape');
+      assert.equal(panel.querySelector('[data-inspector-point]'), null);
+      assert.ok(document.activeElement === mark, 'Escape returns to the exact chosen observation');
+    } finally { await cleanup(); }
+  });
+}
 
 test('browser-driven view changes clear computed point labels; chart replacement and unmount cannot retain old selection', async () => {
   function Route() {

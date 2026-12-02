@@ -688,11 +688,15 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     {axisHelp && <PointTooltip {...axisTooltip.tooltipProps} inspector={false}>
       {axisTooltip.active && <p>{axisTooltip.active}</p>}
     </PointTooltip>}
-    <InspectorSources>{tablePlot.points.map(point => <article key={point.id} data-inspector-source={point.id}>
-      <h3>{point.label}</h3><p>{point.dateLabel}</p>
-      <ObservationSources point={point} />
-      <CandidateSources sources={point.candidateSources} /><CalculationSource source={point.calculationSource} />
-    </article>)}</InspectorSources>
+    <InspectorSources>{tablePlot.points.map(point => {
+      const source = isBitrate ? BCI_BITRATE_ROWS.find(row => row.id === point.id) : undefined;
+      return <article key={point.id} data-inspector-source={point.id}>
+        <h3>{point.label}</h3><p>{source?.sourceDate ? point.dateLabel.replace("; source date below", "") : point.dateLabel}</p>
+        {source?.sourceDate && <p data-inspector-source-date>Publication/disclosure: {source.sourceDate} ({source.sourceDateBasis})</p>}
+        <ObservationSources point={point} />
+        <CandidateSources sources={point.candidateSources} /><CalculationSource source={point.calculationSource} />
+      </article>;
+    })}</InspectorSources>
     <ModalSources modalOnly>
       <p className="mx-scope-line" data-draft-sources-scope>{plot.scope}</p>
       {plot.curationSource && <p className="mx-scope-line">Dataset discovery: <a href={plot.curationSource.url} target="_blank" rel="noreferrer">{plot.curationSource.title} ↗</a></p>}

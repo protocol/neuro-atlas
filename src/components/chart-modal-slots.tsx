@@ -38,7 +38,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
     focusAfterToggle.current = false;
   }, [hidden]);
   const tabs = [{ id: "sources", label: "Sources", kind: "sources" }, { id: "method", label: "Method", kind: "reading" }, { id: "data", label: "Data", kind: "data" }] as const;
-  return <DeepInspectorContext.Provider value={{ pointTarget: hidden ? null : pointTarget, revision: state }}>
+  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state }}>
     <ModalSlotsContext.Provider value={slots}>
       <div className="pc-detail graph-detail metrics-index graph-deep-layout" data-deep-layout data-inspector-hidden={hidden || undefined} data-chart-state={state}>
         <div className="graph-chart-column" data-graph-main>
