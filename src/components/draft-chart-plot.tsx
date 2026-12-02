@@ -173,6 +173,8 @@ function usePlotWidth(primary = false) {
 
 export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false }: { plot: DraftPlot; shareAnchor?: string; preview?: boolean }) {
   const id = useId();
+  const sourceDetails = useRef<HTMLDetailsElement>(null);
+  const inspector = useContext(DeepInspectorContext);
   const modalSlots = useContext(ModalSlotsContext);
   const inlineDetail = useContext(InlineChartDetail);
   const exploration = useContext(ChartExplorationContext);
@@ -443,6 +445,20 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const fitToggle = interactive && <button className="exploration-pill" type="button" role="switch" aria-checked={extrapolate} data-exploration-fit-toggle onClick={() => {
     tooltip.clear(); exploration.update({ extrapolate: !extrapolate });
   }}>Extrapolation <span aria-hidden="true">{extrapolate ? "On" : "Off"}</span></button>;
+  const qualificationKey = (!preview || plot.points.every(point => point.qualifier === "≈")) && plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
+    {plot.points.every(point => point.qualifier === "≈") ? "All plotted values are approximate (≈)." :
+      ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)
+        .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))
+        .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && " · "}{symbol} {label}</span>)}
+    {!preview && !plot.points.every(point => point.qualifier === "≈") && <button type="button" className="qualification-values-link" data-qualification-values onClick={() => {
+      if (inspector?.showData) { inspector.showData(); return; }
+      const details = sourceDetails.current;
+      if (!details) return;
+      details.open = true;
+      details.querySelector("summary")?.focus({ preventScroll: true });
+      details.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }}>Data and sources ↓</button>}
+  </p>;
   return <figure ref={figure} className="draft-plot" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-neuron-reference-state={referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : "none" : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? "animating" : benchmarkEnabled ? "on" : "off" : undefined} aria-labelledby={`${id}-title`}>
     {!preview && shareAnchor && <ChartActions anchor={shareAnchor} title={plot.title}><ChartShare anchor={shareAnchor} title={plot.title} disabled={benchmarkMoving} getChart={() => ({
       svg: figure.current!.querySelector("svg")!, title: plot.title, anchor: shareAnchor,
@@ -651,14 +667,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </svg>{referenceTrendline.label}
       {referenceTrendline.methodologyUrl && <> · <a data-fit-methodology href={referenceTrendline.methodologyUrl} target="_blank" rel="noreferrer">{referenceTrendline.methodologyLabel ?? "Data and fit code ↗"}</a></>}
     </p>)}
-    {plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
-      {plot.points.every(point => point.qualifier === "≈") ? "All plotted values are approximate (≈)." : <>
-        <span>{plot.yLabel}: </span>
-        {plot.points.filter(point => point.qualifier).map((point, index) => <span key={point.id} data-qualified-observation={point.id}>
-          {index > 0 && "; "}{point.label}{!point.label.includes(qualifiedValue(point)) && `: ${qualifiedValue(point)}`}
-        </span>)}
-      </>}
-    </p>}
+    {qualificationKey}
     {plot.id === "acquisition-economics" && <p className="draft-plot-qualifications">PEEM: prospective. ExA-SPIM 2024: author estimate.</p>}
     {preview && overlapNote && <p className="draft-plot-overlap-note" data-overlap-note>{overlapNote}</p>}
     {!preview && <p className="draft-plot-legend"><span aria-hidden="true">●</span> {observationBasis} · {scaleNote} · {connectionNote}</p>}
@@ -702,7 +711,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       {plot.curationSource && <p className="mx-scope-line">Dataset discovery: <a href={plot.curationSource.url} target="_blank" rel="noreferrer">{plot.curationSource.title} ↗</a></p>}
       <AnatomicalSources references={anatomicalReferences} />
     </ModalSources>
-    <ModalData><details className="draft-plot-data">
+    <ModalData><details ref={sourceDetails} className="draft-plot-data">
       <summary>Data and sources ({plot.points.length})</summary>
       {!modalSlots && !inlineDetail && <p className="draft-plot-scope">{plot.scope}</p>}
       {!modalSlots && !inlineDetail && <AnatomicalSources references={anatomicalReferences} />}

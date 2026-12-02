@@ -23,6 +23,8 @@
 .draft-plot > figcaption { font-size: .82rem; font-weight: 600; line-height: 1.5; margin-bottom: .5rem; }
 .draft-plot-svg { display: block; width: 100%; height: auto; min-height: 300px; overflow: visible; }
 .draft-plot-qualifications { margin: 10px 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.qualification-values-link { margin-left: .75rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.qualification-values-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .draft-plot-overlap-note { margin: .45rem 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .draft-plot-tick { font-size: 12px; font-variant-numeric: tabular-nums; fill: var(--muted); }
 .draft-plot-axis-title { font-size: 12px; font-weight: 500; fill: var(--muted); }

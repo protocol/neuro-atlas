@@ -33,7 +33,9 @@ test('Pace adopts only vintage, pins CSV/JSON exports, retains translation evide
   const modal = document.querySelector('dialog[open]'); assert.ok(modal);
   assert.ok(modal.querySelector(`a[href$="/${rev}/citation-latency.csv"]`));
   assert.ok(modal.querySelector(`a[href$="/${rev}/citation-latency.json"]`));
-  assert.match(modal.textContent,/9.0 years \(2023\)/);
+  assert.ok(!modal.querySelector('.pc-reading'), 'No duplicated latest-reading paragraph');
+  assert.equal(document.querySelector('[data-performance-card="idea_vintage"] .pc-coverage').textContent, '9.0 years (2023)');
+  assert.match(modal.querySelector('[data-source-observation="idea_vintage:2023"]').textContent, /9 years/);
   assert.equal(modal.querySelectorAll('[data-source-observation]').length,27);
   assert.equal(calls,1); assert.equal(JSON.stringify(data),before);
  } finally { await cleanup(); globalThis.fetch=oldFetch; }
@@ -41,7 +43,9 @@ test('Pace adopts only vintage, pins CSV/JSON exports, retains translation evide
  const cleanupFailure = await mount(React.createElement(CitationLatencyProvider,null,React.createElement(PaceReadings,{data})), '#idea_vintage');
  try {
   const modal = document.querySelector('dialog[open]');
-  assert.match(modal.textContent,/9.0 years \(2023\)/);
+  assert.ok(!modal.querySelector('.pc-reading'), 'No duplicated latest-reading paragraph');
+  assert.equal(document.querySelector('[data-performance-card="idea_vintage"] .pc-coverage').textContent, '9.0 years (2023)');
+  assert.match(modal.querySelector('[data-source-observation="idea_vintage:2023"]').textContent, /9 years/);
   assert.ok(modal.querySelector(`a[href$="/${BUNDLED_CITATION_REVISION}/citation-latency.csv"]`));
   assert.doesNotMatch(modal.textContent,/fallback|outage/i);
  } finally {await cleanupFailure();globalThis.fetch=oldFetch;}

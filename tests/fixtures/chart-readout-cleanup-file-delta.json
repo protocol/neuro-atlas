@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "baselineSha": "9d9dce70b120ea89c2fd11dce2182b3032ec3cac",
+  "files": [
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "aef4f95d3a9749af0b8e2acf38dd9370929eb723bd3854f2d14375e77065dfbe",
+      "afterSha256": "a1de3b721986aadd8c3df41eb4f1566898cb173733c353042bed2c9c982a9c39",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 792,
+            "afterLength": 801,
+            "edits": [
+              {
+                "beforeIndex": 175,
+                "afterIndex": 175,
+                "before": [],
+                "after": [
+                  "  const sourceDetails = useRef<HTMLDetailsElement>(null);",
+                  "  const inspector = useContext(DeepInspectorContext);"
+                ]
+              },
+              {
+                "beforeIndex": 445,
+                "afterIndex": 447,
+                "before": [],
+                "after": [
+                  "  const qualificationKey = (!preview || plot.points.every(point => point.qualifier === \"≈\")) && plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>",
+                  "    {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" :",
+                  "      ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)",
+                  "        .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))",
+                  "        .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && \" · \"}{symbol} {label}</span>)}",
+                  "    {!preview && !plot.points.every(point => point.qualifier === \"≈\") && <button type=\"button\" className=\"qualification-values-link\" data-qualification-values onClick={() => {",
+                  "      if (inspector?.showData) { inspector.showData(); return; }",
+                  "      const details = sourceDetails.current;",
+                  "      if (!details) return;",
+                  "      details.open = true;",
+                  "      details.querySelector(\"summary\")?.focus({ preventScroll: true });",
+                  "      details.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });",
+                  "    }}>Data and sources ↓</button>}",
+                  "  </p>;"
+                ]
+              },
+              {
+                "beforeIndex": 653,
+                "afterIndex": 669,
+                "before": [
+                  "    {plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>",
+                  "      {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" : <>",
+                  "        <span>{plot.yLabel}: </span>",
+                  "        {plot.points.filter(point => point.qualifier).map((point, index) => <span key={point.id} data-qualified-observation={point.id}>",
+                  "          {index > 0 && \"; \"}{point.label}{!point.label.includes(qualifiedValue(point)) && `: ${qualifiedValue(point)}`}",
+                  "        </span>)}",
+                  "      </>}",
+                  "    </p>}"
+                ],
+                "after": [
+                  "    {qualificationKey}"
+                ]
+              },
+              {
+                "beforeIndex": 704,
+                "afterIndex": 713,
+                "before": [
+                  "    <ModalData><details className=\"draft-plot-data\">"
+                ],
+                "after": [
+                  "    <ModalData><details ref={sourceDetails} className=\"draft-plot-data\">"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/draft-chart-plot.css",
+      "beforeSha256": "fd3d1b977511fdf3089575760b0f9bff82b4fdeb1e68cfbf83b14b54647c676e",
+      "afterSha256": "f86a8e4c8d9623b7659496ac1bbfabbd48dcb287d3b4b1e95ff038f00e22f804",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 430,
+            "afterLength": 432,
+            "edits": [
+              {
+                "beforeIndex": 25,
+                "afterIndex": 25,
+                "before": [],
+                "after": [
+                  ".qualification-values-link { margin-left: .75rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }",
+                  ".qualification-values-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/pace-readings.tsx",
+      "beforeSha256": "96b100544cecf9aabe4725043869ef7638ecbb55e542c0ea316d8eb94aa43ad1",
+      "afterSha256": "abf8d0e5e46cd8f6f61670c8c78468d8e832e131fa7bca9c69bc8b3f380a332f",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 72,
+            "afterLength": 71,
+            "edits": [
+              {
+                "beforeIndex": 39,
+                "afterIndex": 39,
+                "before": [
+                  "            <p className=\"pc-reading\">{record.value}</p>"
+                ],
+                "after": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/chart-modal-slots.tsx",
+      "beforeSha256": "447aaf20b1b3ceb29d882deaff1d618b11e25943b645a24b4b40489d5751ace8",
+      "afterSha256": "01aa204a144cdf784968b75605f3130ad89b0108ea3161ae0b849f220f51dfe6",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 143,
+            "afterLength": 152,
+            "edits": [
+              {
+                "beforeIndex": 16,
+                "afterIndex": 16,
+                "before": [
+                  "export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string } | null>(null);"
+                ],
+                "after": [
+                  "export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string; showData?: () => void } | null>(null);"
+                ]
+              },
+              {
+                "beforeIndex": 31,
+                "afterIndex": 31,
+                "before": [],
+                "after": [
+                  "  const [dataRequest, setDataRequest] = useState(0);",
+                  "  const dataPanel = useRef<HTMLElement>(null);"
+                ]
+              },
+              {
+                "beforeIndex": 39,
+                "afterIndex": 41,
+                "before": [],
+                "after": [
+                  "  useLayoutEffect(() => {",
+                  "    if (!dataRequest) return;",
+                  "    dataPanel.current?.focus({ preventScroll: true });",
+                  "    dataPanel.current?.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });",
+                  "  }, [dataRequest]);"
+                ]
+              },
+              {
+                "beforeIndex": 40,
+                "afterIndex": 47,
+                "before": [
+                  "  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state }}>"
+                ],
+                "after": [
+                  "  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state, showData: () => {",
+                  "    setHidden(false); setTab(\"data\"); setDataRequest(request => request + 1);",
+                  "  } }}>"
+                ]
+              },
+              {
+                "beforeIndex": 68,
+                "afterIndex": 77,
+                "before": [
+                  "          {tabs.map(item => <section key={item.id} id={`${id}-pane-${item.id}`} role=\"tabpanel\""
+                ],
+                "after": [
+                  "          {tabs.map(item => <section ref={item.id === \"data\" ? dataPanel : undefined} key={item.id} id={`${id}-pane-${item.id}`} role=\"tabpanel\""
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

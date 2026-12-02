@@ -1,0 +1,326 @@
+[
+  {
+    "case": "citation-latency-1440",
+    "title": "Citation latency",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": null,
+    "citationRepeat": false
+  },
+  {
+    "case": "neural-recording-hours-selected-datasets-1440",
+    "title": "Neural recording hours \u2014 selected datasets",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-chronic-intracortical-recipients-1440",
+    "title": "Selected chronic intracortical recipients",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "bci-information-transfer-over-time-1440",
+    "title": "BCI communication rates over time",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-public-image-resource-footprints-1440",
+    "title": "Selected public image/resource footprints",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 \u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-tissue-volume-checkpoints-1440",
+    "title": "Selected tissue-volume checkpoints",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-published-connectomes-neuron-counts-1440",
+    "title": "Selected published connectomes \u2014 neuron counts",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-em-acquisition-rates-1440",
+    "title": "Selected EM acquisition rates",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "reported-project-proofreading-effort-1440",
+    "title": "Reported project proofreading effort",
+    "geometry": {
+      "inner": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "citation-latency-390",
+    "title": "Citation latency",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": null,
+    "citationRepeat": false
+  },
+  {
+    "case": "neural-recording-hours-selected-datasets-390",
+    "title": "Neural recording hours \u2014 selected datasets",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-chronic-intracortical-recipients-390",
+    "title": "Selected chronic intracortical recipients",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "bci-information-transfer-over-time-390",
+    "title": "BCI communication rates over time",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-public-image-resource-footprints-390",
+    "title": "Selected public image/resource footprints",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 \u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-tissue-volume-checkpoints-390",
+    "title": "Selected tissue-volume checkpoints",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-published-connectomes-neuron-counts-390",
+    "title": "Selected published connectomes \u2014 neuron counts",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-em-acquisition-rates-390",
+    "title": "Selected EM acquisition rates",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "reported-project-proofreading-effort-390",
+    "title": "Reported project proofreading effort",
+    "geometry": {
+      "inner": 390,
+      "client": 390,
+      "scroll": 390,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "citation-latency-320",
+    "title": "Citation latency",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": null,
+    "citationRepeat": false
+  },
+  {
+    "case": "neural-recording-hours-selected-datasets-320",
+    "title": "Neural recording hours \u2014 selected datasets",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-chronic-intracortical-recipients-320",
+    "title": "Selected chronic intracortical recipients",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "bci-information-transfer-over-time-320",
+    "title": "BCI communication rates over time",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-public-image-resource-footprints-320",
+    "title": "Selected public image/resource footprints",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 \u2265 At leastData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-tissue-volume-checkpoints-320",
+    "title": "Selected tissue-volume checkpoints",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 ApproximateData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-published-connectomes-neuron-counts-320",
+    "title": "Selected published connectomes \u2014 neuron counts",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "selected-em-acquisition-rates-320",
+    "title": "Selected EM acquisition rates",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  },
+  {
+    "case": "reported-project-proofreading-effort-320",
+    "title": "Reported project proofreading effort",
+    "geometry": {
+      "inner": 320,
+      "client": 320,
+      "scroll": 320,
+      "y": 0
+    },
+    "key": "\u2248 Approximate \u00b7 > Greater thanData and sources \u2193",
+    "citationRepeat": false
+  }
+]
