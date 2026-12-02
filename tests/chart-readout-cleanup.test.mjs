@@ -27,11 +27,16 @@ for (const id of mixedIds) test(`${id}: concise visible key replaces the loose l
     try {
       const doc = dom.window.document;
       const key = doc.querySelector('[data-visible-qualifications]');
+      if (preview) {
+        assert.equal(key, null, 'Compact previews omit detached qualification prose; exact qualifiers stay in full charts');
+        assert.equal(doc.querySelectorAll('[data-source-observation]').length, plot.points.length);
+        continue;
+      }
       assert.ok(key);
       assert.equal([...key.querySelectorAll('[data-qualification-symbol]')].map(entry => entry.textContent).join(''), expectedKey);
       assert.ok(!key.querySelector('[data-qualified-observation]'), 'No detached observation/value list below the plot');
       assert.ok(!key.closest('details, [hidden]'), 'The concise qualification key remains visible before inspection');
-      if (preview) assert.ok(key.compareDocumentPosition(doc.querySelector('.draft-plot-svg')) & 4, 'Keep the key above the plot, out of the capped card footer');
+
       if (!preview) for (const point of qualified) {
         const row = [...doc.querySelectorAll('tbody tr')].find(row => row.querySelector('th').textContent.startsWith(point.label));
         assert.ok(row, point.id);

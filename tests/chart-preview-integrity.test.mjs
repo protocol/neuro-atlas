@@ -10,12 +10,17 @@ import { mount } from './modal-helpers.mjs';
 globalThis.React = React;
 const plots = Object.values(METRIC_CHART_EVIDENCE).flatMap(e => e.plots ?? []);
 
-test('preview and initially empty modal keep a concise qualification key with complete qualified source values', () => {
+test('compact previews omit mixed qualification prose; full charts retain concise keys and complete qualified source values', () => {
   for (const plot of plots.filter(p => p.points.some(point => point.qualifier))) {
     for (const preview of [true, false]) {
       const dom = new JSDOM(renderToStaticMarkup(React.createElement(DraftChartPlot, { plot, preview })));
       const doc = dom.window.document;
       const note = doc.querySelector('[data-visible-qualifications]');
+      if (preview && !plot.points.every(p => p.qualifier === '≈')) {
+        assert.equal(note, null, 'No detached numeric list or additional row that can displace the compact plot');
+        dom.window.close();
+        continue;
+      }
       assert.ok(note, `${plot.id}: qualification key must not depend on inspection or opening sources`);
       assert.equal(note.closest('details, .draft-plot-inspector, [hidden]'), null);
       if (plot.points.every(p => p.qualifier === '≈')) {
