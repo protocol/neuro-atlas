@@ -163,3 +163,14 @@ test('live publication-provider replacement updates the existing wide source tab
     assert.equal(data.querySelector('tbody tr').textContent, next.tables.nt_yearly.rows[0].map(cell => cell === null ? '—' : String(cell)).join(''));
   } finally { await cleanup(); }
 });
+
+test('opening wide Data releases the sticky inspector so it cannot paint over source columns', () => {
+  const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
+  for (const open of [false, true]) {
+    const dom = new JSDOM(`<style>${css}</style><div class="graph-deep-layout"><aside class="graph-inspector"></aside><details class="graph-data"${open ? ' open' : ''}><summary>Data</summary></details></div>`);
+    try {
+      const inspector = dom.window.document.querySelector('.graph-inspector');
+      assert.equal(dom.window.getComputedStyle(inspector).position, open ? 'static' : 'sticky', 'Expanded table is a separate full-width reading surface; closed chart view retains its sticky support rail');
+    } finally { dom.window.close(); }
+  }
+});
