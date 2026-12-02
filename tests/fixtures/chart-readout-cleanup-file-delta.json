@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "baselineSha": "4a0e7128b2a5bc9ec1316a02f2006e53fbc94919",
+  "files": [
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7",
+      "afterSha256": "9c0a1e4427390ec3fce88b0b805a8f74f0fb98d015b94acee56d2aa0af2ce8b7",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 768,
+            "afterLength": 774,
+            "edits": [
+              {
+                "beforeIndex": 173,
+                "afterIndex": 173,
+                "before": [],
+                "after": [
+                  "  const sourceDetails = useRef<HTMLDetailsElement>(null);"
+                ]
+              },
+              {
+                "beforeIndex": 652,
+                "afterIndex": 653,
+                "before": [
+                  "      {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" : <>",
+                  "        <span>{plot.yLabel}: </span>",
+                  "        {plot.points.filter(point => point.qualifier).map((point, index) => <span key={point.id} data-qualified-observation={point.id}>",
+                  "          {index > 0 && \"; \"}{point.label}{!point.label.includes(qualifiedValue(point)) && `: ${qualifiedValue(point)}`}",
+                  "        </span>)}",
+                  "      </>}"
+                ],
+                "after": [
+                  "      {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" :",
+                  "        ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)",
+                  "          .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))",
+                  "          .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && \" · \"}{symbol} {label}</span>)}",
+                  "      {!preview && !plot.points.every(point => point.qualifier === \"≈\") && <button type=\"button\" className=\"qualification-values-link\" data-qualification-values onClick={() => {",
+                  "        const details = sourceDetails.current;",
+                  "        if (!details) return;",
+                  "        details.open = true;",
+                  "        details.querySelector(\"summary\")?.focus({ preventScroll: true });",
+                  "        details.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });",
+                  "      }}>Data and sources ↓</button>}"
+                ]
+              },
+              {
+                "beforeIndex": 693,
+                "afterIndex": 699,
+                "before": [
+                  "    <ModalData><details className=\"draft-plot-data\">"
+                ],
+                "after": [
+                  "    <ModalData><details ref={sourceDetails} className=\"draft-plot-data\">"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/draft-chart-plot.css",
+      "beforeSha256": "7e23751b98450d36d8012ec2d8fd7781768855ed6c954b4b5968e1c095649163",
+      "afterSha256": "c69b0b99165c2ba7455b97c9ea081ad3f4c38189338183b302baa0ed65c06c81",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 428,
+            "afterLength": 430,
+            "edits": [
+              {
+                "beforeIndex": 25,
+                "afterIndex": 25,
+                "before": [],
+                "after": [
+                  ".qualification-values-link { margin-left: .75rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }",
+                  ".qualification-values-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/pace-readings.tsx",
+      "beforeSha256": "c4c4c83c181bd024e9fa85968fd1f72b6b62b2d7a6f9b67cd56af09c651b4789",
+      "afterSha256": "4f0cf40d465f4a4a14a90d73d3e82299af3c12a732037ffde40508ffd55ae844",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 72,
+            "afterLength": 71,
+            "edits": [
+              {
+                "beforeIndex": 39,
+                "afterIndex": 39,
+                "before": [
+                  "            <p className=\"pc-reading\">{record.value}</p>"
+                ],
+                "after": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

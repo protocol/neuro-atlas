@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { restoreReviewedFile, sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
+import { restoreBeforeReadoutCleanup } from './chart-readout-cleanup-baseline.mjs';
 
 // Generated ONLY from the fixed accepted PR/main/base objects by
 // build-pr144-main-fixture.py. No candidate files or runtime Git reads.
@@ -45,7 +46,7 @@ export const PR144_COPY_RUNTIME_DELTA = validateReviewedFilesFixture(JSON.parse(
 assert.equal(PR144_COPY_RUNTIME_DELTA.baselineSha, 'bb8b49293c5f7722f7fb880931d64a60054f5888');
 assert.deepEqual(PR144_COPY_RUNTIME_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/components/draft-chart-plot.css', 'src/components/performance-curves.tsx', 'src/components/publication-charts.tsx', 'src/lib/chart-export.ts']);
 for (const fixture of [PR144_NEURON_MAIN_INTEGRATION, PR144_COPY_RUNTIME_DELTA]) for (const file of fixture.files) assert.equal(file.encoding, 'lines', 'Code-only compatibility edges');
-export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(text, PR144_COPY_RUNTIME_DELTA, file);
+export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(restoreBeforeReadoutCleanup(text, file), PR144_COPY_RUNTIME_DELTA, file);
 const credit = JSON.parse(readFileSync(new URL('../fixtures/pr144-source-credit.json', import.meta.url), 'utf8'));
 assert.equal(credit.pr, '85ceb1a0d55e0d2a139b3d1105a577b2497b0f1c');
 assert.equal(credit.main, PR144_MAIN_INTEGRATION.baselineSha);
