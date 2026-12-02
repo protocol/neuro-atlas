@@ -1,0 +1,18 @@
+{
+  "base": "http://127.0.0.1:5159/neuro-atlas",
+  "primaryClipboard": {
+    "types": [
+      "image/png"
+    ],
+    "bytes": 189190,
+    "width": 2400,
+    "height": 1532
+  },
+  "primaryDownload": {
+    "name": "neuro-atlas-latency-compression.png",
+    "type": "image/png",
+    "bytes": 216154,
+    "width": 2400,
+    "height": 1532
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "before-layout-1600.png",
+    "sha256": "50491c0c87297b074c4282ca5ca918e05a8adbd63b3d38d23ddbe404fb0c45d5",
+    "sourceStage": "hosted baseline7190e78; browser screenshot"
+  },
+  {
+    "file": "after-inspector-1600.png",
+    "sha256": "be2cc1eba05fb84e852fae71f2f9aa8a1c4a899aa5cb46db0b86fffdb81641be",
+    "sourceStage": "exact94d6d23 local production build; browser screenshot"
+  },
+  {
+    "file": "after-selected-point-1600.png",
+    "sha256": "578bd8b5f395044cd507da4f5687f1d60ddd3676d05319da33aa87fbd42b3485",
+    "sourceStage": "exact94d6d23 local production build; browser screenshot"
+  },
+  {
+    "file": "after-chart-390.png",
+    "sha256": "c69f21f20a92c9501073027bcbaa0274de5f512c7b587a6116afabeb893d4bb6",
+    "sourceStage": "exact94d6d23 local production build; browser screenshot"
+  },
+  {
+    "file": "after-sources-390.png",
+    "sha256": "5e990feeda2a750cc448ccc1af74b7ae496158218449dccda6410e3169e84802",
+    "sourceStage": "exact94d6d23 local production build; browser screenshot"
+  },
+  {
+    "file": "after-data-320.png",
+    "sha256": "19d9bebebfa2a444265ff4e4d15aa5039cd9345e295fdbd4663ed146eb18231a",
+    "sourceStage": "exact94d6d23 local production build; browser screenshot"
+  },
+  {
+    "file": "primary-native-download.png",
+    "sha256": "388b8f5ad99acd5758d8da213e5bdd8b706f498d5344f24c5b8c0c6c78f5ed17",
+    "sourceStage": "exact94d6d23 local production build; native output"
+  },
+  {
+    "file": "peer-native-clipboard.png",
+    "sha256": "010dbe81a102293d00f8ce842552033c40e181cce63437579b69c140b960a24b",
+    "sourceStage": "exact94d6d23 local production build; native output"
+  },
+  {
+    "file": "after-bci-source-dates-1600.png",
+    "sha256": "339b291dbe23379779006d8d4d088e6ed5b3a75bbdaf14c24fb88c3d60534573",
+    "sourceStage": "exact136c151 local production build; actual native closure screenshot"
+  },
+  {
+    "file": "after-bci-source-dates-390.png",
+    "sha256": "71df0619cf00ddbfdcbc56ab4ed048672a6edc0c61fc8446ed96636dd7dd5878",
+    "sourceStage": "exact136c151 local production build; actual native closure screenshot"
+  },
+  {
+    "file": "after-pinned-panel-hidden-1600.png",
+    "sha256": "72241ffb647d4de08ca0d199ca04e25a3c2fd04e659bd731157639b87107ffe3",
+    "sourceStage": "exact136c151 local production build; actual native closure screenshot"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "base": "http://127.0.0.1:5159/neuro-atlas",
+  "reports": [
+    {
+      "width": 1440,
+      "headingDoubleClickNoAction": true,
+      "explicitExpandPointer": true,
+      "selectedViewExact": true,
+      "internalUntagged": true,
+      "backExploreExact": true,
+      "copyDeepLinkClipboardExact": true,
+      "senderNotNavigated": true,
+      "shareUTMsExact": true,
+      "freshRecipientExact": true
+    },
+    {
+      "width": 390,
+      "headingDoubleClickNoAction": true,
+      "explicitExpandKeyboard": true,
+      "selectedViewExact": true,
+      "internalUntagged": true,
+      "backExploreExact": true,
+      "copyDeepLinkClipboardExact": true,
+      "senderNotNavigated": true,
+      "shareUTMsExact": true,
+      "freshRecipientExact": true
+    },
+    {
+      "width": 320,
+      "headingDoubleClickNoAction": true,
+      "explicitExpandPointer": true,
+      "selectedViewExact": true,
+      "internalUntagged": true,
+      "backExploreExact": true,
+      "copyDeepLinkClipboardExact": true,
+      "senderNotNavigated": true,
+      "shareUTMsExact": true,
+      "freshRecipientExact": true
+    }
+  ]
+}

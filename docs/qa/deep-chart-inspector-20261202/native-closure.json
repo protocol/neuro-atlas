@@ -1,0 +1,104 @@
+{
+  "base": "http://127.0.0.1:5159/neuro-atlas",
+  "cases": [
+    {
+      "slug": "latency-compression",
+      "width": 1600,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "selected-application-events",
+      "width": 1600,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "Worm-connectome image classifier \u00b7 2023-04-30 \u00b7 publication year \u00b7 AI research demonstration",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "bci-information-transfer-over-time",
+      "width": 1600,
+      "sourceDateRecordsVerified": 13,
+      "pinnedMark": "Kennedy & Bakay \u00b7 2000 \u00b7 \u22480.24 bits/s \u00b7 Unverified estimate \u00b7 context \u00b7 excluded from fit; Kennedy & Bakay; Cursor / grid control; 2000 \u00b7 publication/disclosure year; source date below; Text-equivalent / native-task context (bits/s \u00b7 log): \u22480.24; Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "neurotech-search-terms",
+      "width": 1600,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "2023-12-03 \u00b7 neurotechnology: 3",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "neurotech-papers-per-year",
+      "width": 1600,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "2010: Neurotech papers 4,503; All research index 83.8; Four-domain index band 77.2\u201386.8 (2022 = 100).",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "latency-compression",
+      "width": 390,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "latency-compression",
+      "width": 320,
+      "sourceDateRecordsVerified": null,
+      "pinnedMark": "Neurotrophic cone electrode: approximately 4.4 years; 1992-07 (month precision, publication) to 1996-12-04 (day precision, implant event; MH, Table I); monkey.",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "bci-information-transfer-over-time",
+      "width": 390,
+      "sourceDateRecordsVerified": 13,
+      "pinnedMark": "Kennedy & Bakay \u00b7 2000 \u00b7 \u22480.24 bits/s \u00b7 Unverified estimate \u00b7 context \u00b7 excluded from fit; Kennedy & Bakay; Cursor / grid control; 2000 \u00b7 publication/disclosure year; source date below; Text-equivalent / native-task context (bits/s \u00b7 log): \u22480.24; Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    },
+    {
+      "slug": "bci-information-transfer-over-time",
+      "width": 320,
+      "sourceDateRecordsVerified": 13,
+      "pinnedMark": "Kennedy & Bakay \u00b7 2000 \u00b7 \u22480.24 bits/s \u00b7 Unverified estimate \u00b7 context \u00b7 excluded from fit; Kennedy & Bakay; Cursor / grid control; 2000 \u00b7 publication/disclosure year; source date below; Text-equivalent / native-task context (bits/s \u00b7 log): \u22480.24; Identified report; numerical rate unverified: Direct control of a computer from the human central nervous system",
+      "hideHasNoFloatingPopup": true,
+      "hiddenPointPaintsNoRect": true,
+      "focusReturn": true,
+      "reopenRetainsSelection": true,
+      "escapeClearsAndRestoresTrigger": true
+    }
+  ]
+}
