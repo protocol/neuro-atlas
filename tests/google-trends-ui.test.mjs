@@ -41,10 +41,7 @@ for (const flat of [false, true]) for (const id of ['neurotech', 'neuralink']) t
     assert.equal(modal.querySelector('[data-date="2026-11-01"]'), null);
     assert.equal(modal.querySelectorAll('[data-trends-row]').length, 157);
     assert.deepEqual([...modal.querySelectorAll('[data-trends-row]')].map(row => [...row.querySelectorAll('td')].slice(0, -1).map(cell => cell.textContent)), group.rows.map(row => row.displayValues), 'Every original source value and missing/low-interest qualifier remains verbatim');
-    const latest = group.rows.filter(row => !row.partial).at(-1);
-    const latestReading = modal.querySelector(`[data-trends-latest="${latest.date}"]`);
-    assert.ok(latestReading, 'Latest complete reading remains available inside the modal');
-    assert.ok(latestReading.textContent.endsWith(group.terms.map((term, i) => `${term}: ${latest.displayValues[i]}`).join(' · ')));
+    assert.ok(!modal.querySelector('[data-trends-latest]'), 'No detached latest-value summary');
     assert.match(modal.querySelector('[data-trends-row="2026-11-01"]').textContent, /Partial · excluded/);
     assert.match(modal.textContent, /2023-11-06–2026-11-06/);
     assert.match(modal.textContent, /Worldwide.*Web Search.*All categories/);
@@ -64,7 +61,7 @@ for (const flat of [false, true]) for (const id of ['neurotech', 'neuralink']) t
   } finally { await cleanup(); }
 });
 
-test('Metrics renders two real 36-month attention previews with distinct normalization, reserving latest values for the modal', async () => {
+test('Metrics renders two real 36-month attention previews with distinct normalization and no detached latest values', async () => {
   assert.ok(existsSync('src/components/google-trends.tsx'), 'Google Trends section is missing');
   const { GoogleTrends } = await import('../src/components/google-trends.tsx');
   globalThis.React = React;

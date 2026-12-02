@@ -53,16 +53,23 @@ for (const id of [...performanceIds, 'idea_vintage', 'latency_compression']) {
 }
 
 for (const id of ['neurotech', 'neuralink']) {
-  test(`${id}: Trends retains its static latest-week summary, not an auto-selected point panel`, async () => {
+  test(`${id}: Trends has no detached latest-week summary and preserves exact values on points and in the table`, async () => {
     const cleanup = await mount(React.createElement(GoogleTrends), `#google-trends-${id}`);
     try {
       const dialog = document.querySelector('dialog[open]');
       assert.equal(dialog.querySelector('[role="tooltip"], .pc-point-readout, .draft-plot-inspector'), null);
       const group = JSON.parse(readFileSync('public/data/google-trends/bundled-20261106/google-trends.json', 'utf8')).groups.find(group => group.id === id);
       const latest = group.rows.filter(row => !row.partial).at(-1);
-      const summary = dialog.querySelector('[data-trends-latest]');
-      assert.equal(summary.dataset.trendsLatest, latest.date);
-      for (const [index, term] of group.terms.entries()) assert.ok(summary.textContent.includes(`${term}: ${latest.displayValues[index]}`));
+      assert.ok(dialog.querySelector('[data-trends-latest], .gt-latest') === null, 'No orphan latest-value paragraph');
+      assert.doesNotMatch(dialog.textContent, /Latest complete week/);
+      const row = dialog.querySelector(`[data-trends-row="${latest.date}"]`);
+      assert.deepEqual([...row.querySelectorAll('td')].slice(0, -1).map(cell => cell.textContent), latest.displayValues);
+      for (const [index, term] of group.terms.entries()) {
+        const point = [...dialog.querySelectorAll('[data-trend-point]')].find(point => point.dataset.date === latest.date && point.dataset.term === term);
+        if (latest.values[index] === null) { assert.equal(point, undefined); continue; }
+        assert.equal(Number(point.dataset.value), latest.values[index]);
+        assert.equal(point.getAttribute('aria-label'), `${latest.date} · ${term}: ${latest.displayValues[index]}`);
+      }
       assert.ok(dialog.querySelector('[data-trend-point] title'), 'Existing native point hover information remains');
       assert.equal(dialog.querySelector('a[href^="https://trends.google.com/"]').href, group.sourceUrl);
     } finally { await cleanup(); }

@@ -159,12 +159,10 @@ function TrendCard({ group, revision }: { group: Group; revision: string }) {
 
 function TrendDetail({group, revision, link}: {group: Group; revision: string; link?: React.ReactNode}) {
   const [valuesOpen, setValuesOpen] = useState(false);
-  const latest = group.rows.filter(row => !row.partial).at(-1)!;
   const normalization = group.id === 'neurotech' ? 'English search terms compared in one request on a shared 0–100 scale.' : 'Independently normalized English brand-search interest.';
-  const latestReading = <p className="gt-latest" data-trends-latest={latest.date}>Latest complete week · {latest.date}<br />{group.terms.map((term, i) => `${term}: ${latest.displayValues[i]}`).join(' · ')}</p>;
   return <>
       <TrendPlot key={group.rawSha256} group={group} link={link} intro={<ModalSources><p className="gt-scope mx-scope-line">Past 36 months · {group.start}–{group.end}<br />Worldwide · Web Search · All categories · weekly UTC · index 0–100</p></ModalSources>} />
-      <ModalReading>{latestReading}
+      <ModalReading>
       <section className="pc-methodology" aria-label="Google Trends methodology">
         <h3>How to read this chart</h3>
         <p>Worldwide Google search interest. {normalization} Google uses broad term matching.</p>
