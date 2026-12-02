@@ -76,7 +76,7 @@ test('denied or missing clipboard reveals a selectable native URL fallback only 
         assert.equal(fallback.value, id === 'neuralink'
           ? 'https://atlas.example/field-velocity#neuralink-brand-context'
           : `https://atlas.example/field-velocity/${slug}?utm_source=neuro_atlas&utm_medium=share&utm_campaign=chart_share&utm_content=${slug}`);
-        assert.match(share.querySelector('[role=status]').textContent, /select and copy.*URL/i);
+        assert.match(share.querySelector('[role=status]').textContent, /select and copy.*deep link/i);
         await act(async () => fallback.focus());
         assert.equal(document.activeElement, fallback);
         assert.equal(fallback.selectionStart, 0);

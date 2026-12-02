@@ -38,7 +38,7 @@ test('every rendered chart shares its actual visible title, including exports an
     const doc = dom.window.document;
     const buttons = [...doc.querySelectorAll('button[aria-label^="Copy deep link to "]')];
     assert.equal(buttons.length, 25);
-    assert.deepEqual(buttons.map(b => b.getAttribute('aria-label').slice(13)).sort(), inventory.map(([title]) => title).sort());
+    assert.deepEqual(buttons.map(b => b.getAttribute('aria-label').slice('Copy deep link to '.length)).sort(), inventory.map(([title]) => title).sort());
     for (const [title, slug] of inventory) {
       const button = buttons.find(b => b.getAttribute('aria-label') === `Copy deep link to ${title}`);
       const anchor = button.dataset.copyDraftLink ?? `google-trends-${button.closest('[data-trends-card]').dataset.trendsCard}`;
