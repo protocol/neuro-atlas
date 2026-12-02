@@ -1,5 +1,7 @@
 # Dedicated chart pages: tabbed supporting inspector
 
+**Current-main follow-up:** [CURRENT-MAIN.md](CURRENT-MAIN.md) records the bounded integration of the separately merged Google Trends cleanup. The original implementation/closure evidence below retains its tested revision labels.
+
 ## Requested artifact
 
 Real Neuro Atlas deep pages keep their chart, controls, sharing actions, and legend in the main canvas. Supporting evidence moves into a right-hand **Sources / Method / Data** inspector on desktop, and below the chart on narrower screens. The existing related-chart carousel follows the evidence. This implements the approved tabbed mockup, rather than publishing the standalone mockup as the product.
