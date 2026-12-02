@@ -34,7 +34,7 @@ export function ChartShare({ anchor, title, getChart, disabled = false }: {
       if (download) { await downloadChartImage(image); setStatus("PNG downloaded."); }
       else { await copyChartImage(image); setStatus("PNG copied."); }
     } catch {
-      setStatus(download ? "PNG download failed. Try again, or use Copy link." : "Chart copy failed. Use Download PNG and Copy link.");
+      setStatus(download ? "PNG download failed. Try again, or use Copy deep link." : "Chart copy failed. Use Download PNG and Copy deep link.");
     } finally { pending.current = false; setBusy(false); }
   }
   if (unavailable) return <p className="exploration-export-note" data-exploration-export-disabled>{unavailable}</p>;

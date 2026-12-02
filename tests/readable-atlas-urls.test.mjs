@@ -36,11 +36,11 @@ test('every rendered chart shares its actual visible title, including exports an
   const dom = new JSDOM(renderToStaticMarkup(React.createElement(Page)));
   try {
     const doc = dom.window.document;
-    const buttons = [...doc.querySelectorAll('button[aria-label^="Copy link to "]')];
+    const buttons = [...doc.querySelectorAll('button[aria-label^="Copy deep link to "]')];
     assert.equal(buttons.length, 25);
-    assert.deepEqual(buttons.map(b => b.getAttribute('aria-label').slice(13)).sort(), inventory.map(([title]) => title).sort());
+    assert.deepEqual(buttons.map(b => b.getAttribute('aria-label').slice('Copy deep link to '.length)).sort(), inventory.map(([title]) => title).sort());
     for (const [title, slug] of inventory) {
-      const button = buttons.find(b => b.getAttribute('aria-label') === `Copy link to ${title}`);
+      const button = buttons.find(b => b.getAttribute('aria-label') === `Copy deep link to ${title}`);
       const anchor = button.dataset.copyDraftLink ?? `google-trends-${button.closest('[data-trends-card]').dataset.trendsCard}`;
       assert.equal(performanceUrl('https://www.plneuro.xyz/neuro-atlas/field-velocity?x=1&x=2', anchor), `https://www.plneuro.xyz/neuro-atlas/field-velocity?x=1&x=2#${slug}`);
       assert.equal(new URL(chartShareUrl('https://www.plneuro.xyz/neuro-atlas/field-velocity?token=private&view=all', anchor)).pathname, `/neuro-atlas/field-velocity/${slug}`);
@@ -174,10 +174,10 @@ test('actual copy controls and their denied-clipboard fallback use canonical URL
   Object.defineProperty(globalThis.navigator, 'clipboard', { configurable: true, value: { writeText: async value => { copied = value; } } });
   const cleanup = await mount(React.createElement(Page), '#metrics');
   try {
-    const buttons = [...document.querySelectorAll('button[aria-label^="Copy link to "]')];
+    const buttons = [...document.querySelectorAll('button[aria-label^="Copy deep link to "]')];
     assert.equal(buttons.length, 25);
     for (const button of buttons) {
-      const title = button.getAttribute('aria-label').slice(13);
+      const title = button.getAttribute('aria-label').slice('Copy deep link to '.length);
       const slug = inventory.find(([name]) => name === title)[1];
       const sender = window.location.href;
       const length = window.history.length;

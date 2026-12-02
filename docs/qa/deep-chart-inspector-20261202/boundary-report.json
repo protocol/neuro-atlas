@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "width": 1200,
+      "family": "latency",
+      "chartThenEvidenceThenRelated": false,
+      "inspectorOnRight": true,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 1200,
+      "family": "draft",
+      "chartThenEvidenceThenRelated": false,
+      "inspectorOnRight": true,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 1199,
+      "family": "latency",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 1199,
+      "family": "draft",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 1024,
+      "family": "latency",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 1024,
+      "family": "draft",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 768,
+      "family": "latency",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    },
+    {
+      "width": 768,
+      "family": "draft",
+      "chartThenEvidenceThenRelated": true,
+      "inspectorOnRight": false,
+      "noDocumentOrActionOverflow": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { type DraftChart } from "@/data/draft-charts";
+import { canonicalPerformanceAnchor } from "@/data/field-velocity-links";
 import { DRAFT_CHART_LINKS, canonicalMetricAnchor } from "@/data/draft-chart-links";
 import { DraftChartShare } from "@/components/draft-chart-share";
 import { METRIC_CHARTS as DRAFT_CHARTS, METRIC_CHART_EVIDENCE as DRAFT_CHART_EVIDENCE, isVisibleMetric, metricCategoryFor, METRIC_CHART_CATEGORIES } from "@/data/metric-chart-visibility";
@@ -17,13 +18,14 @@ const COST_AUTOMATION_PLOT_ORDER = new Map<string, number>([
   ["pathfinder-nerl", 3],
 ]);
 
-export function DraftChartsSection({ category: selectedCategory, query = "", showGaps = true, visibleTitles, flat = false, featuredTitle }: { category?: string; query?: string; showGaps?: boolean; visibleTitles?: readonly string[]; flat?: boolean; featuredTitle?: string } = {}) {
+export function DraftChartsSection({ category: selectedCategory, query = "", showGaps = true, visibleTitles, flat = false, featuredTitle, selection }: { category?: string; query?: string; showGaps?: boolean; visibleTitles?: readonly string[]; flat?: boolean; featuredTitle?: string; selection?: readonly string[] } = {}) {
   const matches = (chart: DraftChart) => JSON.stringify([chart, DRAFT_CHART_EVIDENCE[chart.title]]).toLocaleLowerCase().includes(query);
   const linksFor = (chart: DraftChart) => DRAFT_CHART_LINKS.find(link => link.title === chart.title)!;
   const plotted = DRAFT_CHARTS.filter(chart => (!selectedCategory || metricCategoryFor(chart) === selectedCategory) && isVisibleMetric(chart));
   if (flat && featuredTitle) plotted.sort((a, b) => Number(b.title === featuredTitle) - Number(a.title === featuredTitle));
   const gaps = DRAFT_CHARTS.filter(chart => (!selectedCategory || metricCategoryFor(chart) === selectedCategory) && DRAFT_CHART_EVIDENCE[chart.title]?.status !== "plotted");
   if (flat) {
+    const includes = (anchor: string) => !selection || selection.some(id => canonicalPerformanceAnchor(id) === canonicalPerformanceAnchor(anchor));
     const tiles = plotted.flatMap(chart => {
       const evidence = DRAFT_CHART_EVIDENCE[chart.title];
       const link = linksFor(chart);
@@ -31,13 +33,14 @@ export function DraftChartsSection({ category: selectedCategory, query = "", sho
       const recording = chart.metricsAnchor === "neural-recording-hours";
       const displayTitle = chart.title === "NeuroAI performance–cost frontier over time" ? "NeuroAI performance–cost frontier" : chart.title;
       const candidateIds = [link.id, canonicalMetricAnchor(link.id), ...(chart.metricsAnchor ? [chart.metricsAnchor] : [])];
-      const cards = evidence.plots.map((plot, index) => {
+      const cards = evidence.plots.flatMap((plot, index) => {
         const panels = link.panels.filter(panel => panel.plotId === plot.id);
         const anchor = canonicalMetricAnchor(recording ? link.id : panels[0]!.id);
+        if (!includes(anchor)) return [];
         const ids = [...new Set([...panels.flatMap(panel => [panel.id, canonicalMetricAnchor(panel.id)]), ...(index === 0 ? candidateIds : [])])];
         const cardId = index === 0 ? link.id : panels[0]!.id;
         const displayPlot = chart.title === "NeuroAI performance–cost frontier over time" ? { ...plot, title: displayTitle } : plot;
-        return <article key={plot.id} id={cardId} {...metricSizingVisibility(hidden)} className="metric-chart-card" data-metric-tile data-draft-chart-card={chart.title} data-draft-chart-status="plotted">
+        return [<article key={plot.id} id={cardId} {...metricSizingVisibility(hidden)} className="metric-chart-card" data-metric-tile data-draft-chart-card={chart.title} data-draft-chart-status="plotted">
           <div data-draft-panel>
             <span id={anchor} className="metric-anchor" />
             {ids.filter(id => id !== anchor && id !== cardId).map(id => <span key={id} id={id} className="metric-anchor" data-panel-alias />)}
@@ -53,17 +56,17 @@ export function DraftChartsSection({ category: selectedCategory, query = "", sho
               <CardPngButton anchor={anchor} title={displayPlot.title} />
             </div>
           </div>
-        </article>;
+        </article>];
       });
-      if (evidence.timeline) {
+      if (evidence.timeline && includes(link.panels.find(panel => panel.plotId === null)!.id)) {
         const timeline = evidence.timeline;
         const panel = link.panels.find(panel => panel.plotId === null)!;
         const anchor = canonicalMetricAnchor(panel.id);
-        const ids = [panel.id, ...(cards.length ? [] : candidateIds)];
-        cards.push(<article key={panel.id} id={cards.length ? panel.id : link.id} {...metricSizingVisibility(hidden)} className="metric-chart-card" data-metric-tile data-draft-chart-card={chart.title} data-draft-chart-status="plotted">
+        const ids = [panel.id, ...(evidence.plots.length ? [] : candidateIds)];
+        cards.push(<article key={panel.id} id={evidence.plots.length ? panel.id : link.id} {...metricSizingVisibility(hidden)} className="metric-chart-card" data-metric-tile data-draft-chart-card={chart.title} data-draft-chart-status="plotted">
           <div data-draft-panel>
             <span id={anchor} className="metric-anchor" />
-            {ids.filter(id => id !== (cards.length ? panel.id : link.id)).map(id => <span key={id} id={id} className="metric-anchor" data-panel-alias />)}
+            {ids.filter(id => id !== (evidence.plots.length ? panel.id : link.id)).map(id => <span key={id} id={id} className="metric-anchor" data-panel-alias />)}
             <DraftTimelinePanel timeline={timeline} anchor={anchor} aliases={ids}
               methodology={<Methodology alwaysVisible chart={chart} summary={evidence.summary} context={evidence.gapReason} axes="x-axis: Publication date · y-axis: Reported event stage" />} />
             <div data-metric-card-footer>

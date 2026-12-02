@@ -37,8 +37,8 @@ test('unsupported selected-view exports give honest reset guidance without offer
     const html = renderToStaticMarkup(React.createElement(ChartExplorationContext.Provider, { value: { settings, update() {} } },
       React.createElement(ChartActions, { anchor: 'fixture', title: 'Selected chart' })));
     assert.match(html, /Chart images are unavailable/);
-    assert.match(html, />Copy link<\/button>/);
-    assert.match(html, /Use Copy link to share this view/);
+    assert.match(html, />Copy deep link<\/button>/);
+    assert.match(html, /Use Copy deep link to share this view/);
     assert.match(html, /reset the view to export an image/);
     assert.doesNotMatch(html, /dashboard/i);
   }

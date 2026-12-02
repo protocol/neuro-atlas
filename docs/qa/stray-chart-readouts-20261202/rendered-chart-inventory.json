@@ -1,0 +1,281 @@
+[
+  {
+    "slug": "citation-latency",
+    "title": "Citation latency",
+    "renderer": "citation",
+    "latest": false,
+    "notes": [
+      {
+        "class": "pc-reading",
+        "text": "10.0 years (2023)"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "latency-compression",
+    "title": "Latency compression",
+    "renderer": "latency",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "implanted-bci-participants-over-time",
+    "title": "Implanted BCI participants over time",
+    "renderer": "participants",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "neurotech-papers-per-year",
+    "title": "Neurotech papers per year",
+    "renderer": "publication",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "publication-growth-by-group",
+    "title": "Publication growth by group",
+    "renderer": "publication",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "researchers-by-publication-sector",
+    "title": "Researchers by publication sector",
+    "renderer": "publication",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "researchers-first-and-latest-affiliations",
+    "title": "Researchers\u2019 first and latest affiliations",
+    "renderer": "publication",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "neurotech-search-terms",
+    "title": "Neurotech search terms",
+    "renderer": "trends",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "simultaneous-neural-recordings",
+    "title": "Simultaneous neural recordings",
+    "renderer": "recording",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "neural-recording-hours-selected-datasets",
+    "title": "Neural recording hours \u2014 selected datasets",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Recording hours: Neuralink \u00b7 >50,000 accumulated recording hours; POYO-1 training corpus: >100; BrainGate T15 \u00b7 independent speech and cursor BCI use: \u22483,800"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-chronic-intracortical-recipients",
+    "title": "Selected chronic intracortical recipients",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "People ever implanted: Paradromics first long-term participant: \u22651"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "bci-information-transfer-over-time",
+    "title": "BCI communication rates over time",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Log-linear fit \u00b7 9 text-equivalent points \u00b7 mixed models \u00b7 R\u00b2(log10) = 0.658 \u00b7 Data and fit code \u2197"
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Text-equivalent / native-task context (bits/s \u00b7 log): Kennedy & Bakay: \u22480.24; Cursor control A \u00b7 source unverified: \u22480.9; Bacher et al.: \u22480.753; Vansteensel et al.: \u22480.146; Milekovic / Sarma et al.: \u22480.551; Synchron Stentrode: \u22480.46; Willett et al. \u00b7 handwriting: \u22487.21; Moses & Chang: \u22481.27; Willett et al. \u00b7 speech: \u22485.17; Metzger & Chang: \u22486.53; Card & Stavisky: \u22482.63; Card & Stavisky \u00b7 home use: \u22484.67"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-public-image-resource-footprints",
+    "title": "Selected public image/resource footprints",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Resource size (PB): Hildebrand larval zebrafish: compressed aligned imagery: \u22480.0027; FAFB public JPEG image pyramid (source for FlyWire): \u22480.012; Hemibrain v1.0 reported data size (26+ TB): \u22650.026"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-tissue-volume-checkpoints",
+    "title": "Selected tissue-volume checkpoints",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Tissue volume (cm\u00b3 \u00b7 log): Bock mouse V1: \u22480.00000819; Hemibrain: \u22480.0000156; H01 first public release: \u22480.001; MICrONS v117: \u22480.001; LICONN native tissue: \u22480.00000095; MaleCNS v0.9: \u22480.000082; Helmstaedter mouse retina: \u22480.00000120384"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-published-connectomes-neuron-counts",
+    "title": "Selected published connectomes \u2014 neuron counts",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Neurons (log): Hemibrain: \u224825,000; Eyewire II: >25,000"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-published-maps-synapse-counts",
+    "title": "Selected published maps \u2014 synapse counts",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "All plotted values are approximate (\u2248)."
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-em-acquisition-rates",
+    "title": "Selected EM acquisition rates",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Acquired volume (mm\u00b3/day \u00b7 log): Enhanced FIB-SEM, Drosophila optic lobe: \u22480.000009; autoTEM demonstrated montage production per microscope: >0.0028"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-structure-function-matches",
+    "title": "Selected structure\u2013function matches",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "estimated-acquisition-efficiency-voxels-per-dollar",
+    "title": "Estimated acquisition efficiency",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Historical acquisition-efficiency estimates at each method\u2019s resolution, scope and cost definition."
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "M = million \u00b7 B = billion \u00b7 T = trillion \u00b7 Q = quadrillion; scientific notation above 10\u00b9\u2075"
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Expansion fit \u00b7 doubling \u22481.5 y \u00b7 Source table \u2197"
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "EM fit \u00b7 doubling \u22481.5 y \u00b7 Source table \u2197"
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "All plotted values are approximate (\u2248)."
+      },
+      {
+        "class": "draft-plot-qualifications",
+        "text": "PEEM: prospective. ExA-SPIM 2024: author estimate."
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "human-and-mouse-cortex-split-merge-error-trade-offs",
+    "title": "Human and mouse cortex: split\u2013merge error trade-offs",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "reported-project-proofreading-effort",
+    "title": "Reported project proofreading effort",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [
+      {
+        "class": "draft-plot-qualifications",
+        "text": "Person-years: Hemibrain proofreading effort: >50; FlyWire proofreading effort: \u224833"
+      }
+    ],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "pathfinder-v1-axon-tracing-benchmark",
+    "title": "PATHFINDER v1: axon tracing benchmark",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "neuroai-performance-cost-frontier",
+    "title": "NeuroAI performance\u2013cost frontier",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "flyvis-correct-contrast-preference",
+    "title": "FlyVis: correct contrast preference",
+    "renderer": "draft",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  },
+  {
+    "slug": "selected-application-events",
+    "title": "Selected application events",
+    "renderer": "timeline",
+    "latest": false,
+    "notes": [],
+    "pointPopupAtRest": false
+  }
+]

@@ -88,7 +88,7 @@ test('each curated numeric panel copies only PNG, retaining its chart URL inside
     assert.match(boundary.svgs[0], /Neuro Atlas/);
     assert.doesNotMatch(boundary.svgs[0], /Hover, tap|Data and sources|Bounded evidence|<foreignObject/);
     assert.match(panel.querySelector('[data-chart-share] [role=status]').textContent, /copied/i);
-    assert.ok(panel.querySelector('[data-copy-draft-link]'), 'Separate Copy link retained');
+    assert.ok(panel.querySelector('[data-copy-draft-link]'), 'Separate Copy deep link retained');
   } finally { await cleanup(); boundary.restore(); }
 });
 
@@ -129,7 +129,7 @@ for (const id of ['simultaneously-recorded-neurons', 'tissue-mapped', 'neural-re
       assert.ok(exported.window.document.documentElement.textContent.includes(modal.querySelector('h2').textContent));
       assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
       assert.equal(exportUrl(serialized), `https://atlas.example/field-velocity${fieldVelocityGraph(id) ? "/" : "#"}${canonicalPerformanceAnchor(id)}`);
-      assert.ok(modal.querySelector('[aria-label^="Copy link"]'));
+      assert.ok(modal.querySelector('[aria-label^="Copy deep link"]'));
       exported.window.close();
     } finally { await cleanup(); boundary.restore(); }
   });
@@ -158,7 +158,7 @@ test('performance export retains the selected track, conditional scenario and ta
   } finally { await cleanup(); boundary.restore(); }
 });
 
-for (const failure of ['unsupported', 'permission']) test(`${failure}: recover with accessible error, explicit PNG download and untouched Copy link`, async () => {
+for (const failure of ['unsupported', 'permission']) test(`${failure}: recover with accessible error, explicit PNG download and untouched Copy deep link`, async () => {
   globalThis.React = React;
   let boundary;
   const cleanup = await mount(React.createElement(DraftChartsSection), '', win => { boundary = browserBoundaries(win, { unsupported: failure === 'unsupported', rejectWrite: failure === 'permission' }); });
@@ -166,7 +166,7 @@ for (const failure of ['unsupported', 'permission']) test(`${failure}: recover w
     const panel = document.querySelector('[data-draft-panel]');
     await openPanel(panel);
     await click(panel.querySelector('[data-copy-chart]'));
-    assert.match(panel.querySelector('[data-chart-share] [role=status]').textContent, /^Chart copy failed\. Use Download PNG and Copy link\.$/);
+    assert.match(panel.querySelector('[data-chart-share] [role=status]').textContent, /^Chart copy failed\. Use Download PNG and Copy deep link\.$/);
     assert.equal(boundary.downloads.length, 0, 'Never silently download on failure');
     assert.equal(boundary.writes.filter(item => typeof item === 'string').length, 0, 'Never replace clipboard with URL after failed image write');
     await click(panel.querySelector('[data-download-chart]'));
@@ -175,7 +175,7 @@ for (const failure of ['unsupported', 'permission']) test(`${failure}: recover w
     assert.equal(boundary.downloads[0].filename, `neuro-atlas-${canonicalPerformanceAnchor(panel.querySelector('.metric-anchor').id)}.png`);
     assert.deepEqual(new Uint8Array(await boundary.downloads[0].blob.arrayBuffer()), new Uint8Array(pngBytes));
     await click(panel.querySelector('[data-copy-draft-link]'));
-    // Follow-up: deliberate Copy link uses a dedicated tagged page, never the sender's overview URL.
+    // Follow-up: deliberate Copy deep link uses a dedicated tagged page, never the sender's overview URL.
     const slug = canonicalPerformanceAnchor(panel.querySelector('.metric-anchor').id);
     assert.equal(boundary.writes.at(-1), `https://atlas.example/field-velocity/${slug}?utm_source=neuro_atlas&utm_medium=share&utm_campaign=chart_share&utm_content=${slug}`);
   } finally { await cleanup(); boundary.restore(); }
@@ -191,7 +191,7 @@ test('image rendering failure is announced, releases object URLs and permits a r
     const panel = document.querySelector('[data-draft-panel]');
     await openPanel(panel);
     await click(panel.querySelector('[data-copy-chart]'));
-    assert.match(panel.querySelector('[data-chart-share] [role=status]').textContent, /^Chart copy failed\. Use Download PNG and Copy link\.$/);
+    assert.match(panel.querySelector('[data-chart-share] [role=status]').textContent, /^Chart copy failed\. Use Download PNG and Copy deep link\.$/);
     assert.equal(boundary.objects.size, 0);
     assert.equal(panel.querySelector('[data-copy-chart]').disabled, false);
     globalThis.Image = WorkingImage;
@@ -227,7 +227,7 @@ test('multi-panel definitions render separate tiles with one unambiguous panel c
       const popout = card.querySelector('[data-draft-popout]');
       const copies = card.querySelectorAll('[data-copy-draft-link]');
       assert.equal(copies.length, 1);
-      assert.equal(copies[0].textContent, 'Copy link');
+      assert.equal(copies[0].textContent, 'Copy deep link');
       assert.equal(copies[0].dataset.copyDraftLink, popout.dataset.draftPopout);
       assert.equal(card.querySelector('[data-chart-share]'), null, 'Image export is mounted only inside its selected modal');
       targets.push(popout.dataset.draftPopout);
@@ -367,7 +367,7 @@ test('unified recording-hours export has one generic chart URL, all 13 marks and
     assert.equal(card.querySelector('[data-copy-chart]').dataset.copyChart, 'metric-recording-hours');
     assert.equal(card.querySelectorAll('[data-copy-chart]').length, 1);
     assert.deepEqual([...card.querySelectorAll('[data-copy-draft-link]')].map(button => button.dataset.copyDraftLink), ['metric-recording-hours']);
-    assert.equal(card.querySelectorAll('.draft-chart-share a').length, 0, 'Copy link replaces duplicate Direct link');
+    assert.equal(card.querySelectorAll('.draft-chart-share a').length, 0, 'Copy deep link replaces duplicate Direct link');
     await click(card.querySelector('[data-copy-chart]'));
     assert.deepEqual(boundary.writes[0][0].types, ['image/png']);
     assert.equal(exportUrl(boundary.svgs[0]), 'https://atlas.example/field-velocity/neural-recording-hours-selected-datasets');

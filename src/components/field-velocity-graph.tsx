@@ -7,7 +7,7 @@ import { chartAxesDescription } from "@/lib/chart-axis-help";
 import { ChartExplorationContext } from "@/components/chart-exploration-context";
 import { useStandaloneChartSettings } from "@/components/use-standalone-chart-settings";
 import { standaloneChartParams } from "@/lib/standalone-chart-state";
-import { InlineChartDetail, StandaloneChartSupport } from "@/components/chart-modal-slots";
+import { DedicatedChartSupport, InlineChartDetail, StandaloneChartSupport } from "@/components/chart-modal-slots";
 import { DraftChartMethodology, DraftPanelDetail } from "@/components/draft-chart-panel";
 import { DraftChartPlot, DraftEventTimeline } from "@/components/draft-chart-plot";
 import { PaceReadings } from "@/components/pace-readings";
@@ -75,7 +75,9 @@ export function FieldVelocityGraphDetail({ entry, pageHeading }: { entry: FieldV
   return <ChartExplorationContext.Provider value={request ? null : {
     settings, supportsBenchmarkExport, supportsSensoryExport: graph.renderer === "draft" && graph.plot === "bci-bitrate", update,
   }}>
-    {pageHeading && <header>{pageHeading}</header>}
-    <InlineChartDetail.Provider value><StandaloneChartSupport state={request ? "" : standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></StandaloneChartSupport></InlineChartDetail.Provider>
+    <InlineChartDetail.Provider value>{pageHeading && !request
+      ? <DedicatedChartSupport key={entry.slug} heading={pageHeading} title={entry.title} state={standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></DedicatedChartSupport>
+      : <>{pageHeading && <header>{pageHeading}</header>}<StandaloneChartSupport key={entry.slug} state={request ? "" : standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></StandaloneChartSupport></>}
+    </InlineChartDetail.Provider>
   </ChartExplorationContext.Provider>;
 }

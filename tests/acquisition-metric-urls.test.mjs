@@ -120,7 +120,7 @@ test('quantity hook preserves router state, Back/Forward and fresh reload withou
   } finally { if (cleanup) await cleanup(); }
 });
 
-test('native Copy link success and fallback share current quantity and restore fresh recipients', async () => {
+test('native Copy deep link success and fallback share current quantity and restore fresh recipients', async () => {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   let denied = false, copied, writes = 0, cleanup;
   try {
@@ -134,11 +134,11 @@ test('native Copy link success and fallback share current quantity and restore f
     await click(document.querySelector('[data-copy-draft-link]'));
     const tags = `utm_source=neuro_atlas&utm_medium=share&utm_campaign=chart_share&utm_content=${slug}`;
     assert.equal(copied, `https://atlas.example/neuro-atlas/field-velocity/${slug}?acquisitionMetric=dollars-per-voxel&${tags}`);
-    assert.equal(window.location.href, sender, 'Copy link never navigates its sender');
+    assert.equal(window.location.href, sender, 'Copy deep link never navigates its sender');
     assert.equal(window.history.length, length);
     assert.equal(new URL(copied).searchParams.get('acquisitionMetric'), 'dollars-per-voxel');
     assert.deepEqual(new URL(copied).searchParams.getAll('ref'), []);
-    assert.equal(document.querySelector('[role=status]').textContent, 'Copied');
+    assert.equal(document.querySelector('[role=status]').textContent, 'Deep link copied');
     await click(document.querySelector('[data-select=voxels-per-dollar]'));
     assert.equal(document.querySelector('[role=status]').textContent, '');
     assert.equal(writes, 1);

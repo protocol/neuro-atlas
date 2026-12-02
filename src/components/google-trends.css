@@ -14,7 +14,6 @@
 .gt-legend li span { width: 1.2rem; flex-shrink: 0; border-top-width: 2px; }
 .gt-card-notes { padding: 0 1.25rem .5rem; }
 .gt-card-notes .gt-legend { margin-top: 0; }
-.gt-latest { font-size: .75rem; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .gt-scale { font-size: .75rem; line-height: 1.65; color: var(--muted); margin-top: .7rem; }
 .gt-copy-fallback { display: grid; gap: .35rem; flex-basis: 100%; min-width: 0; color: var(--muted); font-size: .7rem; }
 .gt-copy-fallback input { width: 100%; min-width: 0; padding: .5rem; border: 1px solid var(--border-strong); border-radius: .4rem; background: var(--surface); color: var(--foreground); font: inherit; }
