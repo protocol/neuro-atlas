@@ -85,13 +85,24 @@ export function readOverviewReturn(win: Window) {
 export function graphOrigin(win: Window) {
   return scopedOverview(win, win.history.state?.[originKey]);
 }
+/** The explicit Field velocity link is not browser Back: retain the overview's
+ * context, but never select its originating popout. Leave the history owner
+ * untouched so native Back still restores that exact selected location. */
+export function graphOverviewReturn(win: Window) {
+  const snapshot = graphOrigin(win);
+  if (!snapshot) return null;
+  const hash = snapshot.href.indexOf("#");
+  return hash >= 0 && fieldVelocityGraph(snapshot.href.slice(hash + 1))
+    ? { ...snapshot, href: snapshot.href.slice(0, hash) } : snapshot;
+}
 export function claimGraphOrigin(win: Window) {
   const fresh = takeTicket(win, "graph");
   if (fresh) putEntry(win, originKey, fresh);
   return fresh ?? graphOrigin(win);
 }
 export function prepareOverviewReturn(win: Window) {
-  const snapshot = claimGraphOrigin(win);
+  claimGraphOrigin(win);
+  const snapshot = graphOverviewReturn(win);
   if (snapshot) ticket(win, "overview", snapshot.href, snapshot);
   return snapshot?.href;
 }

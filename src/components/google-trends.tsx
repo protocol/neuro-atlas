@@ -17,7 +17,7 @@ import { EmptySeries, SeriesButton, toggleSeries } from '@/components/exploratio
 import { ChartActions } from '@/components/chart-actions';
 import { MetricCardScope } from '@/components/metric-card-scope';
 import { useChartMeasure } from '@/components/chart-measure';
-import { ModalData, ModalReading, ModalSources } from '@/components/chart-modal-slots';
+import { DeepInspectorContext, ModalData, ModalReading, ModalSources } from '@/components/chart-modal-slots';
 import { CardPngButton } from '@/components/card-png-button';
 import { useCardExporting } from '@/lib/field-velocity/card-export';
 import { usePreviewFont } from '@/components/use-preview-font';
@@ -158,6 +158,7 @@ function TrendCard({ group, revision }: { group: Group; revision: string }) {
 }
 
 function TrendDetail({group, revision, link}: {group: Group; revision: string; link?: React.ReactNode}) {
+  const inspector = useContext(DeepInspectorContext);
   const [valuesOpen, setValuesOpen] = useState(false);
   const normalization = group.id === 'neurotech' ? 'English search terms compared in one request on a shared 0–100 scale.' : 'Independently normalized English brand-search interest.';
   return <>
@@ -181,7 +182,7 @@ function TrendDetail({group, revision, link}: {group: Group; revision: string; l
       <details className="mx-prov"><summary>Provenance</summary><p className="gt-hash">Raw response SHA-256: <code>{group.rawSha256}</code>. Source revision: <code>{revision}</code>.</p></details>
       </ModalSources>
       <ModalData><details className="gt-values" open={valuesOpen} onToggle={event => setValuesOpen(event.currentTarget.open)}><summary tabIndex={0}>All source values · {group.rows.length} weekly rows (including partial)</summary>
-        <div className="pc-table-scroll" role="region" aria-label={`${group.title} source values`} tabIndex={valuesOpen ? 0 : undefined}>
+        <div className="pc-table-scroll" role="region" aria-label={`${group.title} source values`} tabIndex={inspector || valuesOpen ? 0 : undefined}>
           <table><caption>Google Trends index · original source precision</caption><thead><tr><th scope="col">Week start (UTC)</th>{group.terms.map(term => <th scope="col" key={term}>{term}</th>)}<th scope="col">Period status</th></tr></thead>
             <tbody>{group.rows.map(row => <tr key={row.date} data-trends-row={row.date}><th scope="row">{row.date}</th>{row.displayValues.map((value, i) => <td key={i}>{value}</td>)}<td>{row.partial ? 'Partial · excluded' : 'Complete'}</td></tr>)}</tbody>
           </table>
