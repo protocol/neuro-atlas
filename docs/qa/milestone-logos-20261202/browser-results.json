@@ -1,0 +1,471 @@
+{
+  "runtimeCommit": "3aa2ef3",
+  "origin": "http://127.0.0.1:3567/neuro-atlas/milestones",
+  "servedAssets": [
+    {
+      "slug": "envoy-medical",
+      "loaded": true,
+      "width": 152,
+      "height": 152
+    },
+    {
+      "slug": "neuropace",
+      "loaded": true,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "slug": "augmental",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "slug": "epianeura",
+      "loaded": true,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "slug": "subsense",
+      "loaded": true,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "slug": "coherence-neuro",
+      "loaded": true,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "slug": "hemispheric",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "slug": "neurobionics",
+      "loaded": true,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "slug": "eon-systems",
+      "loaded": true,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "slug": "nanochap",
+      "loaded": true,
+      "width": 510,
+      "height": 510
+    },
+    {
+      "slug": "zhiran-medical",
+      "loaded": true,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "slug": "bci-sonics",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "slug": "active-technology",
+      "loaded": true,
+      "width": 272,
+      "height": 272
+    }
+  ],
+  "renderedMilestoneImages": [
+    {
+      "src": "/neuro-atlas/logos/enspire-dbs.png",
+      "loaded": true,
+      "label": "Enspire DBS \u2014 $10.3m"
+    },
+    {
+      "src": "/neuro-atlas/logos/merge-labs.png",
+      "loaded": true,
+      "label": "Merge Labs \u2014 $252m"
+    },
+    {
+      "src": "/neuro-atlas/logos/zhiran-medical.png",
+      "loaded": true,
+      "label": "Zhiran Medical (\u667a\u5189\u533b\u7597) \u2014 \u2248$43.4m"
+    },
+    {
+      "src": "/neuro-atlas/logos/envoy-medical.png",
+      "loaded": true,
+      "label": "Envoy Medical \u2014 $30m"
+    },
+    {
+      "src": "/neuro-atlas/logos/blue-arbor-technologies.jpg",
+      "loaded": true,
+      "label": "Blue Arbor Technologies \u2014 $5m"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 $230m"
+    },
+    {
+      "src": "/neuro-atlas/logos/gestala.png",
+      "loaded": true,
+      "label": "Gestala \u2014 $21.6m"
+    },
+    {
+      "src": "/neuro-atlas/logos/stairmed.png",
+      "loaded": true,
+      "label": "StairMed \u2014 RMB 500m"
+    },
+    {
+      "src": "/neuro-atlas/logos/ruten-neuro.png",
+      "loaded": true,
+      "label": "Ruten Neuro \u2014 $2m"
+    },
+    {
+      "src": "/neuro-atlas/logos/onward-medical.png",
+      "loaded": true,
+      "label": "Onward Medical \u2014 \u20ac40.6m"
+    },
+    {
+      "src": "/neuro-atlas/logos/motif-neurotech.png",
+      "loaded": true,
+      "label": "Motif Neurotech \u2014 award"
+    },
+    {
+      "src": "/neuro-atlas/logos/axoft.png",
+      "loaded": true,
+      "label": "Axoft \u2014 $55m"
+    },
+    {
+      "src": "/neuro-atlas/logos/nanochap.png",
+      "loaded": true,
+      "label": "Nanochap (\u6696\u82af\u8fe6) \u2014 RMB 300m (\u2248$44.0m)"
+    },
+    {
+      "src": "/neuro-atlas/logos/neurosoft-bioelectronics.png",
+      "loaded": true,
+      "label": "Neurosoft Bioelectronics \u2014 $7.5m"
+    },
+    {
+      "src": "/neuro-atlas/logos/nia-therapeutics.png",
+      "loaded": true,
+      "label": "Nia Therapeutics \u2014 $23.573844m cumulative sold"
+    },
+    {
+      "src": "/neuro-atlas/logos/bci-sonics.png",
+      "loaded": true,
+      "label": "BCI-Sonics (\u534e\u8d85\u795e\u63a7) \u2014 ~RMB 100m angel series (\u2248$14.8m)"
+    },
+    {
+      "src": "/neuro-atlas/logos/gestala.png",
+      "loaded": true,
+      "label": "Gestala \u2014 \u2248$61.9m"
+    },
+    {
+      "src": "/neuro-atlas/logos/hemispheric.png",
+      "loaded": true,
+      "label": "Hemispheric \u2014 $52m aggregate"
+    },
+    {
+      "src": "/neuro-atlas/logos/neurobionics.png",
+      "loaded": true,
+      "label": "NeuroBionics \u2014 grant"
+    },
+    {
+      "src": "/neuro-atlas/logos/active-technology.png",
+      "loaded": true,
+      "label": "Active Technology (\u4e3b\u52a8\u79d1\u6280) \u2014 \u2248$48.8m"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 $250m"
+    },
+    {
+      "src": "/neuro-atlas/logos/coherence-neuro.png",
+      "loaded": true,
+      "label": "Coherence Neuro \u2014 $45m"
+    },
+    {
+      "src": "/neuro-atlas/logos/bci-sonics.png",
+      "loaded": true,
+      "label": "BCI-Sonics (\u534e\u8d85\u795e\u63a7) \u2014 \u2248$30.0m"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuroxess.png",
+      "loaded": true,
+      "label": "NeuroXess \u2014 Series B"
+    },
+    {
+      "src": "/neuro-atlas/logos/blue-arbor-technologies.jpg",
+      "loaded": true,
+      "label": "Blue Arbor Technologies \u2014 $10.5m"
+    },
+    {
+      "src": "/neuro-atlas/logos/nanochap.png",
+      "loaded": true,
+      "label": "Nanochap (\u6696\u82af\u8fe6) \u2014 \u2248$75.0m"
+    },
+    {
+      "src": "/neuro-atlas/logos/active-technology.png",
+      "loaded": true,
+      "label": "Active Technology (\u4e3b\u52a8\u79d1\u6280) \u2014 \u2248$69.5m"
+    },
+    {
+      "src": "/neuro-atlas/logos/neurobionics.png",
+      "loaded": true,
+      "label": "NeuroBionics \u2014 grant"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 $400m"
+    },
+    {
+      "src": "/neuro-atlas/logos/cortec.png",
+      "loaded": true,
+      "label": "CorTec \u2014 implantation"
+    },
+    {
+      "src": "/neuro-atlas/logos/blue-arbor-technologies.jpg",
+      "loaded": true,
+      "label": "Blue Arbor Technologies \u2014 FIH"
+    },
+    {
+      "src": "/neuro-atlas/logos/nia-therapeutics.png",
+      "loaded": true,
+      "label": "Nia Therapeutics \u2014 BDD"
+    },
+    {
+      "src": "/neuro-atlas/logos/revision-implant.png",
+      "loaded": true,
+      "label": "ReVision Implant \u2014 BDD"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/phantom-neuro.png",
+      "loaded": true,
+      "label": "Phantom Neuro \u2014 FIH approved"
+    },
+    {
+      "src": "/neuro-atlas/logos/inbrain-neuroelectronics.png",
+      "loaded": true,
+      "label": "INBRAIN Neuroelectronics \u2014 FIH"
+    },
+    {
+      "src": "/neuro-atlas/logos/cortec.png",
+      "loaded": true,
+      "label": "CorTec \u2014 BDD/TAP"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuroxess.png",
+      "loaded": true,
+      "label": "NeuroXess \u2014 clinical case"
+    },
+    {
+      "src": "/neuro-atlas/logos/motif-neurotech.png",
+      "loaded": true,
+      "label": "Motif Neurotech \u2014 IDE"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/synchron.png",
+      "loaded": true,
+      "label": "Synchron \u2014 pivotal planned"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 trial"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 HUD"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 IDE"
+    },
+    {
+      "src": "/neuro-atlas/logos/cortec.png",
+      "loaded": true,
+      "label": "CorTec \u2014 BDD"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 trial"
+    },
+    {
+      "src": "/neuro-atlas/logos/newronika.png",
+      "loaded": true,
+      "label": "Newronika \u2014 pivotal"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuralink.png",
+      "loaded": true,
+      "label": "Neuralink \u2014 research"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 trial"
+    },
+    {
+      "src": "/neuro-atlas/logos/inbrain-neuroelectronics.png",
+      "loaded": true,
+      "label": "INBRAIN Neuroelectronics \u2014 preclinical"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 preclinical"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 research"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 trial"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 IDE"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuralink.png",
+      "loaded": true,
+      "label": "Neuralink \u2014 research"
+    },
+    {
+      "src": "/neuro-atlas/logos/synchron.png",
+      "loaded": true,
+      "label": "Synchron \u2014 enrollment paused"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/penumbra.png",
+      "loaded": true,
+      "label": "Penumbra \u2014 $14.5b EV"
+    },
+    {
+      "src": "/neuro-atlas/logos/neurosoft-bioelectronics.png",
+      "loaded": true,
+      "label": "Neurosoft Bioelectronics \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuracle.png",
+      "loaded": true,
+      "label": "Neuracle \u2014 approval"
+    },
+    {
+      "src": "/neuro-atlas/logos/epianeura.png",
+      "loaded": true,
+      "label": "EpiAneura \u2014 spinout"
+    },
+    {
+      "src": "/neuro-atlas/logos/motif-neurotech.png",
+      "loaded": true,
+      "label": "Motif Neurotech \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 CE"
+    },
+    {
+      "src": "/neuro-atlas/logos/science-corp.png",
+      "loaded": true,
+      "label": "Science Corp \u2014 leadership"
+    },
+    {
+      "src": "/neuro-atlas/logos/neurosoft-bioelectronics.png",
+      "loaded": true,
+      "label": "Neurosoft Bioelectronics \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/paradromics.png",
+      "loaded": true,
+      "label": "Paradromics \u2014 partner"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuracle.png",
+      "loaded": true,
+      "label": "Neuracle \u2014 adoption"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuracle.png",
+      "loaded": true,
+      "label": "Neuracle \u2014 sales"
+    },
+    {
+      "src": "/neuro-atlas/logos/precision-neuroscience.png",
+      "loaded": true,
+      "label": "Precision Neuroscience \u2014 study"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuracle.png",
+      "loaded": true,
+      "label": "Neuracle \u2014 Series A \u00b7 Announced Aug 26, 2019"
+    },
+    {
+      "src": "/neuro-atlas/logos/neuracle.png",
+      "loaded": true,
+      "label": "Neuracle \u2014 \u2248$21.0m \u00b7 Event date Sep 24, 2022"
+    },
+    {
+      "src": "/neuro-atlas/logos/cortec.png",
+      "loaded": true,
+      "label": "CorTec \u2014 grant \u00b7 Event date Apr 6, 2023"
+    }
+  ],
+  "desktop": {
+    "width": 1600,
+    "clientWidth": 1585,
+    "scrollWidth": 1585
+  },
+  "mobile": {
+    "width": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390
+  },
+  "smallMobile": {
+    "width": 320,
+    "clientWidth": 320,
+    "scrollWidth": 320
+  },
+  "hover": {
+    "company": "Hemispheric",
+    "actualHoverDetailsObserved": true
+  },
+  "scope": "Headed Chrome against the production build on loopback; not hosted preview or production-release evidence."
+}

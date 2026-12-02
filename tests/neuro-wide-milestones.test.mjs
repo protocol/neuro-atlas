@@ -29,7 +29,7 @@ test('EON seed announcement adds broader brain-emulation coverage without expand
     date: '2025-12-30', date_precision: 'day', note, source_url: source, scope: 'broader', date_basis: 'announcement',
   }, {
     company: 'EON Systems', slug: 'eon-systems', activity: '$3.5m', stage: 'capital', amountUsdM: 3.5,
-    date: '2025-12-30', datePrecision: 'day', dateBasis: 'announcement', note, sourceUrl: source, logo: null, scope: 'broader',
+    date: '2025-12-30', datePrecision: 'day', dateBasis: 'announcement', note, sourceUrl: source, logo: '/logos/eon-systems.png', scope: 'broader',
   });
   assert.equal(funding.companies.some(company => company.slug === 'eon-systems'), false);
 });
@@ -42,7 +42,7 @@ test('Hemispheric records one aggregate disclosure without counting $52m as a da
     date: '2026-07-15', date_precision: 'day', note, source_url: source, scope: 'broader', date_basis: 'announcement',
   }, {
     company: 'Hemispheric', slug: 'hemispheric', activity: '$52m aggregate', stage: 'capital', amountUsdM: null,
-    date: '2026-07-15', datePrecision: 'day', dateBasis: 'announcement', note, sourceUrl: source, logo: null, scope: 'broader',
+    date: '2026-07-15', datePrecision: 'day', dateBasis: 'announcement', note, sourceUrl: source, logo: '/logos/hemispheric.png', scope: 'broader',
   });
   assert.equal(milestones.filter(row => row.company === 'Hemispheric').length, 1, 'One disclosure, not three invented rounds');
   assert.equal(funding.companies.some(company => company.slug === 'hemispheric'), false);
