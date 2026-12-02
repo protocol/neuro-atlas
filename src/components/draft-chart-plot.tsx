@@ -174,6 +174,7 @@ function usePlotWidth(primary = false) {
 export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false }: { plot: DraftPlot; shareAnchor?: string; preview?: boolean }) {
   const id = useId();
   const sourceDetails = useRef<HTMLDetailsElement>(null);
+  const inspector = useContext(DeepInspectorContext);
   const modalSlots = useContext(ModalSlotsContext);
   const inlineDetail = useContext(InlineChartDetail);
   const exploration = useContext(ChartExplorationContext);
@@ -450,6 +451,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))
         .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && " · "}{symbol} {label}</span>)}
     {!preview && !plot.points.every(point => point.qualifier === "≈") && <button type="button" className="qualification-values-link" data-qualification-values onClick={() => {
+      if (inspector?.showData) { inspector.showData(); return; }
       const details = sourceDetails.current;
       if (!details) return;
       details.open = true;

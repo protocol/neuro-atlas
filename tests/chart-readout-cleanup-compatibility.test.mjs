@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 
-test('readout cleanup reverses only its three exact UI-file deltas without changing historical fixtures', async () => {
+test('readout cleanup reverses only its four exact UI-file deltas without changing historical fixtures', async () => {
   assert.ok(existsSync('tests/helpers/chart-readout-cleanup-baseline.mjs'), 'Provide the bounded UI-only inverse for historical byte checks');
   const { READOUT_CLEANUP_DELTA, restoreBeforeReadoutCleanup } = await import('./helpers/chart-readout-cleanup-baseline.mjs');
-  assert.equal(READOUT_CLEANUP_DELTA.baselineSha, '4a0e7128b2a5bc9ec1316a02f2006e53fbc94919');
-  assert.deepEqual(READOUT_CLEANUP_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/components/draft-chart-plot.css', 'src/components/pace-readings.tsx']);
+  assert.equal(READOUT_CLEANUP_DELTA.baselineSha, '9d9dce70b120ea89c2fd11dce2182b3032ec3cac');
+  assert.deepEqual(READOUT_CLEANUP_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/components/draft-chart-plot.css', 'src/components/pace-readings.tsx', 'src/components/chart-modal-slots.tsx']);
   for (const file of READOUT_CLEANUP_DELTA.files) {
     const text = readFileSync(file.path, 'utf8');
     assert.equal(sha256(text), file.afterSha256, file.path + ': exact isolated UI endpoint');

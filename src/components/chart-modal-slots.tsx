@@ -14,7 +14,7 @@ export type ModalSlots = Partial<Record<ModalSlotKind, HTMLElement | null>>;
 export const ModalSlotsContext = createContext<ModalSlots | null>(null);
 // Standalone charts stay inline in document order, including their SSR evidence.
 export const InlineChartDetail = createContext(false);
-export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string } | null>(null);
+export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string; showData?: () => void } | null>(null);
 
 /** Only the primary dedicated page uses these targets. The real renderer owns
  * every evidence node, with ModalSlot's inline SSR fallback retained below. */
@@ -29,6 +29,8 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
     setSlots(previous => previous[kind] === node ? previous : { ...previous, [kind]: node });
   const [tab, setTab] = useState("sources");
   const [hidden, setHidden] = useState(false);
+  const [dataRequest, setDataRequest] = useState(0);
+  const dataPanel = useRef<HTMLElement>(null);
   const reopen = useRef<HTMLButtonElement>(null);
   const hide = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -37,8 +39,15 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
     if (focusAfterToggle.current) (hidden ? reopen : hide).current?.focus();
     focusAfterToggle.current = false;
   }, [hidden]);
+  useLayoutEffect(() => {
+    if (!dataRequest) return;
+    dataPanel.current?.focus({ preventScroll: true });
+    dataPanel.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [dataRequest]);
   const tabs = [{ id: "sources", label: "Sources", kind: "sources" }, { id: "method", label: "Method", kind: "reading" }, { id: "data", label: "Data", kind: "data" }] as const;
-  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state }}>
+  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state, showData: () => {
+    setHidden(false); setTab("data"); setDataRequest(request => request + 1);
+  } }}>
     <ModalSlotsContext.Provider value={slots}>
       <div className="pc-detail graph-detail metrics-index graph-deep-layout" data-deep-layout data-inspector-hidden={hidden || undefined} data-chart-state={state}>
         <div className="graph-chart-column" data-graph-main>
@@ -66,7 +75,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
                 event.preventDefault(); setTab(tabs[next].id); tabRefs.current[next]?.focus();
               }}>{item.label}</button>)}
           </div>
-          {tabs.map(item => <section key={item.id} id={`${id}-pane-${item.id}`} role="tabpanel"
+          {tabs.map(item => <section ref={item.id === "data" ? dataPanel : undefined} key={item.id} id={`${id}-pane-${item.id}`} role="tabpanel"
             aria-labelledby={`${id}-tab-${item.id}`} data-evidence-pane={item.id} data-inspector-panel={item.id} hidden={tab !== item.id} tabIndex={0}>
             <div className={item.kind === "sources" ? "mx-sources" : item.kind === "reading" ? "mx-left" : "mx-data"} ref={slotRef(item.kind)} />
           </section>)}

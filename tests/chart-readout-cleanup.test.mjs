@@ -11,6 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { DraftChartPlot } from '../src/components/draft-chart-plot.tsx';
 import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
+import { DedicatedChartSupport } from '../src/components/chart-modal-slots.tsx';
 
 globalThis.React = React;
 const plots = Object.values(METRIC_CHART_EVIDENCE).flatMap(evidence => evidence.plots ?? []);
@@ -72,6 +73,25 @@ test('the compact qualification key opens the existing exact-value table without
 });
 
 const feed = JSON.parse(readFileSync('src/data/field-velocity/neurotech.snapshot.json', 'utf8'));
+
+test('qualification shortcut reveals the real dedicated Data tab, including after the inspector is hidden', async () => {
+  const cleanup = await mount(React.createElement(DedicatedChartSupport, { heading: 'Tissue', title: 'Tissue', state: 'default' }, React.createElement(DraftChartPlot, { plot: plots.find(plot => plot.id === 'tissue-cm3') })), '', win => {
+    win.HTMLElement.prototype.scrollIntoView = function () {};
+  });
+  try {
+    const url = window.location.href;
+    await act(async () => document.querySelector('[aria-label="Hide sources panel"]').click());
+    assert.equal(document.querySelector('[data-deep-inspector]').hidden, true);
+    await act(async () => document.querySelector('[data-qualification-values]').click());
+    const panel = document.querySelector('[data-evidence-pane="data"]');
+    assert.equal(document.querySelector('[data-deep-inspector]').hidden, false);
+    assert.equal(panel.hidden, false);
+    assert.equal(document.querySelector('[data-inspector-tab="data"]').getAttribute('aria-selected'), 'true');
+    assert.ok(document.activeElement === panel);
+    assert.ok(panel.querySelector('tbody tr'));
+    assert.equal(window.location.href, url);
+  } finally { await cleanup(); }
+});
 
 test('Citation latency omits the repeated methodology reading while preserving preview and every qualified source row', async () => {
   const source = projectCitationRecord(bundledCitationData, feed.records.find(record => record.instrument === 'idea_vintage'));
