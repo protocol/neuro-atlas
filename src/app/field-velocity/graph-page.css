@@ -75,6 +75,7 @@
 .graph-data > .mx-data { min-width: 0; padding: 0 1.1rem 1.1rem; overflow-wrap: anywhere; }
 .graph-data-heading { font-size: .8125rem; font-weight: 600; margin-bottom: .75rem; }
 .graph-data .mx-data :is(.pc-table-scroll, .draft-plot-table-scroll) { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.graph-data .pc-table-scroll { border: 0; border-radius: 0; }
 .graph-data .mx-data table { font-size: .8125rem; }
 .graph-data .mx-data :is(th, td) { line-height: 1.6; }
 .graph-data .mx-data small { font-size: .75rem; }

@@ -184,3 +184,29 @@ test('the sticky inspector is contained by the first chart row, clear of both co
     } finally { dom.window.close(); }
   } finally { await cleanup(); }
 });
+
+test('source-caption headings render once in a single wide Data frame', async () => {
+  for (const slug of ['latency-compression', 'citation-latency', 'implanted-bci-participants-over-time', 'simultaneous-neural-recordings']) {
+    const cleanup = await mount(detail(slug));
+    try {
+      const data = document.querySelector('[data-graph-data]');
+      const captions = [...data.querySelectorAll('table caption')];
+      assert.ok(captions.length, `${slug}: preserve source-owned accessible table captions`);
+      for (const caption of captions) {
+        const matchingHeadings = [...data.querySelectorAll('.graph-data-heading, table caption')].filter(node => node.textContent.trim() === caption.textContent.trim());
+        assert.equal(matchingHeadings.length, 1, `${slug}: a former disclosure summary must not repeat its table caption`);
+      }
+      if (slug === 'latency-compression') {
+        assert.equal(data.querySelectorAll('table').length, 1);
+        assert.equal(data.querySelectorAll('[data-latency-pair]').length, 5);
+      }
+    } finally { await cleanup(); }
+  }
+  const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
+  const dom = new JSDOM(`<style>.pc-table-scroll { border: 1px solid #ccc; border-radius: 12px; } ${css}</style><details class="graph-data"><div class="pc-table-scroll"></div></details>`);
+  try {
+    const style = dom.window.getComputedStyle(dom.window.document.querySelector('.pc-table-scroll'));
+    assert.equal(Number.parseFloat(style.borderTopWidth), 0, 'The Data section owns the single outer frame');
+    assert.equal(Number.parseFloat(style.borderRadius), 0);
+  } finally { dom.window.close(); }
+});

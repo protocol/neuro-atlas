@@ -114,7 +114,7 @@ export function ModalSlot({ kind, children, modalOnly = false }: { kind: ModalSl
 
 export const ModalReading = ({ children }: { children: ReactNode }) => <ModalSlot kind="reading">{children}</ModalSlot>;
 export const ModalSources = ({ children, modalOnly }: { children: ReactNode; modalOnly?: boolean }) => <ModalSlot kind="sources" modalOnly={modalOnly}>{children}</ModalSlot>;
-export function ModalData({ children }: { children: ReactNode }) {
+export function ModalData({ children, captionOwnsHeading = false }: { children: ReactNode; captionOwnsHeading?: boolean }) {
   const inspector = useContext(DeepInspectorContext);
   const slots = useContext(ModalSlotsContext);
   let content = children;
@@ -129,7 +129,7 @@ export function ModalData({ children }: { children: ReactNode }) {
     delete props.onToggle;
     content = createElement("section", props, Children.map(children.props.children, child =>
       isValidElement<{ children?: ReactNode }>(child) && child.type === "summary"
-        ? <h3 className="graph-data-heading">{child.props.children}</h3> : child));
+        ? captionOwnsHeading ? null : <h3 className="graph-data-heading">{child.props.children}</h3> : child));
   }
   return <ModalSlot kind="data">{content}</ModalSlot>;
 }
@@ -155,5 +155,7 @@ export function InspectorPlot({ children, label, enabled = true }: { children: R
 
 /** A source table, closed by default under one uniform disclosure row. */
 export function ModalTable({ summary, children, className }: { summary: ReactNode; children: ReactNode; className?: string }) {
-  return <ModalData><details className={`mx-table${className ? ` ${className}` : ""}`}><summary>{summary}</summary>{children}</details></ModalData>;
+  // These source tables already carry the same accessible caption. In the wide
+  // Data row, keep that caption instead of repeating the old disclosure title.
+  return <ModalData captionOwnsHeading><details className={`mx-table${className ? ` ${className}` : ""}`}><summary>{summary}</summary>{children}</details></ModalData>;
 }
