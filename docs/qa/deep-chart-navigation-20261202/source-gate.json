@@ -1,0 +1,7 @@
+{
+  "runtime": "89cc90af18a3befb99f40ec4f0d46a1636833a28",
+  "base": "16e02912d0c8e44c6a12e1ac51d24664febc0b69",
+  "protectedSourceLibraryAssetBlobsUnchanged": 164,
+  "reviewedBridgeException": "src/lib/field-velocity/card-export.ts forwards an optional frozen source URL; existing withGraphExport and serialization unchanged",
+  "fullPrimaryRendererUnchanged": true
+}
