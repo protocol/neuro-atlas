@@ -25,7 +25,7 @@ export function PaceReadings({ data, flat = false, detail = false, selection }: 
         tracks: [{ id: record.instrument, label: vintage ? "Median reference age" : "Preclinical to first-in-human lag" }],
         points: record.series!.map(point => ({
           date: `${point.x}-01-01`, value: point.y, lo: point.lo, hi: point.hi, reliable: point.reliable,
-          track: record.instrument, trackIndex: 0,
+          track: record.instrument, trackIndex: 0, sources: record.sources,
           label: `${point.x}: ${point.y} years${point.lo != null && point.hi != null ? `; source interval ${point.lo}–${point.hi} years` : ""}${point.reliable === false ? "; Under-indexed" : ""}. ${record.sources!.map(s => s.label).join("; ")}`,
         })),
       } : undefined;
