@@ -57,7 +57,7 @@ test('real BCI legend and fit synchronously write stable scoped URLs while retai
 });
 
 
-test('a filtered modeled BCI Copy link round-trips a fresh mount and does not enable image export', async () => {
+test('a filtered modeled BCI Copy deep link round-trips a fresh mount and does not enable image export', async () => {
   let clipboard = '';
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { clipboard = value; } } });
   let close = await standalone(bci, '?access_token=secret&campaign=private');
@@ -67,7 +67,7 @@ test('a filtered modeled BCI Copy link round-trips a fresh mount and does not en
     await click(el('[data-sensory-toggle]'));
     await click(el('[data-exploration-series="Speech decoding"]'));
     expected = bciEvidence();
-    const copy = [...document.querySelectorAll('button')].find(button => button.textContent === 'Copy link');
+    const copy = [...document.querySelectorAll('button')].find(button => button.textContent === 'Copy deep link');
     assert.ok(copy, 'selected views retain link sharing');
     assert.equal(el('[data-copy-chart]'), null, 'unsupported image exports remain unavailable');
     assert.equal(el('[data-download-chart]'), null);
@@ -257,11 +257,11 @@ test('Trends custom preview link preserves validated term selection and clears s
       win.history.replaceState({tree:['retained']},'',path(slug)+`?secret=private&chartHidden=${slug}:bci`);
     });
   try {
-    const button=el('button[aria-label^="Copy link to"]');
+    const button=el('button[aria-label^="Copy deep link to"]');
     await click(button);
     assert.equal(new URL(copied).searchParams.get('chartHidden'),`${slug}:bci`);
     assert.equal(new URL(copied).searchParams.has('secret'),false);
-    assert.equal(button.parentElement.querySelector('[role=status]').textContent,'Link copied');
+    assert.equal(button.parentElement.querySelector('[role=status]').textContent,'Deep link copied');
     await act(async()=>{window.history.pushState(window.history.state,'',path(slug));window.dispatchEvent(new Event('popstate'));});
     assert.equal(button.parentElement.querySelector('[role=status]').textContent,'','new URL was not copied');
   } finally {await close();}

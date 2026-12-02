@@ -39,7 +39,7 @@ test('every overview copy surface shares a dedicated tagged chart URL without mo
     const before = window.location.href, length = window.history.length;
     await click(document.querySelector('[data-copy-draft-link]'));
     assertShared(writes[0], bci);
-    await click(document.querySelector('.gt-card [aria-label^="Copy link"]'));
+    await click(document.querySelector('.gt-card [aria-label^="Copy deep link"]'));
     assertShared(writes[1], 'neurotech-search-terms');
     assert.equal(window.location.href, before);
     assert.equal(window.history.length, length);

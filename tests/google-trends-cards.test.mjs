@@ -33,18 +33,18 @@ test('standalone Trends retains its section anchor without repeating subgroup co
   }
 });
 
-test('each Trends preview has one Copy link action without a duplicate Direct link', async () => {
+test('each Trends preview has one Copy deep link action without a duplicate Direct link', async () => {
   const doc = await renderCards({ flat: true });
   for (const card of doc.querySelectorAll('[data-trends-card]')) {
     const share = card.querySelector('.pc-share');
     assert.equal(share.querySelectorAll('button').length, 1);
-    assert.equal(share.querySelector('button').textContent, 'Copy link');
+    assert.equal(share.querySelector('button').textContent, 'Copy deep link');
     assert.equal(share.querySelector('a'), null);
     assert.equal(card.querySelector('input'), null, 'A fallback URL is revealed only after an actual copy failure');
   }
 });
 
-test('denied or missing clipboard reveals a selectable native URL fallback only until Copy link succeeds', async () => {
+test('denied or missing clipboard reveals a selectable native URL fallback only until Copy deep link succeeds', async () => {
   const { GoogleTrends } = await import('../src/components/google-trends.tsx');
   globalThis.React = React;
   const original = Object.getOwnPropertyDescriptor(globalThis.navigator, 'clipboard');
@@ -58,7 +58,7 @@ test('denied or missing clipboard reveals a selectable native URL fallback only 
       });
       try {
         const scope = document.querySelector(modal ? 'dialog[open]' : '[data-trends-card]');
-        const button = scope.querySelector('button[aria-label^="Copy link to"]');
+        const button = scope.querySelector('button[aria-label^="Copy deep link to"]');
         const share = button.parentElement;
         const title = scope.querySelector(modal ? 'h2' : 'h3').textContent;
         assert.equal(share.querySelector('input'), null);
@@ -70,7 +70,7 @@ test('denied or missing clipboard reveals a selectable native URL fallback only 
         const fallback = share.querySelector('input');
         assert.ok(fallback, 'Denied copy must reveal a native, keyboard-selectable URL field');
         assert.equal(fallback.readOnly, true);
-        assert.equal(fallback.getAttribute('aria-label'), `Chart URL for ${title}`);
+        assert.equal(fallback.getAttribute('aria-label'), `Deep link for ${title}`);
         const slug = canonicalPerformanceAnchor(`google-trends-${id}`);
         // Retired brand context has a category fallback, not a standalone graph or campaign.
         assert.equal(fallback.value, id === 'neuralink'
@@ -89,7 +89,7 @@ test('denied or missing clipboard reveals a selectable native URL fallback only 
         assert.equal(window.location.href, sender, 'Successful Copy never navigates or rewrites sender queries');
         assert.equal(window.history.length, length);
         assert.equal(share.querySelector('input'), null);
-        assert.equal(share.querySelector('[role=status]').textContent, 'Link copied');
+        assert.equal(share.querySelector('[role=status]').textContent, 'Deep link copied');
         assert.equal(window.location.hash, modal ? `#${canonicalPerformanceAnchor(`google-trends-${id}`)}` : '', 'Copying must not navigate');
       } finally { await cleanup(); }
     }

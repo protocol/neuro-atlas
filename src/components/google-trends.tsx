@@ -126,12 +126,12 @@ function TrendCard({ group, revision }: { group: Group; revision: string }) {
   const currentCopy = copyResult.url && typeof window !== 'undefined' && copyResult.url === chartCopiedUrl(window.location.href, id);
   const { status: copyStatus, fallback: copyFallback } = currentCopy ? copyResult : { status: '', fallback: '' };
   const share = <div className="pc-share">
-    <button type="button" aria-label={`Copy link to ${group.title}`} onClick={async () => {
+    <button type="button" aria-label={`Copy deep link to ${group.title}`} onClick={async () => {
       const url = chartCopiedUrl(window.location.href, id);
-      try { await navigator.clipboard.writeText(url); setCopyResult({ url, fallback: '', status: 'Link copied' }); }
-      catch { setCopyResult({ url, fallback: url, status: 'Select and copy the chart URL below.' }); }
-    }}>Copy link</button><span role="status">{copyStatus}</span>
-    {copyFallback && <label className="gt-copy-fallback">Chart URL<input type="text" aria-label={`Chart URL for ${group.title}`} readOnly value={copyFallback} onFocus={event => event.currentTarget.select()} /></label>}
+      try { await navigator.clipboard.writeText(url); setCopyResult({ url, fallback: '', status: 'Deep link copied' }); }
+      catch { setCopyResult({ url, fallback: url, status: 'Select and copy the deep link below.' }); }
+    }}>Copy deep link</button><span role="status">{copyStatus}</span>
+    {copyFallback && <label className="gt-copy-fallback">Deep link<input type="text" aria-label={`Deep link for ${group.title}`} readOnly value={copyFallback} onFocus={event => event.currentTarget.select()} /></label>}
   </div>;
   return <article className="pc-card card gt-card" data-trends-card={group.id} data-trends-revision={revision}>
     <div data-metric-card-body>

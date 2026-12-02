@@ -127,7 +127,7 @@ test('all chart families start in one native horizontal rail and remain intact t
 import { DraftChartShare } from '../src/components/draft-chart-share.tsx';
 import { act } from 'react';
 
-test('each chart has only Copy link at rest, with selectable URL fallback only after clipboard failure', async () => {
+test('each chart has only Copy deep link at rest, with selectable URL fallback only after clipboard failure', async () => {
   let copied;
   const original = Object.getOwnPropertyDescriptor(globalThis.navigator, 'clipboard');
   Object.defineProperty(globalThis.navigator, 'clipboard', { configurable: true, value: { writeText: async value => { copied = value; } } });
@@ -136,7 +136,7 @@ test('each chart has only Copy link at rest, with selectable URL fallback only a
     React.createElement(PaceReadings, { data: selectPace(feed), flat: true })));
   try {
     assert.equal(document.querySelectorAll('a:not([data-curve-source-link]), input[readonly], .pc-expand').length, 0, 'No repeated Direct link / View chart hints; explicitly requested primary citations remain visible');
-    assert.equal(document.querySelectorAll('button[aria-label^="Copy link"]').length, 3);
+    assert.equal(document.querySelectorAll('button[aria-label^="Copy deep link"]').length, 3);
     const button = document.querySelector('[data-copy-draft-link="metric-recording-hours"]');
     const before = window.location.href;
     await click(button);

@@ -601,7 +601,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         <p>{retinalScenarioAssumptions}</p>
         <a href={RETINAL_OUTPUT.source} target="_blank" rel="noreferrer">Koch et al. (2006), How Much the Eye Tells the Brain ↗</a>
       </details>
-      {showSensory && !exploration && <p>Sensory context is local to this view. Copy link opens the default chart.</p>}
+      {showSensory && !exploration && <p>Sensory context is local to this view. Copy deep link opens the default chart.</p>}
     </div>}
     {!preview && (overlapNote || benchmark) && <p className="draft-plot-overlap-note" data-overlap-note={overlapNote ? true : undefined}
       style={benchmark && !overlapNote ? { visibility: "hidden" } : undefined}>

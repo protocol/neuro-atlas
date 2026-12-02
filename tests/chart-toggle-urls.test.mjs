@@ -175,7 +175,7 @@ for (const item of switches) {
     } finally { await cleanup(); }
   });
 
-  test(`${item.id}: Copy link success/fallback shares standalone state without navigating and fresh recipients restore it`, async () => {
+  test(`${item.id}: Copy deep link success/fallback shares standalone state without navigating and fresh recipients restore it`, async () => {
     const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
     let denied = false, copied, attempts = 0, cleanup;
     try {
@@ -196,7 +196,7 @@ for (const item of switches) {
       assert.deepEqual(window.history.state, state);
       assert.deepEqual(new URL(copied).searchParams.getAll('ref'), []);
       assert.equal(new URL(copied).hash, '');
-      assert.equal(document.querySelector('dialog [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, 'Copied');
+      assert.equal(document.querySelector('dialog [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, 'Deep link copied');
       await click(document.querySelector('dialog [role=switch]'));
       assert.equal(document.querySelector('dialog [data-copy-draft-link]').parentElement.querySelector('[role=status]').textContent, '');
       assert.equal(attempts, 1, 'toggling never writes to the clipboard');
