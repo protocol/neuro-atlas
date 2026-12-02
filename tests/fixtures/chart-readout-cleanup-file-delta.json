@@ -5,7 +5,7 @@
     {
       "path": "src/components/draft-chart-plot.tsx",
       "beforeSha256": "1e4917d6be5978c39f5fa7634f906ba87d61ca84aa1a80b5f970d3b0d3ae46b7",
-      "afterSha256": "9c0a1e4427390ec3fce88b0b805a8f74f0fb98d015b94acee56d2aa0af2ce8b7",
+      "afterSha256": "6714688e30493f5688b6072b2a863bcdf6f714dd7563144da585d01151a7fe8b",
       "encoding": "lines",
       "delta": {
         "version": 1,
@@ -13,7 +13,7 @@
           {
             "path": [],
             "beforeLength": 768,
-            "afterLength": 774,
+            "afterLength": 777,
             "edits": [
               {
                 "beforeIndex": 173,
@@ -24,33 +24,54 @@
                 ]
               },
               {
-                "beforeIndex": 652,
-                "afterIndex": 653,
+                "beforeIndex": 443,
+                "afterIndex": 444,
+                "before": [],
+                "after": [
+                  "  const keyBeforePlot = preview && !plot.points.every(point => point.qualifier === \"≈\");",
+                  "  const qualificationKey = plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>",
+                  "    {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" :",
+                  "      ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)",
+                  "        .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))",
+                  "        .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && \" · \"}{symbol} {label}</span>)}",
+                  "    {!preview && !plot.points.every(point => point.qualifier === \"≈\") && <button type=\"button\" className=\"qualification-values-link\" data-qualification-values onClick={() => {",
+                  "      const details = sourceDetails.current;",
+                  "      if (!details) return;",
+                  "      details.open = true;",
+                  "      details.querySelector(\"summary\")?.focus({ preventScroll: true });",
+                  "      details.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });",
+                  "    }}>Data and sources ↓</button>}",
+                  "  </p>;"
+                ]
+              },
+              {
+                "beforeIndex": 492,
+                "afterIndex": 507,
+                "before": [],
+                "after": [
+                  "    {keyBeforePlot && qualificationKey}"
+                ]
+              },
+              {
+                "beforeIndex": 651,
+                "afterIndex": 667,
                 "before": [
+                  "    {plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>",
                   "      {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" : <>",
                   "        <span>{plot.yLabel}: </span>",
                   "        {plot.points.filter(point => point.qualifier).map((point, index) => <span key={point.id} data-qualified-observation={point.id}>",
                   "          {index > 0 && \"; \"}{point.label}{!point.label.includes(qualifiedValue(point)) && `: ${qualifiedValue(point)}`}",
                   "        </span>)}",
-                  "      </>}"
+                  "      </>}",
+                  "    </p>}"
                 ],
                 "after": [
-                  "      {plot.points.every(point => point.qualifier === \"≈\") ? \"All plotted values are approximate (≈).\" :",
-                  "        ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)",
-                  "          .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))",
-                  "          .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && \" · \"}{symbol} {label}</span>)}",
-                  "      {!preview && !plot.points.every(point => point.qualifier === \"≈\") && <button type=\"button\" className=\"qualification-values-link\" data-qualification-values onClick={() => {",
-                  "        const details = sourceDetails.current;",
-                  "        if (!details) return;",
-                  "        details.open = true;",
-                  "        details.querySelector(\"summary\")?.focus({ preventScroll: true });",
-                  "        details.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });",
-                  "      }}>Data and sources ↓</button>}"
+                  "    {!keyBeforePlot && qualificationKey}"
                 ]
               },
               {
                 "beforeIndex": 693,
-                "afterIndex": 699,
+                "afterIndex": 702,
                 "before": [
                   "    <ModalData><details className=\"draft-plot-data\">"
                 ],

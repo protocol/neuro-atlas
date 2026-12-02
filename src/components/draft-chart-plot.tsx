@@ -442,6 +442,20 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const fitToggle = interactive && <button className="exploration-pill" type="button" role="switch" aria-checked={extrapolate} data-exploration-fit-toggle onClick={() => {
     tooltip.clear(); exploration.update({ extrapolate: !extrapolate });
   }}>Extrapolation <span aria-hidden="true">{extrapolate ? "On" : "Off"}</span></button>;
+  const keyBeforePlot = preview && !plot.points.every(point => point.qualifier === "≈");
+  const qualificationKey = plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
+    {plot.points.every(point => point.qualifier === "≈") ? "All plotted values are approximate (≈)." :
+      ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)
+        .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))
+        .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && " · "}{symbol} {label}</span>)}
+    {!preview && !plot.points.every(point => point.qualifier === "≈") && <button type="button" className="qualification-values-link" data-qualification-values onClick={() => {
+      const details = sourceDetails.current;
+      if (!details) return;
+      details.open = true;
+      details.querySelector("summary")?.focus({ preventScroll: true });
+      details.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }}>Data and sources ↓</button>}
+  </p>;
   return <figure ref={figure} className="draft-plot" data-draft-preview={preview || undefined} data-acquisition-metric-state={acquisition ? acquisitionMetric : undefined} data-neuron-reference-state={referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : "none" : undefined} data-brain-scale-state={benchmark ? benchmarkMoving ? "animating" : benchmarkEnabled ? "on" : "off" : undefined} aria-labelledby={`${id}-title`}>
     {!preview && shareAnchor && <ChartActions anchor={shareAnchor} title={plot.title}><ChartShare anchor={shareAnchor} title={plot.title} disabled={benchmarkMoving} getChart={() => ({
       svg: figure.current!.querySelector("svg")!, title: plot.title, anchor: shareAnchor,
@@ -491,6 +505,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </div>
       {benchmarkToggle}
     </div>}
+    {keyBeforePlot && qualificationKey}
     <svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}
       data-brain-scale-progress={benchmark ? benchmarkProgress : undefined} data-brain-scale-log-min={benchmark ? minPower : undefined} data-brain-scale-log-max={benchmark ? maxPower : undefined}>
       <text className="draft-plot-axis-title" x={0} y={18}
@@ -650,19 +665,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </svg>{referenceTrendline.label}
       {referenceTrendline.methodologyUrl && <> · <a data-fit-methodology href={referenceTrendline.methodologyUrl} target="_blank" rel="noreferrer">{referenceTrendline.methodologyLabel ?? "Data and fit code ↗"}</a></>}
     </p>)}
-    {plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
-      {plot.points.every(point => point.qualifier === "≈") ? "All plotted values are approximate (≈)." :
-        ([['≈', 'Approximate'], ['≥', 'At least'], ['>', 'Greater than']] as const)
-          .filter(([symbol]) => plot.points.some(point => point.qualifier === symbol))
-          .map(([symbol, label], index) => <span key={symbol} data-qualification-symbol={symbol}>{index > 0 && " · "}{symbol} {label}</span>)}
-      {!preview && !plot.points.every(point => point.qualifier === "≈") && <button type="button" className="qualification-values-link" data-qualification-values onClick={() => {
-        const details = sourceDetails.current;
-        if (!details) return;
-        details.open = true;
-        details.querySelector("summary")?.focus({ preventScroll: true });
-        details.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }}>Data and sources ↓</button>}
-    </p>}
+    {!keyBeforePlot && qualificationKey}
     {plot.id === "acquisition-economics" && <p className="draft-plot-qualifications">PEEM: prospective. ExA-SPIM 2024: author estimate.</p>}
     {preview && overlapNote && <p className="draft-plot-overlap-note" data-overlap-note>{overlapNote}</p>}
     {!preview && <p className="draft-plot-legend"><span aria-hidden="true">●</span> {observationBasis} · {scaleNote} · {connectionNote}</p>}
