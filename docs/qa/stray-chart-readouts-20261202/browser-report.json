@@ -1,0 +1,59 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "points": 309,
+      "sourceRows": 158,
+      "latestCompleteWeek": "2026-11-22",
+      "geometry": {
+        "inner": 1440,
+        "client": 1440,
+        "scroll": 1440,
+        "dialog": {
+          "left": 220,
+          "right": 1220,
+          "width": 1000
+        }
+      },
+      "restingSummaryAbsent": true,
+      "sourceParity": true
+    },
+    {
+      "width": 390,
+      "points": 309,
+      "sourceRows": 158,
+      "latestCompleteWeek": "2026-11-22",
+      "geometry": {
+        "inner": 390,
+        "client": 390,
+        "scroll": 390,
+        "dialog": {
+          "left": 8,
+          "right": 382,
+          "width": 374
+        }
+      },
+      "restingSummaryAbsent": true,
+      "sourceParity": true
+    },
+    {
+      "width": 320,
+      "points": 309,
+      "sourceRows": 158,
+      "latestCompleteWeek": "2026-11-22",
+      "geometry": {
+        "inner": 320,
+        "client": 320,
+        "scroll": 320,
+        "dialog": {
+          "left": 8,
+          "right": 312,
+          "width": 304
+        }
+      },
+      "restingSummaryAbsent": true,
+      "sourceParity": true
+    }
+  ],
+  "dedicatedPage": true
+}

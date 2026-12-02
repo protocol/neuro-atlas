@@ -1,0 +1,25 @@
+{
+  "baselineRevision": "16e02912d0c8e44c6a12e1ac51d24664febc0b69",
+  "candidateRuntimeCommit": "6a69270c8dda8a110471883c53a533ca885403d2",
+  "fullSuite": {
+    "tests": 2080,
+    "passed": 2013,
+    "failed": 67
+  },
+  "baselineFailedCaseReplay": {
+    "requestedFailureNames": 67,
+    "failed": 67,
+    "newFailureNames": [],
+    "differingDiagnostics": [],
+    "diagnosticComparison": "All 67 assertion payloads match after normalizing root/line locations, stack frames, timing and one random React fiber property suffix."
+  },
+  "focusedTrendsSuite": {
+    "tests": 163,
+    "passed": 160,
+    "failed": 3,
+    "baselineReproduced": true
+  },
+  "build": "webpack production build and TypeScript passed",
+  "changedComponentLint": "passed",
+  "readoutRegression": "both Trends groups fail before and pass after"
+}
