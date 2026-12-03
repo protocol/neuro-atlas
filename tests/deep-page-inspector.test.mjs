@@ -29,12 +29,13 @@ test('dedicated page owns a B inspector beside the central chart, default Source
     assert.equal(layout.querySelectorAll('[data-chart-actions]').length, 1);
     assert.ok(inspector.textContent.includes('Sources & context'));
     const tabs = [...inspector.querySelectorAll('[role="tab"]')];
-    assert.deepEqual(tabs.map(t => t.textContent), ['Sources', 'Method', 'Data']);
-    assert.deepEqual(tabs.map(t => t.getAttribute('aria-selected')), ['true', 'false', 'false']);
+    assert.deepEqual(tabs.map(t => t.textContent), ['Sources', 'Method']);
+    assert.deepEqual(tabs.map(t => t.getAttribute('aria-selected')), ['true', 'false']);
     assert.equal(inspector.querySelector('[data-evidence-pane="sources"]').hidden, false);
     assert.ok(inspector.querySelector('[data-evidence-pane="sources"] a[href]'), 'Actual source review is available');
     assert.ok(inspector.querySelector('[data-evidence-pane="method"]').textContent.includes('date-precision'));
-    assert.equal(inspector.querySelectorAll('[data-evidence-pane="data"] [data-latency-pair]').length, 5);
+    assert.equal(inspector.querySelector('table'), null);
+    assert.equal(layout.querySelectorAll('[data-graph-data] [data-latency-pair]').length, 5);
     assert.equal(layout.querySelectorAll('[data-latency-pair]').length, 5, 'One original data table, not a cloned chart');
     assert.ok(!layout.querySelector('.graph-chart-column [data-latency-pair]'), 'Evidence is in its own panel after hydration');
   } finally { await cleanup(); }
@@ -55,12 +56,12 @@ test('evidence tabs use roving focus; hide/reopen preserves evidence nodes and r
     assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
     assert.equal(document.getElementById(tabs[1].getAttribute('aria-controls')).hidden, false);
     await key(tabs[1], 'End');
-    assert.ok(document.activeElement === tabs[2]);
-    await key(tabs[2], 'ArrowRight');
+    assert.ok(document.activeElement === tabs[1]);
+    await key(tabs[1], 'ArrowRight');
     assert.ok(document.activeElement === tabs[0]);
     await key(tabs[0], 'ArrowLeft');
-    assert.ok(document.activeElement === tabs[2]);
-    await key(tabs[2], 'Home');
+    assert.ok(document.activeElement === tabs[1]);
+    await key(tabs[1], 'Home');
     assert.ok(document.activeElement === tabs[0]);
     const source = inspector.querySelector('a');
     const hide = inspector.querySelector('button[aria-label="Hide sources panel"]');
@@ -95,7 +96,7 @@ test('BCI Sources cards disclose the actual source date and basis separately fro
   } finally { await cleanup(); }
 });
 
-test('latency Sources exposes the five real date/source pairs plus review credit; Data opens directly', async () => {
+test('latency Sources exposes the five real date/source pairs plus review credit; full-width Data opens in one action', async () => {
   const cleanup = await mount(detail());
   try {
     const sources = document.querySelector('[data-inspector-panel="sources"]');
@@ -108,10 +109,11 @@ test('latency Sources exposes the five real date/source pairs plus review credit
     }
     assert.ok(sources.querySelector(`a[href="${TRANSLATION_EVIDENCE.corpusUrl}"]`));
     assert.ok(sources.textContent.includes(TRANSLATION_EVIDENCE.checkedAt));
-    await click(document.querySelector('[data-inspector-tab="data"]'));
-    const data = document.querySelector('[data-inspector-panel="data"]');
-    assert.equal(data.hidden, false);
-    assert.equal(data.querySelector('details').open, true, 'Selecting Data does not require a second disclosure action');
+    const data = document.querySelector('[data-graph-data]');
+    assert.equal(data.open, false);
+    await click(data.querySelector(':scope > summary'));
+    assert.equal(data.open, true);
+    assert.equal(data.querySelectorAll('[data-graph-data-content] > details').length, 0, 'Data does not require a second disclosure action');
   } finally { await cleanup(); }
 });
 
@@ -181,7 +183,7 @@ for (const id of ['bci-information-transfer-over-time', 'implanted-bci-participa
     const cleanup = await mount(detail(id));
     try {
       const sources = document.querySelector('[data-inspector-panel="sources"]');
-      const data = document.querySelector('[data-inspector-panel="data"]');
+      const data = document.querySelector('[data-graph-data]');
       const citations = [...data.querySelectorAll('tbody a[href^="http"]')].map(a => a.href);
       assert.ok(citations.length > 0, 'Real source table has citations');
       const sourceLinks = new Set([...sources.querySelectorAll('a[href]')].map(a => a.href));
@@ -199,7 +201,7 @@ test('application-event points expose their actual dates, stages, quote and sour
     const event = document.querySelector(`[data-draft-event="${mark.dataset.sourceEvent}"]`);
     const text = event.textContent;
     const href = event.querySelector('a').href;
-    assert.ok(document.querySelector('[data-inspector-panel="data"]').contains(event), 'The actual event evidence belongs in Data');
+    assert.ok(document.querySelector('[data-graph-data]').contains(event), 'The actual event evidence belongs in Data');
     assert.ok([...document.querySelectorAll('[data-inspector-panel="sources"] a')].some(a => a.href === href));
     await act(async () => mark.focus());
     const point = document.querySelector('[data-inspector-point]');

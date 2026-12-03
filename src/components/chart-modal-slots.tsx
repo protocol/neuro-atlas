@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createElement, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState, type DetailsHTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 /**
@@ -37,7 +37,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
     if (focusAfterToggle.current) (hidden ? reopen : hide).current?.focus();
     focusAfterToggle.current = false;
   }, [hidden]);
-  const tabs = [{ id: "sources", label: "Sources", kind: "sources" }, { id: "method", label: "Method", kind: "reading" }, { id: "data", label: "Data", kind: "data" }] as const;
+  const tabs = [{ id: "sources", label: "Sources", kind: "sources" }, { id: "method", label: "Method", kind: "reading" }] as const;
   return <DeepInspectorContext.Provider value={{ pointTarget, revision: state }}>
     <ModalSlotsContext.Provider value={slots}>
       <div className="pc-detail graph-detail metrics-index graph-deep-layout" data-deep-layout data-inspector-hidden={hidden || undefined} data-chart-state={state}>
@@ -48,6 +48,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
           </header>
           {children}
         </div>
+        <div className="graph-inspector-column" data-graph-inspector-column hidden={hidden}>
         <aside id={`${id}-inspector`} className="graph-inspector" data-deep-inspector data-graph-inspector hidden={hidden} aria-label="Sources & context">
           <div className="graph-inspector-heading"><h2>Sources &amp; context</h2>
             <button ref={hide} type="button" aria-label="Hide sources panel" onClick={() => { focusAfterToggle.current = true; setHidden(true); }}>×</button>
@@ -68,9 +69,14 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
           </div>
           {tabs.map(item => <section key={item.id} id={`${id}-pane-${item.id}`} role="tabpanel"
             aria-labelledby={`${id}-tab-${item.id}`} data-evidence-pane={item.id} data-inspector-panel={item.id} hidden={tab !== item.id} tabIndex={0}>
-            <div className={item.kind === "sources" ? "mx-sources" : item.kind === "reading" ? "mx-left" : "mx-data"} ref={slotRef(item.kind)} />
+            <div className={item.kind === "sources" ? "mx-sources" : "mx-left"} ref={slotRef(item.kind)} />
           </section>)}
         </aside>
+        </div>
+        <details className="graph-data" data-graph-data hidden={!slots.data}>
+          <summary>Data</summary>
+          <div className="mx-data" data-graph-data-content ref={slotRef("data")} />
+        </details>
       </div>
     </ModalSlotsContext.Provider>
   </DeepInspectorContext.Provider>;
@@ -108,12 +114,23 @@ export function ModalSlot({ kind, children, modalOnly = false }: { kind: ModalSl
 
 export const ModalReading = ({ children }: { children: ReactNode }) => <ModalSlot kind="reading">{children}</ModalSlot>;
 export const ModalSources = ({ children, modalOnly }: { children: ReactNode; modalOnly?: boolean }) => <ModalSlot kind="sources" modalOnly={modalOnly}>{children}</ModalSlot>;
-export function ModalData({ children }: { children: ReactNode }) {
+export function ModalData({ children, captionOwnsHeading = false }: { children: ReactNode; captionOwnsHeading?: boolean }) {
   const inspector = useContext(DeepInspectorContext);
-  // Keep the renderer's one source table. A dedicated Data tab is itself the
-  // disclosure; users need not discover a second, unrelated closed wrapper.
-  const content = inspector && isValidElement<{ open?: boolean }>(children) && children.type === "details"
-    ? cloneElement(children, { open: true }) : children;
+  const slots = useContext(ModalSlotsContext);
+  let content = children;
+  // Families own their real bodies: ModalTable, draft, Trends and publication
+  // emit an immediate <details>; timeline emits a plain list; recording emits
+  // two separate bodies with meaningful provenance nested further inside.
+  // Remove only that immediate entry gate once the full-width target mounts.
+  // Before then (including SSR), keep the original usable inline disclosure.
+  if (inspector && slots?.data && isValidElement<DetailsHTMLAttributes<HTMLDetailsElement>>(children) && children.type === "details") {
+    const props = { ...children.props };
+    delete props.open;
+    delete props.onToggle;
+    content = createElement("section", props, Children.map(children.props.children, child =>
+      isValidElement<{ children?: ReactNode }>(child) && child.type === "summary"
+        ? captionOwnsHeading ? null : <h3 className="graph-data-heading">{child.props.children}</h3> : child));
+  }
   return <ModalSlot kind="data">{content}</ModalSlot>;
 }
 
@@ -138,5 +155,7 @@ export function InspectorPlot({ children, label, enabled = true }: { children: R
 
 /** A source table, closed by default under one uniform disclosure row. */
 export function ModalTable({ summary, children, className }: { summary: ReactNode; children: ReactNode; className?: string }) {
-  return <ModalData><details className={`mx-table${className ? ` ${className}` : ""}`}><summary>{summary}</summary>{children}</details></ModalData>;
+  // These source tables already carry the same accessible caption. In the wide
+  // Data row, keep that caption instead of repeating the old disclosure title.
+  return <ModalData captionOwnsHeading><details className={`mx-table${className ? ` ${className}` : ""}`}><summary>{summary}</summary>{children}</details></ModalData>;
 }

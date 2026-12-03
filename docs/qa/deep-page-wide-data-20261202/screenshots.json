@@ -1,0 +1,58 @@
+[
+  {
+    "file": "before-data-1600.png",
+    "sourceRevision": "9d9dce70b120ea89c2fd11dce2182b3032ec3cac",
+    "scope": "canonical production",
+    "sha256": "56b818bd5bba03c1115f7bc31cf84fbf48120c276e560be4eb3ee59c9c99f90b",
+    "bytes": 167079
+  },
+  {
+    "file": "after-data-closed-1600.png",
+    "sourceRevision": "4f7657347ad3ef4a0a526813319dd89dbf875f1b",
+    "scope": "local pinned production build",
+    "sha256": "748ba6768a8a5878304f9be18ae8b3d6ff92abbc7856bf4a5ecced51161c746e",
+    "bytes": 141222
+  },
+  {
+    "file": "after-bci-table-1600.png",
+    "sourceRevision": "4f7657347ad3ef4a0a526813319dd89dbf875f1b",
+    "scope": "local pinned production build",
+    "sha256": "fed92dc0cedc18102253d5dcdd7cee9c1c852d61e8e1d1e91c88707c4b03f0b8",
+    "bytes": 236537
+  },
+  {
+    "file": "after-data-source-column-390.png",
+    "sourceRevision": "4f7657347ad3ef4a0a526813319dd89dbf875f1b",
+    "scope": "local pinned production build; native horizontal wheel",
+    "sha256": "33d16abb24b10daf1e716acbf063d2bffbdf77b8a665697d9682f4aa4990d677",
+    "bytes": 68629
+  },
+  {
+    "file": "after-clean-overview-390.png",
+    "sourceRevision": "1fa270f3ad27c75423bac4dfaad0daca69626b3c",
+    "scope": "retained local native navigation; arrow/history runtime unchanged in 4f76573",
+    "sha256": "a8170d00cc1ffb058ed428bebba23d9c475fce21466a48f1d83ec04e274550b1",
+    "bytes": 67419
+  },
+  {
+    "file": "after-data-table-1600.png",
+    "sourceRevision": "40e9d2ec67e562feb9de7e77b886493281824170",
+    "scope": "local pinned production build; single source caption and flat table frame",
+    "sha256": "ea9dbd1af67e92aec40ee4e1986aa247aaa2dc32aedb51b6d4c246e0147ed867",
+    "bytes": 164977
+  },
+  {
+    "file": "after-data-dark-390.png",
+    "sourceRevision": "40e9d2ec67e562feb9de7e77b886493281824170",
+    "scope": "local pinned production build; single source caption and flat table frame",
+    "sha256": "97b82be15085e4a6d0f4bb3bb7aafc33c7a0b50d54af411c8cfbd576a60659d5",
+    "bytes": 35136
+  },
+  {
+    "file": "after-latency-table-390.png",
+    "sourceRevision": "40e9d2ec67e562feb9de7e77b886493281824170",
+    "scope": "local pinned production build; single source caption and flat table frame",
+    "sha256": "ead195cf0828f15f61d4e3b5f611cbece26fa2e3958100df3fcb61390f58d5e8",
+    "bytes": 34607
+  }
+]

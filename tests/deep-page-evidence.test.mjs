@@ -47,7 +47,7 @@ for (const [, slug] of inventory) {
     } finally { original.window.close(); dedicated.window.close(); }
   });
 
-  test(`${slug}: all evidence tabs and the actual family point/source route are usable`, async () => {
+  test(`${slug}: supporting tabs, full-width Data and the actual family point/source route are usable`, async () => {
     const entry = fieldVelocityGraph(slug);
     const cleanup = await mount(detail(entry), '', win => win.history.replaceState({}, '', `/field-velocity/${slug}`));
     try {
@@ -55,7 +55,7 @@ for (const [, slug] of inventory) {
       const main = document.querySelector('[data-graph-main]');
       const sources = rail.querySelector('[data-inspector-panel="sources"]');
       const method = rail.querySelector('[data-inspector-panel="method"]');
-      const data = rail.querySelector('[data-inspector-panel="data"]');
+      const data = document.querySelector('[data-graph-data]');
       assert.equal(sources.hidden, false);
       assert.ok(sources.querySelector('a[href^="https://"]'), 'Sources is actual evidence, not an empty tab');
       assert.ok(method.textContent.trim().length > 20, 'Actual method, not a generic placeholder');
@@ -64,13 +64,16 @@ for (const [, slug] of inventory) {
       const citations = urls(data.querySelector('table') ?? data);
       const sourceUrls = new Set(urls(sources));
       for (const href of citations) assert.ok(sourceUrls.has(href), `Default Sources exposes actual observation citation: ${href}`);
-      for (const name of ['method', 'data', 'sources']) {
+      for (const name of ['method', 'sources']) {
         await click(rail.querySelector(`[data-inspector-tab="${name}"]`));
         const tab = rail.querySelector(`[data-inspector-tab="${name}"]`);
         assert.equal(tab.getAttribute('aria-selected'), 'true');
         assert.equal(document.getElementById(tab.getAttribute('aria-controls')).hidden, false);
       }
-      for (const disclosure of data.querySelectorAll('.mx-data > details')) assert.equal(disclosure.open, true, 'Data is directly disclosed');
+      assert.equal(data.open, false, 'Full-width Data starts closed');
+      await click(data.querySelector(':scope > summary'));
+      assert.equal(data.open, true);
+      assert.equal(data.querySelectorAll('.mx-data > details').length, 0, 'No redundant family disclosure below Data');
       const selectors = {
         draft: '[data-source-observation][tabindex="0"]', timeline: '[data-source-event][tabindex="0"]',
         citation: '[data-curve-point][tabindex="0"]', latency: '[data-curve-point][tabindex="0"]',
