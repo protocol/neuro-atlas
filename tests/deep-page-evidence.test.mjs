@@ -47,7 +47,7 @@ for (const [, slug] of inventory) {
     } finally { original.window.close(); dedicated.window.close(); }
   });
 
-  test(`${slug}: supporting tabs, full-width Data and the actual family point/source route are usable`, async () => {
+  test(`${slug}: Chart/Data switch in place and the actual family point/source route stays usable`, async () => {
     const entry = fieldVelocityGraph(slug);
     const cleanup = await mount(detail(entry), '', win => win.history.replaceState({}, '', `/field-velocity/${slug}`));
     try {
@@ -70,10 +70,20 @@ for (const [, slug] of inventory) {
         assert.equal(tab.getAttribute('aria-selected'), 'true');
         assert.equal(document.getElementById(tab.getAttribute('aria-controls')).hidden, false);
       }
-      assert.equal(data.open, false, 'Full-width Data starts closed');
-      await click(data.querySelector(':scope > summary'));
-      assert.equal(data.open, true);
+      const chart = main.querySelector('[data-graph-chart]');
+      const views = [...main.querySelectorAll('[data-graph-view-tab]')];
+      assert.deepEqual(views.map(tab => tab.textContent), ['Chart', 'Data']);
+      assert.equal(views[0].getAttribute('aria-selected'), 'true');
+      assert.equal(chart.hidden, false);
+      assert.equal(data.hidden, true, 'Chart is the initial view');
+      await click(views[1]);
+      assert.equal(views[1].getAttribute('aria-selected'), 'true');
+      assert.equal(chart.hidden, true, 'No chart above the active table');
+      assert.equal(data.hidden, false);
       assert.equal(data.querySelectorAll('.mx-data > details').length, 0, 'No redundant family disclosure below Data');
+      await click(views[0]);
+      assert.equal(chart.hidden, false);
+      assert.equal(data.hidden, true);
       const selectors = {
         draft: '[data-source-observation][tabindex="0"]', timeline: '[data-source-event][tabindex="0"]',
         citation: '[data-curve-point][tabindex="0"]', latency: '[data-curve-point][tabindex="0"]',

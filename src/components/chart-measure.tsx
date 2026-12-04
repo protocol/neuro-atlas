@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { DeepInspectorContext } from "@/components/chart-modal-slots";
 
 /**
  * Click, hold and drag across a line chart to read the change between two
@@ -27,9 +28,10 @@ export function useChartMeasure({ svgRef, series, frame, unit = "", annual = fal
 }): { marks: ReactNode; readout: ReactNode; hint: ReactNode; active: boolean } {
   const [range, setRange] = useState<[number, number] | null>(null);
   const [scale, setScale] = useState(1);
+  const chartVisible = useContext(DeepInspectorContext)?.chartVisible !== false;
   const live = series.filter(item => item.points.length > 1);
   const reference = live.reduce<MeasureSeries | null>((best, item) => !best || item.points.length > best.points.length ? item : best, null);
-  const usable = enabled && !!reference;
+  const usable = enabled && chartVisible && !!reference;
   const latest = useRef({ frame, usable });
   useEffect(() => { latest.current = { frame, usable }; });
 
@@ -88,6 +90,7 @@ export function useChartMeasure({ svgRef, series, frame, unit = "", annual = fal
       svg.removeEventListener("pointerup", up);
       svg.removeEventListener("pointercancel", up);
       svg.removeEventListener("click", click, true);
+      svg.removeAttribute("data-measuring");
     };
   }, [svgRef, usable]);
 
