@@ -15,7 +15,7 @@ const detail = slug => React.createElement(FieldVelocityGraphDetail, {
   entry: fieldVelocityGraph(slug), pageHeading: React.createElement('h1', null, fieldVelocityGraph(slug).title),
 });
 
-test('dedicated Data is one closed native full-width row after main and inspector, independent of hiding the rail', async () => {
+test('dedicated Data starts closed immediately below the chart within its column, before the inspector in reading order', async () => {
   const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
   const Page = mod.default?.default ?? mod.default;
   const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }));
@@ -25,9 +25,10 @@ test('dedicated Data is one closed native full-width row after main and inspecto
     const rail = layout.querySelector('[data-graph-inspector]');
     const data = layout.querySelector('details[data-graph-data]');
     assert.ok(data, 'A native Data disclosure exists outside the supporting rail');
-    assert.equal(data.parentElement, layout);
-    assert.equal(data.previousElementSibling, rail.parentElement);
+    assert.ok(data.parentElement === main, 'Data must follow the chart in the chart column, not the bottom of the taller track');
+    assert.ok(main.lastElementChild === data, 'Data follows the chart and its controls');
     assert.equal(rail.parentElement.previousElementSibling, main);
+    assert.ok(data.compareDocumentPosition(rail) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'Stacked layouts read chart → Data → Sources/Method');
     assert.ok(data.compareDocumentPosition(document.querySelector('.graph-related')) & window.Node.DOCUMENT_POSITION_FOLLOWING);
     assert.equal(data.open, false);
     assert.equal(data.hidden, false);
@@ -40,7 +41,7 @@ test('dedicated Data is one closed native full-width row after main and inspecto
     const styles = new JSDOM(`<style>${readFileSync('src/app/field-velocity/graph-page.css', 'utf8')}</style><details class="graph-data"><div class="mx-data"></div></details>`);
     try {
       const style = styles.window.getComputedStyle(styles.window.document.querySelector('.graph-data'));
-      assert.equal(style.gridColumn, '1 / -1', 'Data spans every column, including the released-rail layout');
+      assert.equal(style.gridColumn, '', 'The disclosure inherits the chart column, not a grid-spanning row');
       assert.equal(Number.parseFloat(style.minWidth), 0, 'The row can shrink without document overflow');
     } finally { styles.window.close(); }
     await click(rail.querySelector('[aria-label="Hide sources panel"]'));
@@ -164,23 +165,24 @@ test('live publication-provider replacement updates the existing wide source tab
   } finally { await cleanup(); }
 });
 
-test('the sticky inspector is contained by the first chart row, clear of both collapsed and expanded Data', async () => {
+test('the sticky inspector remains in a separate track while Data stays in the chart track', async () => {
   const cleanup = await mount(detail('latency-compression'));
   try {
     const rail = document.querySelector('[data-graph-inspector]');
     const column = rail.parentElement;
-    assert.ok(column.hasAttribute('data-graph-inspector-column'), 'Sticky evidence needs a first-row containing block, not the whole Data-spanning grid');
-    assert.ok(column.previousElementSibling.hasAttribute('data-graph-main'));
-    assert.ok(column.nextElementSibling.hasAttribute('data-graph-data'));
+    assert.ok(column.hasAttribute('data-graph-inspector-column'), 'Sticky evidence is contained by its own track');
+    const main = column.previousElementSibling;
+    assert.ok(main.hasAttribute('data-graph-main'));
+    assert.ok(main.lastElementChild.hasAttribute('data-graph-data'));
     await click(rail.querySelector('[aria-label="Hide sources panel"]'));
     assert.equal(column.hidden, true, 'The empty containing column must release the hidden rail track');
     await click(document.querySelector('[data-inspector-reopen]'));
     assert.equal(column.hidden, false);
     const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
-    const dom = new JSDOM(`<style>${css}</style><div class="graph-deep-layout"><div class="graph-inspector-column"><aside class="graph-inspector"></aside></div><details class="graph-data"><summary>Data</summary></details></div>`);
+    const dom = new JSDOM(`<style>${css}</style><div class="graph-deep-layout"><div class="graph-chart-column"><details class="graph-data"><summary>Data</summary></details></div><div class="graph-inspector-column"><aside class="graph-inspector"></aside></div></div>`);
     try {
       assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.graph-inspector-column')).alignSelf, 'stretch');
-      assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.graph-inspector')).position, 'sticky', 'Chart support stays sticky within its own row');
+      assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.graph-inspector')).position, 'sticky', 'Chart support stays sticky within its own track');
     } finally { dom.window.close(); }
   } finally { await cleanup(); }
 });

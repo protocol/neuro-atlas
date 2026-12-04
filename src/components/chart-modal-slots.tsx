@@ -47,6 +47,10 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
               onClick={() => { focusAfterToggle.current = true; setHidden(false); }}>Sources &amp; context ↗</button>
           </header>
           {children}
+          <details className="graph-data" data-graph-data hidden={!slots.data}>
+            <summary>Data</summary>
+            <div className="mx-data" data-graph-data-content ref={slotRef("data")} />
+          </details>
         </div>
         <div className="graph-inspector-column" data-graph-inspector-column hidden={hidden}>
         <aside id={`${id}-inspector`} className="graph-inspector" data-deep-inspector data-graph-inspector hidden={hidden} aria-label="Sources & context">
@@ -73,10 +77,6 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
           </section>)}
         </aside>
         </div>
-        <details className="graph-data" data-graph-data hidden={!slots.data}>
-          <summary>Data</summary>
-          <div className="mx-data" data-graph-data-content ref={slotRef("data")} />
-        </details>
       </div>
     </ModalSlotsContext.Provider>
   </DeepInspectorContext.Provider>;

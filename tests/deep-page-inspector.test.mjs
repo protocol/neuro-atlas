@@ -37,7 +37,7 @@ test('dedicated page owns a B inspector beside the central chart, default Source
     assert.equal(inspector.querySelector('table'), null);
     assert.equal(layout.querySelectorAll('[data-graph-data] [data-latency-pair]').length, 5);
     assert.equal(layout.querySelectorAll('[data-latency-pair]').length, 5, 'One original data table, not a cloned chart');
-    assert.ok(!layout.querySelector('.graph-chart-column [data-latency-pair]'), 'Evidence is in its own panel after hydration');
+    assert.ok([...layout.querySelectorAll('[data-latency-pair]')].every(row => row.closest('[data-graph-data]')), 'Evidence is in its own disclosure after hydration');
   } finally { await cleanup(); }
 });
 
