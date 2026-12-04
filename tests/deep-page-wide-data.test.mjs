@@ -8,6 +8,8 @@ import { FieldVelocityGraphDetail } from '../src/components/field-velocity-graph
 import { fieldVelocityGraph } from '../src/data/field-velocity-links.ts';
 import { PublicationSourceContext } from '../src/components/publication-source-provider.tsx';
 import { RECORDING_VIEWS } from '../src/data/recording-evidence.ts';
+import { chartCopiedUrl, chartShareUrl } from '../src/lib/chart-export.ts';
+import { graphNavigationHref, legacyGraphDestination } from '../src/lib/field-velocity/graph-navigation.ts';
 import { mount, click, settle } from './modal-helpers.mjs';
 
 globalThis.React = React;
@@ -18,7 +20,9 @@ const detail = slug => React.createElement(FieldVelocityGraphDetail, {
 test('dedicated Data replaces the chart in its column and keeps keyboard focus with the active view', async () => {
   const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
   const Page = mod.default?.default ?? mod.default;
-  const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }));
+  const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }), '', win => {
+    win.history.replaceState({ marker: 42 }, '', '/field-velocity/latency-compression?tag=a&tag=b#section');
+  });
   try {
     const layout = document.querySelector('[data-deep-layout]');
     const main = layout.querySelector('[data-graph-main]');
@@ -52,7 +56,10 @@ test('dedicated Data replaces the chart in its column and keeps keyboard focus w
     assert.deepEqual(tabs.map(tab => tab.tabIndex), [-1, 0]);
     assert.equal(chart.hidden, true);
     assert.equal(data.hidden, false);
-    assert.equal(window.location.href, oldUrl, 'Switching the display leaves chart link state intact');
+    const expectedDataUrl = new URL(oldUrl);
+    expectedDataUrl.searchParams.set('chartView', 'data');
+    assert.equal(window.location.href, expectedDataUrl.href, 'Data changes only the dedicated view parameter');
+    assert.equal(window.history.state.marker, 42);
     await click(rail.querySelector('[aria-label="Hide sources panel"]'));
     assert.equal(rail.hidden, true);
     assert.equal(data.hidden, false, 'Hiding Sources does not hide Data');
@@ -64,6 +71,7 @@ test('dedicated Data replaces the chart in its column and keeps keyboard focus w
     assert.ok(document.activeElement === tabs[0]);
     assert.equal(data.hidden, true);
     assert.equal(chart.hidden, false);
+    assert.equal(window.location.href, oldUrl, 'Default Chart restores the original URL');
   } finally { await cleanup(); }
 });
 
@@ -110,6 +118,37 @@ test('Trends source values retain a keyboard-reachable horizontal scroller in Da
     assert.ok(document.activeElement === scroll);
     assert.ok(scroll.querySelector('[data-trends-row]'));
   } finally { await cleanup(); }
+});
+
+test('fresh Data links restore the same face and keep recording settings; malformed view tokens are inert', async () => {
+  const slug = 'simultaneous-neural-recordings';
+  for (const [query, data] of [['chartView=data', true], ['chartView=table', false], ['chartView=data&chartView=data', false]]) {
+    const cleanup = await mount(detail(slug), '', win => win.history.replaceState({}, '', `/field-velocity/${slug}?recordingView=optical&${query}`));
+    try {
+      assert.equal(document.querySelector('[data-graph-data]').hidden, !data);
+      assert.equal(document.querySelector('[data-graph-chart]').hidden, data);
+      assert.equal(document.querySelector('[data-recording-view-select]').value, 'optical');
+      assert.equal(window.location.search, `?recordingView=optical&${query}`, 'Initial reads never rewrite the address');
+    } finally { await cleanup(); }
+  }
+});
+
+test('only deliberate deep links to the current dedicated chart carry Data; image URLs and peers stay on Chart', () => {
+  const slug = 'simultaneous-neural-recordings';
+  const start = 'https://person:private@atlas.example/neuro-atlas/field-velocity/';
+  const initial = `${start}${slug}?chartView=data&recordingView=optical&token=private&tag=a&tag=b&utm_source=untrusted`;
+  const copied = new URL(chartCopiedUrl(initial, slug));
+  assert.equal(copied.searchParams.get('chartView'), 'data');
+  assert.equal(copied.searchParams.get('recordingView'), 'optical');
+  assert.equal(copied.username + copied.password, '');
+  assert.ok(!copied.searchParams.has('tag') && !copied.searchParams.has('token'));
+  assert.notEqual(copied.searchParams.get('utm_source'), 'untrusted');
+  assert.equal(new URL(chartShareUrl(initial, slug)).searchParams.get('chartView'), null);
+  assert.equal(new URL(chartCopiedUrl(initial, 'citation-latency')).searchParams.get('chartView'), null);
+  assert.equal(new URL(chartCopiedUrl(`${initial}&chartView=data`, slug)).searchParams.get('chartView'), null);
+  assert.ok(!graphNavigationHref('citation-latency', initial).includes('chartView'));
+  const legacy = legacyGraphDestination('https://atlas.example/neuro-atlas/field-velocity?chartView=data&tag=a&tag=b#simultaneously-recorded-neurons', '/neuro-atlas');
+  assert.equal(legacy, '/neuro-atlas/field-velocity/simultaneous-neural-recordings?tag=a&tag=b');
 });
 
 test('the dedicated Data view suspends floating chart measurements and unregisters PNG capture', async () => {
@@ -187,7 +226,7 @@ test('live publication-provider replacement updates the existing wide source tab
     replace = setSnapshot;
     return React.createElement(PublicationSourceContext.Provider, { value: snapshot }, detail('neurotech-papers-per-year'));
   }
-  const cleanup = await mount(React.createElement(Harness));
+  const cleanup = await mount(React.createElement(Harness), '', win => win.history.replaceState({}, '', '/field-velocity/neurotech-papers-per-year'));
   try {
     await settle();
     const data = document.querySelector('[data-graph-data]');

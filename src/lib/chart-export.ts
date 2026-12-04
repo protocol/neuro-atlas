@@ -2,7 +2,7 @@ import { chartShareAttribution } from "@/lib/chart-share-attribution";
 import { atlasBasePath } from "@/lib/atlas-path";
 import { fieldVelocityLink, graphPath, type FieldVelocityGraph } from "@/data/field-velocity-links";
 import { recordingViewQuery, recordingViewToken, type RecordingViewId } from "@/lib/recording-view";
-import { readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
+import { chartViewQuery, readDedicatedChartView, readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
 import { acquisitionMetricQuery, type AcquisitionMetricSelection } from "@/lib/chart-toggle-url";
 import { neuronReferenceQuery, neuronReferenceTarget, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
 import { EXPORT_BLUE, PL_RESEARCH_LOGO } from "@/lib/chart-export-brand";
@@ -92,7 +92,10 @@ export function chartShareUrl(current: string, anchor: string) {
 export function chartCopiedUrl(current: string, anchor: string) {
   const url = new URL(chartShareUrl(current, anchor));
   const link = fieldVelocityLink(anchor);
-  if (link?.graph) chartShareAttribution(link.slug).forEach((value, key) => url.searchParams.set(key, value));
+  if (link?.graph) {
+    if (readDedicatedChartView(new URL(current), link as FieldVelocityGraph) === "data") url.searchParams.set(chartViewQuery, "data");
+    chartShareAttribution(link.slug).forEach((value, key) => url.searchParams.set(key, value));
+  }
   return url.href;
 }
 

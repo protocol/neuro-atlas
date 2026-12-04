@@ -2,6 +2,7 @@
 
 import { Children, createElement, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState, type DetailsHTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import type { ChartView } from "@/lib/standalone-chart-state";
 
 /**
  * Pop-out layout regions. A chart's own components decide what belongs where;
@@ -19,8 +20,8 @@ const graphViews = ["chart", "data"] as const;
 
 /** Only the primary dedicated page uses these targets. The real renderer owns
  * every evidence node, with ModalSlot's inline SSR fallback retained below. */
-export function DedicatedChartSupport({ children, heading, title, state }: {
-  children: ReactNode; heading: ReactNode; title: string; state: string;
+export function DedicatedChartSupport({ children, heading, title, state, view, setView }: {
+  children: ReactNode; heading: ReactNode; title: string; state: string; view: ChartView; setView: (view: ChartView) => void;
 }) {
   const id = useId();
   const [slots, setSlots] = useState<ModalSlots>({});
@@ -29,9 +30,8 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
   const slotRef = (kind: ModalSlotKind) => refs.current[kind] ??= (node: HTMLElement | null) =>
     setSlots(previous => previous[kind] === node ? previous : { ...previous, [kind]: node });
   const [tab, setTab] = useState("sources");
-  const [view, setView] = useState<(typeof graphViews)[number]>("chart");
   const viewTabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const showingData = view === "data";
+  const showingData = !!slots.data && view === "data";
   const [hidden, setHidden] = useState(false);
   const reopen = useRef<HTMLButtonElement>(null);
   const hide = useRef<HTMLButtonElement>(null);
@@ -48,6 +48,7 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
         <div className="graph-chart-column" data-graph-main>
           <header>{heading}
             <div className="graph-view-toolbar">
+              <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
               <div className="graph-view-tabs" role="tablist" aria-label="Chart view" hidden={!slots.data}>
                 {graphViews.map((item, index) => <button key={item} ref={node => { viewTabs.current[index] = node; }} type="button" role="tab"
                   data-graph-view-tab={item} id={`${id}-view-${item}`} aria-controls={`${id}-${item}-panel`}
@@ -60,7 +61,6 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
                     event.preventDefault(); setView(graphViews[next]); viewTabs.current[next]?.focus();
                   }}>{item === "chart" ? "Chart" : "Data"}</button>)}
               </div>
-              <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
             </div>
             <button ref={reopen} type="button" data-inspector-reopen hidden={!hidden} aria-controls={`${id}-inspector`} aria-expanded={!hidden}
               onClick={() => { focusAfterToggle.current = true; setHidden(false); }}>Sources &amp; context ↗</button>

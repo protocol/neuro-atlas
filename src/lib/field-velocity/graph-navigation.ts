@@ -1,7 +1,7 @@
 import { fieldVelocityGraph, graphPath, type FieldVelocityGraph } from "@/data/field-velocity-links";
 import { atlasBasePath, atlasPath } from "@/lib/atlas-path";
 import { recordingViewQuery, recordingViewToken } from "@/lib/recording-view";
-import { readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
+import { chartViewQuery, readStandaloneChartSettings, standaloneChartParams, standaloneChartStateKeys } from "@/lib/standalone-chart-state";
 import { neuronReferenceQuery, neuronReferencesFromUrl, neuronReferenceToken } from "@/lib/neuron-reference-url";
 
 export const overviewPath = "/field-velocity";
@@ -14,6 +14,7 @@ function graphSearch(source: URL, entry: FieldVelocityGraph, preserveIncomingCam
   for (const key of Array.from(params.keys())) if (privateQuery.test(key) || (!preserveIncomingCampaign && /^utm_/i.test(key))) params.delete(key);
   if (entry.graph.renderer !== "recording" || !recordingViewToken(source)) params.delete(recordingViewQuery);
   standaloneChartStateKeys.forEach(key => params.delete(key));
+  params.delete(chartViewQuery);
   params.delete("brainScale");
   params.delete("extrapolation");
   params.delete(neuronReferenceQuery);

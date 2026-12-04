@@ -97,7 +97,7 @@ test('BCI Sources cards disclose the actual source date and basis separately fro
 });
 
 test('latency Sources exposes the five real date/source pairs plus review credit; full-width Data opens in one action', async () => {
-  const cleanup = await mount(detail());
+  const cleanup = await mount(detail(), '', win => win.history.replaceState({}, '', '/field-velocity/latency-compression'));
   try {
     const sources = document.querySelector('[data-inspector-panel="sources"]');
     const cards = [...sources.querySelectorAll('[data-inspector-source]')];

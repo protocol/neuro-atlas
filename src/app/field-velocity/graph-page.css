@@ -43,7 +43,7 @@
 .graph-inspector-column { min-width: 0; align-self: stretch; }
 .graph-chart-column > header { margin-bottom: 1.5rem; }
 .graph-view-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-block-start: 1rem; }
-.graph-view-tabs { display: inline-flex; flex: none; gap: .125rem; padding: .1875rem; border: 1px solid var(--border-strong); border-radius: .625rem; background: var(--background); }
+.graph-view-tabs { display: inline-flex; flex: none; gap: .125rem; margin-inline-start: auto; padding: .1875rem; border: 1px solid var(--border-strong); border-radius: .625rem; background: var(--background); }
 .graph-view-tabs button { min-width: 4rem; min-height: 36px; padding: .3rem .65rem; border: 1px solid transparent; border-radius: .4375rem; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 600; cursor: pointer; }
 .graph-view-tabs button[aria-selected="true"] { border-color: var(--border); background: var(--surface); color: var(--foreground); }
 .graph-view-tabs button[aria-selected="false"]:hover { color: var(--foreground); }
