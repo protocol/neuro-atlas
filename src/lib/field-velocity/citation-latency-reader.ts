@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { validateCitationBundle, type CitationBundle } from './citation-latency-feed';
 import { ARCHIVED_CITATION_GENERATED } from './citation-latency-default';
+import { CITATION_FEED_PAGE, fetchFeedPage, warnOnReject, type PageFetch } from './artio-page-feed';
 
 export const CITATION_REPOSITORY = 'protocol/neuro-atlas';
 export const CITATION_BRANCH = 'data/openalex-citation-latency-feed';
@@ -39,6 +40,22 @@ export async function fetchCitationRevision(revision: string, fetcher: CitationF
 export async function fetchLatestCitation(fetcher: CitationFetch = fetch, loadRevision?: (revision:string)=>Promise<RevisionCitation>): Promise<RevisionCitation> {
   const ref = z.object({ object: z.object({ sha: z.string().regex(CITATION_REVISION) }) }).parse(await readJson(`https://api.github.com/repos/${CITATION_REPOSITORY}/git/ref/heads/${CITATION_BRANCH}`, fetcher));
   return loadRevision ? loadRevision(ref.object.sha) : fetchCitationRevision(ref.object.sha, fetcher);
+}
+
+export async function fetchCitationPage(fetcher: PageFetch = fetch): Promise<RevisionCitation> {
+  const page = await fetchFeedPage(CITATION_FEED_PAGE, CITATION_FEED_PATH, fetcher);
+  return warnOnReject(CITATION_FEED_PAGE, async () => {
+    const data = await validateCitationBundle(JSON.parse(page.text));
+    return { bundle: data.bundle, revision: page.revision };
+  });
+}
+
+/** Newest valid release of the published page and the GitHub data branch; the page wins a tie. */
+export async function fetchLatestCitationRelease(fetcher: CitationFetch = fetch, loadRevision?: (revision:string)=>Promise<RevisionCitation>): Promise<RevisionCitation> {
+  const [page, branch] = await Promise.allSettled([fetchCitationPage(fetcher), fetchLatestCitation(fetcher, loadRevision)]);
+  if (page.status === 'rejected') { if (branch.status === 'rejected') throw page.reason; return branch.value; }
+  if (branch.status === 'rejected') return page.value;
+  return Date.parse(citationReleaseDate(branch.value)) > Date.parse(citationReleaseDate(page.value)) ? branch.value : page.value;
 }
 
 /** Wrap a validated, cached loader; never cache an error-shaped replacement. */

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import React, { act } from 'react';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { mount, click } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 // Use the real inventory, without replacing/mutating data or importing finance fixtures.
@@ -43,7 +44,7 @@ test('raw historical milestones stay dated and accessible across year, scope, st
   for (const date of ['2019-08-26', '2022-09-24']) {
     assert.ok(historical.some(row => row.company === 'Neuracle' && row.date === date), `Actual Neuracle historical record ${date}`);
   }
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   t.after(cleanup);
   assertRecords(historical);
   assert.ok(shelf().textContent.includes('Announced Aug 26, 2019'));

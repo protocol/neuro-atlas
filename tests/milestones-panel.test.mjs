@@ -5,6 +5,7 @@ import React, { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 const milestones = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url), 'utf8'));
@@ -36,7 +37,7 @@ function assertInitialSummary(document) {
 }
 
 test('Milestones initially renders the current included 2026 capital totals before client hydration', () => {
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try { assertInitialSummary(dom.window.document); } finally { dom.window.close(); }
 });
 
@@ -48,7 +49,7 @@ test('Milestones starts open and retains manual Fold → Open with unchanged cap
   const { createRoot } = await import('react-dom/client');
   const root = createRoot(document.getElementById('root'));
   try {
-    await act(async () => root.render(React.createElement(MilestoneTimeline)));
+    await act(async () => root.render(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
     const initial = assertInitialSummary(document).textContent;
     await act(async () => document.querySelector('button[aria-label="Fold side panel to show the full year"]').click());
     assert.equal(document.querySelector('aside'), null, 'Manual Fold still removes the summary');

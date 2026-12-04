@@ -1,5 +1,5 @@
 import { atlasMetadata } from "@/lib/atlas-metadata";
-import fundingData from "@/data/funding-index.json";
+import { getCuratedFunding } from "@/lib/curated-data-server";
 import { FundingIndexDashboard } from "@/components/funding-index-dashboard";
 import { FundingSourceContext } from "@/components/funding-source-context";
 import { PlateHero } from "@/components/plate-header";
@@ -15,7 +15,7 @@ export default async function FundingPage(props: {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const source = (await props?.searchParams)?.source;
-  const data = fundingData as FundingIndexData;
+  const data = (await getCuratedFunding()) as FundingIndexData;
   return (
     <>
       <PlateHero

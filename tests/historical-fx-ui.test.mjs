@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { FundingIndexDashboard } from '../src/components/funding-index-dashboard.tsx';
 import { mount, click } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 const fx = {
@@ -46,7 +47,7 @@ test('the actual milestone tooltip retains the documented event basis and previo
   let cleanup;
   try {
     rows.push(event);
-    cleanup = await mount(React.createElement(MilestoneTimeline));
+    cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
     const source = document.querySelector('a[aria-label="Synthetic FX event — $20m"]');
     assert.ok(source, 'The synthetic event must reach the actual timeline');
     await act(async () => source.focus());

@@ -58,7 +58,7 @@ test('Atlas routes render shared pace cards instead of obsolete unwired rows and
   assert.doesNotMatch(source, /title: "The Implant Ledger"|title: "Open Neural Data Hours"|pipelines land next/);
   const page = readFileSync('src/app/field-velocity/page.tsx', 'utf8');
   assert.match(page, /PaceReadings/);
-  assert.match(page, /selectPace/);
+  assert.match(readFileSync('src/components/performance-provider.tsx', 'utf8'), /selectPace/);
   assert.doesNotMatch(source, /data\/velocity\/neurotech_records\.json/, 'Do not remount stale local pace rows');
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { JSDOM } = await import('jsdom');

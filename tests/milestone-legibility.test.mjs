@@ -6,9 +6,10 @@ import { JSDOM } from 'jsdom';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
-const render = () => new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+const render = () => new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
 
 async function mount(t) {
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/' });
@@ -37,7 +38,7 @@ async function mount(t) {
     }
     dom.window.close();
   });
-  await act(async () => root.render(React.createElement(MilestoneTimeline)));
+  await act(async () => root.render(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   return {
     doc: dom.window.document,
     click: async el => act(async () => el.click()),

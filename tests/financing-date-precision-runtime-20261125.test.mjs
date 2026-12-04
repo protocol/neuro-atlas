@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import React, { act } from 'react';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { mount, click } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const require = createRequire(import.meta.url);
 const milestones = require('../src/data/milestones.json');
@@ -29,7 +30,7 @@ test('the actual newly source-qualified Zhiran disclosure preserves its lower bo
   assert.equal(record.activity, 'Over RMB 300m (over ≈$41.8m)');
   assert.equal(record.sourceUrl, 'https://bciflex.com/News/dpage');
   assert.match(record.note, /numeric comparison uses the RMB 300m lower bound/);
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   t.after(cleanup);
   await click(document.querySelector('button[aria-label^="Focus 2025:"]'));
   const marker = markerFor(record);
@@ -46,7 +47,7 @@ test('the actual newly source-qualified Zhiran disclosure preserves its lower bo
 });
 
 test('actual approximate financing keeps its existing tilde headline behavior, including the newly added BCI-Sonics record', async t => {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   t.after(cleanup);
   for (const [slug, year, prefix] of [['echo-neurotech', 2025, '~$50m financing'], ['bci-sonics', 2026, '~$14.77m financing']]) {
     const focus = document.querySelector(`button[aria-label^="Focus ${year}:"]`);
@@ -60,7 +61,7 @@ test('actual approximate financing keeps its existing tilde headline behavior, i
 });
 
 async function render2024(t) {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   t.after(cleanup);
   await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
 }
@@ -190,7 +191,7 @@ test('month-level financing contributes only to a containing window while exact-
   const original = milestones.splice(0, milestones.length, ...fixtures);
   let cleanup;
   try {
-    cleanup = await mount(React.createElement(MilestoneTimeline));
+    cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
     await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
     assert.equal(stageSummary('Capital').querySelector('.tnum').textContent, '$17m');
     assert.match(stageSummary('Capital').textContent, /3 financing records/);
@@ -223,7 +224,7 @@ test('a partially overlapping disclosure with no USD amount retains an honest re
     { ...source, company: 'Month award probe', activity: 'grant', amountUsdM: 99, date: '2024-02-01', datePrecision: 'month' });
   let cleanup;
   try {
-    cleanup = await mount(React.createElement(MilestoneTimeline));
+    cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
     await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
     await selectWindow(9, 10);
     const summary = stageSummary('Capital');

@@ -1,12 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 
-const require = createRequire(import.meta.url);
-const milestones = require('../src/data/milestones.json');
 globalThis.React = React;
 
 const capitalEvent = (company, activity, amountUsdM, date, note = '') => ({
@@ -20,18 +17,9 @@ const fixtures = [
   capitalEvent('Actual grant', 'grant', null, '2026-04-10'),
 ];
 
-// Seed the module's activity filters with deterministic fixtures, not live data.
-// Only the in-process JSON module is changed; no data files are written.
-const original = milestones.splice(0, milestones.length, ...fixtures);
-let MilestoneTimeline;
-try {
-  ({ MilestoneTimeline } = await import('../src/components/milestone-timeline.tsx'));
-} finally {
-  milestones.splice(0, milestones.length, ...original);
-}
+const { MilestoneTimeline } = await import('../src/components/milestone-timeline.tsx');
 
 async function renderTimeline(t, rows = fixtures) {
-  const previous = milestones.splice(0, milestones.length, ...rows);
   const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://atlas.example/milestones', pretendToBeVisual: true });
   const keys = ['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'];
   const originals = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
@@ -39,14 +27,13 @@ async function renderTimeline(t, rows = fixtures) {
   const root = createRoot(document.getElementById('root'));
   t.after(async () => {
     await act(async () => root.unmount());
-    milestones.splice(0, milestones.length, ...previous);
     dom.window.close();
     for (const [key, descriptor] of originals) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);
       else delete globalThis[key];
     }
   });
-  await act(async () => root.render(React.createElement(MilestoneTimeline)));
+  await act(async () => root.render(React.createElement(MilestoneTimeline, { milestones: rows })));
   return dom;
 }
 

@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { mount, click, settle } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 const rows = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
@@ -30,7 +31,7 @@ function timelineGeometry(window, viewportWidth = 480) {
 
 test('detail opens centered on the actual current date with the summary rail still expanded', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 17, 13));
-  const cleanup = await mount(React.createElement(MilestoneTimeline), '', timelineGeometry);
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }), '', timelineGeometry);
   try {
     await settle();
     const scroll = document.querySelector('.milestone-year-scroll');
@@ -48,7 +49,7 @@ test('detail opens centered on the actual current date with the summary rail sti
 
 test('current-date focus follows the clock across supported years, including the final day', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2025, 11, 31, 23, 59));
-  const cleanup = await mount(React.createElement(MilestoneTimeline), '', timelineGeometry);
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }), '', timelineGeometry);
   try {
     await settle();
     assert.match(document.querySelector('.milestone-year-scroll').getAttribute('aria-label'), /^2025 timeline/);
@@ -62,7 +63,7 @@ test('current-date focus follows the clock across supported years, including the
 
 test('Fit year keeps every dated source at its precise x position, packing full-size marks into extra rows', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 17));
-  const cleanup = await mount(React.createElement(MilestoneTimeline), '', win => timelineGeometry(win, 320));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }), '', win => timelineGeometry(win, 320));
   try {
     const detail = [...document.querySelector('[data-milestone-plot]').querySelectorAll('a')].map(el => [el.href, el.style.left]);
     const fit = button('Fit year');
@@ -94,7 +95,7 @@ test('Fit year keeps every dated source at its precise x position, packing full-
 
 test('Fit year preserves filters, range selection, and keyboard source details with precise dates', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 17));
-  const cleanup = await mount(React.createElement(MilestoneTimeline), '', timelineGeometry);
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }), '', timelineGeometry);
   try {
     await click(button('Fit year'));
     await click([...document.querySelectorAll('button')].find(el => el.textContent.startsWith('BCI only')));

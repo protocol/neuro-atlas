@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { validateTrendsBundle } from './google-trends-feed';
+import { TRENDS_FEED_PAGE, fetchFeedPage, warnOnReject, type PageFetch } from './artio-page-feed';
 
 export const TRENDS_REPOSITORY = 'protocol/neuro-atlas';
 export const TRENDS_BRANCH = 'data/google-trends-feed';
@@ -36,6 +37,19 @@ export async function fetchTrendsRevision(revision: string, fetcher: TrendsFetch
 export async function fetchLatestTrends(fetcher: TrendsFetch = fetch): Promise<RevisionTrends> {
   const ref = z.object({ object: z.object({ sha: z.string().regex(TRENDS_REVISION) }) }).parse(await readJson(`https://api.github.com/repos/${TRENDS_REPOSITORY}/git/ref/heads/${TRENDS_BRANCH}`, fetcher));
   return fetchTrendsRevision(ref.object.sha, fetcher);
+}
+
+export async function fetchTrendsPage(fetcher: PageFetch = fetch): Promise<RevisionTrends> {
+  const page = await fetchFeedPage(TRENDS_FEED_PAGE, TRENDS_FEED_PATH, fetcher);
+  return warnOnReject(TRENDS_FEED_PAGE, async () => ({ ...validateTrendsBundle(JSON.parse(page.text)), revision: page.revision }));
+}
+
+/** Newest valid release of the published page and the GitHub data branch; the page wins a tie. */
+export async function fetchLatestTrendsRelease(fetcher: TrendsFetch = fetch): Promise<RevisionTrends> {
+  const [page, branch] = await Promise.allSettled([fetchTrendsPage(fetcher), fetchLatestTrends(fetcher)]);
+  if (page.status === 'rejected') { if (branch.status === 'rejected') throw page.reason; return branch.value; }
+  if (branch.status === 'rejected') return page.value;
+  return branch.value.snapshot.end > page.value.snapshot.end ? branch.value : page.value;
 }
 
 /** Wrap a validated, cached loader; never cache an error-shaped replacement. */

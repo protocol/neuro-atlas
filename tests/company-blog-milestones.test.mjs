@@ -5,6 +5,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const milestones = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
 const canonical = readFileSync(new URL('../data/market-memo-q1-2026/milestones.csv', import.meta.url), 'utf8');
@@ -119,7 +120,7 @@ test('Precision source corrections distinguish acute feasibility, co-development
 
 test('All blog-review additions render once in the 2026 Milestone timeline with their direct source links', () => {
   globalThis.React = React;
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try {
     const timeline = dom.window.document.querySelector('[aria-label^="2026 timeline."]');
     assert.ok(timeline);

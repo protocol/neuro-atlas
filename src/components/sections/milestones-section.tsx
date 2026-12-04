@@ -1,7 +1,8 @@
+import type { ComponentProps } from "react";
 import { SectionIntro } from "@/components/sections/section-intro";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 
-export function MilestonesSection() {
+export function MilestonesSection({ milestones }: { milestones: ComponentProps<typeof MilestoneTimeline>["milestones"] }) {
   return (
     <>
       <SectionIntro title="Milestone timeline">
@@ -9,7 +10,7 @@ export function MilestonesSection() {
         neural interfaces and neurotechnology. Choose BCI only or all neurotech.
         Click a year to explore it.
       </SectionIntro>
-      <MilestoneTimeline />
+      <MilestoneTimeline milestones={milestones} />
       <p className="mt-4 text-xs leading-relaxed text-faint">
         Dates identify events, announcements, or reports, with month-only dates shown at
         month precision. “Date unverified” marks an older entry whose date remains

@@ -10,6 +10,7 @@ import tailwind from '@tailwindcss/postcss';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 
@@ -43,7 +44,7 @@ async function mount(t) {
       else delete globalThis[key];
     }
   });
-  await act(async () => root.render(React.createElement(MilestoneTimeline)));
+  await act(async () => root.render(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   return dom.window;
 }
 
@@ -72,7 +73,7 @@ test('collapsed stage subcategories occupy no layout space before opening or aft
 });
 
 test('Milestone timeline intro renders exactly the owner-approved replacement paragraph', () => {
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestonesSection)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestonesSection, { milestones: liveMilestones })));
   try {
     const heading = [...dom.window.document.querySelectorAll('h2')].find(el => el.textContent === 'Milestone timeline');
     assert.ok(heading);

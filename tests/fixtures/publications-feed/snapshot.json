@@ -1,0 +1,6324 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "url": "https://api.openalex.org",
+    "capturedAt": "2026-11-30T09:18:43.866694+00:00",
+    "paperAsOf": "2026-11-30",
+    "authorAsOf": "2026-11-30",
+    "observedThrough": "2025-12-31",
+    "baselineYear": 2022,
+    "paperEndYear": 2025,
+    "authorEndYear": 2025,
+    "methodologyVersion": "atlas-primary-publications-v1",
+    "methodSha256": "4680e5fb712dd63681ba8297d3003c078d716e9f75bd4e61bdb53814ba9b1ec9",
+    "sourceHash": "0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea",
+    "testOnly": false,
+    "corpus": "core",
+    "worksMaxUpdatedDate": "2026-11-29T10:15:13.290424",
+    "authorsMaxUpdatedDate": "2026-11-29T11:03:34",
+    "inputByteHashes": {
+      "works": "06215a26460c9b6da630c8cfb3758ef48d391831806ac32bd0627449978fd24f",
+      "author_histories": "ba792aee31c9f09ff490bca7a62884288e394497437d6978ac396742ba02c27f"
+    },
+    "coveragePolicy": {
+      "minimum_known_share": {
+        "region": 0.5,
+        "institution_type": 0.5,
+        "career_stage": 0.5,
+        "pedigree": 0.5
+      }
+    },
+    "scienceBaseline": {
+      "methodId": "openalex-primary-domain-work-count-v1",
+      "acquiredAt": "2026-11-30T09:20:03.098823+00:00",
+      "sourceHash": "e8429300259a4b64970e22d712be394d022fb31ab767e611e3a41ca1abd76b15",
+      "url": "https://api.openalex.org"
+    }
+  },
+  "tables": {
+    "nt_yearly": {
+      "columns": [
+        {
+          "name": "year",
+          "type": "string"
+        },
+        {
+          "name": "series",
+          "type": "string"
+        },
+        {
+          "name": "papers",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        [
+          "2010",
+          "Neurotech papers",
+          4503
+        ],
+        [
+          "2011",
+          "Neurotech papers",
+          5053
+        ],
+        [
+          "2012",
+          "Neurotech papers",
+          5263
+        ],
+        [
+          "2013",
+          "Neurotech papers",
+          6384
+        ],
+        [
+          "2014",
+          "Neurotech papers",
+          6305
+        ],
+        [
+          "2015",
+          "Neurotech papers",
+          7019
+        ],
+        [
+          "2016",
+          "Neurotech papers",
+          7235
+        ],
+        [
+          "2017",
+          "Neurotech papers",
+          7932
+        ],
+        [
+          "2018",
+          "Neurotech papers",
+          8416
+        ],
+        [
+          "2019",
+          "Neurotech papers",
+          9646
+        ],
+        [
+          "2020",
+          "Neurotech papers",
+          8822
+        ],
+        [
+          "2021",
+          "Neurotech papers",
+          9929
+        ],
+        [
+          "2022",
+          "Neurotech papers",
+          9448
+        ],
+        [
+          "2023",
+          "Neurotech papers",
+          10918
+        ],
+        [
+          "2024",
+          "Neurotech papers",
+          11846
+        ],
+        [
+          "2025",
+          "Neurotech papers",
+          15570
+        ],
+        [
+          "2010",
+          "All research",
+          7921
+        ],
+        [
+          "2010",
+          "Science baseline, low",
+          7294
+        ],
+        [
+          "2010",
+          "Science baseline, high",
+          8201
+        ],
+        [
+          "2011",
+          "All research",
+          8270
+        ],
+        [
+          "2011",
+          "Science baseline, low",
+          7630
+        ],
+        [
+          "2011",
+          "Science baseline, high",
+          8536
+        ],
+        [
+          "2012",
+          "All research",
+          8658
+        ],
+        [
+          "2012",
+          "Science baseline, low",
+          7914
+        ],
+        [
+          "2012",
+          "Science baseline, high",
+          9108
+        ],
+        [
+          "2013",
+          "All research",
+          9048
+        ],
+        [
+          "2013",
+          "Science baseline, low",
+          8225
+        ],
+        [
+          "2013",
+          "Science baseline, high",
+          9659
+        ],
+        [
+          "2014",
+          "All research",
+          9306
+        ],
+        [
+          "2014",
+          "Science baseline, low",
+          8449
+        ],
+        [
+          "2014",
+          "Science baseline, high",
+          10113
+        ],
+        [
+          "2015",
+          "All research",
+          9434
+        ],
+        [
+          "2015",
+          "Science baseline, low",
+          8669
+        ],
+        [
+          "2015",
+          "Science baseline, high",
+          10346
+        ],
+        [
+          "2016",
+          "All research",
+          9611
+        ],
+        [
+          "2016",
+          "Science baseline, low",
+          8739
+        ],
+        [
+          "2016",
+          "Science baseline, high",
+          10422
+        ],
+        [
+          "2017",
+          "All research",
+          9438
+        ],
+        [
+          "2017",
+          "Science baseline, low",
+          8813
+        ],
+        [
+          "2017",
+          "Science baseline, high",
+          10252
+        ],
+        [
+          "2018",
+          "All research",
+          9602
+        ],
+        [
+          "2018",
+          "Science baseline, low",
+          8774
+        ],
+        [
+          "2018",
+          "Science baseline, high",
+          10345
+        ],
+        [
+          "2019",
+          "All research",
+          9946
+        ],
+        [
+          "2019",
+          "Science baseline, low",
+          9289
+        ],
+        [
+          "2019",
+          "Science baseline, high",
+          10624
+        ],
+        [
+          "2020",
+          "All research",
+          10369
+        ],
+        [
+          "2020",
+          "Science baseline, low",
+          9602
+        ],
+        [
+          "2020",
+          "Science baseline, high",
+          11252
+        ],
+        [
+          "2021",
+          "All research",
+          9976
+        ],
+        [
+          "2021",
+          "Science baseline, low",
+          9612
+        ],
+        [
+          "2021",
+          "Science baseline, high",
+          10277
+        ],
+        [
+          "2022",
+          "All research",
+          9448
+        ],
+        [
+          "2022",
+          "Science baseline, low",
+          9448
+        ],
+        [
+          "2022",
+          "Science baseline, high",
+          9448
+        ],
+        [
+          "2023",
+          "All research",
+          10119
+        ],
+        [
+          "2023",
+          "Science baseline, low",
+          9603
+        ],
+        [
+          "2023",
+          "Science baseline, high",
+          10268
+        ],
+        [
+          "2024",
+          "All research",
+          10938
+        ],
+        [
+          "2024",
+          "Science baseline, low",
+          10511
+        ],
+        [
+          "2024",
+          "Science baseline, high",
+          11168
+        ],
+        [
+          "2025",
+          "All research",
+          12511
+        ],
+        [
+          "2025",
+          "Science baseline, low",
+          11782
+        ],
+        [
+          "2025",
+          "Science baseline, high",
+          13137
+        ]
+      ]
+    },
+    "neurotech_topics_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Invasive",
+          977,
+          1490,
+          52.5,
+          null
+        ],
+        [
+          "Ultrasound, TMS and MEG",
+          1700,
+          3124,
+          83.8,
+          null
+        ],
+        [
+          "EEG",
+          3761,
+          6371,
+          69.4,
+          null
+        ],
+        [
+          "No technique named",
+          3010,
+          4585,
+          52.3,
+          null
+        ]
+      ]
+    },
+    "neurotech_bciflag_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "About BCI",
+          1697,
+          2840,
+          67.4,
+          null
+        ],
+        [
+          "Not about BCI",
+          7751,
+          12730,
+          64.2,
+          null
+        ]
+      ]
+    },
+    "neurotech_venues_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Journal",
+          6357,
+          10065,
+          58.3,
+          null
+        ],
+        [
+          "Conference",
+          1931,
+          3279,
+          69.8,
+          null
+        ],
+        [
+          "Preprint",
+          651,
+          1669,
+          156.4,
+          null
+        ]
+      ]
+    },
+    "neurotech_regions_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Asia",
+          3338,
+          6091,
+          82.5,
+          null
+        ],
+        [
+          "North America",
+          926,
+          1269,
+          37,
+          null
+        ],
+        [
+          "Europe",
+          1583,
+          1901,
+          20.1,
+          null
+        ]
+      ]
+    },
+    "neurotech_institutions_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Universities",
+          5667,
+          8967,
+          58.2,
+          null
+        ],
+        [
+          "Companies",
+          61,
+          100,
+          63.9,
+          null
+        ],
+        [
+          "National institutes",
+          360,
+          491,
+          36.4,
+          null
+        ]
+      ]
+    },
+    "neurotech_career_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Early career (1-5 years)",
+          1215,
+          2052,
+          68.9,
+          null
+        ],
+        [
+          "Mid career (6-15 years)",
+          2267,
+          3236,
+          42.7,
+          null
+        ],
+        [
+          "Late career (16+ years)",
+          2817,
+          4599,
+          63.3,
+          null
+        ]
+      ]
+    },
+    "neurotech_pedigree_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "y2022",
+          "type": "number"
+        },
+        {
+          "name": "ylast",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "Top 1%",
+          77,
+          131,
+          70.1,
+          null
+        ],
+        [
+          "Top 1-10%",
+          765,
+          1100,
+          43.8,
+          null
+        ],
+        [
+          "Top 10-50%",
+          2807,
+          4253,
+          51.5,
+          null
+        ]
+      ]
+    },
+    "nt_talent_table": {
+      "columns": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "a2022",
+          "type": "number"
+        },
+        {
+          "name": "alast",
+          "type": "number"
+        },
+        {
+          "name": "growth",
+          "type": "number"
+        },
+        {
+          "name": "new",
+          "type": "number"
+        },
+        {
+          "name": "other",
+          "type": "number"
+        },
+        {
+          "name": "back",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        [
+          "Academic",
+          16067,
+          24272,
+          51.1,
+          13887,
+          77.1,
+          31.1
+        ],
+        [
+          "Industry",
+          218,
+          331,
+          51.8,
+          179,
+          80.4,
+          24.6
+        ],
+        [
+          "Other institutions",
+          1847,
+          2792,
+          51.2,
+          1496,
+          87.1,
+          29
+        ],
+        [
+          "No listed affiliation",
+          1713,
+          3608,
+          110.6,
+          2786,
+          58.9,
+          18.3
+        ]
+      ]
+    },
+    "nt_talent_moves": {
+      "columns": [
+        {
+          "name": "from",
+          "type": "string"
+        },
+        {
+          "name": "to0",
+          "type": "number"
+        },
+        {
+          "name": "to1",
+          "type": "number"
+        },
+        {
+          "name": "to2",
+          "type": "number"
+        },
+        {
+          "name": "to3",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        [
+          "Academic",
+          null,
+          94,
+          712,
+          997
+        ],
+        [
+          "Industry",
+          49,
+          null,
+          7,
+          41
+        ],
+        [
+          "Other institutions",
+          696,
+          17,
+          null,
+          144
+        ],
+        [
+          "No listed affiliation",
+          1451,
+          22,
+          195,
+          null
+        ]
+      ]
+    },
+    "nt_talent_endpoints": {
+      "columns": [
+        {
+          "name": "from",
+          "type": "string"
+        },
+        {
+          "name": "to0",
+          "type": "number"
+        },
+        {
+          "name": "to1",
+          "type": "number"
+        },
+        {
+          "name": "to2",
+          "type": "number"
+        },
+        {
+          "name": "to3",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        [
+          "Academic",
+          18798,
+          94,
+          712,
+          997
+        ],
+        [
+          "Industry",
+          49,
+          183,
+          7,
+          41
+        ],
+        [
+          "Other institutions",
+          696,
+          17,
+          1573,
+          144
+        ],
+        [
+          "No listed affiliation",
+          1451,
+          22,
+          195,
+          1039
+        ]
+      ]
+    }
+  },
+  "audit": {
+    "paperCohort": {
+      "topics": [
+        "T10429",
+        "T11601",
+        "T10614",
+        "T10958",
+        "T12015",
+        "T11993",
+        "T10094",
+        "T10581",
+        "T10241",
+        "T10919"
+      ],
+      "firstYear": 2010,
+      "lastYear": 2025,
+      "works": 134289,
+      "counting": "one-openalex-work-id"
+    },
+    "authorCohort": {
+      "topics": [
+        "T10429",
+        "T11601"
+      ],
+      "firstYear": 2000,
+      "lastYear": 2025,
+      "works": 108054,
+      "authors": 165269,
+      "unidentifiedBylineSlots": 27526,
+      "duplicateIdentifiedBylineSlots": 100,
+      "worksWithoutBylines": 949
+    },
+    "affiliationEndpointCohort": {
+      "methodId": "atlas-publication-affiliation-endpoints-v1",
+      "firstYearMin": 2016,
+      "lastYearMax": 2025,
+      "minActiveYears": 2,
+      "eligibleAuthors": 26018,
+      "sameSectorAuthors": 21593,
+      "changedSectorAuthors": 4425
+    },
+    "coverage": [
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "total": 1768,
+        "known": 1507.0078067572263,
+        "unknown": 260.99219324277374,
+        "knownShare": 0.8523799811975261,
+        "scale": 1.1731856942429355
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "total": 1311,
+        "known": 1157.4432513564866,
+        "unknown": 153.55674864351334,
+        "knownShare": 0.8828705197227206,
+        "scale": 1.1326689221813249
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "total": 1551,
+        "known": 1389.250506900507,
+        "unknown": 161.7494930994931,
+        "knownShare": 0.8957127704065164,
+        "scale": 1.116429320915178
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "total": 1669,
+        "known": 1483.7978715728716,
+        "unknown": 185.20212842712843,
+        "knownShare": 0.8890340752383892,
+        "scale": 1.1248162785344937
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "total": 1969,
+        "known": 1594.9794278518416,
+        "unknown": 374.02057214815835,
+        "knownShare": 0.8100454179034239,
+        "scale": 1.2344986810594156
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "total": 1544,
+        "known": 1355.3894247610353,
+        "unknown": 188.61057523896477,
+        "knownShare": 0.8778428916846083,
+        "scale": 1.1391560032809154
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "total": 1669,
+        "known": 1457.9045835889954,
+        "unknown": 211.09541641100463,
+        "knownShare": 0.8735198224020344,
+        "scale": 1.144793712007778
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "total": 1896,
+        "known": 1642.433658111754,
+        "unknown": 253.56634188824592,
+        "knownShare": 0.8662624779070432,
+        "scale": 1.1543845260573642
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "total": 2114,
+        "known": 1771.6824454069658,
+        "unknown": 342.3175545930341,
+        "knownShare": 0.8380711662284607,
+        "scale": 1.1932160898701019
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "total": 1677,
+        "known": 1450.3509517179064,
+        "unknown": 226.64904828209362,
+        "knownShare": 0.8648485102670879,
+        "scale": 1.1562718651052237
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "total": 1889,
+        "known": 1637.1006374403753,
+        "unknown": 251.8993625596247,
+        "knownShare": 0.8666493580944284,
+        "scale": 1.1538691982635056
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "total": 2355,
+        "known": 1987.612719463162,
+        "unknown": 367.38728053683803,
+        "knownShare": 0.8439969084769265,
+        "scale": 1.1848384632173548
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "total": 2716,
+        "known": 2150.80668067113,
+        "unknown": 565.19331932887,
+        "knownShare": 0.791902312470961,
+        "scale": 1.262782017746248
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "total": 2055,
+        "known": 1713.8619804932582,
+        "unknown": 341.1380195067417,
+        "knownShare": 0.8339960975636294,
+        "scale": 1.1990463779402822
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "total": 2307,
+        "known": 1944.1691947972909,
+        "unknown": 362.8308052027092,
+        "knownShare": 0.8427261355861685,
+        "scale": 1.1866251179031462
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "total": 2809,
+        "known": 2314.9055444364067,
+        "unknown": 494.0944555635935,
+        "knownShare": 0.8241030774070511,
+        "scale": 1.2134404389635203
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "total": 1768,
+        "known": 1507.0078067572263,
+        "unknown": 260.99219324277374,
+        "knownShare": 0.8523799811975261,
+        "scale": 1.1731856942429355
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "total": 1311,
+        "known": 1157.4432513564866,
+        "unknown": 153.55674864351334,
+        "knownShare": 0.8828705197227206,
+        "scale": 1.1326689221813249
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "total": 1551,
+        "known": 1389.250506900507,
+        "unknown": 161.7494930994931,
+        "knownShare": 0.8957127704065164,
+        "scale": 1.116429320915178
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "total": 1669,
+        "known": 1483.7978715728716,
+        "unknown": 185.20212842712843,
+        "knownShare": 0.8890340752383892,
+        "scale": 1.1248162785344937
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "total": 1969,
+        "known": 1594.9794278518416,
+        "unknown": 374.02057214815835,
+        "knownShare": 0.8100454179034239,
+        "scale": 1.2344986810594156
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "total": 1544,
+        "known": 1355.3894247610353,
+        "unknown": 188.61057523896477,
+        "knownShare": 0.8778428916846083,
+        "scale": 1.1391560032809154
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "total": 1669,
+        "known": 1457.9045835889954,
+        "unknown": 211.09541641100463,
+        "knownShare": 0.8735198224020344,
+        "scale": 1.144793712007778
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "total": 1896,
+        "known": 1642.933658111754,
+        "unknown": 253.06634188824592,
+        "knownShare": 0.8665261909872121,
+        "scale": 1.154033207998854
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "total": 2114,
+        "known": 1771.6824454069658,
+        "unknown": 342.3175545930341,
+        "knownShare": 0.8380711662284607,
+        "scale": 1.1932160898701019
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "total": 1677,
+        "known": 1450.6842850512396,
+        "unknown": 226.31571494876027,
+        "knownShare": 0.865047277907716,
+        "scale": 1.1560061808629618
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "total": 1889,
+        "known": 1637.1006374403753,
+        "unknown": 251.8993625596247,
+        "knownShare": 0.8666493580944284,
+        "scale": 1.1538691982635056
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "total": 2355,
+        "known": 1987.612719463162,
+        "unknown": 367.38728053683803,
+        "knownShare": 0.8439969084769265,
+        "scale": 1.1848384632173548
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "total": 2716,
+        "known": 2150.80668067113,
+        "unknown": 565.19331932887,
+        "knownShare": 0.791902312470961,
+        "scale": 1.262782017746248
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "total": 2055,
+        "known": 1713.8619804932582,
+        "unknown": 341.1380195067417,
+        "knownShare": 0.8339960975636294,
+        "scale": 1.1990463779402822
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "total": 2307,
+        "known": 1944.1691947972909,
+        "unknown": 362.8308052027092,
+        "knownShare": 0.8427261355861685,
+        "scale": 1.1866251179031462
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "total": 2809,
+        "known": 2315.1555444364067,
+        "unknown": 493.8444555635935,
+        "knownShare": 0.8241920770510525,
+        "scale": 1.2133094066834345
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 1,
+        "total": 1768,
+        "known": 1469.1636087304043,
+        "unknown": 298.8363912695956,
+        "knownShare": 0.8309748918158396,
+        "scale": 1.2034057946261265
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 2,
+        "total": 1311,
+        "known": 1092.112685272244,
+        "unknown": 218.8873147277559,
+        "knownShare": 0.8330378987583861,
+        "scale": 1.200425576663997
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 3,
+        "total": 1551,
+        "known": 1295.7651175292428,
+        "unknown": 255.23488247075707,
+        "knownShare": 0.8354385025978356,
+        "scale": 1.1969761950047224
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 4,
+        "total": 1669,
+        "known": 1319.3331098468095,
+        "unknown": 349.6668901531905,
+        "knownShare": 0.7904931754624384,
+        "scale": 1.265033059159556
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 1,
+        "total": 1969,
+        "known": 1636.0907392132697,
+        "unknown": 332.9092607867304,
+        "knownShare": 0.8309247024953121,
+        "scale": 1.2034784824629061
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 2,
+        "total": 1544,
+        "known": 1291.0403589575576,
+        "unknown": 252.95964104244234,
+        "knownShare": 0.836166035594273,
+        "scale": 1.195934727591857
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 3,
+        "total": 1669,
+        "known": 1400.9075311212625,
+        "unknown": 268.0924688787376,
+        "knownShare": 0.8393694015106425,
+        "scale": 1.191370567238054
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 4,
+        "total": 1896,
+        "known": 1514.0297894191006,
+        "unknown": 381.97021058089945,
+        "knownShare": 0.7985389184699897,
+        "scale": 1.2522871169710954
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 1,
+        "total": 2114,
+        "known": 1747.944116310798,
+        "unknown": 366.0558836892018,
+        "knownShare": 0.8268420606957418,
+        "scale": 1.2094208163026388
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 2,
+        "total": 1677,
+        "known": 1385.170441063924,
+        "unknown": 291.82955893607595,
+        "knownShare": 0.8259811813142064,
+        "scale": 1.2106813358736757
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 3,
+        "total": 1889,
+        "known": 1530.0714554296378,
+        "unknown": 358.92854457036213,
+        "knownShare": 0.8099901828637575,
+        "scale": 1.2345828642817054
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 4,
+        "total": 2355,
+        "known": 1800.9815186811195,
+        "unknown": 554.0184813188805,
+        "knownShare": 0.7647479909473969,
+        "scale": 1.3076203034690743
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 1,
+        "total": 2716,
+        "known": 2079.2175614811545,
+        "unknown": 636.7824385188455,
+        "knownShare": 0.7655440211639007,
+        "scale": 1.3062606099119451
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 2,
+        "total": 2055,
+        "known": 1592.01343765242,
+        "unknown": 462.98656234758,
+        "knownShare": 0.7747024027505693,
+        "scale": 1.2908182502719947
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 3,
+        "total": 2307,
+        "known": 1756.5462009201044,
+        "unknown": 550.4537990798955,
+        "knownShare": 0.7613984399306911,
+        "scale": 1.3133727987294384
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 4,
+        "total": 2809,
+        "known": 1924.2007486798632,
+        "unknown": 884.7992513201367,
+        "knownShare": 0.6850127264791254,
+        "scale": 1.4598268927642666
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "total": 1768,
+        "known": 1469.1636087304043,
+        "unknown": 298.8363912695956,
+        "knownShare": 0.8309748918158396,
+        "scale": 1.2034057946261265
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "total": 1311,
+        "known": 1092.112685272244,
+        "unknown": 218.8873147277559,
+        "knownShare": 0.8330378987583861,
+        "scale": 1.200425576663997
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "total": 1551,
+        "known": 1295.7651175292428,
+        "unknown": 255.23488247075707,
+        "knownShare": 0.8354385025978356,
+        "scale": 1.1969761950047224
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "total": 1669,
+        "known": 1319.3331098468095,
+        "unknown": 349.6668901531905,
+        "knownShare": 0.7904931754624384,
+        "scale": 1.265033059159556
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "total": 1969,
+        "known": 1636.0907392132697,
+        "unknown": 332.9092607867304,
+        "knownShare": 0.8309247024953121,
+        "scale": 1.2034784824629061
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "total": 1544,
+        "known": 1291.0403589575576,
+        "unknown": 252.95964104244234,
+        "knownShare": 0.836166035594273,
+        "scale": 1.195934727591857
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "total": 1669,
+        "known": 1400.9075311212625,
+        "unknown": 268.0924688787376,
+        "knownShare": 0.8393694015106425,
+        "scale": 1.191370567238054
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "total": 1896,
+        "known": 1514.0297894191006,
+        "unknown": 381.97021058089945,
+        "knownShare": 0.7985389184699897,
+        "scale": 1.2522871169710954
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "total": 2114,
+        "known": 1747.944116310798,
+        "unknown": 366.0558836892018,
+        "knownShare": 0.8268420606957418,
+        "scale": 1.2094208163026388
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "total": 1677,
+        "known": 1385.170441063924,
+        "unknown": 291.82955893607595,
+        "knownShare": 0.8259811813142064,
+        "scale": 1.2106813358736757
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "total": 1889,
+        "known": 1530.0714554296378,
+        "unknown": 358.92854457036213,
+        "knownShare": 0.8099901828637575,
+        "scale": 1.2345828642817054
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "total": 2355,
+        "known": 1800.9815186811195,
+        "unknown": 554.0184813188805,
+        "knownShare": 0.7647479909473969,
+        "scale": 1.3076203034690743
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "total": 2716,
+        "known": 2079.2175614811545,
+        "unknown": 636.7824385188455,
+        "knownShare": 0.7655440211639007,
+        "scale": 1.3062606099119451
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "total": 2055,
+        "known": 1592.01343765242,
+        "unknown": 462.98656234758,
+        "knownShare": 0.7747024027505693,
+        "scale": 1.2908182502719947
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "total": 2307,
+        "known": 1756.5462009201044,
+        "unknown": 550.4537990798955,
+        "knownShare": 0.7613984399306911,
+        "scale": 1.3133727987294384
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "total": 2809,
+        "known": 1924.2007486798632,
+        "unknown": 884.7992513201367,
+        "knownShare": 0.6850127264791254,
+        "scale": 1.4598268927642666
+      }
+    ],
+    "quarterlyFractionalOutput": [
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Asia",
+        "rawFraction": [
+          "370481606821",
+          "453332880"
+        ],
+        "scaledFraction": [
+          "12445218136331032",
+          "12980347595175"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Europe",
+        "rawFraction": [
+          "668047779",
+          "1798940"
+        ],
+        "scaledFraction": [
+          "1885049123342112",
+          "4326782531725"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "group": "North America",
+        "rawFraction": [
+          "1435488953",
+          "6333327"
+        ],
+        "scaledFraction": [
+          "690320895541888",
+          "2596069519035"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Rest of world",
+        "rawFraction": [
+          "3466312823",
+          "37777740"
+        ],
+        "scaledFraction": [
+          "465761521400864",
+          "4326782531725"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "4050469387",
+          "15519504"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Asia",
+        "rawFraction": [
+          "395557807",
+          "680680"
+        ],
+        "scaledFraction": [
+          "1555728854931",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Europe",
+        "rawFraction": [
+          "238905059",
+          "816816"
+        ],
+        "scaledFraction": [
+          "1566022661745",
+          "4727090834"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "group": "North America",
+        "rawFraction": [
+          "123520123",
+          "680680"
+        ],
+        "scaledFraction": [
+          "485804643759",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Rest of world",
+        "rawFraction": [
+          "418097959",
+          "4084080"
+        ],
+        "scaledFraction": [
+          "548126424249",
+          "4727090834"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "313569023",
+          "2042040"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Asia",
+        "rawFraction": [
+          "2850890309",
+          "4108104"
+        ],
+        "scaledFraction": [
+          "22108654346295",
+          "28535927822"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Europe",
+        "rawFraction": [
+          "9396221",
+          "24024"
+        ],
+        "scaledFraction": [
+          "655809244695",
+          "1501890938"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "group": "North America",
+        "rawFraction": [
+          "1078642321",
+          "5135130"
+        ],
+        "scaledFraction": [
+          "3345948479742",
+          "14267963911"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Rest of world",
+        "rawFraction": [
+          "24783821",
+          "263340"
+        ],
+        "scaledFraction": [
+          "1499148548469",
+          "14267963911"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "87432071",
+          "540540"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Asia",
+        "rawFraction": [
+          "14432633",
+          "17160"
+        ],
+        "scaledFraction": [
+          "505849354017",
+          "534701401"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Europe",
+        "rawFraction": [
+          "93814849",
+          "278460"
+        ],
+        "scaledFraction": [
+          "3444693625582",
+          "9089923817"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "group": "North America",
+        "rawFraction": [
+          "2398159769",
+          "12252240"
+        ],
+        "scaledFraction": [
+          "4002528654461",
+          "18179847634"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Rest of world",
+        "rawFraction": [
+          "26449697",
+          "240240"
+        ],
+        "scaledFraction": [
+          "132433632879",
+          "1069402802"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "5133803",
+          "27720"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Asia",
+        "rawFraction": [
+          "686296987",
+          "720720"
+        ],
+        "scaledFraction": [
+          "39188244254687",
+          "33336473624"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Europe",
+        "rawFraction": [
+          "2545969",
+          "7800"
+        ],
+        "scaledFraction": [
+          "33582173825739",
+          "83341184060"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "group": "North America",
+        "rawFraction": [
+          "360552773",
+          "1658800"
+        ],
+        "scaledFraction": [
+          "44725489832331",
+          "166682368120"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Rest of world",
+        "rawFraction": [
+          "762127",
+          "7700"
+        ],
+        "scaledFraction": [
+          "5091631017759",
+          "41670592030"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "977169887",
+          "2612610"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Asia",
+        "rawFraction": [
+          "3444569459",
+          "4830210"
+        ],
+        "scaledFraction": [
+          "42547321957568",
+          "52374524427"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Europe",
+        "rawFraction": [
+          "1973357707",
+          "6846840"
+        ],
+        "scaledFraction": [
+          "4247328833653552",
+          "12936507533469"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "group": "North America",
+        "rawFraction": [
+          "71215483919",
+          "280720440"
+        ],
+        "scaledFraction": [
+          "3738528043811824",
+          "12936507533469"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Rest of world",
+        "rawFraction": [
+          "5563759",
+          "55440"
+        ],
+        "scaledFraction": [
+          "5987539395512",
+          "52374524427"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "809803277",
+          "4293520"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Asia",
+        "rawFraction": [
+          "88342963403647",
+          "123816542850"
+        ],
+        "scaledFraction": [
+          "589777623682747372",
+          "722050821380633"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Europe",
+        "rawFraction": [
+          "3262458337",
+          "8288280"
+        ],
+        "scaledFraction": [
+          "17124660123204685",
+          "38002674809507"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "group": "North America",
+        "rawFraction": [
+          "463199041589",
+          "1942220280"
+        ],
+        "scaledFraction": [
+          "197135196105070455",
+          "722050821380633"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Rest of world",
+        "rawFraction": [
+          "49409",
+          "440"
+        ],
+        "scaledFraction": [
+          "212406084108855",
+          "1652290209109"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "239241232691",
+          "1133332200"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Asia",
+        "rawFraction": [
+          "298246639",
+          "308880"
+        ],
+        "scaledFraction": [
+          "213090065646164",
+          "191173167951"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Europe",
+        "rawFraction": [
+          "79129280459",
+          "232792560"
+        ],
+        "scaledFraction": [
+          "25004852625044",
+          "63724389317"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "group": "North America",
+        "rawFraction": [
+          "548054399",
+          "2567565"
+        ],
+        "scaledFraction": [
+          "47106371702848",
+          "191173167951"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Rest of world",
+        "rawFraction": [
+          "192649",
+          "1560"
+        ],
+        "scaledFraction": [
+          "9084443736984",
+          "63724389317"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "9838059643",
+          "38798760"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Asia",
+        "rawFraction": [
+          "33071981087",
+          "32117085"
+        ],
+        "scaledFraction": [
+          "168288970804192",
+          "136965902551"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Europe",
+        "rawFraction": [
+          "2195877583",
+          "6126120"
+        ],
+        "scaledFraction": [
+          "213535919681252",
+          "499262806073"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "group": "North America",
+        "rawFraction": [
+          "478150132",
+          "1826055"
+        ],
+        "scaledFraction": [
+          "4835712069365632",
+          "15477146988263"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Rest of world",
+        "rawFraction": [
+          "87593",
+          "720"
+        ],
+        "scaledFraction": [
+          "72474498478382",
+          "499262806073"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "96465607207",
+          "281801520"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Asia",
+        "rawFraction": [
+          "508513729",
+          "637560"
+        ],
+        "scaledFraction": [
+          "14323251285260268",
+          "15531021903647"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Europe",
+        "rawFraction": [
+          "179156563757",
+          "581981400"
+        ],
+        "scaledFraction": [
+          "27640991282684988",
+          "77655109518235"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "group": "North America",
+        "rawFraction": [
+          "160148193353",
+          "686439600"
+        ],
+        "scaledFraction": [
+          "20948344579732518",
+          "77655109518235"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Rest of world",
+        "rawFraction": [
+          "61879781",
+          "554400"
+        ],
+        "scaledFraction": [
+          "10022026373361249",
+          "77655109518235"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "2427061759873",
+          "10708457760"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Asia",
+        "rawFraction": [
+          "1850270453",
+          "2018940"
+        ],
+        "scaledFraction": [
+          "27807500006764452",
+          "26296234537349"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Europe",
+        "rawFraction": [
+          "13550685263",
+          "36756720"
+        ],
+        "scaledFraction": [
+          "588736622621561",
+          "1384012344071"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "group": "North America",
+        "rawFraction": [
+          "399081299",
+          "1580040"
+        ],
+        "scaledFraction": [
+          "7663787257362626",
+          "26296234537349"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Rest of world",
+        "rawFraction": [
+          "8726107",
+          "87780"
+        ],
+        "scaledFraction": [
+          "3016303947115524",
+          "26296234537349"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "30422409967",
+          "120772080"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Asia",
+        "rawFraction": [
+          "7122645823",
+          "5585580"
+        ],
+        "scaledFraction": [
+          "99690231883122228",
+          "65981227233791"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Europe",
+        "rawFraction": [
+          "7077840001509",
+          "18442343920"
+        ],
+        "scaledFraction": [
+          "30002963766396651",
+          "65981227233791"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "group": "North America",
+        "rawFraction": [
+          "48517465796",
+          "230529299"
+        ],
+        "scaledFraction": [
+          "16453243000739520",
+          "65981227233791"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Rest of world",
+        "rawFraction": [
+          "430193",
+          "3640"
+        ],
+        "scaledFraction": [
+          "298043596300626",
+          "2128426684961"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "393415117519",
+          "1070845776"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Asia",
+        "rawFraction": [
+          "345806262591",
+          "258101480"
+        ],
+        "scaledFraction": [
+          "1896290721864",
+          "1120815613"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Europe",
+        "rawFraction": [
+          "1509060139283",
+          "3650292360"
+        ],
+        "scaledFraction": [
+          "591551574598936",
+          "1133144584743"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "group": "North America",
+        "rawFraction": [
+          "147458080909",
+          "580728330"
+        ],
+        "scaledFraction": [
+          "363336711359776",
+          "1133144584743"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Rest of world",
+        "rawFraction": [
+          "75693109867",
+          "526846320"
+        ],
+        "scaledFraction": [
+          "205582486398772",
+          "1133144584743"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "99256673459",
+          "175615440"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Asia",
+        "rawFraction": [
+          "1381511577647",
+          "1338557220"
+        ],
+        "scaledFraction": [
+          "3785341722752780",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Europe",
+        "rawFraction": [
+          "8185511161",
+          "23279256"
+        ],
+        "scaledFraction": [
+          "1289627283415550",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "group": "North America",
+        "rawFraction": [
+          "170859029017",
+          "764889840"
+        ],
+        "scaledFraction": [
+          "819269044136515",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Rest of world",
+        "rawFraction": [
+          "104435921",
+          "978120"
+        ],
+        "scaledFraction": [
+          "391602328614490",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "15611376377",
+          "45762640"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Asia",
+        "rawFraction": [
+          "4355223310549",
+          "3608284680"
+        ],
+        "scaledFraction": [
+          "10047500177436543",
+          "7015115920915"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Europe",
+        "rawFraction": [
+          "124730591",
+          "319176"
+        ],
+        "scaledFraction": [
+          "650610603441057",
+          "1403023184183"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "group": "North America",
+        "rawFraction": [
+          "2821267751",
+          "11171160"
+        ],
+        "scaledFraction": [
+          "2102298698602911",
+          "7015115920915"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Rest of world",
+        "rawFraction": [
+          "144489",
+          "1540"
+        ],
+        "scaledFraction": [
+          "25194210848586",
+          "226294061965"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "8446431199",
+          "23279256"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Asia",
+        "rawFraction": [
+          "178988586913",
+          "125585460"
+        ],
+        "scaledFraction": [
+          "145805892785198930",
+          "84308358519833"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Europe",
+        "rawFraction": [
+          "281253293692381",
+          "691975884600"
+        ],
+        "scaledFraction": [
+          "790040501981898229",
+          "1601858811876827"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "group": "North America",
+        "rawFraction": [
+          "18121311079783",
+          "57664657050"
+        ],
+        "scaledFraction": [
+          "610833153877325364",
+          "1601858811876827"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Rest of world",
+        "rawFraction": [
+          "15222443",
+          "90090"
+        ],
+        "scaledFraction": [
+          "24800708584460",
+          "120958907489"
+        ]
+      },
+      {
+        "dimension": "region",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "3688217473",
+          "7464600"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Companies",
+        "rawFraction": [
+          "407471",
+          "25641"
+        ],
+        "scaledFraction": [
+          "48399939981952",
+          "2596069519035"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "group": "National institutes",
+        "rawFraction": [
+          "4528034425",
+          "45333288"
+        ],
+        "scaledFraction": [
+          "60842292961840",
+          "519213903807"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Other institutions",
+        "rawFraction": [
+          "287878825",
+          "6023304"
+        ],
+        "scaledFraction": [
+          "29113070420720",
+          "519213903807"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Universities",
+        "rawFraction": [
+          "2314295335271",
+          "1722664944"
+        ],
+        "scaledFraction": [
+          "4091674152759128",
+          "2596069519035"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "4050469387",
+          "15519504"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Companies",
+        "rawFraction": [
+          "7134691",
+          "765765"
+        ],
+        "scaledFraction": [
+          "24942879736",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "group": "National institutes",
+        "rawFraction": [
+          "331845587",
+          "6126120"
+        ],
+        "scaledFraction": [
+          "145016521519",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Other institutions",
+        "rawFraction": [
+          "51478255",
+          "1225224"
+        ],
+        "scaledFraction": [
+          "112479987175",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Universities",
+        "rawFraction": [
+          "2148107287",
+          "2042040"
+        ],
+        "scaledFraction": [
+          "2816168653257",
+          "2363545417"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "313569023",
+          "2042040"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Companies",
+        "rawFraction": [
+          "4076701",
+          "235620"
+        ],
+        "scaledFraction": [
+          "246595566789",
+          "12766072973"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "group": "National institutes",
+        "rawFraction": [
+          "8488639",
+          "108108"
+        ],
+        "scaledFraction": [
+          "65829395445",
+          "750945469"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Other institutions",
+        "rawFraction": [
+          "801566",
+          "15015"
+        ],
+        "scaledFraction": [
+          "44756239176",
+          "750945469"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Universities",
+        "rawFraction": [
+          "1627855561",
+          "1312740"
+        ],
+        "scaledFraction": [
+          "17673627825777",
+          "12766072973"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "87432071",
+          "540540"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Companies",
+        "rawFraction": [
+          "76523",
+          "6930"
+        ],
+        "scaledFraction": [
+          "510867548",
+          "41130877"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "group": "National institutes",
+        "rawFraction": [
+          "6667471",
+          "80080"
+        ],
+        "scaledFraction": [
+          "100152081891",
+          "1069402802"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Other institutions",
+        "rawFraction": [
+          "146461",
+          "3432"
+        ],
+        "scaledFraction": [
+          "25666557945",
+          "534701401"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Universities",
+        "rawFraction": [
+          "138668623",
+          "102960"
+        ],
+        "scaledFraction": [
+          "1620065522509",
+          "1069402802"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "5133803",
+          "27720"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Companies",
+        "rawFraction": [
+          "22633",
+          "1890"
+        ],
+        "scaledFraction": [
+          "184808471419",
+          "12501177609"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "group": "National institutes",
+        "rawFraction": [
+          "58076063",
+          "600600"
+        ],
+        "scaledFraction": [
+          "9948603820089",
+          "83341184060"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Other institutions",
+        "rawFraction": [
+          "41475823",
+          "900900"
+        ],
+        "scaledFraction": [
+          "2368310969123",
+          "41670592030"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Universities",
+        "rawFraction": [
+          "6450620729",
+          "4478760"
+        ],
+        "scaledFraction": [
+          "88908905507807",
+          "50004710436"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "977169887",
+          "2612610"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Companies",
+        "rawFraction": [
+          "45693",
+          "3080"
+        ],
+        "scaledFraction": [
+          "10927409872",
+          "646599067"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "group": "National institutes",
+        "rawFraction": [
+          "52399021",
+          "656656"
+        ],
+        "scaledFraction": [
+          "6876847516040",
+          "75652090839"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Other institutions",
+        "rawFraction": [
+          "20058463",
+          "471240"
+        ],
+        "scaledFraction": [
+          "2539561883504",
+          "52374524427"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Universities",
+        "rawFraction": [
+          "305974404007",
+          "251170920"
+        ],
+        "scaledFraction": [
+          "944848959573616",
+          "680868817551"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "809803277",
+          "4293520"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Companies",
+        "rawFraction": [
+          "15296731",
+          "720720"
+        ],
+        "scaledFraction": [
+          "80292617502655",
+          "3304580418218"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "group": "National institutes",
+        "rawFraction": [
+          "148646450167",
+          "1722664944"
+        ],
+        "scaledFraction": [
+          "6202273133218075",
+          "62787027946142"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Other institutions",
+        "rawFraction": [
+          "40786461231",
+          "743642900"
+        ],
+        "scaledFraction": [
+          "45336354127162974",
+          "722050821380633"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Universities",
+        "rawFraction": [
+          "30554263710827",
+          "23584103400"
+        ],
+        "scaledFraction": [
+          "1070896388800775523",
+          "722050821380633"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "239241232691",
+          "1133332200"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Companies",
+        "rawFraction": [
+          "38360167",
+          "1801800"
+        ],
+        "scaledFraction": [
+          "7830691050712",
+          "318718943485"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "group": "National institutes",
+        "rawFraction": [
+          "504140617",
+          "6126120"
+        ],
+        "scaledFraction": [
+          "6053720528936",
+          "63743788697"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Other institutions",
+        "rawFraction": [
+          "1094908091",
+          "20540520"
+        ],
+        "scaledFraction": [
+          "11763692529704",
+          "191231366091"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Universities",
+        "rawFraction": [
+          "1297276112981",
+          "872972100"
+        ],
+        "scaledFraction": [
+          "1639757006807984",
+          "956156830455"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "9818660263",
+          "38798760"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Companies",
+        "rawFraction": [
+          "4071637",
+          "240240"
+        ],
+        "scaledFraction": [
+          "10096527844914",
+          "499262806073"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "group": "National institutes",
+        "rawFraction": [
+          "24151591913",
+          "253212960"
+        ],
+        "scaledFraction": [
+          "1761448052990829",
+          "15477146988263"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Other institutions",
+        "rawFraction": [
+          "5461300162",
+          "90207117"
+        ],
+        "scaledFraction": [
+          "21243146918141120",
+          "294065792776997"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Universities",
+        "rawFraction": [
+          "6892793511469",
+          "4311197280"
+        ],
+        "scaledFraction": [
+          "560997571104950441",
+          "294065792776997"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "96465607207",
+          "281801520"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Companies",
+        "rawFraction": [
+          "9653895907",
+          "581981400"
+        ],
+        "scaledFraction": [
+          "1489441676115588",
+          "77672956947835"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "group": "National institutes",
+        "rawFraction": [
+          "44723811907",
+          "563603040"
+        ],
+        "scaledFraction": [
+          "1425034818792741",
+          "15534591389567"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Other institutions",
+        "rawFraction": [
+          "7203894811",
+          "137287920"
+        ],
+        "scaledFraction": [
+          "942312664647666",
+          "15534591389567"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Universities",
+        "rawFraction": [
+          "968423853013",
+          "743642900"
+        ],
+        "scaledFraction": [
+          "116931369708201672",
+          "77672956947835"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "2423492273953",
+          "10708457760"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Companies",
+        "rawFraction": [
+          "18764",
+          "1155"
+        ],
+        "scaledFraction": [
+          "25944182102592",
+          "1384012344071"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "group": "National institutes",
+        "rawFraction": [
+          "1566036023",
+          "13693680"
+        ],
+        "scaledFraction": [
+          "3470017921655331",
+          "26296234537349"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Other institutions",
+        "rawFraction": [
+          "80688900517",
+          "1396755360"
+        ],
+        "scaledFraction": [
+          "3505690660762099",
+          "52592469074698"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Universities",
+        "rawFraction": [
+          "1329737104411",
+          "917867808"
+        ],
+        "scaledFraction": [
+          "12559366951161895",
+          "7513209867814"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "30422409967",
+          "120772080"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Companies",
+        "rawFraction": [
+          "1694465",
+          "72072"
+        ],
+        "scaledFraction": [
+          "59290330084350",
+          "2128426684961"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "group": "National institutes",
+        "rawFraction": [
+          "399058293793",
+          "3951930840"
+        ],
+        "scaledFraction": [
+          "7894171167813126",
+          "65981227233791"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Other institutions",
+        "rawFraction": [
+          "69928123",
+          "1369368"
+        ],
+        "scaledFraction": [
+          "128780330598030",
+          "2128426684961"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Universities",
+        "rawFraction": [
+          "300767364090469",
+          "165981095280"
+        ],
+        "scaledFraction": [
+          "141661428486610899",
+          "65981227233791"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "393415117519",
+          "1070845776"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Companies",
+        "rawFraction": [
+          "11808787871",
+          "501020520"
+        ],
+        "scaledFraction": [
+          "11241966053192",
+          "377714861581"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "group": "National institutes",
+        "rawFraction": [
+          "3288025107844639",
+          "27915610823100"
+        ],
+        "scaledFraction": [
+          "368258812078599568",
+          "2475920917663455"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Other institutions",
+        "rawFraction": [
+          "31548664974251",
+          "485488883880"
+        ],
+        "scaledFraction": [
+          "1766725238558056",
+          "21529747110117"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Universities",
+        "rawFraction": [
+          "217124211085089079",
+          "111662443292400"
+        ],
+        "scaledFraction": [
+          "6079477910382494212",
+          "2475920917663455"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "99256673459",
+          "175615440"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Companies",
+        "rawFraction": [
+          "5618987",
+          "542640"
+        ],
+        "scaledFraction": [
+          "973798542035",
+          "78430848823"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "group": "National institutes",
+        "rawFraction": [
+          "341395603",
+          "3695120"
+        ],
+        "scaledFraction": [
+          "112952442230565",
+          "1019601034699"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Other institutions",
+        "rawFraction": [
+          "224668579",
+          "4025736"
+        ],
+        "scaledFraction": [
+          "204684308897950",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Universities",
+        "rawFraction": [
+          "1665495065749",
+          "1070845776"
+        ],
+        "scaledFraction": [
+          "5704320600190325",
+          "3058803104097"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "15611376377",
+          "45762640"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Companies",
+        "rawFraction": [
+          "2614943",
+          "102960"
+        ],
+        "scaledFraction": [
+          "13639874785761",
+          "452588123930"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "group": "National institutes",
+        "rawFraction": [
+          "18822179",
+          "203112"
+        ],
+        "scaledFraction": [
+          "154281090984009",
+          "1403023184183"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Other institutions",
+        "rawFraction": [
+          "1419539213",
+          "22342320"
+        ],
+        "scaledFraction": [
+          "1057785259498293",
+          "14030231841830"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Universities",
+        "rawFraction": [
+          "3179921171587",
+          "1804142340"
+        ],
+        "scaledFraction": [
+          "14672156285702418",
+          "7015115920915"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "8446431199",
+          "23279256"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Companies",
+        "rawFraction": [
+          "6055381",
+          "267960"
+        ],
+        "scaledFraction": [
+          "3316865219655",
+          "120971970539"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "group": "National institutes",
+        "rawFraction": [
+          "446783017111",
+          "4461857400"
+        ],
+        "scaledFraction": [
+          "109186174070637513",
+          "898700769134231"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Other institutions",
+        "rawFraction": [
+          "12760433149",
+          "148047900"
+        ],
+        "scaledFraction": [
+          "215064340293246",
+          "2056523499163"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Universities",
+        "rawFraction": [
+          "6870593554339",
+          "3262030200"
+        ],
+        "scaledFraction": [
+          "19299497294138251",
+          "7552107303649"
+        ]
+      },
+      {
+        "dimension": "institution_type",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "3686351323",
+          "7464600"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "336213617419",
+          "1230474960"
+        ],
+        "scaledFraction": [
+          "297212837798396",
+          "903884516343"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "1118591380559",
+          "1722664944"
+        ],
+        "scaledFraction": [
+          "4944173902070780",
+          "6327191614401"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "2353965502037",
+          "4306662360"
+        ],
+        "scaledFraction": [
+          "4161811007601416",
+          "6327191614401"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "20428372033",
+          "68359720"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "2700075383",
+          "12252240"
+        ],
+        "scaledFraction": [
+          "3539798827113",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "24373959",
+          "48620"
+        ],
+        "scaledFraction": [
+          "8052473582748",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "378209473",
+          "1021020"
+        ],
+        "scaledFraction": [
+          "5949991429236",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "2681859913",
+          "12252240"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "21836294143",
+          "87297210"
+        ],
+        "scaledFraction": [
+          "24631339793304",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "67531818077",
+          "116396280"
+        ],
+        "scaledFraction": [
+          "57131918093142",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "325052174999",
+          "698377680"
+        ],
+        "scaledFraction": [
+          "45832356674859",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "3240915365",
+          "12697776"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "3703652479",
+          "14549535"
+        ],
+        "scaledFraction": [
+          "49451167899608",
+          "153565466067"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "136039378361",
+          "232792560"
+        ],
+        "scaledFraction": [
+          "227049722484509",
+          "307130932134"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "2192806159",
+          "4564560"
+        ],
+        "scaledFraction": [
+          "62216489149307",
+          "102376977378"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "347862609",
+          "994840"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "16681271322299",
+          "50632381800"
+        ],
+        "scaledFraction": [
+          "65690846467213462",
+          "165678341934581"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "76290660576763",
+          "101264763600"
+        ],
+        "scaledFraction": [
+          "150216310675646347",
+          "165678341934581"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "311250770629",
+          "562582020"
+        ],
+        "scaledFraction": [
+          "110313498126330180",
+          "165678341934581"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "253473515743",
+          "761389200"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "275822090853",
+          "1060499440"
+        ],
+        "scaledFraction": [
+          "3832823774493288",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "46930232039",
+          "81576880"
+        ],
+        "scaledFraction": [
+          "8477852557381272",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "4349092232987",
+          "9544494960"
+        ],
+        "scaledFraction": [
+          "6714998407731928",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "127072211527",
+          "502341840"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "69573845764517",
+          "247633085700"
+        ],
+        "scaledFraction": [
+          "116118748580978873",
+          "346911054711927"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "324746347488317",
+          "495266171400"
+        ],
+        "scaledFraction": [
+          "542001653958001073",
+          "693822109423854"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "10948955733643",
+          "23584103400"
+        ],
+        "scaledFraction": [
+          "127916649836151169",
+          "231274036474618"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "22129521773791",
+          "82544361900"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "40790916147",
+          "129329200"
+        ],
+        "scaledFraction": [
+          "2088168579397224",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "68144538647",
+          "99768240"
+        ],
+        "scaledFraction": [
+          "4522071584614920",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "1800409470313",
+          "3491888400"
+        ],
+        "scaledFraction": [
+          "3413576355713448",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "1333797347473",
+          "3491888400"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "125004029421683",
+          "331962190560"
+        ],
+        "scaledFraction": [
+          "132129259098718931",
+          "290125678913498"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "4175304918669",
+          "5269241120"
+        ],
+        "scaledFraction": [
+          "278037729839087379",
+          "290125678913498"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "96101559264583",
+          "165981095280"
+        ],
+        "scaledFraction": [
+          "101579348142664231",
+          "145062839456749"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "30379178254211",
+          "82990547640"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "3958271421989",
+          "13385572200"
+        ],
+        "scaledFraction": [
+          "6638021174675553",
+          "18541298948167"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "3919047177597",
+          "5949143200"
+        ],
+        "scaledFraction": [
+          "59150179051471521",
+          "74165195792668"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "1773898885103",
+          "4118637600"
+        ],
+        "scaledFraction": [
+          "38672769594130503",
+          "74165195792668"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "169839375271",
+          "581981400"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "148530145381",
+          "486748080"
+        ],
+        "scaledFraction": [
+          "3086307890871799",
+          "8192352775125"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "1291152598553",
+          "1784742960"
+        ],
+        "scaledFraction": [
+          "2438987258666617",
+          "2730784258375"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "537012676055",
+          "1070845776"
+        ],
+        "scaledFraction": [
+          "202883389013579",
+          "327694111005"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "128119038613",
+          "356948592"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "10089391937959",
+          "27663515880"
+        ],
+        "scaledFraction": [
+          "14256310808336067",
+          "29892888504973"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "46212213712981",
+          "55327031760"
+        ],
+        "scaledFraction": [
+          "65297857976442153",
+          "59785777009946"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "14250841754719",
+          "23711585040"
+        ],
+        "scaledFraction": [
+          "46985025265308543",
+          "59785777009946"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "707358417959",
+          "1276777656"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "766311566383211",
+          "1717883742960"
+        ],
+        "scaledFraction": [
+          "2601627767871001345",
+          "4464817558681762"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "570292222381919",
+          "587697069960"
+        ],
+        "scaledFraction": [
+          "36786699804745685095",
+          "29021314131431453"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "10572105569139757",
+          "15951777613200"
+        ],
+        "scaledFraction": [
+          "50249217770121265021",
+          "58042628262862906"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "683698874333719",
+          "1073677339350"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "80605490011",
+          "254963280"
+        ],
+        "scaledFraction": [
+          "2087117952854823",
+          "5114402595136"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "42699001645",
+          "57366738"
+        ],
+        "scaledFraction": [
+          "614225138663325",
+          "639300324392"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "8538146644387",
+          "16062686640"
+        ],
+        "scaledFraction": [
+          "3509178270843057",
+          "5114402595136"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "92960100869",
+          "200783583"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "101534224174789",
+          "292442882160"
+        ],
+        "scaledFraction": [
+          "4919028558596002683",
+          "10787478106529750"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "727368132722423",
+          "877328646480"
+        ],
+        "scaledFraction": [
+          "11746267975334409027",
+          "10787478106529750"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "59394707830037",
+          "102355008756"
+        ],
+        "scaledFraction": [
+          "822141545783372154",
+          "1078747810652975"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "338050220547577",
+          "614130052536"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Early career (1-5 years)",
+        "rawFraction": [
+          "164997252826603",
+          "397886133645"
+        ],
+        "scaledFraction": [
+          "3707818265519422616",
+          "6124902369992361"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Late career (16+ years)",
+        "rawFraction": [
+          "13973470666580947",
+          "15915445345800"
+        ],
+        "scaledFraction": [
+          "39251479102425880123",
+          "30624511849961805"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Mid career (6-15 years)",
+        "rawFraction": [
+          "264503975534651",
+          "418827509100"
+        ],
+        "scaledFraction": [
+          "28233683356519717042",
+          "30624511849961805"
+        ]
+      },
+      {
+        "dimension": "career_stage",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "18407809315543",
+          "20804503720"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "854520724747",
+          "1435554120"
+        ],
+        "scaledFraction": [
+          "1510792641352696",
+          "2109063871467"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Top 1%",
+        "rawFraction": [
+          "5078917",
+          "253968"
+        ],
+        "scaledFraction": [
+          "7250966644220",
+          "301294838781"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "237348808267",
+          "1230474960"
+        ],
+        "scaledFraction": [
+          "209816346508028",
+          "903884516343"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "1423391438099",
+          "2153331180"
+        ],
+        "scaledFraction": [
+          "5033112125118064",
+          "6327191614401"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "20428372033",
+          "68359720"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "5617271003",
+          "12252240"
+        ],
+        "scaledFraction": [
+          "7364242284933",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Top 1%",
+        "rawFraction": [
+          "65097827",
+          "6126120"
+        ],
+        "scaledFraction": [
+          "170686502394",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "8939129",
+          "67320"
+        ],
+        "scaledFraction": [
+          "2132894057658",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "4875356",
+          "9945"
+        ],
+        "scaledFraction": [
+          "7874440994112",
+          "13380826727"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "2681859913",
+          "12252240"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "37324992599",
+          "69837768"
+        ],
+        "scaledFraction": [
+          "10525647912918",
+          "16453335211"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Top 1%",
+        "rawFraction": [
+          "767968343",
+          "49884120"
+        ],
+        "scaledFraction": [
+          "1515969509082",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "7008191221",
+          "43648605"
+        ],
+        "scaledFraction": [
+          "15810479394576",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "136266964759",
+          "232792560"
+        ],
+        "scaledFraction": [
+          "57640926093057",
+          "82266676055"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "3240915365",
+          "12697776"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "1710977140",
+          "2909907"
+        ],
+        "scaledFraction": [
+          "114224833866400",
+          "153565466067"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Top 1%",
+        "rawFraction": [
+          "104623153",
+          "5969040"
+        ],
+        "scaledFraction": [
+          "174616042357",
+          "7875152106"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "16645286423",
+          "116396280"
+        ],
+        "scaledFraction": [
+          "27780983039987",
+          "153565466067"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "44293961707",
+          "77597520"
+        ],
+        "scaledFraction": [
+          "73926622088983",
+          "102376977378"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2022,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "347862609",
+          "994840"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "6983973397981",
+          "10126476360"
+        ],
+        "scaledFraction": [
+          "4435949555040190",
+          "5344462643051"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Top 1%",
+        "rawFraction": [
+          "12012355",
+          "432432"
+        ],
+        "scaledFraction": [
+          "291514930213375",
+          "8719912733399"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "3446662603379",
+          "16877460600"
+        ],
+        "scaledFraction": [
+          "40718871996319506",
+          "165678341934581"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "2009601086177",
+          "2812910100"
+        ],
+        "scaledFraction": [
+          "142448563392570468",
+          "165678341934581"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "253473515743",
+          "761389200"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "28630809563",
+          "52442280"
+        ],
+        "scaledFraction": [
+          "8045486533679504",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Top 1%",
+        "rawFraction": [
+          "66201251",
+          "4221360"
+        ],
+        "scaledFraction": [
+          "12163553053736",
+          "648543589433"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "15030893107",
+          "96409040"
+        ],
+        "scaledFraction": [
+          "2297562196763592",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "107329047307",
+          "187146960"
+        ],
+        "scaledFraction": [
+          "8451518501142408",
+          "12322328199227"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "127072211527",
+          "502341840"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "37028174340587",
+          "61908271425"
+        ],
+        "scaledFraction": [
+          "247200091897758812",
+          "346911054711927"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Top 1%",
+        "rawFraction": [
+          "230677014863",
+          "8323801200"
+        ],
+        "scaledFraction": [
+          "1065464944161751",
+          "32270795787156"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "162696563280721",
+          "990532342800"
+        ],
+        "scaledFraction": [
+          "271540564115523349",
+          "1387644218847708"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "302523150674449",
+          "495266171400"
+        ],
+        "scaledFraction": [
+          "504911138475655381",
+          "693822109423854"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "22129521773791",
+          "82544361900"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "238136998973",
+          "349188840"
+        ],
+        "scaledFraction": [
+          "4515077500528080",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Top 1%",
+        "rawFraction": [
+          "1829645849",
+          "96996900"
+        ],
+        "scaledFraction": [
+          "124884307069344",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "19837915441",
+          "129329200"
+        ],
+        "scaledFraction": [
+          "1015542567255672",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "383993683621",
+          "581981400"
+        ],
+        "scaledFraction": [
+          "4368312144872496",
+          "5286823058927"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2023,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "1333797347473",
+          "3491888400"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "11555739021053",
+          "15089190480"
+        ],
+        "scaledFraction": [
+          "134358577597783231",
+          "145062839456749"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Top 1%",
+        "rawFraction": [
+          "16773153",
+          "767312"
+        ],
+        "scaledFraction": [
+          "3835096812893115",
+          "145062839456749"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "34185572965571",
+          "165981095280"
+        ],
+        "scaledFraction": [
+          "36134150624608547",
+          "145062839456749"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "125198692125149",
+          "165981095280"
+        ],
+        "scaledFraction": [
+          "132335017576282493",
+          "145062839456749"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "30379178254211",
+          "82990547640"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "32178130111627",
+          "53542288800"
+        ],
+        "scaledFraction": [
+          "53962724197198479",
+          "74165195792668"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Top 1%",
+        "rawFraction": [
+          "7609045",
+          "306306"
+        ],
+        "scaledFraction": [
+          "24244700083500",
+          "806143432529"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "9774474688639",
+          "53542288800"
+        ],
+        "scaledFraction": [
+          "16391794052847603",
+          "74165195792668"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "66845302871",
+          "115892400"
+        ],
+        "scaledFraction": [
+          "25895001343288077",
+          "37082597896334"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "169839375271",
+          "581981400"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "5114084953739",
+          "8031343320"
+        ],
+        "scaledFraction": [
+          "19321012955225942",
+          "24577058325375"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Top 1%",
+        "rawFraction": [
+          "1590930871",
+          "82162080"
+        ],
+        "scaledFraction": [
+          "1175059950389729",
+          "49154116650750"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "17362032109",
+          "89237148"
+        ],
+        "scaledFraction": [
+          "131187514615604",
+          "546156851675"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "661375494121",
+          "973496160"
+        ],
+        "scaledFraction": [
+          "13742721392340259",
+          "16384705550250"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "128119038613",
+          "356948592"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "134848387640507",
+          "165981095280"
+        ],
+        "scaledFraction": [
+          "63513590578678797",
+          "59785777009946"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Top 1%",
+        "rawFraction": [
+          "2436430859",
+          "116396280"
+        ],
+        "scaledFraction": [
+          "818209520361957",
+          "29892888504973"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "552075174421",
+          "2911949040"
+        ],
+        "scaledFraction": [
+          "14821562207680587",
+          "59785777009946"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "10761488505191",
+          "13831757940"
+        ],
+        "scaledFraction": [
+          "30411966515669766",
+          "29892888504973"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2024,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "707358417959",
+          "1276777656"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "1277526477526382",
+          "1395780541155"
+        ],
+        "scaledFraction": [
+          "34697619129616535120",
+          "29021314131431453"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Top 1%",
+        "rawFraction": [
+          "501412051939",
+          "18817398600"
+        ],
+        "scaledFraction": [
+          "1010141209951945827",
+          "29021314131431453"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "27532855292195681",
+          "111662443292400"
+        ],
+        "scaledFraction": [
+          "18694808743400867399",
+          "58042628262862906"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "99460160440939357",
+          "111662443292400"
+        ],
+        "scaledFraction": [
+          "67533448939397823403",
+          "58042628262862906"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 1,
+        "group": "Unknown",
+        "rawFraction": [
+          "683698874333719",
+          "1073677339350"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "2736730512181",
+          "4015671660"
+        ],
+        "scaledFraction": [
+          "1124796240506391",
+          "1278600648784"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Top 1%",
+        "rawFraction": [
+          "18135192883",
+          "764889840"
+        ],
+        "scaledFraction": [
+          "156524849773173",
+          "5114402595136"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "856055167",
+          "4635696"
+        ],
+        "scaledFraction": [
+          "1219121004152205",
+          "5114402595136"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "5639010361379",
+          "8031343320"
+        ],
+        "scaledFraction": [
+          "2317633258526769",
+          "2557201297568"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 2,
+        "group": "Unknown",
+        "rawFraction": [
+          "92960100869",
+          "200783583"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "427068876103879",
+          "558300047760"
+        ],
+        "scaledFraction": [
+          "10837726868888137383",
+          "10787478106529750"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Top 1%",
+        "rawFraction": [
+          "4417108621",
+          "196333137"
+        ],
+        "scaledFraction": [
+          "31875163273287816",
+          "1078747810652975"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "1187885486772731",
+          "6141300525360"
+        ],
+        "scaledFraction": [
+          "2740451817984690417",
+          "10787478106529750"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "476366782494947",
+          "614130052536"
+        ],
+        "scaledFraction": [
+          "1098978167215842729",
+          "1078747810652975"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 3,
+        "group": "Unknown",
+        "rawFraction": [
+          "338050220547577",
+          "614130052536"
+        ],
+        "scaledFraction": null
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Bottom 50%",
+        "rawFraction": [
+          "2217382481101217",
+          "2448530053200"
+        ],
+        "scaledFraction": [
+          "80972156062373141189",
+          "61249023699923610"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Top 1%",
+        "rawFraction": [
+          "209158301411",
+          "8438730300"
+        ],
+        "scaledFraction": [
+          "1108073411099359114",
+          "30624511849961805"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Top 1-10%",
+        "rawFraction": [
+          "6233947256145569",
+          "31830890691600"
+        ],
+        "scaledFraction": [
+          "17511157842512903321",
+          "61249023699923610"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Top 10-50%",
+        "rawFraction": [
+          "1058339961522497",
+          "1326287112150"
+        ],
+        "scaledFraction": [
+          "11891507807666776292",
+          "10208170616653935"
+        ]
+      },
+      {
+        "dimension": "pedigree",
+        "year": 2025,
+        "quarter": 4,
+        "group": "Unknown",
+        "rawFraction": [
+          "18407809315543",
+          "20804503720"
+        ],
+        "scaledFraction": null
+      }
+    ],
+    "baselineStatus": "primary-four-domain-context",
+    "matchedBaselineStatus": "partial-primary-matched-inventory"
+  },
+  "matchedGrowth": {
+    "schemaVersion": 1,
+    "method": "atlas-matched-indexed-works-v1",
+    "measurement": {
+      "countUnit": "OpenAlex work ID",
+      "identity": "one indexed work ID; no title collapse",
+      "corpus": "OpenAlex default core (no expansion)",
+      "years": [
+        "2022",
+        "2025"
+      ],
+      "types": [
+        "article",
+        "review",
+        "conference-paper",
+        "book-chapter",
+        "preprint"
+      ],
+      "affiliations": "whole-work involvement; nonexclusive groups",
+      "union": "government|facility OR query; never bucket sum"
+    },
+    "rows": [
+      {
+        "id": "invasive",
+        "label": "Invasive",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 977,
+          "2025": 1490
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 52.50767656090072,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "high",
+        "label": "Ultrasound, TMS and MEG",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 1700,
+          "2025": 3124
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 83.76470588235294,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "eeg",
+        "label": "EEG",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 3761,
+          "2025": 6371
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 69.39643711778783,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "no-technique",
+        "label": "No technique named",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 3010,
+          "2025": 4585
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 52.325581395348834,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "bci",
+        "label": "About BCI",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 1697,
+          "2025": 2840
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 67.35415439010018,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "not-bci",
+        "label": "Not about BCI",
+        "dimension": "method",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete identically classified all-field acquisition awaits a separately scoped bulk or multi-day acquisition. No comparable denominator has been acquired.",
+        "countingMethod": "atlas-primary-publications-v1",
+        "denominatorUniverse": "Selected: all-field core five-type indexed works under the identical local title/abstract classifier and priority rules",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 7751,
+          "2025": 12730
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 64.23687266159206,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "journal",
+        "label": "Journal",
+        "dimension": "venue",
+        "baselineStatus": "matched",
+        "reason": "Complete independently selected NT10 raw indexed works and exhaustive all-science venue cells under identical venue/identity rules.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works classified Journal by preprint > conference > book chapter > journal fallback",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 6357,
+          "2025": 10065
+        },
+        "referenceCounts": {
+          "2022": 5088636,
+          "2025": 6752569
+        },
+        "evidence": [
+          "venue-d",
+          "venue-n"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 58.329400660689004,
+        "referenceGrowthPct": 32.69899831703427,
+        "shares": {
+          "2022": 0.0012492542205809179,
+          "2025": 0.0014905438211738377
+        },
+        "relativeShareGrowthPct": 19.314691647046605,
+        "growthGapPercentagePoints": 25.630402343654737
+      },
+      {
+        "id": "conference",
+        "label": "Conference",
+        "dimension": "venue",
+        "baselineStatus": "matched",
+        "reason": "Complete independently selected NT10 raw indexed works and exhaustive all-science venue cells under identical venue/identity rules.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works classified Conference by preprint > conference > book chapter > journal fallback",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 1931,
+          "2025": 3279
+        },
+        "referenceCounts": {
+          "2022": 577155,
+          "2025": 841744
+        },
+        "evidence": [
+          "venue-d",
+          "venue-n"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 69.80838943552564,
+        "referenceGrowthPct": 45.84366418033284,
+        "shares": {
+          "2022": 0.003345721686548674,
+          "2025": 0.0038954836624912085
+        },
+        "relativeShareGrowthPct": 16.431790431129652,
+        "growthGapPercentagePoints": 23.964725255192803
+      },
+      {
+        "id": "preprint",
+        "label": "Preprint",
+        "dimension": "venue",
+        "baselineStatus": "matched",
+        "reason": "Complete independently selected NT10 raw indexed works and exhaustive all-science venue cells under identical venue/identity rules.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works classified Preprint by preprint > conference > book chapter > journal fallback",
+        "numeratorUniverse": "NT10",
+        "numeratorCounts": {
+          "2022": 651,
+          "2025": 1669
+        },
+        "referenceCounts": {
+          "2022": 646066,
+          "2025": 1171898
+        },
+        "evidence": [
+          "venue-d",
+          "venue-n"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 156.37480798771122,
+        "referenceGrowthPct": 81.38982704553405,
+        "shares": {
+          "2022": 0.0010076369906480143,
+          "2025": 0.0014241853813215825
+        },
+        "relativeShareGrowthPct": 41.339132499064455,
+        "growthGapPercentagePoints": 74.98498094217717
+      },
+      {
+        "id": "asia",
+        "label": "Asia",
+        "dimension": "region",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with Asia affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 3273,
+          "2025": 5614
+        },
+        "referenceCounts": {
+          "2022": 2649257,
+          "2025": 3810682
+        },
+        "evidence": [
+          "asia-n",
+          "asia-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 71.5245951726245,
+        "referenceGrowthPct": 43.83965013586828,
+        "shares": {
+          "2022": 0.0012354407292308749,
+          "2025": 0.0014732271021302749
+        },
+        "relativeShareGrowthPct": 19.247088692586175,
+        "growthGapPercentagePoints": 27.68494503675622
+      },
+      {
+        "id": "us-canada",
+        "label": "US and Canada",
+        "dimension": "region",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with US and Canada affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 1079,
+          "2025": 1436
+        },
+        "referenceCounts": {
+          "2022": 887809,
+          "2025": 985617
+        },
+        "evidence": [
+          "us-canada-n",
+          "us-canada-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 33.08619091751622,
+        "referenceGrowthPct": 11.016784015480807,
+        "shares": {
+          "2022": 0.0012153515001537493,
+          "2025": 0.0014569553893652401
+        },
+        "relativeShareGrowthPct": 19.879342657735364,
+        "growthGapPercentagePoints": 22.06940690203541
+      },
+      {
+        "id": "europe",
+        "label": "Europe",
+        "dimension": "region",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with Europe affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 1759,
+          "2025": 2067
+        },
+        "referenceCounts": {
+          "2022": 1632013,
+          "2025": 1740536
+        },
+        "evidence": [
+          "europe-n",
+          "europe-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 17.509948834565094,
+        "referenceGrowthPct": 6.649640658499656,
+        "shares": {
+          "2022": 0.0010778100419543226,
+          "2025": 0.0011875652097974418
+        },
+        "relativeShareGrowthPct": 10.183164339803993,
+        "growthGapPercentagePoints": 10.860308176065438
+      },
+      {
+        "id": "education",
+        "label": "Universities",
+        "dimension": "institution",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with Universities affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 5544,
+          "2025": 8322
+        },
+        "referenceCounts": {
+          "2022": 4783387,
+          "2025": 6204496
+        },
+        "evidence": [
+          "institutions-n",
+          "institutions-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 50.108225108225106,
+        "referenceGrowthPct": 29.709262495382458,
+        "shares": {
+          "2022": 0.0011590113867015151,
+          "2025": 0.0013412854162529882
+        },
+        "relativeShareGrowthPct": 15.72668151865318,
+        "growthGapPercentagePoints": 20.39896261284265
+      },
+      {
+        "id": "company",
+        "label": "Companies",
+        "dimension": "institution",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with Companies affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 164,
+          "2025": 226
+        },
+        "referenceCounts": {
+          "2022": 178319,
+          "2025": 209528
+        },
+        "evidence": [
+          "institutions-n",
+          "institutions-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 37.80487804878049,
+        "referenceGrowthPct": 17.501780516938744,
+        "shares": {
+          "2022": 0.0009197000880444596,
+          "2025": 0.0010786147913405368
+        },
+        "relativeShareGrowthPct": 17.27897010795926,
+        "growthGapPercentagePoints": 20.303097531841743
+      },
+      {
+        "id": "government-facility",
+        "label": "Government agencies and research facilities",
+        "dimension": "institution",
+        "baselineStatus": "matched",
+        "reason": "Independent P2 and all-research API counts under identical whole-work rules; not legacy author-fractional growth.",
+        "countingMethod": "atlas-matched-indexed-works-v1",
+        "denominatorUniverse": "All five-type core indexed works with Government agencies and research facilities affiliation involvement; OR union for government/facility",
+        "numeratorUniverse": "P2",
+        "numeratorCounts": {
+          "2022": 1240,
+          "2025": 1498
+        },
+        "referenceCounts": {
+          "2022": 1096470,
+          "2025": 1144671
+        },
+        "evidence": [
+          "government-facility-n",
+          "government-facility-d"
+        ],
+        "countUnit": "OpenAlex work ID",
+        "neuroGrowthPct": 20.806451612903224,
+        "referenceGrowthPct": 4.396016306875701,
+        "shares": {
+          "2022": 0.0011309018942606728,
+          "2025": 0.0013086729724086658
+        },
+        "relativeShareGrowthPct": 15.719407585236281,
+        "growthGapPercentagePoints": 16.410435306027523
+      },
+      {
+        "id": "early",
+        "label": "Early career (1-5 years)",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "20623936073415059885395284486800841288314467847/16977388886038135053868888500099364046776365",
+          "2025": "774043705689610531076223585925518267147934196455952915558577829/377187885579372855846536667818945685806398751266803860568000"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 68.9301200153736,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "mid",
+        "label": "Mid career (6-15 years)",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "538892603957814345262972286000542092578172461023/237683444404533890754164439001391096654869110",
+          "2025": "3173432213224213950511187695678479261882128729291631586472940347/980688502506369425200995336329258783096636753293690037476800"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 42.72329104105551,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "late",
+        "label": "Late career (16+ years)",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "669540307318533794201975532454008647214445513009/237683444404533890754164439001391096654869110",
+          "2025": "2818825860164545734783044919501596770006056212336002646004924311/612930314066480890750622085205786739435397970808556273423000"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 63.25983423013828,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "top-1",
+        "label": "Top 1%",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "67406858413306043269354406307780520586077723/870635327489135130967635307697403284450070",
+          "2025": "128609899459089361778102369459620127610108952202915046253234823/980688502506369425200995336329258783096636753293690037476800"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 69.38522044971607,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "top-1-10",
+        "label": "Top 1-10%",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "12981230919172794230797169176043421249777147983/16977388886038135053868888500099364046776365",
+          "2025": "5395742378828962610307611420464608378113983299878224978667316523/4903442512531847126004976681646293915483183766468450187384000"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 43.91469419692066,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      },
+      {
+        "id": "top-10-50",
+        "label": "Top 10-50%",
+        "dimension": "author",
+        "baselineStatus": "unavailable",
+        "reason": "Reference selected; complete type-filtered full-byline all-field cohort acquisition and count-only sizing remain pending. Author histories alone cannot provide this fractional denominator.",
+        "countingMethod": "atlas-primary-publications-v1:quarterly-known-scaled-exact",
+        "denominatorUniverse": "Selected: all-field five-type fractional output of the same historically P2-active author cohort, identical year-specific career/citation-rank bins and coverage policy",
+        "numeratorUniverse": "P2 author-fractional",
+        "numeratorCounts": {
+          "2022": "667111280470410343177609780988722375750299862199/237683444404533890754164439001391096654869110",
+          "2025": "695224053790492335298483748435019789445227443176824576367817177/163448083751061570866832556054876463849439458882281672912800"
+        },
+        "referenceCounts": null,
+        "evidence": [
+          "owned-primary:0154aedb5cebb8e31c55027f07282261e7ac95294940db2a02f9f078fca22eea"
+        ],
+        "countUnit": "author-fractional works",
+        "neuroGrowthPct": 51.54639312967405,
+        "referenceGrowthPct": null,
+        "shares": null,
+        "relativeShareGrowthPct": null,
+        "growthGapPercentagePoints": null
+      }
+    ],
+    "venueDenominatorDetail": {
+      "Journal": {
+        "2022": 5088636,
+        "2025": 6752569
+      },
+      "Conference": {
+        "2022": 577155,
+        "2025": 841744
+      },
+      "Preprint": {
+        "2022": 646066,
+        "2025": 1171898
+      },
+      "Book chapter": {
+        "2022": 964546,
+        "2025": 868887
+      }
+    },
+    "evidence": {
+      "asia-d": {
+        "retrievedAt": "2026-11-30T09:19:57.978133+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cauthorships.institutions.continent%3Aasia&group_by=publication_year&per_page=100",
+        "responseSha256": "bb49ed64a3413e3604c3576c5b83f3e4ba45e3c7b9042bcf49c04dfb9d301dc0",
+        "sourceSha256": null
+      },
+      "asia-n": {
+        "retrievedAt": "2026-11-30T09:20:00.033392+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cprimary_topic.id%3AT10429%7CT11601%2Cauthorships.institutions.continent%3Aasia&group_by=publication_year&per_page=100",
+        "responseSha256": "f8210992ccd9541fb5e31243f7d36bce8d398cfa00176d204237076731c2d0a5",
+        "sourceSha256": null
+      },
+      "europe-d": {
+        "retrievedAt": "2026-11-30T09:19:58.313255+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cauthorships.institutions.continent%3Aeurope&group_by=publication_year&per_page=100",
+        "responseSha256": "f8688a184c9a687023059f5a8963586c414a7347b68546544033acb033d1bc24",
+        "sourceSha256": null
+      },
+      "europe-n": {
+        "retrievedAt": "2026-11-30T09:20:00.310173+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cprimary_topic.id%3AT10429%7CT11601%2Cauthorships.institutions.continent%3Aeurope&group_by=publication_year&per_page=100",
+        "responseSha256": "79a047ad03560529beea7924cc99dd0ad44e25a08dcfd8452b395e672aa65c45",
+        "sourceSha256": null
+      },
+      "government-facility-d": {
+        "retrievedAt": "2026-11-30T09:19:59.794130+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cauthorships.institutions.type%3Agovernment%7Cfacility&group_by=publication_year&per_page=100",
+        "responseSha256": "f4081b0b645da47522ee84a29b33dfdd5f996f3f5a7dec1a1d5323d5cb789a8f",
+        "sourceSha256": null
+      },
+      "government-facility-n": {
+        "retrievedAt": "2026-11-30T09:20:01.422491+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cprimary_topic.id%3AT10429%7CT11601%2Cauthorships.institutions.type%3Agovernment%7Cfacility&group_by=publication_year&per_page=100",
+        "responseSha256": "faa659c18bce8fcf4988c7747476f21bf1584002b4a5e48610dae879ae8ca81b",
+        "sourceSha256": null
+      },
+      "institutions-d": {
+        "retrievedAt": "2026-11-30T09:19:59.535577+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint&group_by=publication_year%2Cauthorships.institutions.type%3Ainclude_unknown&per_page=100",
+        "responseSha256": "44dfd36bbf3c838e1680461f4b743539233337661e05c2d8248d716778b5ed67",
+        "sourceSha256": null
+      },
+      "institutions-n": {
+        "retrievedAt": "2026-11-30T09:20:01.163613+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cprimary_topic.id%3AT10429%7CT11601&group_by=publication_year%2Cauthorships.institutions.type%3Ainclude_unknown&per_page=100",
+        "responseSha256": "282c4c54da37c04fec941e1506e11f0f0705a989c432dfa4da7afa0e8c26e158",
+        "sourceSha256": null
+      },
+      "us-canada-d": {
+        "retrievedAt": "2026-11-30T09:19:58.714871+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cauthorships.countries%3Aus%7Cca&group_by=publication_year&per_page=100",
+        "responseSha256": "bb5f7b9ecc336aa642d63a52961cac9bccb7b47196f0ca561afe49146ac147ed",
+        "sourceSha256": null
+      },
+      "us-canada-n": {
+        "retrievedAt": "2026-11-30T09:20:00.941036+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint%2Cprimary_topic.id%3AT10429%7CT11601%2Cauthorships.countries%3Aus%7Cca&group_by=publication_year&per_page=100",
+        "responseSha256": "04180a410d7b7d0eb02a1d6cd2cbf2c29bb928c2308d933a177a1e2c2fa639e3",
+        "sourceSha256": null
+      },
+      "venue-d": {
+        "retrievedAt": "2026-11-30T09:19:59.028763+00:00",
+        "url": "https://api.openalex.org/works?filter=publication_year%3A2022%7C2025%2Ctype%3Aarticle%7Creview%7Cconference-paper%7Cbook-chapter%7Cpreprint&group_by=publication_year%2Ctype%2Cprimary_location.source.type%3Ainclude_unknown&per_page=100",
+        "responseSha256": "7bddf5a96195510b5d1736f2d2f773e4648fc824068262dc9e02ad389fb0ffb5",
+        "sourceSha256": null
+      },
+      "venue-n": {
+        "workCount": 25018,
+        "selection": "NT10-v1",
+        "completeYears": [
+          "2022",
+          "2025"
+        ],
+        "normalizedInputSha256": "47c6b2545323d94d0c66bc1e1e8a4a113d0668d24f5cea36815ac0c51f8f5d5f"
+      }
+    },
+    "completeMatchedInventory": false
+  }
+}
