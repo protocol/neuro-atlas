@@ -32,7 +32,7 @@ export function updateDedicatedChartViewUrl(current: URL, entry: FieldVelocityGr
   const next = new URL(current);
   const retained = segments.filter(segment => !new URLSearchParams(`&${segment}`).has(chartViewQuery));
   if (view === "data") retained.push(`${chartViewQuery}=data`);
-  next.search = retained.join("&");
+  next.search = retained.length ? `?${retained.join("&")}` : "";
   return next;
 }
 const modelKeys = ["extrapolate", "sensory", "benchmark", "voxels"] as const;

@@ -154,6 +154,10 @@ test('only deliberate deep links to the current dedicated chart carry Data; imag
     const other = new URL(`https://atlas.example/neuro-atlas/${path}`);
     assert.equal(updateDedicatedChartViewUrl(other, entry, 'data'), other, 'Only the active dedicated chart may write Data state');
   }
+  const literal = new URL(`https://atlas.example/neuro-atlas/field-velocity/${slug}??flag#section`);
+  const data = updateDedicatedChartViewUrl(literal, entry, 'data');
+  assert.equal(data.search, '??flag&chartView=data');
+  assert.equal(updateDedicatedChartViewUrl(data, entry, 'chart').href, literal.href);
 });
 
 test('the dedicated Data view suspends floating chart measurements and unregisters PNG capture', async () => {
