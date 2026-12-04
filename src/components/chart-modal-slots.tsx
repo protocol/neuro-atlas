@@ -2,6 +2,7 @@
 
 import { Children, createElement, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState, type DetailsHTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import type { ChartView } from "@/lib/standalone-chart-state";
 
 /**
  * Pop-out layout regions. A chart's own components decide what belongs where;
@@ -14,12 +15,13 @@ export type ModalSlots = Partial<Record<ModalSlotKind, HTMLElement | null>>;
 export const ModalSlotsContext = createContext<ModalSlots | null>(null);
 // Standalone charts stay inline in document order, including their SSR evidence.
 export const InlineChartDetail = createContext(false);
-export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string } | null>(null);
+export const DeepInspectorContext = createContext<{ pointTarget: HTMLElement | null; revision: string; chartVisible: boolean } | null>(null);
+const graphViews = ["chart", "data"] as const;
 
 /** Only the primary dedicated page uses these targets. The real renderer owns
  * every evidence node, with ModalSlot's inline SSR fallback retained below. */
-export function DedicatedChartSupport({ children, heading, title, state }: {
-  children: ReactNode; heading: ReactNode; title: string; state: string;
+export function DedicatedChartSupport({ children, heading, title, state, view, setView }: {
+  children: ReactNode; heading: ReactNode; title: string; state: string; view: ChartView; setView: (view: ChartView) => void;
 }) {
   const id = useId();
   const [slots, setSlots] = useState<ModalSlots>({});
@@ -28,6 +30,8 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
   const slotRef = (kind: ModalSlotKind) => refs.current[kind] ??= (node: HTMLElement | null) =>
     setSlots(previous => previous[kind] === node ? previous : { ...previous, [kind]: node });
   const [tab, setTab] = useState("sources");
+  const viewTabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const showingData = !!slots.data && view === "data";
   const [hidden, setHidden] = useState(false);
   const reopen = useRef<HTMLButtonElement>(null);
   const hide = useRef<HTMLButtonElement>(null);
@@ -38,26 +42,45 @@ export function DedicatedChartSupport({ children, heading, title, state }: {
     focusAfterToggle.current = false;
   }, [hidden]);
   const tabs = [{ id: "sources", label: "Sources", kind: "sources" }, { id: "method", label: "Method", kind: "reading" }] as const;
-  return <DeepInspectorContext.Provider value={{ pointTarget, revision: state }}>
+  return <DeepInspectorContext.Provider value={{ pointTarget, revision: `${view}:${state}`, chartVisible: !showingData }}>
     <ModalSlotsContext.Provider value={slots}>
       <div className="pc-detail graph-detail metrics-index graph-deep-layout" data-deep-layout data-inspector-hidden={hidden || undefined} data-chart-state={state}>
         <div className="graph-chart-column" data-graph-main>
-          <header>{heading}<div ref={slotRef("actions")} />
+          <header>{heading}
+            <div className="graph-view-toolbar">
+              <div className="graph-view-tabs" role="tablist" aria-label="Chart view" hidden={!slots.data}>
+                {graphViews.map((item, index) => <button key={item} ref={node => { viewTabs.current[index] = node; }} type="button" role="tab"
+                  data-graph-view-tab={item} id={`${id}-view-${item}`} aria-controls={`${id}-${item}-panel`}
+                  aria-selected={view === item} tabIndex={view === item ? 0 : -1} onClick={() => setView(item)}
+                  onKeyDown={event => {
+                    const next = event.key === "Home" ? 0 : event.key === "End" ? graphViews.length - 1
+                      : event.key === "ArrowRight" ? (index + 1) % graphViews.length
+                      : event.key === "ArrowLeft" ? (index + graphViews.length - 1) % graphViews.length : null;
+                    if (next === null) return;
+                    event.preventDefault(); setView(graphViews[next]); viewTabs.current[next]?.focus();
+                  }}>{item === "chart" ? "Chart" : "Data"}</button>)}
+              </div>
+              <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
+            </div>
             <button ref={reopen} type="button" data-inspector-reopen hidden={!hidden} aria-controls={`${id}-inspector`} aria-expanded={!hidden}
               onClick={() => { focusAfterToggle.current = true; setHidden(false); }}>Sources &amp; context ↗</button>
           </header>
-          {children}
-          <details className="graph-data" data-graph-data hidden={!slots.data}>
-            <summary>Data</summary>
+          {/* Keep the renderer and its settings mounted: only the active face is exposed. */}
+          <div id={`${id}-chart-panel`} data-graph-chart hidden={showingData}
+            role={slots.data ? "tabpanel" : undefined} aria-labelledby={slots.data ? `${id}-view-chart` : undefined} tabIndex={slots.data ? 0 : undefined}>
+            {children}
+          </div>
+          <div id={`${id}-data-panel`} className="graph-data" data-graph-data role="tabpanel"
+            aria-labelledby={`${id}-view-data`} tabIndex={0} hidden={!showingData}>
             <div className="mx-data" data-graph-data-content ref={slotRef("data")} />
-          </details>
+          </div>
         </div>
         <div className="graph-inspector-column" data-graph-inspector-column hidden={hidden}>
         <aside id={`${id}-inspector`} className="graph-inspector" data-deep-inspector data-graph-inspector hidden={hidden} aria-label="Sources & context">
           <div className="graph-inspector-heading"><h2>Sources &amp; context</h2>
             <button ref={hide} type="button" aria-label="Hide sources panel" onClick={() => { focusAfterToggle.current = true; setHidden(true); }}>×</button>
           </div><p className="graph-inspector-kicker">{title}</p>
-          <section className="graph-point-inspector" aria-label="Point details">
+          <section className="graph-point-inspector" aria-label="Point details" hidden={showingData}>
             <div ref={setPointTarget} data-inspector-point-destination />
             <div className="graph-point-placeholder"><h3>Point details</h3><p>Hover or select a point to see its dates and evidence.</p></div>
           </section>
@@ -121,7 +144,7 @@ export function ModalData({ children, captionOwnsHeading = false }: { children: 
   // Families own their real bodies: ModalTable, draft, Trends and publication
   // emit an immediate <details>; timeline emits a plain list; recording emits
   // two separate bodies with meaningful provenance nested further inside.
-  // Remove only that immediate entry gate once the full-width target mounts.
+  // Remove only that immediate entry gate once the Data view target mounts.
   // Before then (including SSR), keep the original usable inline disclosure.
   if (inspector && slots?.data && isValidElement<DetailsHTMLAttributes<HTMLDetailsElement>>(children) && children.type === "details") {
     const props = { ...children.props };
@@ -153,9 +176,9 @@ export function InspectorPlot({ children, label, enabled = true }: { children: R
   return inspector && enabled ? <div className="graph-plot-scroll" data-inspector-plot-scroll role="region" aria-label={label} tabIndex={0}>{children}</div> : <>{children}</>;
 }
 
-/** A source table, closed by default under one uniform disclosure row. */
+/** A source table with a native disclosure fallback outside the dedicated Data view. */
 export function ModalTable({ summary, children, className }: { summary: ReactNode; children: ReactNode; className?: string }) {
   // These source tables already carry the same accessible caption. In the wide
-  // Data row, keep that caption instead of repeating the old disclosure title.
+  // Data view, keep that caption instead of repeating the old disclosure title.
   return <ModalData captionOwnsHeading><details className={`mx-table${className ? ` ${className}` : ""}`}><summary>{summary}</summary>{children}</details></ModalData>;
 }

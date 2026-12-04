@@ -8,6 +8,9 @@ import { FieldVelocityGraphDetail } from '../src/components/field-velocity-graph
 import { fieldVelocityGraph } from '../src/data/field-velocity-links.ts';
 import { PublicationSourceContext } from '../src/components/publication-source-provider.tsx';
 import { RECORDING_VIEWS } from '../src/data/recording-evidence.ts';
+import { chartCopiedUrl, chartShareUrl } from '../src/lib/chart-export.ts';
+import { graphNavigationHref, legacyGraphDestination } from '../src/lib/field-velocity/graph-navigation.ts';
+import { updateDedicatedChartViewUrl } from '../src/lib/standalone-chart-state.ts';
 import { mount, click, settle } from './modal-helpers.mjs';
 
 globalThis.React = React;
@@ -15,24 +18,27 @@ const detail = slug => React.createElement(FieldVelocityGraphDetail, {
   entry: fieldVelocityGraph(slug), pageHeading: React.createElement('h1', null, fieldVelocityGraph(slug).title),
 });
 
-test('dedicated Data starts closed immediately below the chart within its column, before the inspector in reading order', async () => {
+test('dedicated Data replaces the chart in its column and keeps keyboard focus with the active view', async () => {
   const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
   const Page = mod.default?.default ?? mod.default;
-  const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }));
+  const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }), '', win => {
+    win.history.replaceState({ marker: 42 }, '', '/field-velocity/latency-compression?tag=a&tag=b&q=a%20b&flag#section');
+  });
   try {
     const layout = document.querySelector('[data-deep-layout]');
     const main = layout.querySelector('[data-graph-main]');
     const rail = layout.querySelector('[data-graph-inspector]');
-    const data = layout.querySelector('details[data-graph-data]');
-    assert.ok(data, 'A native Data disclosure exists outside the supporting rail');
-    assert.ok(data.parentElement === main, 'Data must follow the chart in the chart column, not the bottom of the taller track');
-    assert.ok(main.lastElementChild === data, 'Data follows the chart and its controls');
+    const data = layout.querySelector('[data-graph-data]');
+    const chart = layout.querySelector('[data-graph-chart]');
+    const tabs = [...main.querySelectorAll('[data-graph-view-tab]')];
+    assert.ok(data.parentElement === main && chart.parentElement === main, 'The two views use the same chart column');
     assert.equal(rail.parentElement.previousElementSibling, main);
-    assert.ok(data.compareDocumentPosition(rail) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'Stacked layouts read chart → Data → Sources/Method');
+    assert.ok(data.compareDocumentPosition(rail) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'Active main view precedes Sources/Method');
     assert.ok(data.compareDocumentPosition(document.querySelector('.graph-related')) & window.Node.DOCUMENT_POSITION_FOLLOWING);
-    assert.equal(data.open, false);
-    assert.equal(data.hidden, false);
-    assert.equal(data.querySelector(':scope > summary').textContent.trim(), 'Data');
+    assert.equal(data.hidden, true);
+    assert.equal(chart.hidden, false);
+    assert.deepEqual(tabs.map(tab => tab.getAttribute('aria-controls')), [chart.id, data.id]);
+    assert.deepEqual(tabs.map(tab => tab.getAttribute('aria-selected')), ['true', 'false']);
     assert.deepEqual([...rail.querySelectorAll('[role="tab"]')].map(tab => tab.textContent), ['Sources', 'Method']);
     assert.equal(rail.querySelector('table'), null, 'Tables no longer live in the narrow rail');
     const table = data.querySelector('[data-graph-data-content] table');
@@ -44,15 +50,27 @@ test('dedicated Data starts closed immediately below the chart within its column
       assert.equal(style.gridColumn, '', 'The disclosure inherits the chart column, not a grid-spanning row');
       assert.equal(Number.parseFloat(style.minWidth), 0, 'The row can shrink without document overflow');
     } finally { styles.window.close(); }
+    const oldUrl = window.location.href;
+    tabs[0].focus();
+    await act(async () => tabs[0].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+    assert.ok(document.activeElement === tabs[1]);
+    assert.deepEqual(tabs.map(tab => tab.tabIndex), [-1, 0]);
+    assert.equal(chart.hidden, true);
+    assert.equal(data.hidden, false);
+    assert.equal(window.location.href, oldUrl.replace('#section', '&chartView=data#section'), 'Data changes only the dedicated view parameter');
+    assert.equal(window.history.state.marker, 42);
     await click(rail.querySelector('[aria-label="Hide sources panel"]'));
     assert.equal(rail.hidden, true);
     assert.equal(data.hidden, false, 'Hiding Sources does not hide Data');
-    await click(data.querySelector(':scope > summary'));
-    assert.equal(data.open, true, 'The native summary opens Data without custom JavaScript');
-    assert.ok(data.querySelector('table') === table, 'Disclosure and sidebar toggles retain the real table node');
+    assert.ok(data.querySelector('table') === table, 'View and sidebar toggles retain the real table node');
     await click(document.querySelector('[data-inspector-reopen]'));
-    assert.equal(data.open, true);
+    assert.equal(data.hidden, false);
     assert.ok(data.querySelector('table') === table);
+    await act(async () => tabs[1].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true })));
+    assert.ok(document.activeElement === tabs[0]);
+    assert.equal(data.hidden, true);
+    assert.equal(chart.hidden, false);
+    assert.equal(window.location.href, oldUrl, 'Default Chart restores the original URL');
   } finally { await cleanup(); }
 });
 
@@ -83,16 +101,17 @@ test('real family data bodies need no second disclosure; tables, events, heading
         assert.ok(history, 'The second real recording data body is retained');
         assert.ok(history.querySelector('details.pc-provenance'), 'Only the immediate redundant family gate is removed, not meaningful nested provenance');
       }
-      assert.equal(data.open, false, `${slug}: providers do not auto-open Data`);
+      assert.equal(data.hidden, true, `${slug}: providers do not auto-open Data`);
     } finally { await cleanup(); original.window.close(); }
   }
 });
 
-test('Trends source values retain a keyboard-reachable horizontal scroller under the one Data disclosure', async () => {
-  const cleanup = await mount(detail('neurotech-search-terms'));
+test('Trends source values retain a keyboard-reachable horizontal scroller in Data view', async () => {
+  const cleanup = await mount(detail('neurotech-search-terms'), '', win => win.history.replaceState({}, '', '/field-velocity/neurotech-search-terms'));
   try {
     const data = document.querySelector('[data-graph-data]');
-    await click(data.querySelector(':scope > summary'));
+    await click(document.querySelector('[data-graph-view-tab="data"]'));
+    assert.equal(data.hidden, false);
     const scroll = data.querySelector('.pc-table-scroll');
     assert.equal(scroll.getAttribute('tabindex'), '0', 'Removing the family disclosure must not remove its keyboard scroll affordance');
     scroll.focus();
@@ -101,11 +120,77 @@ test('Trends source values retain a keyboard-reachable horizontal scroller under
   } finally { await cleanup(); }
 });
 
+test('fresh Data links restore the same face and keep recording settings; malformed view tokens are inert', async () => {
+  const slug = 'simultaneous-neural-recordings';
+  for (const [query, data] of [['chartView=data', true], ['chartView=table', false], ['chartView=data&chartView=data', false]]) {
+    const cleanup = await mount(detail(slug), '', win => win.history.replaceState({}, '', `/field-velocity/${slug}?recordingView=optical&${query}`));
+    try {
+      assert.equal(document.querySelector('[data-graph-data]').hidden, !data);
+      assert.equal(document.querySelector('[data-graph-chart]').hidden, data);
+      assert.equal(document.querySelector('[data-recording-view-select]').value, 'optical');
+      assert.equal(window.location.search, `?recordingView=optical&${query}`, 'Initial reads never rewrite the address');
+    } finally { await cleanup(); }
+  }
+});
+
+test('only deliberate deep links to the current dedicated chart carry Data; image URLs and peers stay on Chart', () => {
+  const slug = 'simultaneous-neural-recordings';
+  const start = 'https://person:private@atlas.example/neuro-atlas/field-velocity/';
+  const initial = `${start}${slug}?chartView=data&recordingView=optical&token=private&tag=a&tag=b&utm_source=untrusted`;
+  const copied = new URL(chartCopiedUrl(initial, slug));
+  assert.equal(copied.searchParams.get('chartView'), 'data');
+  assert.equal(copied.searchParams.get('recordingView'), 'optical');
+  assert.equal(copied.username + copied.password, '');
+  assert.ok(!copied.searchParams.has('tag') && !copied.searchParams.has('token'));
+  assert.notEqual(copied.searchParams.get('utm_source'), 'untrusted');
+  assert.equal(new URL(chartShareUrl(initial, slug)).searchParams.get('chartView'), null);
+  assert.equal(new URL(chartCopiedUrl(initial, 'citation-latency')).searchParams.get('chartView'), null);
+  assert.equal(new URL(chartCopiedUrl(`${initial}&chartView=data`, slug)).searchParams.get('chartView'), null);
+  assert.ok(!graphNavigationHref('citation-latency', initial).includes('chartView'));
+  const legacy = legacyGraphDestination('https://atlas.example/neuro-atlas/field-velocity?chartView=data&tag=a&tag=b#simultaneously-recorded-neurons', '/neuro-atlas');
+  assert.equal(legacy, '/neuro-atlas/field-velocity/simultaneous-neural-recordings?tag=a&tag=b');
+  const entry = fieldVelocityGraph(slug);
+  for (const path of ['field-velocity#simultaneously-recorded-neurons', 'field-velocity/citation-latency']) {
+    const other = new URL(`https://atlas.example/neuro-atlas/${path}`);
+    assert.equal(updateDedicatedChartViewUrl(other, entry, 'data'), other, 'Only the active dedicated chart may write Data state');
+  }
+  const literal = new URL(`https://atlas.example/neuro-atlas/field-velocity/${slug}??flag#section`);
+  const data = updateDedicatedChartViewUrl(literal, entry, 'data');
+  assert.equal(data.search, '??flag&chartView=data');
+  assert.equal(updateDedicatedChartViewUrl(data, entry, 'chart').href, literal.href);
+});
+
+test('the dedicated Data view suspends floating chart measurements and unregisters PNG capture', async () => {
+  const slug = 'neurotech-search-terms';
+  const cleanup = await mount(detail(slug), '', win => {
+    win.history.replaceState({}, '', `/field-velocity/${slug}`);
+    win.SVGElement.prototype.getScreenCTM = () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+    win.SVGElement.prototype.setPointerCapture = () => {};
+    win.SVGElement.prototype.hasPointerCapture = () => false;
+  });
+  try {
+    const svg = document.querySelector('[data-graph-chart] .gt-plot svg');
+    const move = (type, x) => svg.dispatchEvent(new window.PointerEvent(type, { bubbles: true, clientX: x, clientY: 120, button: 0, pointerId: 1, isPrimary: true }));
+    await act(async () => { move('pointerdown', 100); move('pointermove', 500); move('pointerup', 500); });
+    assert.ok(document.body.querySelector('[data-chart-measure]'), 'A real drag produces a portaled readout');
+    const registered = () => window.neuroAtlas.charts().find(chart => chart.anchor === slug).open;
+    assert.equal(registered(), true);
+    await click(document.querySelector('[data-graph-view-tab="data"]'));
+    assert.equal(document.body.querySelector('[data-chart-measure]'), null, 'Body-level chart portal must disappear with the chart');
+    assert.equal(registered(), false);
+    await assert.rejects(window.neuroAtlas.exportChart(slug), /graph not ready/i);
+    await click(document.querySelector('[data-graph-view-tab="chart"]'));
+    assert.equal(registered(), true);
+    assert.ok(document.body.querySelector('[data-chart-measure]'), 'Returning to Chart preserves the measurement');
+  } finally { await cleanup(); }
+});
+
 test('no-JS fallback keeps actual family disclosures usable inline and does not present an empty Data action', () => {
   const dom = new JSDOM(renderToStaticMarkup(detail('latency-compression')));
   try {
     const doc = dom.window.document;
-    assert.equal(doc.querySelector('[data-graph-data]').hidden, true, 'The portal target is not a misleading empty no-JS disclosure');
+    assert.equal(doc.querySelector('[data-graph-data]').hidden, true, 'The empty portal target is hidden without JS');
+    assert.equal(doc.querySelector('[data-graph-view-tab="data"]').closest('[role="tablist"]').hidden, true);
     const fallback = doc.querySelector('[data-graph-main] details.mx-table');
     assert.ok(fallback, 'The original source table retains its native inline fallback before targets mount');
     assert.equal(fallback.open, false);
@@ -115,21 +200,26 @@ test('no-JS fallback keeps actual family disclosures usable inline and does not 
   } finally { dom.window.close(); }
 });
 
-test('an open Data disclosure follows the real selected recording view and its source downloads without resetting', async () => {
+test('Data and source downloads follow the selected recording view across Chart/Data switches', async () => {
   const cleanup = await mount(detail('simultaneous-neural-recordings'), '', win => win.history.replaceState({}, '', '/field-velocity/simultaneous-neural-recordings'));
   try {
     const data = document.querySelector('[data-graph-data]');
-    await click(data.querySelector(':scope > summary'));
     const selector = document.querySelector('[data-recording-view-select]');
     await act(async () => { selector.value = 'optical'; selector.dispatchEvent(new Event('change', { bubbles: true })); });
+    const selectedUrl = window.location.href;
+    await click(document.querySelector('[data-graph-view-tab="data"]'));
     assert.ok(document.querySelector('[data-graph-data]') === data);
-    assert.equal(data.open, true);
+    assert.equal(data.hidden, false);
     const view = RECORDING_VIEWS.find(view => view.id === 'optical');
     assert.equal(data.querySelectorAll('.mx-table [data-source-observation]').length, view.points.length);
     const exported = JSON.parse(decodeURIComponent(data.querySelector('[data-recording-source-json]').getAttribute('href').split(',')[1]));
     assert.deepEqual(exported.view, view, 'The relocated download still comes from the selected producer view');
     assert.equal(data.querySelector('[data-recording-source-csv]').getAttribute('download'), 'neuro-atlas-recording-optical.csv');
     assert.ok(data.querySelector('[data-recording-history]'), 'Changing view does not discard the independent inherited history body');
+    await click(document.querySelector('[data-graph-view-tab="chart"]'));
+    assert.ok(document.querySelector('[data-recording-view-select]') === selector);
+    assert.equal(selector.value, 'optical');
+    assert.equal(window.location.href, selectedUrl);
   } finally { await cleanup(); }
 });
 
@@ -145,18 +235,18 @@ test('live publication-provider replacement updates the existing wide source tab
     replace = setSnapshot;
     return React.createElement(PublicationSourceContext.Provider, { value: snapshot }, detail('neurotech-papers-per-year'));
   }
-  const cleanup = await mount(React.createElement(Harness));
+  const cleanup = await mount(React.createElement(Harness), '', win => win.history.replaceState({}, '', '/field-velocity/neurotech-papers-per-year'));
   try {
     await settle();
     const data = document.querySelector('[data-graph-data]');
     const source = () => JSON.parse(decodeURIComponent(data.querySelector('a[download$="-source.json"]').getAttribute('href').split(',')[1]));
     assert.deepEqual(source().tables.nt_yearly, bundled.tables.nt_yearly);
-    await click(data.querySelector(':scope > summary'));
+    await click(document.querySelector('[data-graph-view-tab="data"]'));
     await click(document.querySelector('[aria-label="Hide sources panel"]'));
     await act(async () => replace(next));
     await settle();
     assert.ok(document.querySelector('[data-graph-data]') === data);
-    assert.equal(data.open, true);
+    assert.equal(data.hidden, false);
     assert.equal(document.querySelector('[data-graph-inspector]').hidden, true);
     assert.deepEqual(source().tables.nt_yearly, next.tables.nt_yearly);
     assert.equal(source().source.sourceHash, next.source.sourceHash);

@@ -97,7 +97,7 @@ test('BCI Sources cards disclose the actual source date and basis separately fro
 });
 
 test('latency Sources exposes the five real date/source pairs plus review credit; full-width Data opens in one action', async () => {
-  const cleanup = await mount(detail());
+  const cleanup = await mount(detail(), '', win => win.history.replaceState({}, '', '/field-velocity/latency-compression'));
   try {
     const sources = document.querySelector('[data-inspector-panel="sources"]');
     const cards = [...sources.querySelectorAll('[data-inspector-source]')];
@@ -110,9 +110,9 @@ test('latency Sources exposes the five real date/source pairs plus review credit
     assert.ok(sources.querySelector(`a[href="${TRANSLATION_EVIDENCE.corpusUrl}"]`));
     assert.ok(sources.textContent.includes(TRANSLATION_EVIDENCE.checkedAt));
     const data = document.querySelector('[data-graph-data]');
-    assert.equal(data.open, false);
-    await click(data.querySelector(':scope > summary'));
-    assert.equal(data.open, true);
+    assert.equal(data.hidden, true);
+    await click(document.querySelector('[data-graph-view-tab="data"]'));
+    assert.equal(data.hidden, false);
     assert.equal(data.querySelectorAll('[data-graph-data-content] > details').length, 0, 'Data does not require a second disclosure action');
   } finally { await cleanup(); }
 });
