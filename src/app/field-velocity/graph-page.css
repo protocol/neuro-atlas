@@ -42,13 +42,13 @@
 .graph-chart-column { min-width: 0; }
 .graph-inspector-column { min-width: 0; align-self: stretch; }
 .graph-chart-column > header { margin-bottom: 1.5rem; }
-.graph-view-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-block-start: 1rem; }
-.graph-view-tabs { display: inline-flex; flex: none; gap: .125rem; margin-inline-start: auto; padding: .1875rem; border: 1px solid var(--border-strong); border-radius: .625rem; background: var(--background); }
+.graph-view-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "actions tabs"; align-items: start; gap: .65rem 1rem; margin-block-start: 1rem; }
+.graph-view-tabs { grid-area: tabs; justify-self: end; display: inline-flex; gap: .125rem; padding: .1875rem; border: 1px solid var(--border-strong); border-radius: .625rem; background: var(--background); }
 .graph-view-tabs button { min-width: 4rem; min-height: 36px; padding: .3rem .65rem; border: 1px solid transparent; border-radius: .4375rem; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 600; cursor: pointer; }
 .graph-view-tabs button[aria-selected="true"] { border-color: var(--border); background: var(--surface); color: var(--foreground); }
 .graph-view-tabs button[aria-selected="false"]:hover { color: var(--foreground); }
 .graph-view-tabs button:focus-visible, .graph-chart-column > [role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.graph-view-actions { min-width: 0; }
+.graph-view-actions { grid-area: actions; min-width: 0; }
 .graph-view-actions[data-primary-view="data"] :is([data-chart-share], [data-exploration-export-disabled]) { display: none; }
 .graph-inspector { box-sizing: border-box; min-width: 0; position: sticky; top: 1.5rem; max-height: calc(100dvh - 3rem); overflow: auto; overscroll-behavior: contain; padding: 1.1rem; border: 1px solid var(--border); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 85%, var(--background)); color: var(--foreground); font-size: .8125rem; line-height: 1.6; overflow-wrap: anywhere; }
 .graph-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -107,4 +107,7 @@
   .graph-chart-column .chart-actions button { min-height: 44px; }
   .graph-view-tabs button { min-height: 44px; }
   .graph-chart-column .graph-data > .mx-data { padding: .85rem; }
+}
+@media (max-width: 550px) {
+  .graph-view-toolbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "actions"; }
 }

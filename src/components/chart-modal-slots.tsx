@@ -48,7 +48,6 @@ export function DedicatedChartSupport({ children, heading, title, state, view, s
         <div className="graph-chart-column" data-graph-main>
           <header>{heading}
             <div className="graph-view-toolbar">
-              <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
               <div className="graph-view-tabs" role="tablist" aria-label="Chart view" hidden={!slots.data}>
                 {graphViews.map((item, index) => <button key={item} ref={node => { viewTabs.current[index] = node; }} type="button" role="tab"
                   data-graph-view-tab={item} id={`${id}-view-${item}`} aria-controls={`${id}-${item}-panel`}
@@ -61,6 +60,7 @@ export function DedicatedChartSupport({ children, heading, title, state, view, s
                     event.preventDefault(); setView(graphViews[next]); viewTabs.current[next]?.focus();
                   }}>{item === "chart" ? "Chart" : "Data"}</button>)}
               </div>
+              <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
             </div>
             <button ref={reopen} type="button" data-inspector-reopen hidden={!hidden} aria-controls={`${id}-inspector`} aria-expanded={!hidden}
               onClick={() => { focusAfterToggle.current = true; setHidden(false); }}>Sources &amp; context ↗</button>

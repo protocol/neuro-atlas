@@ -10,6 +10,7 @@ import { PublicationSourceContext } from '../src/components/publication-source-p
 import { RECORDING_VIEWS } from '../src/data/recording-evidence.ts';
 import { chartCopiedUrl, chartShareUrl } from '../src/lib/chart-export.ts';
 import { graphNavigationHref, legacyGraphDestination } from '../src/lib/field-velocity/graph-navigation.ts';
+import { updateDedicatedChartViewUrl } from '../src/lib/standalone-chart-state.ts';
 import { mount, click, settle } from './modal-helpers.mjs';
 
 globalThis.React = React;
@@ -21,7 +22,7 @@ test('dedicated Data replaces the chart in its column and keeps keyboard focus w
   const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
   const Page = mod.default?.default ?? mod.default;
   const cleanup = await mount(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }), '', win => {
-    win.history.replaceState({ marker: 42 }, '', '/field-velocity/latency-compression?tag=a&tag=b#section');
+    win.history.replaceState({ marker: 42 }, '', '/field-velocity/latency-compression?tag=a&tag=b&q=a%20b&flag#section');
   });
   try {
     const layout = document.querySelector('[data-deep-layout]');
@@ -56,9 +57,7 @@ test('dedicated Data replaces the chart in its column and keeps keyboard focus w
     assert.deepEqual(tabs.map(tab => tab.tabIndex), [-1, 0]);
     assert.equal(chart.hidden, true);
     assert.equal(data.hidden, false);
-    const expectedDataUrl = new URL(oldUrl);
-    expectedDataUrl.searchParams.set('chartView', 'data');
-    assert.equal(window.location.href, expectedDataUrl.href, 'Data changes only the dedicated view parameter');
+    assert.equal(window.location.href, oldUrl.replace('#section', '&chartView=data#section'), 'Data changes only the dedicated view parameter');
     assert.equal(window.history.state.marker, 42);
     await click(rail.querySelector('[aria-label="Hide sources panel"]'));
     assert.equal(rail.hidden, true);
@@ -108,10 +107,11 @@ test('real family data bodies need no second disclosure; tables, events, heading
 });
 
 test('Trends source values retain a keyboard-reachable horizontal scroller in Data view', async () => {
-  const cleanup = await mount(detail('neurotech-search-terms'));
+  const cleanup = await mount(detail('neurotech-search-terms'), '', win => win.history.replaceState({}, '', '/field-velocity/neurotech-search-terms'));
   try {
     const data = document.querySelector('[data-graph-data]');
     await click(document.querySelector('[data-graph-view-tab="data"]'));
+    assert.equal(data.hidden, false);
     const scroll = data.querySelector('.pc-table-scroll');
     assert.equal(scroll.getAttribute('tabindex'), '0', 'Removing the family disclosure must not remove its keyboard scroll affordance');
     scroll.focus();
@@ -149,6 +149,11 @@ test('only deliberate deep links to the current dedicated chart carry Data; imag
   assert.ok(!graphNavigationHref('citation-latency', initial).includes('chartView'));
   const legacy = legacyGraphDestination('https://atlas.example/neuro-atlas/field-velocity?chartView=data&tag=a&tag=b#simultaneously-recorded-neurons', '/neuro-atlas');
   assert.equal(legacy, '/neuro-atlas/field-velocity/simultaneous-neural-recordings?tag=a&tag=b');
+  const entry = fieldVelocityGraph(slug);
+  for (const path of ['field-velocity#simultaneously-recorded-neurons', 'field-velocity/citation-latency']) {
+    const other = new URL(`https://atlas.example/neuro-atlas/${path}`);
+    assert.equal(updateDedicatedChartViewUrl(other, entry, 'data'), other, 'Only the active dedicated chart may write Data state');
+  }
 });
 
 test('the dedicated Data view suspends floating chart measurements and unregisters PNG capture', async () => {

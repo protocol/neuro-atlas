@@ -15,11 +15,25 @@ export const standaloneChartStateKeys = ["chartHidden", "chartModel", "chartBase
 export const chartViewQuery = "chartView";
 export type ChartView = "chart" | "data";
 
+export const isDedicatedChartUrl = (url: URL, entry: FieldVelocityGraph) => url.pathname.replace(/\/$/, "").endsWith(graphPath(entry));
+
 export function readDedicatedChartView(url: URL, entry: FieldVelocityGraph): ChartView {
   // Only the matching dedicated page owns the tab, never an overview fragment or a peer.
-  if (!url.pathname.replace(/\/$/, "").endsWith(graphPath(entry))) return "chart";
+  if (!isDedicatedChartUrl(url, entry)) return "chart";
   const values = url.searchParams.getAll(chartViewQuery);
   return values.length === 1 && values[0] === "data" ? "data" : "chart";
+}
+
+export function updateDedicatedChartViewUrl(current: URL, entry: FieldVelocityGraph, view: ChartView) {
+  if (!isDedicatedChartUrl(current, entry) || readDedicatedChartView(current, entry) === view) return current;
+  // Filter only this parameter; do not re-encode someone else's query, even a
+  // bare flag, repeated key or percent-encoded space.
+  const segments = current.search ? current.search.slice(1).split("&") : [];
+  const next = new URL(current);
+  const retained = segments.filter(segment => !new URLSearchParams(`&${segment}`).has(chartViewQuery));
+  if (view === "data") retained.push(`${chartViewQuery}=data`);
+  next.search = retained.join("&");
+  return next;
 }
 const modelKeys = ["extrapolate", "sensory", "benchmark", "voxels"] as const;
 const modelTokens = ["fit", "sensory", "brain-scale", "voxels"] as const;
