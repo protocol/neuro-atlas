@@ -99,9 +99,11 @@ test('Notables 67 reviewed additions reject tampering and unlisted mutations rem
 
 test('Notables 67 events are actually rendered in the 2026 timeline year', () => {
   const doc=new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline))).window.document;
-  for(const label of ['Axoft — research','Paradromics — partner','Neuralink — IDE']) {
-    const marks=[...doc.querySelectorAll('a[aria-label]')].filter(el=>el.getAttribute('aria-label')===label);
-    assert.ok(marks.length>0,label);
+  const frame = doc.querySelector('[aria-label^="2026 timeline."]');
+  assert.ok(frame, 'Actual 2026 timeline frame');
+  for(const url of urls) {
+    const marks=[...frame.querySelectorAll('a[href]')].filter(el=>el.getAttribute('href')===url);
+    assert.equal(marks.length,1,url);
   }
   assert.match(read('src/components/milestone-timeline.tsx'),/const YEARS = \[2024, 2025, 2026\]/);
   const provenance=read('data/notables/notables-67.md');
