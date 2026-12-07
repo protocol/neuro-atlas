@@ -2094,5 +2094,47 @@
     "sourceUrl": "https://bciflex.com/News/dpage",
     "logo": "/logos/zhiran-medical.png",
     "scope": "bci"
+  },
+  {
+    "company": "Axoft",
+    "slug": "axoft",
+    "activity": "research",
+    "stage": "clinical",
+    "amountUsdM": null,
+    "date": "2026-11-19",
+    "datePrecision": "day",
+    "dateBasis": "announcement",
+    "note": "Axoft disclosed preliminary Fleuron probe data from temporary intraoperative recordings at Mass General Brigham and The Panama Clinic, including seven surgical patients and up to 85% of channels with single-unit-spike SNR. A separate five-patient anesthetic-state analysis reported a fifth-patient proof of concept; cohort overlap is undisclosed. November 19 is the company release date; procedure dates are undisclosed. Company-reported conference findings; clinical diagnostic validation remains unestablished.",
+    "sourceUrl": "https://www.biospace.com/press-releases/axoft-unveils-meaningful-clinical-momentum-of-its-ultra-soft-fleuron-brain-computer-interface-probes",
+    "logo": "/logos/axoft.png",
+    "scope": "bci"
+  },
+  {
+    "company": "Paradromics",
+    "slug": "paradromics",
+    "activity": "partner",
+    "stage": "commercial",
+    "amountUsdM": null,
+    "date": "2026-11-23",
+    "datePrecision": "day",
+    "dateBasis": "announcement",
+    "note": "Announced a technical collaboration with NVIDIA to integrate Holoscan and edge computing into BCI speech decoding and the APEX research program. Porting and partner deployment are planned; quoted latency targets describe the roadmap. Connexus remains investigational in Connect-One. November 23 is the announcement date.",
+    "sourceUrl": "https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/",
+    "logo": "/logos/paradromics.png",
+    "scope": "bci"
+  },
+  {
+    "company": "Neuralink",
+    "slug": "neuralink",
+    "activity": "IDE",
+    "stage": "clinical",
+    "amountUsdM": null,
+    "date": "2026-11-25",
+    "datePrecision": "day",
+    "dateBasis": "announcement",
+    "note": "Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational.",
+    "sourceUrl": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+    "logo": "/logos/neuralink.png",
+    "scope": "bci"
   }
 ]
