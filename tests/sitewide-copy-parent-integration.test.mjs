@@ -86,11 +86,14 @@ test('every approved CorTec row field and catalogue label is exact, once, and in
   const edge=CORTEC_DATE_DELTA.files.find(file=>file.path===path);
   const change=edge.delta.changes[0],edit=change.edits[0];
   const rows=path.endsWith('methodology-sources.json')?current.disclosures:current;
-  assert.equal(rows.length,change.afterLength,path+': accepted record count');
+  // Retain the original CorTec checkpoint and exact positional mutation checks;
+  // the separately frozen #67 delta appends three events / five disclosure links.
+  const notables67Appends=path.endsWith('methodology-sources.json')?5:3;
+  assert.equal(rows.length,change.afterLength+notables67Appends,path+': accepted record count plus exact Notables 67 appends');
   assert.deepEqual(rows.slice(edit.afterIndex,edit.afterIndex+edit.after.length),edit.after,path+': all approved fields/rows');
   const before=projectCurrentCorTecDate(current,path);
   const projected=path.endsWith('methodology-sources.json')?before.disclosures:before;
-  assert.equal(projected.length,change.beforeLength,path+': exact predecessor count');
+  assert.equal(projected.length,change.beforeLength+notables67Appends,path+': exact predecessor count plus exact Notables 67 appends');
   assert.deepEqual(projected.slice(edit.beforeIndex,edit.beforeIndex+edit.before.length),edit.before);
   for(let row=0;row<edit.after.length;row++)for(const key of Object.keys(edit.after[row])) {
    const mutated=structuredClone(current),target=path.endsWith('methodology-sources.json')?mutated.disclosures:mutated;
