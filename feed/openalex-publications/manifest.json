@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "snapshotSha256": "2f5125f4243450e4c2e4671477c3e54cc75c0c66f94d521df03b02e6e6375536",
-  "fingerprint": "57483e98a803bd65f364da7ae0effbf38eab5ff53296eb009dd3cb33e7fc068c",
-  "capturedAt": "2026-11-30T09:18:43.866694+00:00",
+  "snapshotSha256": "7bbd3da4d2a6effe6d1c204d1aa18fa319dcb4e6966745b0f9c683da35e7206f",
+  "fingerprint": "847ca18554b3bcdf1b385bd09e7a0595327fd1e5db829604c07603a30e2c712e",
+  "capturedAt": "2026-12-07T05:41:31.092701+00:00",
   "testOnly": false,
   "runtimeHashes": {
     "scripts/publications/acquire.py": "8c06b4156795c7c20bd7d905aa2398e424555e33c822a2e3dcec5da74fa1f1ad",
@@ -21,41 +21,41 @@
     "tsconfig.json": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c"
   },
   "sourceProof": {
-    "acquisitionManifestSha256": "ab756e8530180bda052940cb188b5ee5be3fc9542b64d8fd45f20ba2b1aa3e40",
-    "normalizedSha256": "57c448aad28f3e1cb70ab55b316921185f4b4ba47135a9ee4befbee951f79f81",
+    "acquisitionManifestSha256": "aef76c0e2e1f2f50d35add31b684ded4da5282d8e7210596c63c34a1d2fbcf34",
+    "normalizedSha256": "84b950c301dbabb8a4111a4da4a7c6b92aee0340e67cb31a6c4d9339abd6c770",
     "acquisitionMethodSha256": "0e388e4f7001179e8a0c2760689f2bb58317f5149e009a64af0a2f4f049df249",
-    "historyCoverageSha256": "9b19a91907a655d2674520e19b2b1c3201475b8c026d8b19cc0fc79d6994af60",
-    "acquisitionStartedAt": "2026-11-30T08:53:57.228391+00:00",
-    "acquisitionCompletedAt": "2026-11-30T09:18:43.866694+00:00",
-    "rawReceiptCount": 5187,
-    "scienceInputSha256": "af6e865de8bc643bceac6afc5cd8e4128d01413efaece473e5345e9f18e4fc1c",
-    "matchedInputSha256": "4fb40b27910755fd39acdaff03916a1044face26eb32dff2786e5496c997e47b",
-    "derivationManifestSha256": "aa0dbee27d439c508a53c62df2fe3955bbac84f74b1fd78296158be5080895f4",
+    "historyCoverageSha256": "f6f25458327d2da5f31824358aab136a5337a8c68b5d26f2ce48a9e9cf33b81f",
+    "acquisitionStartedAt": "2026-12-07T05:20:58.190641+00:00",
+    "acquisitionCompletedAt": "2026-12-07T05:41:31.092701+00:00",
+    "rawReceiptCount": 5217,
+    "scienceInputSha256": "3965195607c06dc8b4ec9815e20917cb10f5b4674c0ee026b890a0e456cf8fd3",
+    "matchedInputSha256": "7a1fcd5cc9c7f3005cfc0f8dda842039779fc79bc8ed4dbafbe0b3f50c333682",
+    "derivationManifestSha256": "17811bc7b3c6fd2ae096177804bb942963948b36c0a6b4d5af79700b922c81e6",
     "scienceEvidence": {
       "all": {
-        "responseSha256": "a797e0002f182a69b8dbf8ce9c9d830081f6fdcbb9e670d09ae41b89104e2665",
-        "requestSha256": "96c9f77c9d8e1aa1dfe4275c042fb2325f7dcd6ef75df744ed9ca66e3d5ba0cd",
-        "retrievedAt": "2026-11-30T09:20:01.841398+00:00"
+        "responseSha256": "902dc6c0174a4c279dc95eff371d1271965135d33e0dc32ccbe136d23dcc8c12",
+        "requestSha256": "2d27bed9e029cc0fbd8d7df44782eb33f6e890d08e84b4319c186445fe8c2736",
+        "retrievedAt": "2026-12-07T05:42:44.506719+00:00"
       },
       "life": {
-        "responseSha256": "311fb308958993293c64dc1a0c620c6f1da2afa99fd122b40276bd1d7a7e4bcf",
-        "requestSha256": "8b5811555e3ca0cbfff6d90ce68847174d2cf8be9a60a8019ab1af579e1fdff9",
-        "retrievedAt": "2026-11-30T09:20:02.108259+00:00"
+        "responseSha256": "a3b2f600651e6025de82420845ba8498008b4be8de706fcf63a2be14cedcd36d",
+        "requestSha256": "a0a742d037fb6ff5ceb0363b27060fb35cf871b53a556292b1efceb0067a98ae",
+        "retrievedAt": "2026-12-07T05:42:44.782589+00:00"
       },
       "social": {
-        "responseSha256": "ee5bb3a4b3b618021324bb9068ca7e3d12a595ad8f9aa2ea06ca8553266f0636",
-        "requestSha256": "1ec778022c84831b60742f261701c7abdcf459241ec4171aec0744ee7ba99c23",
-        "retrievedAt": "2026-11-30T09:20:02.505932+00:00"
+        "responseSha256": "13b80366a082c0f71101403f131d57ca54953d5d37c8939e0abf6af9d415c72e",
+        "requestSha256": "f4162c56617f6fde56e3942c32e56d5f8d4a24cf9c04f65749bbe744697c42b8",
+        "retrievedAt": "2026-12-07T05:42:45.085384+00:00"
       },
       "physical": {
-        "responseSha256": "1646cfda0866428b023d799655367ad1df8ba66f6edb1a6eb990fd47e9d7c7f7",
-        "requestSha256": "2710fe74b7bb7c34fe33912f3316abe1ee78f14a28d862df3cffb7f90a7fd127",
-        "retrievedAt": "2026-11-30T09:20:02.779391+00:00"
+        "responseSha256": "d57aa827619bb8e2e66cfc5def7652d4d78d1240fcddd90388d3de0b27d9fea6",
+        "requestSha256": "3e9fc5f68cca87080a05a3ff525cf5f662ce2da894edcd48fede6f4d18672f39",
+        "retrievedAt": "2026-12-07T05:42:45.387633+00:00"
       },
       "health": {
-        "responseSha256": "099b3579dda02023224710f82be54142763308b8078b2e22d2c34bf285be5238",
-        "requestSha256": "a92afd2857b20b9bbbd3271d2642cc40b91a43a204622efb486fd4da7a629ce5",
-        "retrievedAt": "2026-11-30T09:20:03.098823+00:00"
+        "responseSha256": "01e40353fb149806d69279c040b765074d379a1acaf6fbf701f1f55fccb06aa7",
+        "requestSha256": "a4719298b088e68e3f75d15901d8c4e3859b2cebbd508e4f090341ed1904a261",
+        "retrievedAt": "2026-12-07T05:42:45.642361+00:00"
       }
     }
   }
