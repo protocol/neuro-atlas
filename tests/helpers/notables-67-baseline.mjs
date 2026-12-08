@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256, restoreReviewedFile, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
+import { beforeLeadershipCorrection } from './notables-63-leadership-baseline.mjs';
 
 // Historical-only exact inverse. No application/current-data reader imports this.
 // The complete new delta is separately tested against its original Git bytes.
@@ -14,5 +15,5 @@ const sources = [
 ];
 export function beforeNotables67File(value, file) {
   if (!NOTABLES_67_DELTA.files.some(entry => entry.path === file) || !sources.some(source => value.includes(source))) return value;
-  return restoreReviewedFile(value, NOTABLES_67_DELTA, file);
+  return restoreReviewedFile(beforeLeadershipCorrection(value, file), NOTABLES_67_DELTA, file);
 }

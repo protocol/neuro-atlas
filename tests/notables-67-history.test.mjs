@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 import { beforeNotables67File, NOTABLES_67_DELTA } from './helpers/notables-67-baseline.mjs';
+import { beforeLeadershipCorrection } from './helpers/notables-63-leadership-baseline.mjs';
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const encode = (value,entry) => entry.encoding==='json' ? JSON.stringify(value,null,entry.afterFormat.space)+(entry.afterFormat.finalNewline?'\n':'') : value.join('\n');
 
@@ -11,7 +12,8 @@ test('only exact Notables 67 records are reversed before archived goldens; every
     const raw=read(entry.path);const before=beforeNotables67File(raw,entry.path);
     assert.equal(sha256(before),entry.beforeSha256);
     assert.equal(beforeNotables67File(before,entry.path),before,'Older checkpoints need no Notables 67 inverse');
-    const value=entry.encoding==='json'?JSON.parse(raw):raw.split('\n');
+    const reviewed=beforeLeadershipCorrection(raw,entry.path);
+    const value=entry.encoding==='json'?JSON.parse(reviewed):reviewed.split('\n');
     for(const change of entry.delta.changes) {
       if(!change.edits) continue;
       for(const edit of change.edits) {

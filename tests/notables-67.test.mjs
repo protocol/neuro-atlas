@@ -9,7 +9,9 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { restoreReviewedFile, validateReviewedFilesFixture } from '../scripts/qa/build-reviewed-delta.mjs';
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
+import { beforeLeadershipCorrection } from './helpers/notables-63-leadership-baseline.mjs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const reviewed = file => beforeLeadershipCorrection(read(file), file);
 const hash = text => createHash('sha256').update(text).digest('hex');
 const fixture = validateReviewedFilesFixture(JSON.parse(read('tests/fixtures/notables-67-delta.json')));
 const timeline = JSON.parse(read('src/data/milestones.json'));
@@ -19,13 +21,13 @@ const urls = [
   'https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/',
   'https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/',
 ];
-const originals = Object.fromEntries(fixture.files.map(entry => [entry.path, restoreReviewedFile(read(entry.path), fixture, entry.path)]));
+const originals = Object.fromEntries(fixture.files.map(entry => [entry.path, restoreReviewedFile(reviewed(entry.path), fixture, entry.path)]));
 
 test('Notables 67 is an exact five-file delta with every original byte and unrelated record preserved', () => {
   assert.equal(fixture.baselineSha, 'd3209f28216759b03bb51a91462ff97b92161f91');
   assert.deepEqual(fixture.files.map(f => f.path).sort(), ['data/market-memo-q1-2026/milestones.csv','data/funding-index/milestones.csv','src/data/milestones.json','src/data/funding-index.json','src/data/methodology-sources.json'].sort());
   for (const entry of fixture.files) {
-    const raw = read(entry.path), before = originals[entry.path];
+    const raw = reviewed(entry.path), before = originals[entry.path];
     assert.equal(hash(raw), entry.afterSha256, entry.path);
     assert.equal(hash(before), entry.beforeSha256, entry.path);
     const parsed = entry.encoding === 'json' ? JSON.parse(before) : before.split('\n');
@@ -34,9 +36,9 @@ test('Notables 67 is an exact five-file delta with every original byte and unrel
     assert.equal(encoded,raw);
   }
   const oldTimeline = JSON.parse(originals['src/data/milestones.json']);
-  assert.deepEqual(timeline.filter(row => !urls.includes(row.sourceUrl)),oldTimeline);
+  assert.deepEqual(JSON.parse(reviewed('src/data/milestones.json')).filter(row => !urls.includes(row.sourceUrl)),oldTimeline);
   const oldCanonical = parseCsv(originals['data/market-memo-q1-2026/milestones.csv']);
-  assert.deepEqual(parseCsv(read('data/market-memo-q1-2026/milestones.csv')).filter(row => !urls.includes(row.source_url)),oldCanonical);
+  assert.deepEqual(parseCsv(reviewed('data/market-memo-q1-2026/milestones.csv')).filter(row => !urls.includes(row.source_url)),oldCanonical);
   const originalFunding = JSON.parse(originals['src/data/funding-index.json']);
   const restoredFunding = structuredClone(funding);
   restoredFunding.milestones = restoredFunding.milestones.filter(row => row.sourceUrl !== urls[2]);
@@ -77,7 +79,7 @@ test('Notables 67 adds only six classified source links without changing earlier
 
 test('Notables 67 reviewed additions reject tampering and unlisted mutations remain visible', () => {
   for(const entry of fixture.files) {
-    const raw=read(entry.path);
+    const raw=reviewed(entry.path);
     const value=entry.encoding==='json'?JSON.parse(raw):raw.split('\n');
     const encode=v=>entry.encoding==='json'?JSON.stringify(v,null,entry.afterFormat.space)+(entry.afterFormat.finalNewline?'\n':''):v.join('\n');
     for(const change of entry.delta.changes) {
