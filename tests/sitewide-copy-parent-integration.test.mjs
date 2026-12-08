@@ -6,6 +6,7 @@ import {METRIC_CHART_EVIDENCE} from '../src/data/metric-chart-visibility.ts';
 import {beforeNeuronReferences} from './helpers/neuron-reference-baseline.mjs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
 import {CORTEC_DATE_DELTA,currentCorTecDateFileHash,projectCurrentCorTecDate} from './helpers/cortec-date-current.mjs';
+import {currentMilestonesCleanupHash} from './helpers/milestones-cleanup-current.mjs';
 import {PR144_CURRENT_MAIN_INTEGRATION,PUBLICATION_COPY_MAIN_DELTA,PR144_NEURON_MAIN_INTEGRATION,PR144_COPY_RUNTIME_DELTA,currentPublicationCopyHash,restorePr144Integration,restoreBeforePublicationCopyMain,restoreCopyRuntimeSource} from './helpers/pr144-main-integration.mjs';
 import {SITEWIDE_COPY_DELTA,restoreCopyMainFile} from './helpers/sitewide-copy-baseline.mjs';
 
@@ -19,7 +20,7 @@ function assertRaw(text,path) {
  const runtime=PR144_COPY_RUNTIME_DELTA.files.find(file=>file.path===path);
  if(runtime)assert.equal(runtime.beforeSha256,edge?.afterSha256??mainHash(path));
  const raw=path==='src/data/methodology-sources.json'?restorePr144Integration(text,path):text;
- assert.equal(sha256(raw),runtime?.afterSha256??edge?.afterSha256??mainHash(path));
+ assert.equal(sha256(raw),currentMilestonesCleanupHash(path,runtime?.afterSha256??edge?.afterSha256??mainHash(path)));
 }
 const altered=value=>typeof value==='number'?value+1:typeof value==='boolean'?!value:value===null?'UNREVIEWED':value+' UNREVIEWED';
 function exactJsonSerializer(value,text) {

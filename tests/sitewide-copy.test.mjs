@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
 import {currentCorTecDateFileHash} from './helpers/cortec-date-current.mjs';
+import {currentMilestonesCleanupHash} from './helpers/milestones-cleanup-current.mjs';
 import {createHash} from 'node:crypto';
 import {restoreReviewedFile,validateReviewedFilesFixture} from '../scripts/qa/build-reviewed-delta.mjs';
 import {parseCsv} from '../scripts/lib/funding-index.mjs';
@@ -23,7 +24,7 @@ test('site-wide reader copy matches every independently reviewed exact source an
   // The one exact inherited source credit has its own row/count/byte assertion;
   // all other files are checked raw, before historical normalization.
   const raw=file==='src/data/methodology-sources.json'?restorePr144Integration(current,file):current;
-  assert.equal(sha(raw),runtime?.afterSha256??integration?.afterSha256??expected,file+': raw accepted-parent composition');
+  assert.equal(sha(raw),currentMilestonesCleanupHash(file,runtime?.afterSha256??integration?.afterSha256??expected),file+': raw accepted-parent composition');
  }
 });
 test('M→B restores every immutable original copy after hash before prose-only comparisons',()=>{

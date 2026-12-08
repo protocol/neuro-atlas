@@ -11,11 +11,11 @@ export function MilestonesSection() {
       </SectionIntro>
       <MilestoneTimeline />
       <p className="mt-4 text-xs leading-relaxed text-faint">
-        Dates identify events, announcements, or reports, with month-only dates shown at
-        month precision. “Date unverified” marks an older entry whose date remains
-        unverified in the linked source. Clinical / regulatory includes designations,
+        Dates identify events, announcements, or reports. “Date unverified” marks an older
+        entry whose date remains unverified in the linked source. Clinical / regulatory includes designations,
         advisory programs, planned studies, and trials underway. Capital totals sum
-        disclosed financing, including labeled commitments; acquisitions show transaction
+        disclosed financing, including labeled commitments. Annual totals include financing reported by
+        month or year. The cumulative line uses only day-dated financing. Acquisitions show transaction
         values separately. Some sources remain inaccessible, and the source and date
         of some older exchange-rate estimates remain unverified.
       </p>
