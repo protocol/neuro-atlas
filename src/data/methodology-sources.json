@@ -2423,6 +2423,26 @@
     [
       "https://bydrug.pharmcube.com/news/detail/9bd3a548a9454efe82a1c8f8158d4f87",
       "zhiran-medical — supporting round-participation disclosure"
+    ],
+    [
+      "https://www.biospace.com/press-releases/axoft-unveils-meaningful-clinical-momentum-of-its-ultra-soft-fleuron-brain-computer-interface-probes",
+      "Axoft / Business Wire via BioSpace — preliminary temporary Fleuron clinical recordings (Nov 19, 2026; issuer release)"
+    ],
+    [
+      "https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/",
+      "Paradromics — NVIDIA technical collaboration announcement (Nov 23, 2026; primary)"
+    ],
+    [
+      "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+      "Neuralink — LINK pivotal-study authorization announcement (Nov 25, 2026; primary)"
+    ],
+    [
+      "https://neuralink.com/trials/device-control/",
+      "Neuralink — device-control trial and investigational IDE context (primary)"
+    ],
+    [
+      "https://insidebci.com/news/2026-11-20-axoft-fleuron-probe-disorders-of-consciousness-mgb-panama-clinic/",
+      "Inside BCI — Axoft temporary clinical recordings and cohort-overlap limitations (reporting)"
     ]
   ],
   "discovery": [
@@ -2645,6 +2665,10 @@
     [
       "https://finance.biggo.com/news/f7951592-b01f-4102-9858-3245e931cbc9",
       "BigGo — discovery summary with erroneous NeuroXess/NEO attribution; use original Xinmin report for Neuracle"
+    ],
+    [
+      "https://neurotechnology.substack.com/p/notables-67",
+      "Neurotech Futures — Notables #67 (Dec 3, 2026; discovery)"
     ]
   ],
   "ecosystems": [
