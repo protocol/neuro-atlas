@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.mjs';
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
+import { isDeepStrictEqual } from 'node:util';
 const current = await import('./helpers/cortec-date-current.mjs').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
@@ -95,7 +96,10 @@ test('every new reviewed CorTec field, CSV cell, catalog label and historical-sh
       controls++;
     };
     for (const change of entry.delta.changes) for (const edit of change.edits) {
-      const index = edit.afterIndex;
+      const acceptedRows = at(raw, change.path);
+      const indices = acceptedRows.flatMap((_, index) => isDeepStrictEqual(acceptedRows.slice(index,index+edit.after.length),edit.after) ? [index] : []);
+      assert.equal(indices.length, 1, entry.path + ': find the exact current slice once before mutating it');
+      const [index] = indices;
       rejects(value => { at(value, change.path).splice(index, 1); }, 'delete reviewed row/line');
       rejects(value => { at(value, change.path).splice(index, 0, structuredClone(edit.after[0])); }, 'duplicate reviewed row/line');
       const other = index === 0 ? 1 : 0;
