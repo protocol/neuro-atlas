@@ -8,6 +8,7 @@ import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
 import {CORTEC_DATE_DELTA,currentCorTecDateFileHash,projectCurrentCorTecDate} from './helpers/cortec-date-current.mjs';
 import {PR144_CURRENT_MAIN_INTEGRATION,PUBLICATION_COPY_MAIN_DELTA,PR144_NEURON_MAIN_INTEGRATION,PR144_COPY_RUNTIME_DELTA,currentPublicationCopyHash,restorePr144Integration,restoreBeforePublicationCopyMain,restoreCopyRuntimeSource} from './helpers/pr144-main-integration.mjs';
 import {SITEWIDE_COPY_DELTA,restoreCopyMainFile} from './helpers/sitewide-copy-baseline.mjs';
+import {LEADERSHIP_CORRECTION,beforeLeadershipCorrection} from './helpers/notables-63-leadership-baseline.mjs';
 
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -82,13 +83,24 @@ test('accepted financing, CorTec and anatomical source fields remain raw-locked 
 
 test('every approved CorTec row field and catalogue label is exact, once, and in order before date normalization',()=>{
  for(const path of ['src/data/milestones.json','src/data/methodology-sources.json']) {
-  const current=JSON.parse(read(path));
+  const raw=read(path);
+  // Exercise CorTec's original positional and field locks at its accepted
+  // checkpoint. The only later removal is independently verified on raw data.
+  const checkpoint=beforeLeadershipCorrection(raw,path);
+  const current=JSON.parse(checkpoint);
   const edge=CORTEC_DATE_DELTA.files.find(file=>file.path===path);
   const change=edge.delta.changes[0],edit=change.edits[0];
   const rows=path.endsWith('methodology-sources.json')?current.disclosures:current;
   // Retain the original CorTec checkpoint and exact positional mutation checks;
   // the separately frozen #67 delta appends three events / five disclosure links.
   const notables67Appends=path.endsWith('methodology-sources.json')?5:3;
+  if (checkpoint!==raw) {
+   const removed=LEADERSHIP_CORRECTION.files.find(file=>file.path===path).delta.changes[0].edits[0];
+   assert.ok(removed.beforeIndex<edit.afterIndex);
+   const actual=JSON.parse(raw);
+   assert.equal(actual.length,change.afterLength+notables67Appends-1);
+   assert.deepEqual(actual.slice(edit.afterIndex-1,edit.afterIndex-1+edit.after.length),edit.after,path+': exact CorTec fields and position after the single earlier removal');
+  }
   assert.equal(rows.length,change.afterLength+notables67Appends,path+': accepted record count plus exact Notables 67 appends');
   assert.deepEqual(rows.slice(edit.afterIndex,edit.afterIndex+edit.after.length),edit.after,path+': all approved fields/rows');
   const before=projectCurrentCorTecDate(current,path);
