@@ -83,6 +83,18 @@ test('Milestone timeline intro renders exactly the owner-approved replacement pa
   }
 });
 
+test('the timeline note distinguishes the cumulative line from annual totals without promising extra records on the plot', () => {
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestonesSection)));
+  try {
+    const text = dom.window.document.body.textContent.replace(/\s+/g, ' ');
+    assert.doesNotMatch(text, /month-only dates shown/);
+    assert.match(text, /Annual totals include financing reported by month or year\./);
+    assert.match(text, /The cumulative line uses only day-dated financing\./);
+  } finally {
+    dom.window.close();
+  }
+});
+
 test('Milestones omits the entire Memo cut comparison while retaining the sourced capital panel', async t => {
   const memo = JSON.parse(readFileSync(new URL('../src/data/capital.json', import.meta.url), 'utf8'));
   const window = await mount(t);

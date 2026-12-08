@@ -117,26 +117,21 @@ test('Precision source corrections distinguish acute feasibility, co-development
   assert.match(clearance.note, /passive array without wireless capabilities\. The clearance covers the temporary passive array/);
 });
 
-test('All blog-review additions render once in the 2026 Milestone timeline with their direct source links', () => {
+test('Day-dated blog-review additions render once in the 2026 timeline with direct source links', () => {
   globalThis.React = React;
   const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
   try {
     const timeline = dom.window.document.querySelector('[aria-label^="2026 timeline."]');
     assert.ok(timeline);
-    for (const url of [...scienceSources, ...paradromicsSources, ...precisionSources, studySource]) {
+    for (const url of [...scienceSources, ...paradromicsSources, ...precisionSources]) {
       const row = one(url);
-      const links = dom.window.document.querySelectorAll(`a[href="${url}"]`);
+      assert.equal(row.datePrecision, 'day');
+      const links = timeline.querySelectorAll(`a[href="${url}"]`);
       assert.equal(links.length, 1, url);
       assert.equal(links[0].getAttribute('aria-label'), `${row.company} — ${row.activity}`);
-      if (row.datePrecision === 'day') {
-        assert.equal(timeline.contains(links[0]), true, 'Day-dated additions retain a timed plot marker');
-      } else {
-        const periods = dom.window.document.querySelector('[data-milestone-period-records]');
-        assert.equal(periods?.contains(links[0]), true, 'Month-level study remains visible once at its disclosed precision');
-        assert.equal(timeline.contains(links[0]), false, 'A publication month never receives a fabricated first-day plot position');
-        assert.match(links[0].textContent, /Feb 2026/);
-      }
     }
+    assert.equal(timeline.querySelectorAll(`a[href="${studySource}"]`).length, 0,
+      'A publication month never receives a fabricated first-day plot position');
   } finally {
     dom.window.close();
   }

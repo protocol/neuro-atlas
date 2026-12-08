@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "baselineSha": "bbe21f65123ef50b59a0f7c67fd10c06378cec7d",
+  "files": [
+    {
+      "path": "src/components/milestone-timeline.tsx",
+      "beforeSha256": "aa259654f01f589a7a84b1587112de67896ec46dffc9b919899b47e9f6af8506",
+      "afterSha256": "3d94005f9cbef9cf14b7cb6523131b5c0e41a77b67b1dafa3fb25a1707159011",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 821,
+            "afterLength": 777,
+            "edits": [
+              {
+                "beforeIndex": 8,
+                "afterIndex": 8,
+                "before": [
+                  "// (acronyms carry a tooltip; ✕ collapses). Dated records outside these years",
+                  "// and genuinely undated milestones have separate shelves."
+                ],
+                "after": [
+                  "// (acronyms carry a tooltip; ✕ collapses). Genuinely undated milestones",
+                  "// have their own row."
+                ]
+              },
+              {
+                "beforeIndex": 219,
+                "afterIndex": 219,
+                "before": [
+                  "  const { lanes, totalH, undated, periodRecords, outsideRecords } = useMemo(() => {"
+                ],
+                "after": [
+                  "  const { lanes, totalH, undated } = useMemo(() => {"
+                ]
+              },
+              {
+                "beforeIndex": 239,
+                "afterIndex": 239,
+                "before": [
+                  "    const periodRecords = MILESTONES.filter((m) => m.date && m.datePrecision !== \"day\" && yearOf(m.date) === focusYear && matches(m));",
+                  "    const outsideRecords = MILESTONES.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));",
+                  "    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated, periodRecords, outsideRecords };"
+                ],
+                "after": [
+                  "    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated };"
+                ]
+              },
+              {
+                "beforeIndex": 660,
+                "afterIndex": 658,
+                "before": [
+                  "          {periodRecords.length > 0 && (",
+                  "            <section data-milestone-period-records aria-label=\"Period-level records\" className=\"mt-3 border-t border-dashed border-border pt-3\">",
+                  "              <h3 className=\"text-[12px] font-semibold text-foreground\">Period-level records</h3>",
+                  "              <p className=\"mt-1 text-[12px] text-muted\">Shown at disclosed year or month precision. Annual totals include supported amounts; the cumulative line uses day-dated financing.</p>",
+                  "              <div className=\"mt-2 flex flex-wrap gap-2\">",
+                  "                {periodRecords.map((m) => (",
+                  "                  <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target=\"_blank\" rel=\"noreferrer\"",
+                  "                    onMouseEnter={(e) => showTip(e, m)} onMouseLeave={() => setTip(null)}",
+                  "                    onFocus={(e) => showTip(e, m)} onBlur={() => setTip(null)}",
+                  "                    onKeyDown={(e) => { if (e.key === \"Escape\") setTip(null); }}",
+                  "                    aria-describedby={tip?.m === m ? `${filterId}-detail` : undefined}",
+                  "                    aria-label={`${m.company} — ${m.activity}`}",
+                  "                    className=\"flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-dashed border-border-strong bg-surface px-2 py-1.5 text-[12px] focus-visible:outline-2 focus-visible:outline-accent\">",
+                  "                    <FirmLogo src={m.logo} name={m.company} size={LOGO} />",
+                  "                    <span className=\"min-w-0\"><span className=\"font-semibold\">{m.company}</span> · {m.activity}<span className=\"block text-muted\">{milestoneDateLabel(m)}</span></span>",
+                  "                  </a>",
+                  "                ))}",
+                  "              </div>",
+                  "            </section>",
+                  "          )}",
+                  "",
+                  "          {outsideRecords.length > 0 && (",
+                  "            <section data-milestone-outside-years aria-label=\"Outside visible years\" className=\"mt-3 border-t border-dashed border-border pt-3\">",
+                  "              <h3 className=\"text-[12px] font-semibold text-foreground\">Outside visible years</h3>",
+                  "              <p className=\"mt-1 text-[12px] text-muted\">Dated records outside the {YEARS[0]}–{YEARS[YEARS.length - 1]} plotting window.</p>",
+                  "              <div className=\"mt-2 flex flex-wrap gap-2\">",
+                  "                {outsideRecords.map((m) => (",
+                  "                  <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target=\"_blank\" rel=\"noreferrer\"",
+                  "                    onMouseEnter={(e) => showTip(e, m)} onMouseLeave={() => setTip(null)}",
+                  "                    onFocus={(e) => showTip(e, m)} onBlur={() => setTip(null)}",
+                  "                    onKeyDown={(e) => { if (e.key === \"Escape\") setTip(null); }}",
+                  "                    aria-describedby={tip?.m === m ? `${filterId}-detail` : undefined}",
+                  "                    aria-label={`${m.company} — ${m.activity} · ${milestoneDateLabel(m)}`}",
+                  "                    className=\"flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-dashed border-border-strong bg-surface px-2 py-1.5 text-[12px] focus-visible:outline-2 focus-visible:outline-accent\">",
+                  "                    <FirmLogo src={m.logo} name={m.company} size={LOGO} />",
+                  "                    <span className=\"min-w-0\"><span className=\"font-semibold\">{m.company}</span> · {m.activity}<span className=\"block text-muted\">{milestoneDateLabel(m)}</span></span>",
+                  "                  </a>",
+                  "                ))}",
+                  "              </div>",
+                  "            </section>",
+                  "          )}",
+                  ""
+                ],
+                "after": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/sections/milestones-section.tsx",
+      "beforeSha256": "ef86c22dbbfcfa520b9d55bc0e138c39ab627189f08e607508a65ca4839fe91c",
+      "afterSha256": "90a36ddac18e2a327090a47dea5ff269e18f98d8f7ff6059d4fd9c4318116218",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 25,
+            "afterLength": 25,
+            "edits": [
+              {
+                "beforeIndex": 13,
+                "afterIndex": 13,
+                "before": [
+                  "        Dates identify events, announcements, or reports, with month-only dates shown at",
+                  "        month precision. “Date unverified” marks an older entry whose date remains",
+                  "        unverified in the linked source. Clinical / regulatory includes designations,"
+                ],
+                "after": [
+                  "        Dates identify events, announcements, or reports. “Date unverified” marks an older",
+                  "        entry whose date remains unverified in the linked source. Clinical / regulatory includes designations,"
+                ]
+              },
+              {
+                "beforeIndex": 17,
+                "afterIndex": 16,
+                "before": [
+                  "        disclosed financing, including labeled commitments; acquisitions show transaction"
+                ],
+                "after": [
+                  "        disclosed financing, including labeled commitments. Annual totals include financing reported by",
+                  "        month or year. The cumulative line uses only day-dated financing. Acquisitions show transaction"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

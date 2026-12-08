@@ -65,29 +65,10 @@ async function render2024(t) {
   await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
 }
 
-test('the real annual ATM disclosure stays visible at year precision outside the day-positioned plot', async t => {
+test('the real annual ATM amount stays in annual totals and off the day-dated cumulative curve', async t => {
   const record = annualAtm();
   await render2024(t);
-  const anchor = markerFor(record);
-  assert.ok(anchor, 'The source-backed annual activity remains available');
-  assert.equal(Boolean(anchor.closest('[data-milestone-plot]')), false, 'Year precision must not create a January 1 event marker');
-  const shelf = anchor.closest('[data-milestone-period-records]');
-  assert.ok(shelf, 'Period-level records have a distinct visible shelf');
-  assert.ok(anchor.textContent.includes(record.activity), 'Keep the annual ATM scope visible');
-  assert.ok(anchor.textContent.includes('2024'));
-  assert.equal(anchor.style.left, '', 'Shelf placement conveys no fabricated day coordinate');
-  assert.equal(anchor.getAttribute('href'), record.sourceUrl);
-  await act(async () => anchor.focus());
-  const tooltip = document.querySelector('[data-milestone-detail]');
-  assert.ok(tooltip.textContent.includes(record.activity), 'The tooltip preserves the annual ATM activity');
-  assert.match(tooltip.textContent, /Event date 2024/);
-  assert.equal(tooltip.textContent.includes('Jan 1'), false);
-  assert.equal(anchor.getAttribute('aria-describedby'), tooltip.id);
-});
-
-test('the real annual ATM amount stays in annual totals and off the day-dated cumulative curve', async t => {
-  annualAtm();
-  await render2024(t);
+  assert.equal(markerFor(record), undefined, 'Year precision must not create a January 1 event marker');
   const datedFinancing = milestones.filter(row => row.stage === 'capital' && row.date?.startsWith('2024-')
     && row.datePrecision === 'day' && !row.capitalTreatment && row.amountUsdM > 0
     && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
@@ -96,7 +77,7 @@ test('the real annual ATM amount stays in annual totals and off the day-dated cu
   assert.equal(points.length, datedFinancing.length + 1, 'Only the baseline and supported day-dated financing belong on this curve');
   assert.equal(points[0][0], 0);
   assert.ok(points[1][0] > 0, 'No annual aggregate jump at January 1');
-  assert.match(document.querySelector('[data-milestone-period-records]').textContent, /cumulative line uses day-dated financing/i);
+
   const supported = milestones.filter(row => row.stage === 'capital' && row.date?.startsWith('2024-')
     && !row.capitalTreatment && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
   const annualTotal = supported.reduce((sum, row) => sum + (row.amountUsdM ?? 0), 0);
@@ -137,23 +118,14 @@ test('narrow 2024 windows qualify the real annual ATM allocation and month-level
   }
 });
 
-test('all actual month-level milestones retain their disclosed month and exact-day coordinates stay unchanged', async t => {
+test('month-level milestones do not create exact-day markers and exact-day coordinates stay unchanged', async t => {
   await render2024(t);
   for (const year of [2024, 2026]) {
     if (year !== 2024) await click(document.querySelector(`button[aria-label^="Focus ${year}:"]`));
     const partials = milestones.filter(row => row.date?.startsWith(`${year}-`) && row.datePrecision === 'month');
     assert.ok(partials.length > 0, `${year}: exercise actual month-level records`);
     for (const record of partials) {
-      const anchor = markerFor(record);
-      assert.ok(anchor?.closest('[data-milestone-period-records]'), `${record.company}: month-level shelf`);
-      assert.equal(anchor.style.left, '');
-      assert.equal(Boolean(anchor.closest('[data-milestone-plot]')), false);
-      await act(async () => anchor.focus());
-      const detail = document.querySelector('[data-milestone-detail]');
-      const month = new Date(`${record.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-      assert.ok(detail.textContent.includes(month));
-      assert.ok(detail.textContent.includes(record.activity));
-      assert.equal(anchor.getAttribute('href'), record.sourceUrl);
+      assert.equal(markerFor(record), undefined, `${record.company}: a month does not imply a day`);
     }
     const daily = milestones.filter(row => row.date?.startsWith(`${year}-`) && row.datePrecision === 'day');
     assert.equal(document.querySelectorAll('[data-milestone-plot] a').length, daily.length);
@@ -168,7 +140,7 @@ test('all actual month-level milestones retain their disclosed month and exact-d
 });
 
 test('a full selected year includes the real annual ATM amount while BCI-only scope keeps it separate', async t => {
-  annualAtm();
+  const record = annualAtm();
   await render2024(t);
   const full = stageSummary('Capital').querySelector('.tnum').textContent;
   const fullCount = stageSummary('Capital').textContent;
@@ -177,7 +149,12 @@ test('a full selected year includes the real annual ATM amount while BCI-only sc
   assert.equal(stageSummary('Capital').textContent, fullCount);
   assert.equal(stageSummary('Capital').textContent.includes('allocation unknown'), false);
   await click([...document.querySelectorAll('button')].find(button => button.textContent.startsWith('BCI only')));
-  assert.equal(Boolean(markerFor(annualAtm())), false, 'Broader-neurotechnology annual amount follows the existing scope filter');
+  const bci = milestones.filter(row => row.scope === 'bci' && row.stage === 'capital' && row.date?.startsWith('2024-')
+    && !row.capitalTreatment && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
+  assert.notEqual(record.scope, 'bci');
+  assert.equal(stageSummary('Capital').querySelector('.tnum').textContent,
+    `$${Math.round(bci.reduce((sum, row) => sum + (row.amountUsdM ?? 0), 0))}m`,
+    'Broader-neurotechnology annual amount follows the existing scope filter');
 });
 
 test('month-level financing contributes only to a containing window while exact-day records retain their timing', async () => {
@@ -234,7 +211,6 @@ test('a partially overlapping disclosure with no USD amount retains an honest re
     assert.match(summary.textContent, /1 period-level award overlaps · window timing unknown/);
     assert.equal(summary.textContent.includes('$99m'), false, 'Awards remain outside financing amounts');
     assert.equal(document.querySelectorAll('[data-milestone-plot] a').length, 0);
-    assert.equal(document.querySelectorAll('[data-milestone-period-records] a').length, 2);
   } finally {
     if (cleanup) await cleanup();
     milestones.splice(0, milestones.length, ...original);

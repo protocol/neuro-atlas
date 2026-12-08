@@ -3,6 +3,7 @@ import { sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-rev
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { currentNeuronFileHash, withoutCurrentNeuronStudies } from './neuron-reference-current.mjs';
 import { currentCorTecDateFileHash, projectCurrentCorTecDate } from './cortec-date-current.mjs';
+import { currentMilestonesCleanupHash } from './milestones-cleanup-current.mjs';
 
 // Raw-only contract. No historical reader imports, including transitively.
 // Checkpoints and the independent parent projection are pinned separately from
@@ -102,7 +103,8 @@ export function validateCurrentContract(lock, read) {
   assert.equal(union.length, 53); assert.equal(copy.files.length, 49);
   inventory(Object.keys(lock.files), union);
   for (const [file, hash] of Object.entries(lock.files)) {
-    digest(hash); assert.equal(sha256(read(file)), currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash)), file + ': raw frozen M bytes plus exact approved neuron feature and CorTec signing-date correction');
+    const checkpoint = currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash));
+    digest(hash); assert.equal(sha256(read(file)), currentMilestonesCleanupHash(file, checkpoint), file + ': raw frozen M bytes plus exact later changes');
   }
   const composite = validateReviewedFilesFixture(load('financing-copy-composite'));
   const bridge = validateReviewedFilesFixture(load('merge-financing-over-copy'));

@@ -45,15 +45,11 @@ test('the exact-source link shows the signed date as a real time element with th
   } finally { dom.window.close(); }
 });
 
-test('the corrected 2023 grant remains visible as a dated record beside the unchanged plotting window', () => {
+test('the dated 2023 grant is neither plotted nor relabeled as undated', () => {
   const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
   try {
-    const cards = [...dom.window.document.querySelectorAll('[data-milestone-outside-years] a')];
-    const grant = cards.find(card => card.getAttribute('href') === baseline.sourceUrl);
-    assert.ok(grant, 'The dated grant must stay accessible outside the 2024–2026 plot');
-    assert.match(grant.textContent, /CorTec.*grant/);
-    assert.match(grant.textContent, /Apr 6, 2023/);
-    assert.doesNotMatch(grant.getAttribute('aria-label') ?? '', /date unknown/);
+    const visibleLinks = [...dom.window.document.querySelectorAll('a[href]')];
+    assert.equal(visibleLinks.some(link => link.getAttribute('href') === baseline.sourceUrl), false);
   } finally { dom.window.close(); }
 });
 

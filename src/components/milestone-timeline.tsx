@@ -6,8 +6,8 @@
 // into more rows without horizontal scrolling. The current year draws a live
 // "today" line; the Capital lane keeps its sourced cumulative line. The right
 // summary rail is collapsible. Legend pills expand inline into subcategories
-// (acronyms carry a tooltip; ✕ collapses). Dated records outside these years
-// and genuinely undated milestones have separate shelves.
+// (acronyms carry a tooltip; ✕ collapses). Genuinely undated milestones
+// have their own row.
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import MILESTONES from "@/data/milestones.json";
@@ -217,7 +217,7 @@ export function MilestoneTimeline() {
     return subcatsOf(m).some((sub) => sel[m.stage as StageKey]?.has(sub));
   };
 
-  const { lanes, totalH, undated, periodRecords, outsideRecords } = useMemo(() => {
+  const { lanes, totalH, undated } = useMemo(() => {
     let y = PLOT_TOP;
     const lanes = [];
     for (const stage of STAGES.filter((s) => sel[s.key].size > 0)) {
@@ -237,9 +237,7 @@ export function MilestoneTimeline() {
       lanes.push({ stage, placed, height, top });
     }
     const undated = MILESTONES.filter((m) => !m.date && matches(m));
-    const periodRecords = MILESTONES.filter((m) => m.date && m.datePrecision !== "day" && yearOf(m.date) === focusYear && matches(m));
-    const outsideRecords = MILESTONES.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));
-    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated, periodRecords, outsideRecords };
+    return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel, focusYear, scopeFilter, plotWidth]);
 
@@ -657,48 +655,6 @@ export function MilestoneTimeline() {
               );
             })}
           </div>
-
-          {periodRecords.length > 0 && (
-            <section data-milestone-period-records aria-label="Period-level records" className="mt-3 border-t border-dashed border-border pt-3">
-              <h3 className="text-[12px] font-semibold text-foreground">Period-level records</h3>
-              <p className="mt-1 text-[12px] text-muted">Shown at disclosed year or month precision. Annual totals include supported amounts; the cumulative line uses day-dated financing.</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {periodRecords.map((m) => (
-                  <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target="_blank" rel="noreferrer"
-                    onMouseEnter={(e) => showTip(e, m)} onMouseLeave={() => setTip(null)}
-                    onFocus={(e) => showTip(e, m)} onBlur={() => setTip(null)}
-                    onKeyDown={(e) => { if (e.key === "Escape") setTip(null); }}
-                    aria-describedby={tip?.m === m ? `${filterId}-detail` : undefined}
-                    aria-label={`${m.company} — ${m.activity}`}
-                    className="flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-dashed border-border-strong bg-surface px-2 py-1.5 text-[12px] focus-visible:outline-2 focus-visible:outline-accent">
-                    <FirmLogo src={m.logo} name={m.company} size={LOGO} />
-                    <span className="min-w-0"><span className="font-semibold">{m.company}</span> · {m.activity}<span className="block text-muted">{milestoneDateLabel(m)}</span></span>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {outsideRecords.length > 0 && (
-            <section data-milestone-outside-years aria-label="Outside visible years" className="mt-3 border-t border-dashed border-border pt-3">
-              <h3 className="text-[12px] font-semibold text-foreground">Outside visible years</h3>
-              <p className="mt-1 text-[12px] text-muted">Dated records outside the {YEARS[0]}–{YEARS[YEARS.length - 1]} plotting window.</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {outsideRecords.map((m) => (
-                  <a key={`${m.company}-${m.activity}-${m.date}`} href={m.sourceUrl ?? undefined} target="_blank" rel="noreferrer"
-                    onMouseEnter={(e) => showTip(e, m)} onMouseLeave={() => setTip(null)}
-                    onFocus={(e) => showTip(e, m)} onBlur={() => setTip(null)}
-                    onKeyDown={(e) => { if (e.key === "Escape") setTip(null); }}
-                    aria-describedby={tip?.m === m ? `${filterId}-detail` : undefined}
-                    aria-label={`${m.company} — ${m.activity} · ${milestoneDateLabel(m)}`}
-                    className="flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-dashed border-border-strong bg-surface px-2 py-1.5 text-[12px] focus-visible:outline-2 focus-visible:outline-accent">
-                    <FirmLogo src={m.logo} name={m.company} size={LOGO} />
-                    <span className="min-w-0"><span className="font-semibold">{m.company}</span> · {m.activity}<span className="block text-muted">{milestoneDateLabel(m)}</span></span>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
 
           {focusYear === 2026 && undated.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-dashed border-border pt-3">

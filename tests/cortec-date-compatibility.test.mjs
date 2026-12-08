@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.mjs';
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
+import { restoreBeforeMilestonesCleanupFile } from './helpers/cortec-date-baseline.mjs';
 const current = await import('./helpers/cortec-date-current.mjs').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
 });
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => restoreBeforeMilestonesCleanupFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
 
 test('CorTec extends only exact pre-correction hashes; immutable old endpoints cannot be replaced by regenerated allowances', () => {
   assert.equal(typeof current.currentCorTecDateFileHash, 'function', 'An independently pinned current-only CorTec acceptance is required');
@@ -30,17 +31,17 @@ const encode = (entry, value, format = entry.afterFormat) => entry.encoding === 
 const parse = (entry, text) => entry.encoding === 'json' ? JSON.parse(text) : text.split('\n');
 
 test('the exact CorTec inverse reconstructs every original byte and deterministic forward endpoint without replacing a JSON root', () => {
-  assert.equal(typeof history.restoreBeforeCorTecDateFile, 'function', 'Historical readers need a separate, exact CorTec inverse');
+  assert.equal(typeof history.restoreFromCorTecDateCheckpoint, 'function', 'Historical readers need a separate, exact CorTec inverse');
   for (const entry of current.CORTEC_DATE_DELTA.files) {
     const raw = read(entry.path);
-    const before = history.restoreBeforeCorTecDateFile(raw, entry.path);
+    const before = history.restoreFromCorTecDateCheckpoint(raw, entry.path);
     assert.equal(sha256(before), entry.beforeSha256, entry.path + ': unchanged historical endpoint');
     assert.equal(encode(entry, applyReviewedDelta(parse(entry, before), entry.delta)), raw, entry.path + ': deterministic current bytes');
     assert.equal(restoreReviewedFile(raw, current.CORTEC_DATE_DELTA, entry.path), before);
-    assert.throws(() => history.restoreBeforeCorTecDateFile(before, entry.path), assert.AssertionError, 'No wrong-checkpoint or double inverse');
+    assert.throws(() => history.restoreFromCorTecDateCheckpoint(before, entry.path), assert.AssertionError, 'No wrong-checkpoint or double inverse');
     for (const change of entry.delta.changes) if (entry.encoding === 'json') assert.ok(change.path.length || change.edits, 'No JSON root-value exemption');
   }
-  assert.equal(history.restoreBeforeCorTecDateFile('untouched', 'src/data/funding-index.json'), 'untouched');
+  assert.equal(history.restoreFromCorTecDateCheckpoint('untouched', 'src/data/funding-index.json'), 'untouched');
 });
 
 test('current conservation projects only the exact reviewed CorTec row, retaining all unrelated data and order', () => {
@@ -91,7 +92,7 @@ test('every new reviewed CorTec field, CSV cell, catalog label and historical-sh
     const raw = parse(entry, read(entry.path));
     const rejects = (mutate, label) => {
       const value = structuredClone(raw); mutate(value);
-      assert.throws(() => history.restoreBeforeCorTecDateFile(encode(entry, value), entry.path), assert.AssertionError, entry.path + ': ' + label);
+      assert.throws(() => history.restoreFromCorTecDateCheckpoint(encode(entry, value), entry.path), assert.AssertionError, entry.path + ': ' + label);
       controls++;
     };
     for (const change of entry.delta.changes) for (const edit of change.edits) {
@@ -136,7 +137,7 @@ test('unlisted mutations survive the new inverse or reject; they cannot disappea
       else value.unreviewed = true;
     } else value[0] += ' UNREVIEWED';
     let restored;
-    try { restored = history.restoreBeforeCorTecDateFile(encode(entry, value), entry.path); }
+    try { restored = history.restoreFromCorTecDateCheckpoint(encode(entry, value), entry.path); }
     catch (error) { assert.ok(error instanceof assert.AssertionError); continue; }
     assert.notEqual(sha256(restored), entry.beforeSha256, entry.path + ': original full-file golden rejects');
     if (entry.encoding === 'json') {

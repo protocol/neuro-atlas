@@ -3,23 +3,21 @@ import assert from 'node:assert/strict';
 import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
 import { mount, click } from './modal-helpers.mjs';
 
 globalThis.React = React;
 const rows = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
 const hover = async el => { assert.ok(el); await act(async () => el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))); };
 
-test('Milestones tooltip preserves month precision instead of inventing a first day', async () => {
+test('Milestone source context preserves month precision instead of inventing a first day', async () => {
   const row = rows.find(r => r.slug === 'inbrain-neuroelectronics' && r.activity === 'TAP');
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  assert.equal(row.datePrecision, 'month');
+  const cleanup = await mount(React.createElement(MilestoneSourceContext, { source: row.sourceUrl }));
   try {
-    await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
-    await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
-    const tip = document.querySelector('[data-milestone-detail]') ?? [...document.querySelectorAll('div.fixed')].find(el => el.textContent.includes(row.note));
-    assert.ok(tip, 'actual detail tooltip opens');
-    const expected = new Date(row.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    assert.ok(tip.textContent.includes(expected), tip.textContent);
-    assert.ok(!tip.textContent.includes(expected.replace(' 2024', ' 1, 2024')), 'placeholder day is not displayed');
+    const time = document.querySelector(`#source-context time[datetime="${row.date.slice(0, 7)}"]`);
+    assert.equal(time?.textContent, 'Jan 2024');
+    assert.equal(time.closest('li').querySelector('a').getAttribute('href'), row.sourceUrl);
   } finally { await cleanup(); }
 });
 
