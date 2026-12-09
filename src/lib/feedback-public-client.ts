@@ -4,7 +4,7 @@ import type {PublicFeedbackConfig, PublicFeedbackInput, PublicFeedbackReceipt} f
 
 export class PublicFeedbackError extends Error {}
 const unavailable = () => new PublicFeedbackError('The save could not be confirmed. Your draft is still here. Try again.');
-const safeError = (status: number) => new PublicFeedbackError(({400:'Feedback could not be accepted. Your draft is still here; check it before retrying.',409:'The save could not be confirmed. Your draft is still here. Retry the unchanged note or contact the site team.',413:'Feedback is too long. Your draft is still here; shorten it before retrying.',429:'Feedback is temporarily limited. Your draft is still here; try again shortly.'} as Record<number, string>)[status] ?? unavailable().message);
+const safeError = (status: number) => new PublicFeedbackError(({401:'Sign in with LabOS to send feedback. Your draft is still here.',400:'Feedback could not be accepted. Your draft is still here; check it before retrying.',409:'The save could not be confirmed. Your draft is still here. Retry the unchanged note or contact the site team.',413:'Feedback is too long. Your draft is still here; shorten it before retrying.',429:'Feedback is temporarily limited. Your draft is still here; try again shortly.'} as Record<number, string>)[status] ?? unavailable().message);
 
 export class PublicFeedbackClient {
   private readonly win: Window;

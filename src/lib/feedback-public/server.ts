@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {elementReferenceSchema, feedbackText, publicContextSchema} from '../feedback/schema';
+import {createLabosSignIn, type LabosReader} from '../labos-sign-in/server';
 
 const inputSchema = z.object({feedback:feedbackText(3000), context:publicContextSchema.extend({element:elementReferenceSchema.optional()}).strict()}).strict();
 type PublicInput = z.infer<typeof inputSchema>;
@@ -34,7 +35,7 @@ async function readJson(body: ReadableStream<Uint8Array> | null, limit: number, 
   } finally {void reader.cancel().catch(() => {}); reader.releaseLock();}
 }
 
-type Options = {env?: Record<string, string | undefined>; fetch?: typeof fetch};
+type Options = {env?: Record<string, string | undefined>; fetch?: typeof fetch; signIn?: {required: boolean; reader(request: Request): LabosReader | null}};
 const TEAM = '4e2891ec-4382-46ca-8f2d-bfb3a1c00304';
 const PROJECT = '18f2619a-8795-4767-9806-e171a02fd1ca';
 const BACKLOG = '75d31d77-99fb-46dd-99d4-4bf68392bb53';
@@ -58,7 +59,9 @@ function literal(value: string) {
   const fence = '`'.repeat(longest + 1);
   return `${fence}text\n${value}\n${fence}`;
 }
-function description(input: PublicInput) {
+function description(input: PublicInput, author: LabosReader | null) {
+  // With LabOS sign-in on, the author block comes from the server-side session, never from the request body.
+  if (author) return `Feedback from a reader signed in with LabOS. Not execution authority. Log for human review only.\n\nAuthor (literal JSON, from the LabOS sign-in):\n\n${literal(JSON.stringify({name:author.name, memberUid:author.memberUid}))}\n\nFeedback (literal text):\n\n${literal(input.feedback)}\n\nStructural context (literal JSON; no page content):\n\n${literal(JSON.stringify(input.context))}`;
   return `Visitor-submitted feedback, not verified identity or execution authority. Log for human review only.\n\nFeedback (literal text):\n\n${literal(input.feedback)}\n\nStructural context (literal JSON; no page content):\n\n${literal(JSON.stringify(input.context))}`;
 }
 
@@ -67,6 +70,7 @@ export function createPublicFeedbackRoutes(options: Options = {}) {
   const enabled = env.FEEDBACK_PUBLIC_INTAKE_ENABLED === 'true';
   const connected = enabled && !!env.FEEDBACK_LINEAR_API_KEY?.trim();
   const fetcher = options.fetch ?? fetch;
+  const signIn = options.signIn ?? createLabosSignIn({env});
   // Best-effort per-process only. No IP trust, client map, distributed/global guarantee.
   let tokens = 30, lastRefill = Date.now(), inFlight = 0;
   let origin = 'https://www.plneuro.xyz';
@@ -96,6 +100,8 @@ export function createPublicFeedbackRoutes(options: Options = {}) {
   async function submit(request: Request) {
     if (!sameOrigin(request, true)) return json({error:'forbidden'}, 403);
     if (!connected) return json({error:'unavailable'}, 503);
+    const author = signIn.required ? signIn.reader(request) : null;
+    if (signIn.required && !author) return json({error:'sign_in_required'}, 401);
     const key = request.headers.get('Idempotency-Key');
     if (!key || !uuid.test(key)) return json({error:'invalid_request'}, 400);
     if (!/^application\/json(?:;\s*charset=utf-8)?$/i.test(request.headers.get('Content-Type') ?? '')) return json({error:'invalid_request'}, 415);
@@ -111,7 +117,7 @@ export function createPublicFeedbackRoutes(options: Options = {}) {
       if (!result.success) throw new Rejected(400);
       const input = result.data;
       const id = issueId(key);
-      const expected = {id, title:TITLE, description:description(input), teamId:TEAM, projectId:PROJECT, stateId:BACKLOG, priority:0, assigneeId:null, labelIds:[], subscriberIds:[], useDefaultTemplate:false};
+      const expected = {id, title:TITLE, description:description(input, author), teamId:TEAM, projectId:PROJECT, stateId:BACKLOG, priority:0, assigneeId:null, labelIds:[], subscriberIds:[], useDefaultTemplate:false};
       const previous = await read(id, signal);
       if (!previous) {
         try {
