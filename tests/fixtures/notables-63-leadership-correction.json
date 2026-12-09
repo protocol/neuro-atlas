@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "baselineSha": "bbe21f65123ef50b59a0f7c67fd10c06378cec7d",
+  "files": [
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "1a023be299e62e3d6caa9ebd8415742aca057f19f15e4ed0ed5aad3cc62062f0",
+      "afterSha256": "0d5ccb423178bc6e706a674210abde60ac6dfa597fcf7f7ae9d8e6fa59086386",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 131,
+            "afterLength": 130,
+            "edits": [
+              {
+                "beforeIndex": 72,
+                "afterIndex": 72,
+                "before": [
+                  "Science Corp,science-corp,leadership,commercial,,2026-09-17,day,Science announced the promotion of Chief Strategy Officer Darius Shahida to President. CEO Max Hodak cited his role in the Series C and European commercial launch of PRIMA. Date shown: company announcement. Effective date: undisclosed.,https://science.xyz/news/leadership-shahida/,bci,reported,"
+                ],
+                "after": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "bf76c4e6fe316e3b6701d93b335aaec31e37c12ad1e8a317980e247ce6052caf",
+      "afterSha256": "e2f4c5e18f045ac7e59008265c855fba77e926292cda98db4d8f2bb0f21098e8",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 129,
+            "afterLength": 128,
+            "edits": [
+              {
+                "beforeIndex": 71,
+                "afterIndex": 71,
+                "before": [
+                  {
+                    "company": "Science Corp",
+                    "slug": "science-corp",
+                    "activity": "leadership",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-09-17",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Science announced the promotion of Chief Strategy Officer Darius Shahida to President. CEO Max Hodak cited his role in the Series C and European commercial launch of PRIMA. Date shown: company announcement. Effective date: undisclosed.",
+                    "sourceUrl": "https://science.xyz/news/leadership-shahida/",
+                    "logo": "/logos/science-corp.png",
+                    "scope": "bci"
+                  }
+                ],
+                "after": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

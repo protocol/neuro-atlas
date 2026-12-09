@@ -10,6 +10,8 @@ const fixture = JSON.parse(readFileSync(new URL('./fixtures/financing-copy-curre
 const funding = () => JSON.parse(readFileSync(new URL('../src/data/funding-index.json', import.meta.url)));
 const timeline = () => JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
 const filter = { query: '', scope: 'All', modality: 'All' };
+const notables67Sources = new Set(JSON.parse(readFileSync(new URL('./fixtures/notables-67-delta.json', import.meta.url)))
+  .files.find(file => file.path === 'src/data/milestones.json').delta.changes[0].edits[0].after.map(row => row.sourceUrl));
 
 for (const file of fixture.files) {
   // Preserve the archived November 25 field assertions through the exact, raw-only
@@ -27,7 +29,7 @@ for (const file of fixture.files) {
       assert.deepEqual(found[0], r, 'complete reviewed field delta: ' + change.id);
     });
   }
-  test(file.path + ' preserves exact reviewed record count', () => assert.equal(actual.length, file.recordCount));
+  test(file.path + ' preserves exact reviewed record count', () => assert.equal(actual.filter(row => !notables67Sources.has(row.source_url)).length, file.recordCount));
 }
 
 // EVID-01: use the real canonical and generated payloads, never a historical reader.
@@ -79,11 +81,11 @@ test('the selective financing review checkpoint is November 25 without claiming 
 test('raw integrated inventory and real counted capital preserve the accepted financing checkpoint', () => {
   const index = funding(), rows = timeline();
   assert.equal(index.rounds.length, 78);
-  assert.equal(rows.length, 126);
+  assert.equal(rows.length, 126 + 3, 'Original 126 records plus the three exact Notables 67 additions');
   assert.equal(rows.filter(row => row.stage === 'capital').length, 70);
-  assert.equal(rows.filter(row => row.stage !== 'capital').length, 56);
+  assert.equal(rows.filter(row => row.stage !== 'capital').length, 56 + 3);
   assert.equal(index.companies.length, 31);
-  assert.equal(index.milestones.length, 15);
+  assert.equal(index.milestones.length, 15 + 1, 'Existing markers plus company-announced LINK authorization');
   assert.equal(Number(index.rounds.reduce((sum, round) => sum + countedCapital(round), 0).toFixed(2)), 4316.65);
   assert.equal(index.summary.observedCapitalUsdM, 4316.65);
 });

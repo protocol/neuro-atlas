@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "baselineSha": "d3209f28216759b03bb51a91462ff97b92161f91",
+  "files": [
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "feabff158a5d50d9807d2d45136bfd5ef02dbe4761e4ea138a124f67b7788e8d",
+      "afterSha256": "1a023be299e62e3d6caa9ebd8415742aca057f19f15e4ed0ed5aad3cc62062f0",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 128,
+            "afterLength": 131,
+            "edits": [
+              {
+                "beforeIndex": 127,
+                "afterIndex": 127,
+                "before": [],
+                "after": [
+                  "Axoft,axoft,research,clinical,,2026-11-19,day,\"Axoft disclosed preliminary Fleuron probe data from temporary intraoperative recordings at Mass General Brigham and The Panama Clinic, including seven surgical patients and up to 85% of channels with single-unit-spike SNR. A separate five-patient anesthetic-state analysis reported a fifth-patient proof of concept; cohort overlap is undisclosed. November 19 is the company release date; procedure dates are undisclosed. Company-reported conference findings; clinical diagnostic validation remains unestablished.\",https://www.biospace.com/press-releases/axoft-unveils-meaningful-clinical-momentum-of-its-ultra-soft-fleuron-brain-computer-interface-probes,bci,announcement,",
+                  "Paradromics,paradromics,partner,commercial,,2026-11-23,day,Announced a technical collaboration with NVIDIA to integrate Holoscan and edge computing into BCI speech decoding and the APEX research program. Porting and partner deployment are planned; quoted latency targets describe the roadmap. Connexus remains investigational in Connect-One. November 23 is the announcement date.,https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/,bci,announcement,",
+                  "Neuralink,neuralink,IDE,clinical,,2026-11-25,day,\"Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational.\",https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/,bci,announcement,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/funding-index/milestones.csv",
+      "beforeSha256": "ee3854dc5d9a771e254418d40af3e4bc5473e939a4ff6f33c3f6fcc1befe4a3b",
+      "afterSha256": "d1498328f01d33c43f4edfcb1361e9f9667224ee73eec80c0db1f10215547830",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 17,
+            "afterLength": 18,
+            "edits": [
+              {
+                "beforeIndex": 16,
+                "afterIndex": 16,
+                "before": [],
+                "after": [
+                  "neuralink,2026-11-25,day,IDE,Digital-device control in severe paralysis due to ALS,https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/,\"Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational.\",announcement"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "20b87c409e6dd4c3b912d0c8f47d412eaf211bf598af3bb93f0707865aad0357",
+      "afterSha256": "bf76c4e6fe316e3b6701d93b335aaec31e37c12ad1e8a317980e247ce6052caf",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 126,
+            "afterLength": 129,
+            "edits": [
+              {
+                "beforeIndex": 126,
+                "afterIndex": 126,
+                "before": [],
+                "after": [
+                  {
+                    "company": "Axoft",
+                    "slug": "axoft",
+                    "activity": "research",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-11-19",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Axoft disclosed preliminary Fleuron probe data from temporary intraoperative recordings at Mass General Brigham and The Panama Clinic, including seven surgical patients and up to 85% of channels with single-unit-spike SNR. A separate five-patient anesthetic-state analysis reported a fifth-patient proof of concept; cohort overlap is undisclosed. November 19 is the company release date; procedure dates are undisclosed. Company-reported conference findings; clinical diagnostic validation remains unestablished.",
+                    "sourceUrl": "https://www.biospace.com/press-releases/axoft-unveils-meaningful-clinical-momentum-of-its-ultra-soft-fleuron-brain-computer-interface-probes",
+                    "logo": "/logos/axoft.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Paradromics",
+                    "slug": "paradromics",
+                    "activity": "partner",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-11-23",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Announced a technical collaboration with NVIDIA to integrate Holoscan and edge computing into BCI speech decoding and the APEX research program. Porting and partner deployment are planned; quoted latency targets describe the roadmap. Connexus remains investigational in Connect-One. November 23 is the announcement date.",
+                    "sourceUrl": "https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/",
+                    "logo": "/logos/paradromics.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Neuralink",
+                    "slug": "neuralink",
+                    "activity": "IDE",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-11-25",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational.",
+                    "sourceUrl": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+                    "logo": "/logos/neuralink.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/funding-index.json",
+      "beforeSha256": "307584ebf92441b816641c4a001a04707727c3f2ba0f46e4cc4e3a4783115cf0",
+      "afterSha256": "cf463176ac49b7f87fd403238afb3b6fc7c8d10c570feb2b26e1d4687b20d715",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "milestones"
+            ],
+            "beforeLength": 15,
+            "afterLength": 16,
+            "edits": [
+              {
+                "beforeIndex": 15,
+                "afterIndex": 15,
+                "before": [],
+                "after": [
+                  {
+                    "companySlug": "neuralink",
+                    "announcedOn": "2026-11-25",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "marker": "IDE",
+                    "indication": "Digital-device control in severe paralysis due to ALS",
+                    "sourceUrl": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+                    "note": "Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "summary",
+              "regulatoryMilestones"
+            ],
+            "before": {
+              "exists": true,
+              "value": 15
+            },
+            "after": {
+              "exists": true,
+              "value": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "232b5926b8a6f78a2eed1e525f62984838fd95f51a6efe04e8e9ae80b5d0b793",
+      "afterSha256": "2779e541b4d0bc0697e43b7b21a5cd985962b59b65fc8355fc0cd253c9af24e9",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 276,
+            "afterLength": 281,
+            "edits": [
+              {
+                "beforeIndex": 276,
+                "afterIndex": 276,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.biospace.com/press-releases/axoft-unveils-meaningful-clinical-momentum-of-its-ultra-soft-fleuron-brain-computer-interface-probes",
+                    "Axoft / Business Wire via BioSpace — preliminary temporary Fleuron clinical recordings (Nov 19, 2026; issuer release)"
+                  ],
+                  [
+                    "https://paradromics.com/news/paradromics-advances-high-performance-ai-computing-for-brain-computer-interfaces-with-nvidia/",
+                    "Paradromics — NVIDIA technical collaboration announcement (Nov 23, 2026; primary)"
+                  ],
+                  [
+                    "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+                    "Neuralink — LINK pivotal-study authorization announcement (Nov 25, 2026; primary)"
+                  ],
+                  [
+                    "https://neuralink.com/trials/device-control/",
+                    "Neuralink — device-control trial and investigational IDE context (primary)"
+                  ],
+                  [
+                    "https://insidebci.com/news/2026-11-20-axoft-fleuron-probe-disorders-of-consciousness-mgb-panama-clinic/",
+                    "Inside BCI — Axoft temporary clinical recordings and cohort-overlap limitations (reporting)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "discovery"
+            ],
+            "beforeLength": 55,
+            "afterLength": 56,
+            "edits": [
+              {
+                "beforeIndex": 55,
+                "afterIndex": 55,
+                "before": [],
+                "after": [
+                  [
+                    "https://neurotechnology.substack.com/p/notables-67",
+                    "Neurotech Futures — Notables #67 (Dec 3, 2026; discovery)"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

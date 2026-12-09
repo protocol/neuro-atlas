@@ -7,6 +7,7 @@ const boundary = await import('./helpers/financing-copy-import-boundary.mjs').ca
   throw error;
 });
 const historicalNames = [
+  'notables-67-baseline',
   'cortec-date-baseline',
   'financing-fixes-reader', 'financing-fixes-baseline', 'financing-merge-baseline',
   'china-funding-baseline', 'paradromics-funding-baseline', 'sitewide-copy-baseline',
@@ -15,6 +16,9 @@ const historicalNames = [
 ];
 const historical = historicalNames.map(name => 'tests/helpers/' + name + '.mjs');
 const allowlist = {
+  'tests/notables-67-history.test.mjs': ['notables-67-baseline'],
+  'tests/helpers/cortec-date-baseline.mjs': ['notables-67-baseline'],
+  'tests/helpers/financing-fixes-reader.mjs': ['notables-67-baseline'],
   'tests/helpers/connectomics-provenance-baseline.mjs': ['recording-hours-coverage-baseline'],
   'tests/helpers/paradromics-funding-baseline.mjs': ['financing-merge-baseline'],
   'tests/helpers/financing-fixes-baseline.mjs': ['financing-fixes-reader', 'sitewide-copy-baseline', 'cortec-date-baseline'],

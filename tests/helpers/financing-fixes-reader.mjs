@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { restoreReviewedFile, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
+import { beforeNotables67File } from './notables-67-baseline.mjs';
 
 export const FINANCING_FIXES_BASELINE_SHA = 'b3b901831da6ed7e50cd0dee15d636e4cdbbe4fc';
 export const FINANCING_FIXES_REVIEWABLE_PATHS = Object.freeze([
@@ -48,7 +49,7 @@ export function createFinancingFixesReader(fixture, directory, fallback = text =
     if (typeof file !== 'string' || file.includes('\\') || path.isAbsolute(file)
       || file.split('/').some(part => !part || part === '.' || part === '..')) return text;
     return FINANCING_FIXES_REVIEWABLE_PATHS.includes(file)
-      ? restoreReviewedFile(prepare(text, file), fixture, file) : fallback(text, file);
+      ? restoreReviewedFile(prepare(beforeNotables67File(text, file), file), fixture, file) : fallback(beforeNotables67File(text, file), file);
   };
   const read = (file, options) => {
     const resolved = path.resolve(file instanceof URL ? fileURLToPath(file) : file);
