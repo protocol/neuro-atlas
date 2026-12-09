@@ -42,11 +42,21 @@
 .graph-chart-column { min-width: 0; }
 .graph-inspector-column { min-width: 0; align-self: stretch; }
 .graph-chart-column > header { margin-bottom: 1.5rem; }
+.graph-view-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "actions tabs"; align-items: start; gap: .65rem 1rem; margin-block-start: 1rem; }
+.graph-view-tabs { grid-area: tabs; justify-self: end; display: inline-flex; gap: .125rem; padding: .1875rem; border: 1px solid var(--border-strong); border-radius: .625rem; background: var(--background); }
+.graph-view-tabs button { min-width: 4rem; min-height: 36px; padding: .3rem .65rem; border: 1px solid transparent; border-radius: .4375rem; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 600; cursor: pointer; }
+.graph-view-tabs button[aria-selected="true"] { border-color: var(--border); background: var(--surface); color: var(--foreground); }
+.graph-view-tabs button[aria-selected="false"]:hover { color: var(--foreground); }
+.graph-view-tabs button:focus-visible, .graph-chart-column > [role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.graph-view-actions { grid-area: actions; min-width: 0; }
+.graph-view-actions[data-primary-view="data"] :is([data-chart-share], [data-exploration-export-disabled]) { display: none; }
 .graph-inspector { box-sizing: border-box; min-width: 0; position: sticky; top: 1.5rem; max-height: calc(100dvh - 3rem); overflow: auto; overscroll-behavior: contain; padding: 1.1rem; border: 1px solid var(--border); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 85%, var(--background)); color: var(--foreground); font-size: .8125rem; line-height: 1.6; overflow-wrap: anywhere; }
-.graph-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.graph-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
 .graph-inspector-heading h2 { font-size: .9375rem; font-weight: 600; }
 .graph-inspector-heading button { flex: none; width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; cursor: pointer; }
-.graph-inspector-kicker { margin: .15rem 0 1rem; color: var(--muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+.graph-inspector-kicker { display: none; margin: .15rem 0 1rem; color: var(--muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+/* The dedicated page header states the scope; pop-outs still need their own intro. */
+[data-graph-chart] [data-latency-identity] { display: none; }
 .graph-point-inspector { padding: .85rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); }
 .graph-point-placeholder h3, .graph-point-content > header { font-size: .75rem; font-weight: 600; margin-bottom: .4rem; }
 .graph-point-placeholder p, .graph-point-content p { color: var(--muted); }
@@ -68,13 +78,11 @@
 .graph-source-records article a { display: block; padding-block: .2rem; }
 .graph-inspector a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
 .graph-inspector :is(a, button, summary, [tabindex]):focus-visible, .graph-plot-scroll:focus-visible, [data-inspector-reopen]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.graph-data { margin-block-start: 1.5rem; min-width: 0; max-width: 100%; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
-
-.graph-data > summary { padding: 1rem 1.1rem; cursor: pointer; font-size: .9375rem; font-weight: 600; }
-.graph-data > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.graph-data > .mx-data { min-width: 0; padding: 0 1.1rem 1.1rem; overflow-wrap: anywhere; }
+.graph-data { min-width: 0; max-width: 100%; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
+.graph-chart-column .graph-data > .mx-data { min-width: 0; margin: 0; padding: 1.1rem; border: 0; overflow-wrap: anywhere; }
 .graph-data-heading { font-size: .8125rem; font-weight: 600; margin-bottom: .75rem; }
-.graph-data .mx-data :is(.pc-table-scroll, .draft-plot-table-scroll) { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.graph-data .mx-data :is(.pc-table-scroll, .draft-plot-table-scroll) { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; container-type: inline-size; }
+.graph-data :is(.pc-table-scroll, .draft-plot-table-scroll) caption { position: sticky; inset-inline-start: 0; inline-size: 100cqi; }
 .graph-data .pc-table-scroll { border: 0; border-radius: 0; }
 .graph-data .mx-data table { font-size: .8125rem; }
 .graph-data .mx-data :is(th, td) { line-height: 1.6; }
@@ -84,10 +92,13 @@
 .graph-deep-layout :is(.pc-chart-scroll, .publication-full-plot, .gt-plot) { max-width: 100%; overscroll-behavior-x: contain; }
 [data-inspector-reopen] { min-height: 36px; border: 1px solid var(--border-strong); border-radius: .5rem; padding: .45rem .7rem; color: var(--accent); background: var(--surface); font-size: .8125rem; cursor: pointer; }
 
-/* When stacked, the chart and its Data stay together before the inspector. */
+/* When stacked, the main view stays above the inspector. */
 @media (max-width: 1199px) {
   .graph-deep-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .graph-inspector { position: static; max-height: none; overflow: visible; }
+  /* Once the inspector stacks below the chart, its title gives it context. */
+  .graph-inspector-heading { margin-bottom: 0; }
+  .graph-inspector-kicker { display: block; }
 }
 @media (max-width: 700px) {
   .graph-deep-layout { gap: 1rem; }
@@ -99,4 +110,9 @@
   .graph-chart-column .chart-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
   .graph-chart-column .chart-actions > * { min-width: 0; max-width: 100%; }
   .graph-chart-column .chart-actions button { min-height: 44px; }
+  .graph-view-tabs button { min-height: 44px; }
+  .graph-chart-column .graph-data > .mx-data { padding: .85rem; }
+}
+@media (max-width: 550px) {
+  .graph-view-toolbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "actions"; }
 }

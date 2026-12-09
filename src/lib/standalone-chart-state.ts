@@ -1,6 +1,6 @@
 import { recordingViewQuery, recordingViewToken } from "@/lib/recording-view";
 import type { ChartExplorationSettings } from "@/components/chart-exploration-context";
-import { fieldVelocityGraph, type FieldVelocityGraph } from "@/data/field-velocity-links";
+import { fieldVelocityGraph, graphPath, type FieldVelocityGraph } from "@/data/field-velocity-links";
 import { acquisitionMetricQuery, chartToggle } from "@/lib/chart-toggle-url";
 
 /** Single-chart, bounded public vocabulary. Labels stay in the renderer's source contract. */
@@ -12,6 +12,29 @@ const bitrateSeries = [
   ["handwriting", "Handwriting decoding"],
 ] as const;
 export const standaloneChartStateKeys = ["chartHidden", "chartModel", "chartBaseline", acquisitionMetricQuery] as const;
+export const chartViewQuery = "chartView";
+export type ChartView = "chart" | "data";
+
+export const isDedicatedChartUrl = (url: URL, entry: FieldVelocityGraph) => url.pathname.replace(/\/$/, "").endsWith(graphPath(entry));
+
+export function readDedicatedChartView(url: URL, entry: FieldVelocityGraph): ChartView {
+  // Only the matching dedicated page owns the tab, never an overview fragment or a peer.
+  if (!isDedicatedChartUrl(url, entry)) return "chart";
+  const values = url.searchParams.getAll(chartViewQuery);
+  return values.length === 1 && values[0] === "data" ? "data" : "chart";
+}
+
+export function updateDedicatedChartViewUrl(current: URL, entry: FieldVelocityGraph, view: ChartView) {
+  if (!isDedicatedChartUrl(current, entry) || readDedicatedChartView(current, entry) === view) return current;
+  // Filter only this parameter; do not re-encode someone else's query, even a
+  // bare flag, repeated key or percent-encoded space.
+  const segments = current.search ? current.search.slice(1).split("&") : [];
+  const next = new URL(current);
+  const retained = segments.filter(segment => !new URLSearchParams(`&${segment}`).has(chartViewQuery));
+  if (view === "data") retained.push(`${chartViewQuery}=data`);
+  next.search = retained.length ? `?${retained.join("&")}` : "";
+  return next;
+}
 const modelKeys = ["extrapolate", "sensory", "benchmark", "voxels"] as const;
 const modelTokens = ["fit", "sensory", "brain-scale", "voxels"] as const;
 

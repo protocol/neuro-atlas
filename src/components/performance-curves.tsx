@@ -164,7 +164,8 @@ function CurvePlot({ data, compact = false, extrapolation, shareAnchor, intro, i
     const viewport = scrollRef.current;
     // Reveal the sole source mark in a narrow horizontal viewport, without
     // selecting it, moving its coordinates, or changing the exported SVG.
-    const reveal = () => { viewport.scrollLeft = singleObservation ? Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2) : 0; };
+    if (!singleObservation) { viewport.scrollLeft = 0; return; }
+    const reveal = () => { if (viewport.clientWidth) viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2); };
     reveal();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(reveal);

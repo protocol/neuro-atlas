@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 import { buildChartImage, copyChartImage, downloadChartImage, type ChartExport } from "@/lib/chart-export";
 import { ChartExplorationContext, explorationExportReason } from "@/components/chart-exploration-context";
 import { GraphExportContext } from "@/components/graph-export-context";
 import { registerChart } from "@/lib/chart-export-api";
 import { fieldVelocityGraph } from "@/data/field-velocity-links";
 import { standaloneChartParams } from "@/lib/standalone-chart-state";
+import { DeepInspectorContext } from "@/components/chart-modal-slots";
 
 /** Only explicit clicks snapshot/export. Mounting, hovering and permission failure never write. */
 export function ChartShare({ anchor, title, getChart, disabled = false }: {
@@ -18,16 +19,17 @@ export function ChartShare({ anchor, title, getChart, disabled = false }: {
   const chartState = exploration && entry ? standaloneChartParams(entry, exploration.settings).toString() : "";
   const captureChart = useCallback(() => ({ ...getChart(), chartState }), [getChart, chartState]);
   const exportRequest = useContext(GraphExportContext);
+  const chartVisible = useContext(DeepInspectorContext)?.chartVisible !== false;
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   // Expose this chart's exact export (same svg/notes/legend) on window.neuroAtlas while mounted.
-  useEffect(() => {
-    if (disabled || unavailable) return;
+  useLayoutEffect(() => {
+    if (!chartVisible || disabled || unavailable) return;
     return registerChart(anchor, { title, getChart: captureChart }, exportRequest?.id);
-  }, [anchor, title, captureChart, disabled, exportRequest, unavailable]);
+  }, [anchor, title, captureChart, chartVisible, disabled, exportRequest, unavailable]);
   async function run(download: boolean) {
-    if (pending.current) return;
+    if (!chartVisible || pending.current) return;
     pending.current = true; setBusy(true); setStatus(download ? "Preparing PNG…" : "Preparing chart…");
     try {
       const image = buildChartImage(captureChart(), window.location.href);

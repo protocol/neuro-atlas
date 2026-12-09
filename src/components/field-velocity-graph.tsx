@@ -68,7 +68,7 @@ function SelectedDetail({ entry }: { entry: FieldVelocityGraph }) {
 
 export function FieldVelocityGraphDetail({ entry, pageHeading }: { entry: FieldVelocityGraph; pageHeading?: ReactNode }) {
   const request = useContext(GraphExportContext);
-  const { settings, update } = useStandaloneChartSettings(entry);
+  const { settings, update, view, updateView } = useStandaloneChartSettings(entry);
   const { graph } = entry;
   // These two established overlays support settled image exports; tissue modes do not.
   const supportsBenchmarkExport = graph.renderer === "draft" && (graph.plot === "public-data-size" || graph.plot === "acquisition-economics");
@@ -76,7 +76,7 @@ export function FieldVelocityGraphDetail({ entry, pageHeading }: { entry: FieldV
     settings, supportsBenchmarkExport, supportsSensoryExport: graph.renderer === "draft" && graph.plot === "bci-bitrate", update,
   }}>
     <InlineChartDetail.Provider value>{pageHeading && !request
-      ? <DedicatedChartSupport key={entry.slug} heading={pageHeading} title={entry.title} state={standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></DedicatedChartSupport>
+      ? <DedicatedChartSupport key={entry.slug} heading={pageHeading} title={entry.title} state={standaloneChartParams(entry, settings).toString()} view={view} setView={updateView}><SelectedDetail entry={entry} /></DedicatedChartSupport>
       : <>{pageHeading && <header>{pageHeading}</header>}<StandaloneChartSupport key={entry.slug} state={request ? "" : standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></StandaloneChartSupport></>}
     </InlineChartDetail.Provider>
   </ChartExplorationContext.Provider>;

@@ -3,7 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { ChartExplorationSettings } from "@/components/chart-exploration-context";
 import type { FieldVelocityGraph } from "@/data/field-velocity-links";
-import { readStandaloneChartSettings, updateStandaloneChartUrl } from "@/lib/standalone-chart-state";
+import { readDedicatedChartView, readStandaloneChartSettings, updateDedicatedChartViewUrl, updateStandaloneChartUrl, type ChartView } from "@/lib/standalone-chart-state";
 
 const events = ["popstate", "hashchange", "atlas-performance-location"];
 function subscribe(callback: () => void) {
@@ -16,6 +16,7 @@ const serverSnapshot = () => "";
 export function useStandaloneChartSettings(entry: FieldVelocityGraph) {
   const href = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const settings = useMemo(() => href ? readStandaloneChartSettings(new URL(href), entry) : {}, [href, entry]);
+  const view = href ? readDedicatedChartView(new URL(href), entry) : "chart";
   function update(change: Partial<ChartExplorationSettings>) {
     const current = new URL(window.location.href);
     const next = updateStandaloneChartUrl(current, entry, change);
@@ -28,5 +29,14 @@ export function useStandaloneChartSettings(entry: FieldVelocityGraph) {
     else window.history.pushState(window.history.state, "", next);
     window.dispatchEvent(new Event("atlas-performance-location"));
   }
-  return { settings, update };
+  function updateView(view: ChartView) {
+    const current = new URL(window.location.href);
+    const url = updateDedicatedChartViewUrl(current, entry, view);
+    if (url === current) return;
+    // Tabs are history entries on dedicated pages; leave the exploration settings,
+    // existing query multiplicity, fragment and overview return ticket intact.
+    window.history.pushState(window.history.state, "", url);
+    window.dispatchEvent(new Event("atlas-performance-location"));
+  }
+  return { settings, update, view, updateView };
 }
