@@ -9,6 +9,8 @@ import { lockModalScroll } from "@/lib/field-velocity/modal-scroll";
 import { closePerformance, takePerformanceFocusReturn } from "@/lib/field-velocity/navigation";
 import { graphNavigationHref } from "@/lib/field-velocity/graph-navigation";
 import { captureOverviewDeparture } from "@/lib/field-velocity/overview-return";
+import { ChartCommentsPanel } from "@/components/comments/chart-comments";
+import { commentsBuildEnabled } from "@/lib/comments-client";
 
 /** Match native Tab visibility, especially the contents of closed source disclosures. */
 function isVisibleControl(control: HTMLElement) {
@@ -132,7 +134,8 @@ export function ChartModal({ id, title, children, returnFocus, offscreen = false
         <span className="pc-modal-close-icon" aria-hidden="true" />
         <span className="pc-modal-close-label">Close</span>
       </button><div className="mx-actions" ref={slotRef("actions")} /></header>
-      {body}
+      {/* Comments sit beside the chart in a pop-out (docs/chart-comments.md); off unless built and configured. */}
+      {entry && commentsBuildEnabled() ? <div className="pc-modal-split">{body}<ChartCommentsPanel entry={entry} /></div> : body}
     </div>
   </dialog>;
 }
