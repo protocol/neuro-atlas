@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "baselineSha": "16e02912d0c8e44c6a12e1ac51d24664febc0b69",
+  "files": [
+    {
+      "path": "src/app/funding/page.tsx",
+      "beforeSha256": "bf4fd394e7ac68c430a9b85f3b7d6e4941e087c3a7e1bedfc37ad1703dd89997",
+      "afterSha256": "2779d7a81e437ff1b29aa23a366d808b81e35d537f6b43e4ad63573c5a16d78c",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 39,
+            "afterLength": 39,
+            "edits": [
+              {
+                "beforeIndex": 1,
+                "afterIndex": 1,
+                "before": [
+                  "import fundingData from \"@/data/funding-index.json\";"
+                ],
+                "after": [
+                  "import { getCuratedFunding } from \"@/lib/curated-data-server\";"
+                ]
+              },
+              {
+                "beforeIndex": 17,
+                "afterIndex": 17,
+                "before": [
+                  "  const data = fundingData as FundingIndexData;"
+                ],
+                "after": [
+                  "  const data = (await getCuratedFunding()) as FundingIndexData;"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/app/milestones/page.tsx",
+      "beforeSha256": "e752df489ae2bb7847d4818806ff63ec120c5b5a0125b13c3152cab756e81c62",
+      "afterSha256": "0f828f5cdf5f040708d18ff3926ccbf212a091fff30b3dfd63bfb9e777359731",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 37,
+            "afterLength": 37,
+            "edits": [
+              {
+                "beforeIndex": 4,
+                "afterIndex": 4,
+                "before": [
+                  "import MILESTONES from \"@/data/milestones.json\";"
+                ],
+                "after": [
+                  "import { getCuratedMilestones } from \"@/lib/curated-data-server\";"
+                ]
+              },
+              {
+                "beforeIndex": 8,
+                "afterIndex": 8,
+                "before": [
+                  "const years = new Set(MILESTONES.filter((row) => row.date).map((row) => row.date!.slice(0, 4))).size;",
+                  "const companies = new Set(MILESTONES.map((row) => row.company)).size;",
+                  ""
+                ],
+                "after": []
+              },
+              {
+                "beforeIndex": 15,
+                "afterIndex": 12,
+                "before": [],
+                "after": [
+                  "  const MILESTONES = await getCuratedMilestones();",
+                  "  const years = new Set(MILESTONES.filter((row) => row.date).map((row) => row.date!.slice(0, 4))).size;",
+                  "  const companies = new Set(MILESTONES.map((row) => row.company)).size;"
+                ]
+              },
+              {
+                "beforeIndex": 31,
+                "afterIndex": 31,
+                "before": [
+                  "        <MilestonesSection />"
+                ],
+                "after": [
+                  "        <MilestonesSection milestones={MILESTONES} />"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/milestone-timeline.tsx",
+      "beforeSha256": "aa259654f01f589a7a84b1587112de67896ec46dffc9b919899b47e9f6af8506",
+      "afterSha256": "760d7dd1c9c9d15402f30fdcaedeadd1f009047dc68e08571d9fb652735ede7f",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 821,
+            "afterLength": 823,
+            "edits": [
+              {
+                "beforeIndex": 12,
+                "afterIndex": 12,
+                "before": [
+                  "import MILESTONES from \"@/data/milestones.json\";"
+                ],
+                "after": [
+                  "import type COMMITTED from \"@/data/milestones.json\";"
+                ]
+              },
+              {
+                "beforeIndex": 20,
+                "afterIndex": 20,
+                "before": [
+                  "type Milestone = (typeof MILESTONES)[number] & { capitalTreatment?: string };"
+                ],
+                "after": [
+                  "type MilestoneList = typeof COMMITTED;",
+                  "type Milestone = MilestoneList[number] & { capitalTreatment?: string };"
+                ]
+              },
+              {
+                "beforeIndex": 96,
+                "afterIndex": 97,
+                "before": [
+                  "function financingInYear(year: number, scope: \"all\" | \"bci\" = \"all\"): number {",
+                  "  return MILESTONES.filter("
+                ],
+                "after": [
+                  "function financingInYear(milestones: MilestoneList, year: number, scope: \"all\" | \"bci\" = \"all\"): number {",
+                  "  return milestones.filter("
+                ]
+              },
+              {
+                "beforeIndex": 129,
+                "afterIndex": 130,
+                "before": [
+                  "const ALL_SUBCATS: Record<StageKey, string[]> = (() => {"
+                ],
+                "after": [
+                  "function allSubcats(milestones: MilestoneList): Record<StageKey, string[]> {"
+                ]
+              },
+              {
+                "beforeIndex": 133,
+                "afterIndex": 134,
+                "before": [
+                  "    for (const m of MILESTONES) if (m.stage === s.key) subcatsOf(m).forEach((x) => set.add(x));"
+                ],
+                "after": [
+                  "    for (const m of milestones) if (m.stage === s.key) subcatsOf(m).forEach((x) => set.add(x));"
+                ]
+              },
+              {
+                "beforeIndex": 137,
+                "afterIndex": 138,
+                "before": [
+                  "})();"
+                ],
+                "after": [
+                  "}"
+                ]
+              },
+              {
+                "beforeIndex": 139,
+                "afterIndex": 140,
+                "before": [
+                  "function cumulativeCapital(year: number, scope: \"all\" | \"bci\" = \"all\") {",
+                  "  const caps = MILESTONES.filter("
+                ],
+                "after": [
+                  "function cumulativeCapital(milestones: MilestoneList, year: number, scope: \"all\" | \"bci\" = \"all\") {",
+                  "  const caps = milestones.filter("
+                ]
+              },
+              {
+                "beforeIndex": 154,
+                "afterIndex": 155,
+                "before": [
+                  "export function MilestoneTimeline() {"
+                ],
+                "after": [
+                  "export function MilestoneTimeline({ milestones }: { milestones: MilestoneList }) {",
+                  "  const ALL_SUBCATS = useMemo(() => allSubcats(milestones), [milestones]);"
+                ]
+              },
+              {
+                "beforeIndex": 223,
+                "afterIndex": 225,
+                "before": [
+                  "      const evs = MILESTONES.filter((m) => m.stage === stage.key && m.date && m.datePrecision === \"day\" && yearOf(m.date) === focusYear && matches(m)).sort((a, b) => (a.date! < b.date! ? -1 : 1));"
+                ],
+                "after": [
+                  "      const evs = milestones.filter((m) => m.stage === stage.key && m.date && m.datePrecision === \"day\" && yearOf(m.date) === focusYear && matches(m)).sort((a, b) => (a.date! < b.date! ? -1 : 1));"
+                ]
+              },
+              {
+                "beforeIndex": 238,
+                "afterIndex": 240,
+                "before": [
+                  "    const undated = MILESTONES.filter((m) => !m.date && matches(m));",
+                  "    const periodRecords = MILESTONES.filter((m) => m.date && m.datePrecision !== \"day\" && yearOf(m.date) === focusYear && matches(m));",
+                  "    const outsideRecords = MILESTONES.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));"
+                ],
+                "after": [
+                  "    const undated = milestones.filter((m) => !m.date && matches(m));",
+                  "    const periodRecords = milestones.filter((m) => m.date && m.datePrecision !== \"day\" && yearOf(m.date) === focusYear && matches(m));",
+                  "    const outsideRecords = milestones.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));"
+                ]
+              },
+              {
+                "beforeIndex": 251,
+                "afterIndex": 253,
+                "before": [
+                  "      const candidates = MILESTONES.filter((m) => m.stage === stage.key && m.date && yearOf(m.date) === focusYear && matches(m))"
+                ],
+                "after": [
+                  "      const candidates = milestones.filter((m) => m.stage === stage.key && m.date && yearOf(m.date) === focusYear && matches(m))"
+                ]
+              },
+              {
+                "beforeIndex": 302,
+                "afterIndex": 304,
+                "before": [
+                  "    const series = cumulativeCapital(focusYear, scopeFilter);"
+                ],
+                "after": [
+                  "    const series = cumulativeCapital(milestones, focusYear, scopeFilter);"
+                ]
+              },
+              {
+                "beforeIndex": 549,
+                "afterIndex": 551,
+                "before": [
+                  "            All neurotech <span className=\"tnum ml-1 opacity-75\">{MILESTONES.length}</span>"
+                ],
+                "after": [
+                  "            All neurotech <span className=\"tnum ml-1 opacity-75\">{milestones.length}</span>"
+                ]
+              },
+              {
+                "beforeIndex": 560,
+                "afterIndex": 562,
+                "before": [
+                  "            BCI only <span className=\"tnum ml-1 opacity-75\">{MILESTONES.filter((m) => (m as { scope?: string }).scope === \"bci\").length}</span>"
+                ],
+                "after": [
+                  "            BCI only <span className=\"tnum ml-1 opacity-75\">{milestones.filter((m) => (m as { scope?: string }).scope === \"bci\").length}</span>"
+                ]
+              },
+              {
+                "beforeIndex": 570,
+                "afterIndex": 572,
+                "before": [
+                  "          const total = MILESTONES.filter((m) => m.stage === s.key && (scopeFilter === \"all\" || (m as { scope?: string }).scope === \"bci\")).length;"
+                ],
+                "after": [
+                  "          const total = milestones.filter((m) => m.stage === s.key && (scopeFilter === \"all\" || (m as { scope?: string }).scope === \"bci\")).length;"
+                ]
+              },
+              {
+                "beforeIndex": 589,
+                "afterIndex": 591,
+                "before": [
+                  "                      const count = MILESTONES.filter((m) => m.stage === s.key && (scopeFilter === \"all\" || (m as { scope?: string }).scope === \"bci\") && subcatsOf(m).includes(sub)).length;"
+                ],
+                "after": [
+                  "                      const count = milestones.filter((m) => m.stage === s.key && (scopeFilter === \"all\" || (m as { scope?: string }).scope === \"bci\") && subcatsOf(m).includes(sub)).length;"
+                ]
+              },
+              {
+                "beforeIndex": 639,
+                "afterIndex": 641,
+                "before": [
+                  "              const raised = financingInYear(year, scopeFilter);"
+                ],
+                "after": [
+                  "              const raised = financingInYear(milestones, year, scopeFilter);"
+                ]
+              },
+              {
+                "beforeIndex": 736,
+                "afterIndex": 738,
+                "before": [
+                  "                  <span className=\"font-semibold\">{fmtUsd(financingInYear(year, scopeFilter))}</span>"
+                ],
+                "after": [
+                  "                  <span className=\"font-semibold\">{fmtUsd(financingInYear(milestones, year, scopeFilter))}</span>"
+                ]
+              },
+              {
+                "beforeIndex": 738,
+                "afterIndex": 740,
+                "before": [
+                  "                {year === 2026 && cumulativeCapital(2026, scopeFilter).length > 1 && <span className=\"mt-0.5 block\"><Sparkline series={cumulativeCapital(2026, scopeFilter)} width={166} height={22} /></span>}"
+                ],
+                "after": [
+                  "                {year === 2026 && cumulativeCapital(milestones, 2026, scopeFilter).length > 1 && <span className=\"mt-0.5 block\"><Sparkline series={cumulativeCapital(milestones, 2026, scopeFilter)} width={166} height={22} /></span>}"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import React, { act } from 'react';
 import { JSDOM } from 'jsdom';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 test('category disclosure identifies its panel and preserves real filtering across open/switch/close', async () => {
@@ -13,7 +14,7 @@ test('category disclosure identifies its panel and preserves real filtering acro
   const { createRoot } = await import('react-dom/client');
   const root = createRoot(document.getElementById('root'));
   try {
-    await act(async () => root.render(React.createElement(MilestoneTimeline)));
+    await act(async () => root.render(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
     const triggers = [...document.querySelectorAll('button[aria-expanded]')];
     assert.equal(triggers.length, 3);
     const markerNames = () => [...document.querySelectorAll('.milestone-year-scroll a[aria-label]')].map(e => e.getAttribute('aria-label'));

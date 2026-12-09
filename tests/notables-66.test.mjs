@@ -9,6 +9,7 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { beforeNotables66 } from './helpers/notables-66-baseline.mjs';
 import { createRequire } from 'node:module';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 const require = createRequire(import.meta.url);
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -123,7 +124,7 @@ test('Notables 66 retains honest dates, reported setbacks, company identity and 
 
 test('Notables 66 renders all three once in 2026 and counts the ARIA event as a grant, never financing', () => {
   globalThis.React = React;
-  const before = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const before = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try {
     const timeline = before.window.document.querySelector('[aria-label^="2026 timeline."]');
     assert.ok(timeline, 'actual 2026 year must render');
@@ -140,7 +141,7 @@ test('Notables 66 renders all three once in 2026 and counts the ARIA event as a 
     let historicalMarkup;
     try {
       live.splice(0, live.length, ...structuredClone(milestones));
-      historicalMarkup = renderToStaticMarkup(React.createElement(MilestoneTimeline));
+      historicalMarkup = renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
     } finally { live.splice(0, live.length, ...snapshot); }
     const historical = new JSDOM(historicalMarkup);
     try {

@@ -561,9 +561,9 @@ type Provenance = { providerCommit: string; sha256: string; exportGeneratedAt: s
 export function PerformanceCurves({ data, provenance, selection, flat = false, detail = false }: { detail?: boolean; data: PerformanceData; provenance: Provenance; selection?: readonly string[]; flat?: boolean }) {
   const includes = (id: string) => !selection || selection.includes(id);
   const provenanceDetails = <details className="pc-provenance"><summary>Export &amp; source provenance</summary>
-      <p>Archived PL R&amp;D source snapshot.</p>
+      <p>{provenance.providerCommit ? "Archived PL R&D source snapshot." : "PL R&D source export, refreshed through a published feed page."}</p>
       <p>Export assembled <time dateTime={provenance.exportGeneratedAt}>{provenance.exportGeneratedAt}</time>.</p>
-      <p><a href={`${provenance.source.repository}/tree/${provenance.providerCommit}`} target="_blank" rel="noreferrer">Provider revision {provenance.providerCommit} ↗</a></p>
+      {provenance.providerCommit && <p><a href={`${provenance.source.repository}/tree/${provenance.providerCommit}`} target="_blank" rel="noreferrer">Provider revision {provenance.providerCommit} ↗</a></p>}
       <p>Export SHA-256: <code>{provenance.sha256}</code></p>
     </details>;
   const cards = <>

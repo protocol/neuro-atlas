@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 const load = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const evidence = load('../data/market-memo-q1-2026/sources/cortec-bic-one-20261130.json');
 const baseline = load('./fixtures/cortec-grant-before-20261130.json');
@@ -46,7 +47,7 @@ test('the exact-source link shows the signed date as a real time element with th
 });
 
 test('the corrected 2023 grant remains visible as a dated record beside the unchanged plotting window', () => {
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try {
     const cards = [...dom.window.document.querySelectorAll('[data-milestone-outside-years] a')];
     const grant = cards.find(card => card.getAttribute('href') === baseline.sourceUrl);

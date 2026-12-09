@@ -10,7 +10,7 @@
 // and genuinely undated milestones have separate shelves.
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import MILESTONES from "@/data/milestones.json";
+import type COMMITTED from "@/data/milestones.json";
 import { FirmLogo } from "@/components/firm-logo";
 import { Sparkline } from "@/components/sparkline";
 import { lookupAcronym } from "@/components/abbr";
@@ -18,7 +18,8 @@ import { clampCenteredTooltipX } from "@/lib/tooltip-position";
 import { formatFundingFxBasis } from "@/lib/funding-index";
 import { capitalExclusionLabel, countedCapital } from "@/lib/funding-capital.mjs";
 
-type Milestone = (typeof MILESTONES)[number] & { capitalTreatment?: string };
+type MilestoneList = typeof COMMITTED;
+type Milestone = MilestoneList[number] & { capitalTreatment?: string };
 
 const yearOf = (dateStr: string) => Number(dateStr.slice(0, 4));
 const boundsOf = (year: number) => ({ t0: Date.UTC(year, 0, 1), t1: Date.UTC(year, 11, 31) });
@@ -94,8 +95,8 @@ function fmtUsd(m: number): string {
 function isAward(m: Milestone): boolean {
   return m.stage === "capital" && ["grant", "award"].includes(m.activity.trim().toLowerCase());
 }
-function financingInYear(year: number, scope: "all" | "bci" = "all"): number {
-  return MILESTONES.filter(
+function financingInYear(milestones: MilestoneList, year: number, scope: "all" | "bci" = "all"): number {
+  return milestones.filter(
     (m) =>
       m.stage === "capital" &&
       !isAward(m) &&
@@ -127,18 +128,18 @@ function subcatLabel(sub: string): string {
   return sub === "$" ? "$ amount" : sub;
 }
 
-const ALL_SUBCATS: Record<StageKey, string[]> = (() => {
+function allSubcats(milestones: MilestoneList): Record<StageKey, string[]> {
   const out = { capital: [], clinical: [], commercial: [] } as Record<StageKey, string[]>;
   for (const s of STAGES) {
     const set = new Set<string>();
-    for (const m of MILESTONES) if (m.stage === s.key) subcatsOf(m).forEach((x) => set.add(x));
+    for (const m of milestones) if (m.stage === s.key) subcatsOf(m).forEach((x) => set.add(x));
     out[s.key] = Array.from(set).sort((a, b) => a.localeCompare(b));
   }
   return out;
-})();
+}
 
-function cumulativeCapital(year: number, scope: "all" | "bci" = "all") {
-  const caps = MILESTONES.filter(
+function cumulativeCapital(milestones: MilestoneList, year: number, scope: "all" | "bci" = "all") {
+  const caps = milestones.filter(
     (m) =>
       m.stage === "capital" &&
       !isAward(m) &&
@@ -152,7 +153,8 @@ function cumulativeCapital(year: number, scope: "all" | "bci" = "all") {
   return caps.map((m) => { s += countedCapital(m); return { x: m.date as string, y: s }; });
 }
 
-export function MilestoneTimeline() {
+export function MilestoneTimeline({ milestones }: { milestones: MilestoneList }) {
+  const ALL_SUBCATS = useMemo(() => allSubcats(milestones), [milestones]);
   const filterId = useId();
   const [sel, setSel] = useState<Record<StageKey, Set<string>>>({
     capital: new Set(ALL_SUBCATS.capital),
@@ -221,7 +223,7 @@ export function MilestoneTimeline() {
     let y = PLOT_TOP;
     const lanes = [];
     for (const stage of STAGES.filter((s) => sel[s.key].size > 0)) {
-      const evs = MILESTONES.filter((m) => m.stage === stage.key && m.date && m.datePrecision === "day" && yearOf(m.date) === focusYear && matches(m)).sort((a, b) => (a.date! < b.date! ? -1 : 1));
+      const evs = milestones.filter((m) => m.stage === stage.key && m.date && m.datePrecision === "day" && yearOf(m.date) === focusYear && matches(m)).sort((a, b) => (a.date! < b.date! ? -1 : 1));
       if (evs.length === 0) continue;
       const rowLast: number[] = [];
       const placed = evs.map((m) => {
@@ -236,9 +238,9 @@ export function MilestoneTimeline() {
       y += height + LANE_GAP;
       lanes.push({ stage, placed, height, top });
     }
-    const undated = MILESTONES.filter((m) => !m.date && matches(m));
-    const periodRecords = MILESTONES.filter((m) => m.date && m.datePrecision !== "day" && yearOf(m.date) === focusYear && matches(m));
-    const outsideRecords = MILESTONES.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));
+    const undated = milestones.filter((m) => !m.date && matches(m));
+    const periodRecords = milestones.filter((m) => m.date && m.datePrecision !== "day" && yearOf(m.date) === focusYear && matches(m));
+    const outsideRecords = milestones.filter((m) => m.date && !YEARS.some((year) => year === yearOf(m.date!)) && matches(m));
     return { lanes, totalH: Math.max(y, PLOT_TOP + 120), undated, periodRecords, outsideRecords };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel, focusYear, scopeFilter, plotWidth]);
@@ -249,7 +251,7 @@ export function MilestoneTimeline() {
       ? [pctToT(Math.min(selRange.a, selRange.b), t0, yearEnd), pctToT(Math.max(selRange.a, selRange.b), t0, yearEnd)]
       : [t0, yearEnd];
     const rows = STAGES.filter((s) => sel[s.key].size > 0).map((stage) => {
-      const candidates = MILESTONES.filter((m) => m.stage === stage.key && m.date && yearOf(m.date) === focusYear && matches(m))
+      const candidates = milestones.filter((m) => m.stage === stage.key && m.date && yearOf(m.date) === focusYear && matches(m))
         .map((m) => ({ m, period: milestonePeriod(m) }));
       // A partial date belongs to the window only when its entire disclosed
       // interval fits. Overlap alone leaves its allocation and count unknown.
@@ -300,7 +302,7 @@ export function MilestoneTimeline() {
 
   const capitalLine = (H: number) => {
     const { t0, t1 } = boundsOf(focusYear);
-    const series = cumulativeCapital(focusYear, scopeFilter);
+    const series = cumulativeCapital(milestones, focusYear, scopeFilter);
     const pts = [{ x: 0, y: 0 }, ...series.map((p) => ({ x: pctIn(p.x, t0, t1), y: p.y }))];
     const last = pts[pts.length - 1];
     const yMax = last.y || 1;
@@ -547,7 +549,7 @@ export function MilestoneTimeline() {
                 : "text-muted hover:text-foreground"
             }`}
           >
-            All neurotech <span className="tnum ml-1 opacity-75">{MILESTONES.length}</span>
+            All neurotech <span className="tnum ml-1 opacity-75">{milestones.length}</span>
           </button>
           <button
             type="button"
@@ -558,7 +560,7 @@ export function MilestoneTimeline() {
                 : "text-muted hover:text-foreground"
             }`}
           >
-            BCI only <span className="tnum ml-1 opacity-75">{MILESTONES.filter((m) => (m as { scope?: string }).scope === "bci").length}</span>
+            BCI only <span className="tnum ml-1 opacity-75">{milestones.filter((m) => (m as { scope?: string }).scope === "bci").length}</span>
           </button>
         </div>
 
@@ -568,7 +570,7 @@ export function MilestoneTimeline() {
         {STAGES.map((s) => {
           const subs = ALL_SUBCATS[s.key];
           const selected = sel[s.key];
-          const total = MILESTONES.filter((m) => m.stage === s.key && (scopeFilter === "all" || (m as { scope?: string }).scope === "bci")).length;
+          const total = milestones.filter((m) => m.stage === s.key && (scopeFilter === "all" || (m as { scope?: string }).scope === "bci")).length;
           const open = openStage === s.key;
           const noneOn = selected.size === 0;
           return (
@@ -587,7 +589,7 @@ export function MilestoneTimeline() {
                     <span className="mx-0.5 h-5 w-px shrink-0 bg-border-strong" aria-hidden />
                     {subs.map((sub) => {
                       const on = selected.has(sub);
-                      const count = MILESTONES.filter((m) => m.stage === s.key && (scopeFilter === "all" || (m as { scope?: string }).scope === "bci") && subcatsOf(m).includes(sub)).length;
+                      const count = milestones.filter((m) => m.stage === s.key && (scopeFilter === "all" || (m as { scope?: string }).scope === "bci") && subcatsOf(m).includes(sub)).length;
                       const expansion = lookupAcronym(sub)?.expansion;
                       return (
                         <button key={sub} type="button" onClick={() => toggleSub(s.key, sub)}
@@ -637,7 +639,7 @@ export function MilestoneTimeline() {
               if (focused) {
                 return <div key={year} className="milestone-focused-year shrink-0" style={{ width: w, minWidth: 240, transition: YEAR_EASE }}>{plot}</div>;
               }
-              const raised = financingInYear(year, scopeFilter);
+              const raised = financingInYear(milestones, year, scopeFilter);
               return (
                 <button
                   key={year}
@@ -734,9 +736,9 @@ export function MilestoneTimeline() {
                 className={`mb-1 flex w-full flex-col gap-0.5 rounded px-1 py-1 text-left transition-colors hover:bg-surface-raised ${focusYear === year ? "bg-surface-raised" : ""}`}>
                 <span className="tnum flex items-baseline justify-between text-[13px]">
                   <span className={focusYear === year ? "font-semibold text-foreground" : "text-muted"}>{year}</span>
-                  <span className="font-semibold">{fmtUsd(financingInYear(year, scopeFilter))}</span>
+                  <span className="font-semibold">{fmtUsd(financingInYear(milestones, year, scopeFilter))}</span>
                 </span>
-                {year === 2026 && cumulativeCapital(2026, scopeFilter).length > 1 && <span className="mt-0.5 block"><Sparkline series={cumulativeCapital(2026, scopeFilter)} width={166} height={22} /></span>}
+                {year === 2026 && cumulativeCapital(milestones, 2026, scopeFilter).length > 1 && <span className="mt-0.5 block"><Sparkline series={cumulativeCapital(milestones, 2026, scopeFilter)} width={166} height={22} /></span>}
               </button>
             ))}
             <div className="mt-1 px-1 text-[12px] leading-snug text-muted">Sum of disclosed financing, including labeled commitments. Use Fit year to see Jan–Dec with this panel open or closed.</div>

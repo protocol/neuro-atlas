@@ -2,17 +2,17 @@ import { atlasMetadata } from "@/lib/atlas-metadata";
 import { PlateHero } from "@/components/plate-header";
 import { MilestonesSection } from "@/components/sections/milestones-section";
 import { MilestoneSourceContext } from "@/components/milestone-source-context";
-import MILESTONES from "@/data/milestones.json";
+import { getCuratedMilestones } from "@/lib/curated-data-server";
 
 export const metadata = atlasMetadata("/milestones", "Milestones — Neuro Atlas");
-
-const years = new Set(MILESTONES.filter((row) => row.date).map((row) => row.date!.slice(0, 4))).size;
-const companies = new Set(MILESTONES.map((row) => row.company)).size;
 
 export default async function MilestonesPage(props: {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const source = (await props?.searchParams)?.source;
+  const MILESTONES = await getCuratedMilestones();
+  const years = new Set(MILESTONES.filter((row) => row.date).map((row) => row.date!.slice(0, 4))).size;
+  const companies = new Set(MILESTONES.map((row) => row.company)).size;
   return (
     <>
       <PlateHero
@@ -29,7 +29,7 @@ export default async function MilestonesPage(props: {
       />
       <MilestoneSourceContext source={source} />
       <div className="mt-8">
-        <MilestonesSection />
+        <MilestonesSection milestones={MILESTONES} />
       </div>
     </>
   );

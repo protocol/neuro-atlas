@@ -31,7 +31,7 @@ The duplicate **The Implant Ledger** and **Open Neural Data Hours** coming-soon 
 - Adjacent `.provenance.json` records provider commit, source URLs, original schema origin, byte count/hash and refresh command. Activating two already-present records did not require changing snapshot bytes or inventing a new export date.
 - The schema retains unknown additive fields. `selectPerformance()` and `selectPace()` preserve original objects and validate chart-specific year/scale/value semantics before import or rendering.
 
-There is no runtime feed fetch, scheduled refresh, writable runtime cache or claim of live data. The neutral, collapsed **Export & source provenance** disclosure remains below Performance curves. The full feed is parsed on the server; only selected projections reach chart clients.
+The committed snapshot is the default and the fallback. The one runtime source is the published page described under "Published page source"; the snapshot is used whenever that page is missing or does not validate. There is no scheduled refresh and no claim of live data. The neutral, collapsed **Export & source provenance** disclosure remains below Performance curves. The full feed is parsed on the server; only selected projections reach chart clients.
 
 ## Deliberate refresh and parity
 
@@ -51,6 +51,14 @@ There is no runtime feed fetch, scheduled refresh, writable runtime cache or cla
 
    This verifies snapshot bytes/hash, deep-compares the original neuron and two measurement objects, both pace records and definitions, and shared methodology. Tests pin immutable source-object digests and prove the verifier rejects altered pace objects. Update digests only after independently verifying a real source change.
 4. Run tests, typecheck, build and browser QA. `npm run data:generate` still owns older Atlas extracts, not this snapshot. Funding tests can remove the trailing newline from `src/data/milestones.json`; restore that unrelated generated-only diff.
+
+## Published page source
+
+The field-velocity page also takes the export from a published static page (`neuro-atlas-performance-feed`, see `artio-page-feed.ts` and `performance-reader.ts`). The page carries the export file, unchanged, as a `feed` JSON block with a `meta` block (feed path, SHA-256, byte length). It is read the same way as the three data feeds: the public GraphQL endpoint gives the content URL, the HTML is downloaded without redirects (one 10 s deadline for the lookup and the download, at most 1.2 MB, only from the storage host under `/static-pages/`) and the blocks are cut out with a strict string extractor. The text then goes through the checks of the sync script: at most 1 MiB, `parseFeed`, `selectPerformance` and `selectPace`.
+
+`performance-server.ts` loads the newest valid release of the page and the committed snapshot (by `generatedAt`, the page on a tie) once an hour, keeps the newest release seen, and serves the committed file when the page fails or does not validate. A failed load is never cached over an earlier good one. `/api/performance/latest` serves it with `Cache-Control: private, no-store`. The hook `usePerformanceView` fetches that route once per document, shared by the two cards of the page (`ProvidedPerformanceCurves`, `ProvidedPaceReadings`), and validates the answer again; an older, invalid or missing answer leaves the committed snapshot, which is also what the page renders first.
+
+Only `src/app/field-velocity/page.tsx` shows the release. The other components that import the committed snapshot (`metrics-section.tsx`, `participant-commitments.tsx`, `field-velocity-graph.tsx`, `citation-latency-default.ts`) still read the file, so they change only when the file changes. A release from the page has no provider commit: the provenance box shows the export time and SHA-256 and leaves out the provider revision link.
 
 ## Metrics layout
 

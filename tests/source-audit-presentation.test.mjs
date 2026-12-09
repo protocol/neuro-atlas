@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { mount, click } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 const rows = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
@@ -11,7 +12,7 @@ const hover = async el => { assert.ok(el); await act(async () => el.dispatchEven
 
 test('Milestones tooltip preserves month precision instead of inventing a first day', async () => {
   const row = rows.find(r => r.slug === 'inbrain-neuroelectronics' && r.activity === 'TAP');
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
     await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
@@ -24,7 +25,7 @@ test('Milestones tooltip preserves month precision instead of inventing a first 
 });
 
 test('Milestones commercial transaction values are explicitly separate from capital raised', async () => {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     assert.ok(document.querySelector('aside'), 'Latest main keeps the financing summary open by default');
     const aside = document.querySelector('aside');
@@ -39,7 +40,7 @@ test('Milestones commercial transaction values are explicitly separate from capi
 
 test('Milestones distinguishes a reported date from an underlying trial event date', async () => {
   const row = rows.find(r => r.slug === 'synchron' && r.sourceUrl.includes('techtimes.com'));
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
     const tip = document.querySelector('[data-milestone-detail]') ?? [...document.querySelectorAll('div.fixed')].find(el => el.textContent.includes(row.note));
@@ -50,7 +51,7 @@ test('Milestones distinguishes a reported date from an underlying trial event da
 
 test('Milestones keeps philanthropic commitments out of cash-raised wording', async () => {
   const row = rows.find(r => r.slug === 'forest-neurotech');
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
     await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
@@ -67,7 +68,7 @@ test('Milestones keeps philanthropic commitments out of cash-raised wording', as
 
 test('approximate financing labels retain their source approximation marker', async () => {
   const row = rows.find(r => r.slug === 'echo-neurotech');
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     await click(document.querySelector('button[aria-label^="Focus 2025:"]'));
     await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
@@ -77,7 +78,7 @@ test('approximate financing labels retain their source approximation marker', as
 
 test('CONVOY uses a generic feasibility activity, not an unestablished formal EFS designation', async () => {
   const row = rows.find(r => r.note.includes('CONVOY'));
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     await click(document.querySelector('button[aria-label^="Focus 2024:"]'));
     await hover(document.querySelector(`a[aria-label="${row.company} — ${row.activity}"]`));
@@ -89,7 +90,7 @@ test('CONVOY uses a generic feasibility activity, not an unestablished formal EF
 });
 
 test('designation and advisory-program events belong to an explicitly clinical / regulatory lane', async () => {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try { assert.match(document.body.textContent, /Clinical \/ regulatory/); }
   finally { await cleanup(); }
 });

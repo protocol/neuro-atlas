@@ -9,6 +9,7 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { beforeSourceAudit } from './helpers/source-audit-baseline.mjs';
 import { beforeNeuroWideMilestones } from './helpers/neuro-wide-milestones-baseline.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const load = file => JSON.parse(readFileSync(new URL(file, import.meta.url)));
 const fixture = load('./fixtures/notables-65.json');
@@ -127,7 +128,7 @@ test('Notables 65 dates and qualifications distinguish MOU signing, IDE amendmen
 
 test('All six Notables 65 events render exactly once as direct source links on the 2026 timeline', () => {
   globalThis.React = React;
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try {
     const timeline = dom.window.document.querySelector('[aria-label^="2026 timeline."]');
     assert.ok(timeline);

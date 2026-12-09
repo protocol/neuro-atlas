@@ -8,6 +8,7 @@ import { GoogleTrends } from '../src/components/google-trends.tsx';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { selectPerformance, selectPace } from '../src/lib/field-velocity/performance.ts';
 import { mount } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 globalThis.React = React;
 const feed = JSON.parse(readFileSync('src/data/field-velocity/neurotech.snapshot.json', 'utf8'));
@@ -77,7 +78,7 @@ for (const id of ['neurotech', 'neuralink']) {
 }
 
 test('milestone tooltip is absent until hover; source navigation and exit stay unchanged', async () => {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     assert.equal(document.querySelector('.fixed.w-72'), null);
     const point = document.querySelector('.milestone-year-scroll a[aria-label][href]');

@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { beforeSourceAudit } from './helpers/source-audit-baseline.mjs';
 import { beforeNeuroWideMilestones } from './helpers/neuro-wide-milestones-baseline.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const milestones = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url)));
 const funding = JSON.parse(readFileSync(new URL('../src/data/funding-index.json', import.meta.url)));
@@ -181,7 +182,7 @@ test('Notables 64 generated milestones preserve exact canonical CSV values', () 
 
 test('Notables 64 additions each render once on the 2026 Milestone timeline with their direct source link', () => {
   globalThis.React = React;
-  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline, { milestones: liveMilestones })));
   try {
     const timeline = dom.window.document.querySelector('[aria-label^="2026 timeline."]');
     assert.ok(timeline);

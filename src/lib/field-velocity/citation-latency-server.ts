@@ -4,7 +4,8 @@ import ARCHIVE_PROVENANCE from '../../data/field-velocity/neurotech.snapshot.jso
 import { archivedCitation, archivedCitationRecord, ARCHIVED_CITATION_REVISION } from './citation-latency-default';
 import { bundledCitation, BUNDLED_CITATION_REVISION, verifiedBundledCitation } from './citation-latency-bundled';
 import { citationHash, parseCitationCsv } from './citation-latency-feed';
-import { fetchLatestCitation, fetchCitationRevision, retainingCitationReader, CITATION_REVISION, type RevisionCitation } from './citation-latency-reader';
+import { fetchLatestCitationRelease, fetchCitationPage, fetchCitationRevision, retainingCitationReader, CITATION_REVISION, type RevisionCitation } from './citation-latency-reader';
+import { createRevisionStore, failFast, resolveRevision } from './page-cache';
 
 // Literal path is traced into the server output. The original shared archive is untouched.
 const archiveCsv = readFileSync(process.cwd() + '/docs/citation-latency/archive-20260804.csv','utf8');
@@ -16,21 +17,21 @@ export async function verifiedArchivedCitation() {
   return archivedCitation;
 }
 const cachedRevision = unstable_cache(fetchCitationRevision,['citation-latency-immutable-v1'],{revalidate:false});
-const cachedLatest = unstable_cache(()=>fetchLatestCitation(fetch,cachedRevision),['citation-latency-latest-v1'],{revalidate:3600});
-const retained = retainingCitationReader(cachedLatest,bundledCitation);
-const accepted = new Map<string,RevisionCitation>();
+const cachedLatest = unstable_cache(()=>fetchLatestCitationRelease(fetch,cachedRevision),['citation-latency-latest-v2'],{revalidate:3600});
+const cachedPageLookup = unstable_cache(async()=>fetchCitationPage().catch(()=>null),['citation-latency-page-lookup-v1'],{revalidate:60});
+const retained = retainingCitationReader(failFast(cachedLatest),bundledCitation);
+const accepted = createRevisionStore<RevisionCitation>('citation-latency-accepted-v1');
 export async function getLatestCitation() {
   await verifiedBundledCitation();
   const release = await retained();
-  accepted.set(release.revision,release);
-  if(accepted.size>32)accepted.delete(accepted.keys().next().value!);
+  if(release.revision!==BUNDLED_CITATION_REVISION)await accepted.put(release);
   return release;
 }
 export async function getCitationRevision(revision:string):Promise<RevisionCitation> {
   if(!CITATION_REVISION.test(revision))throw new Error('Invalid citation revision');
   if(revision===BUNDLED_CITATION_REVISION)return verifiedBundledCitation();
   if(revision===ARCHIVED_CITATION_REVISION)return verifiedArchivedCitation();
-  return accepted.get(revision)??cachedRevision(revision);
+  return resolveRevision(revision,{held:accepted.get,latest:getLatestCitation,branch:cachedRevision,page:cachedPageLookup,keep:accepted.put});
 }
 export async function citationLatestResponse(load:()=>Promise<RevisionCitation> = getLatestCitation) {
   const release = await load();

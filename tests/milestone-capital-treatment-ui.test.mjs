@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
 import { mount } from './modal-helpers.mjs';
 import { generatorFixture, milestoneFixture } from './helpers/capital-treatment-generator.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const require = createRequire(import.meta.url);
 const canonical = require('../src/data/milestones.json');
@@ -33,7 +34,7 @@ async function renderTimeline(t, sources = inputs) {
   assert.equal(result.status, 0, result.stderr);
   const original = canonical.splice(0, canonical.length, ...result.milestones);
   const { MilestoneTimeline } = await import('../src/components/milestone-timeline.tsx');
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   t.after(async () => {
     await cleanup();
     canonical.splice(0, canonical.length, ...original);

@@ -6,6 +6,7 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { PerformanceCurves } from '../src/components/performance-curves.tsx';
 import { selectPerformance } from '../src/lib/field-velocity/performance.ts';
 import { mount, click } from './modal-helpers.mjs';
+import { liveMilestones } from './helpers/milestone-props.mjs';
 
 const milestones = JSON.parse(readFileSync('src/data/milestones.json', 'utf8'));
 // Independent oracle: disclosed amounts survive a hold, but do not add a point
@@ -13,7 +14,7 @@ const milestones = JSON.parse(readFileSync('src/data/milestones.json', 'utf8'));
 const heldTreatments = ['overlap-unresolved', 'superseded', 'scope-unresolved'];
 
 test('Milestones plots sourced cumulative capital only, scaled to observations in every year and scope', async () => {
-  const cleanup = await mount(React.createElement(MilestoneTimeline));
+  const cleanup = await mount(React.createElement(MilestoneTimeline, { milestones: liveMilestones }));
   try {
     for (const row of milestones.filter(row => row.stage === 'capital')) {
       assert.ok([undefined, '', ...heldTreatments].includes(row.capitalTreatment), `Known capital treatment: ${row.company} ${row.date}`);
