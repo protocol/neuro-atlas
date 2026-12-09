@@ -51,10 +51,12 @@
 .graph-view-actions { grid-area: actions; min-width: 0; }
 .graph-view-actions[data-primary-view="data"] :is([data-chart-share], [data-exploration-export-disabled]) { display: none; }
 .graph-inspector { box-sizing: border-box; min-width: 0; position: sticky; top: 1.5rem; max-height: calc(100dvh - 3rem); overflow: auto; overscroll-behavior: contain; padding: 1.1rem; border: 1px solid var(--border); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 85%, var(--background)); color: var(--foreground); font-size: .8125rem; line-height: 1.6; overflow-wrap: anywhere; }
-.graph-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.graph-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
 .graph-inspector-heading h2 { font-size: .9375rem; font-weight: 600; }
 .graph-inspector-heading button { flex: none; width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; cursor: pointer; }
-.graph-inspector-kicker { margin: .15rem 0 1rem; color: var(--muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+.graph-inspector-kicker { display: none; margin: .15rem 0 1rem; color: var(--muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+/* The dedicated page header states the scope; pop-outs still need their own intro. */
+[data-graph-chart] [data-latency-identity] { display: none; }
 .graph-point-inspector { padding: .85rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); }
 .graph-point-placeholder h3, .graph-point-content > header { font-size: .75rem; font-weight: 600; margin-bottom: .4rem; }
 .graph-point-placeholder p, .graph-point-content p { color: var(--muted); }
@@ -94,6 +96,9 @@
 @media (max-width: 1199px) {
   .graph-deep-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .graph-inspector { position: static; max-height: none; overflow: visible; }
+  /* Once the inspector stacks below the chart, its title gives it context. */
+  .graph-inspector-heading { margin-bottom: 0; }
+  .graph-inspector-kicker { display: block; }
 }
 @media (max-width: 700px) {
   .graph-deep-layout { gap: 1rem; }

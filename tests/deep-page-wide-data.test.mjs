@@ -18,6 +18,34 @@ const detail = slug => React.createElement(FieldVelocityGraphDetail, {
   entry: fieldVelocityGraph(slug), pageHeading: React.createElement('h1', null, fieldVelocityGraph(slug).title),
 });
 
+test('side-by-side chart layout does not repeat the chart name in Sources & context', () => {
+  const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
+  const dom = new JSDOM(`<style>${css}</style>${renderToStaticMarkup(detail('citation-latency'))}`);
+  try {
+    const panel = dom.window.document.querySelector('[aria-label="Sources & context"]');
+    assert.equal(panel.querySelector('h2').textContent, 'Sources & context');
+    assert.equal(dom.window.getComputedStyle(panel.querySelector('.graph-inspector-kicker')).display, 'none');
+    assert.deepEqual([...panel.querySelectorAll('[role="tab"]')].map(tab => tab.textContent), ['Sources', 'Method']);
+  } finally { dom.window.close(); }
+});
+
+test('Latency compression introduces the interval once in the dedicated page header', async () => {
+  const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
+  const Page = mod.default?.default ?? mod.default;
+  const css = readFileSync('src/app/field-velocity/graph-page.css', 'utf8');
+  const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'latency-compression' }) }));
+  const dom = new JSDOM(`<style>${css}</style>${html}`);
+  try {
+    const { document } = dom.window;
+    const main = document.querySelector('[data-graph-main]');
+    assert.equal(main.querySelector('header h1').textContent, 'Latency compression');
+    assert.equal(main.querySelector('header p').textContent,
+      'Time from selected public preclinical reports or demos to documented human implants or temporary placements.');
+    assert.equal(dom.window.getComputedStyle(main.querySelector('[data-latency-identity]')).display, 'none', 'Do not reintroduce the metric above the plot');
+    assert.equal(main.querySelectorAll('[data-source-stage]').length, 10, 'Keep both source links for each pair in the SSR fallback');
+  } finally { dom.window.close(); }
+});
+
 test('dedicated Data replaces the chart in its column and keeps keyboard focus with the active view', async () => {
   const mod = await import('../src/app/field-velocity/[slug]/page.tsx');
   const Page = mod.default?.default ?? mod.default;
