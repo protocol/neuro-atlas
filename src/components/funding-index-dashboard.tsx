@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { FirmLogo } from "@/components/firm-logo";
 import { lookupAcronym } from "@/components/abbr";
+import { SupportingRecordSource } from "@/components/supporting-record-source";
 import {
   buildCompanyRows,
   formatCapital,
@@ -546,6 +547,7 @@ export function FundingIndexDashboard({ data }: { data: FundingIndexData }) {
                         <p className="mt-3 text-sm font-medium">{milestone.indication}</p>
                         {milestone.note && <p className="mt-1.5 text-xs leading-relaxed text-muted">{milestone.note}</p>}
                         <a href={milestone.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-semibold underline decoration-black/20 underline-offset-4">Source ↗</a>
+                        <SupportingRecordSource primary={milestone.sourceUrl} className="inline-flex text-xs font-semibold underline decoration-black/20 underline-offset-4" />
                       </article>
                     ))}
                   </div>

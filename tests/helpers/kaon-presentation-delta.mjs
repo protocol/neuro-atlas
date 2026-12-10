@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { restoreReviewedFile, sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { restoreReviewedDelta } from '../../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
+import { rewindNeoFile, rewindNeoRows } from './neuracle-neo-delta.mjs';
 
 const fixture = readFileSync(new URL('../fixtures/kaon-presentation-delta-20261210.json', import.meta.url), 'utf8');
 assert.equal(sha256(fixture), '109e5b7a2560a948062aa65f7dc07d72509fdf9de1bef0080f192962041c9e50');
@@ -17,6 +18,7 @@ const hasPresentation = text => newTokens.some(token => text.includes(token));
 // new edge is present, restore only the pinned edits, leaving other mutations
 // visible to the pre-existing historical checks. Current locks also bind bytes.
 export function rewindKaonPresentation(raw, file, strict = false) {
+  raw = rewindNeoFile(raw, file, strict);
   const entry = entryFor(file);
   if (!entry || !hasPresentation(raw.toString())) return raw;
   const text = raw.toString();
@@ -32,6 +34,7 @@ export function rewindKaonPresentation(raw, file, strict = false) {
 }
 
 export function rewindKaonMilestoneRows(value, file) {
+  value = rewindNeoRows(value, file);
   if ((file !== milestoneCsv && file !== milestoneJson) || !hasPresentation(JSON.stringify(value))) return value;
   const entry = entryFor(file);
   if (file === milestoneJson) return restoreReviewedDelta(value, entry.delta);

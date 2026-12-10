@@ -84,6 +84,19 @@ test("closed source-family summaries identify the actual providers before expand
   } finally { window.close(); }
 });
 
+test("the source directory links Carter Sciences’ Neurotech Globe alongside Neurofounders", () => {
+  const { window } = new JSDOM(renderToStaticMarkup(React.createElement(MethodologyPage)));
+  try {
+    const doc = window.document;
+    const ecosystem = doc.querySelector("#sources-ecosystems");
+    const href = "https://www.cartersciences.com/neurotech-globe";
+    assert.ok(ecosystem.querySelector(`a[data-source-link][href="${NEUROFOUNDERS_MAP_URL}"]`));
+    assert.equal(ecosystem.querySelector(`a[data-source-link][href="${href}"]`)?.textContent, "Carter Sciences’ Neurotech Globe");
+    assert.equal(doc.querySelectorAll(`a[href="${href}"]`).length, 1);
+    assert.match(ecosystem.querySelector("summary").textContent, /External ecosystem and forecast sources.*Carter Sciences’ Neurotech Globe/);
+  } finally { window.close(); }
+});
+
 test("the methodology directory renders every classified link under its own disclosure", () => {
   const { window } = new JSDOM(renderToStaticMarkup(React.createElement(MethodologyPage)));
   try {

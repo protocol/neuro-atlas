@@ -161,8 +161,8 @@
     "amountUsdM": null,
     "date": "2026-03-13",
     "datePrecision": "day",
-    "dateBasis": "reported",
-    "note": "Regulator publication confirms NMPA registration for epidural wireless BCI plus pneumatic glove for bounded chronic cervical spinal cord injury. March 13 is publication date, not established agency-action date. Does not imply broad reimbursement or generalized motor restoration.",
+    "dateBasis": "event",
+    "note": "China’s National Medical Products Administration approved Neuracle NEO for hand-grasp assistance in eligible people with chronic cervical spinal cord injury. Neuracle’s prospectus lists first approval on March 13, 2026 (certificate 国械注准20263120537).",
     "sourceUrl": "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
     "logo": "/logos/neuracle.png",
     "scope": "bci"
@@ -2136,6 +2136,34 @@
     "note": "Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.",
     "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
     "logo": "/logos/kaon.png",
+    "scope": "bci"
+  },
+  {
+    "company": "Neuracle",
+    "slug": "neuracle",
+    "activity": "first commercial implant",
+    "stage": "commercial",
+    "amountUsdM": null,
+    "date": "2026-07-13",
+    "datePrecision": "day",
+    "dateBasis": "event",
+    "note": "Huashan Hospital at Fudan University issued the first post-approval prescription and completed the first commercial implant the same day. Xinmin Evening News identifies the device as Neuracle NEO.",
+    "sourceUrl": "https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm",
+    "logo": "/logos/neuracle.png",
+    "scope": "bci"
+  },
+  {
+    "company": "Neuracle",
+    "slug": "neuracle",
+    "activity": "14 commercial implants",
+    "stage": "commercial",
+    "amountUsdM": null,
+    "date": "2026-12-07",
+    "datePrecision": "day",
+    "dateBasis": "reported",
+    "note": "Yicai reported on December 7 that Neuracle NEO had reached a cumulative total of 14 commercial implant procedures as of December 5.",
+    "sourceUrl": "https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120",
+    "logo": "/logos/neuracle.png",
     "scope": "bci"
   }
 ]

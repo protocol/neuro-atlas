@@ -1,4 +1,5 @@
 import { milestoneRecordsForSource } from "@/lib/source-context-records";
+import { SupportingRecordSource } from "@/components/supporting-record-source";
 import { capitalExclusionLabel } from "@/lib/funding-capital.mjs";
 import { formatCapital, formatFundingDate } from "@/lib/funding-index";
 
@@ -33,6 +34,7 @@ export function MilestoneSourceContext({ source }: { source: unknown }) {
             <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-sm underline underline-offset-4">
               Original source<span className="sr-only"> for {row.company} · {row.activity} (opens in a new tab)</span>
             </a>
+            <SupportingRecordSource primary={row.sourceUrl} className="inline-block text-sm underline underline-offset-4" />
           </li>
         ))}
       </ul>

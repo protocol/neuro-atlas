@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "baselineSha": "b57c7ba769ebba69579ce6ee7fa8e64e760c12eb",
+  "files": [
+    {
+      "path": "data/funding-index/milestones.csv",
+      "beforeSha256": "d1498328f01d33c43f4edfcb1361e9f9667224ee73eec80c0db1f10215547830",
+      "afterSha256": "6508df91547fa39fb6eee287ee55a5baf4bbd35184d9870ec9408d8208673d3e",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 18,
+            "afterLength": 18,
+            "edits": [
+              {
+                "beforeIndex": 8,
+                "afterIndex": 8,
+                "before": [
+                  "neuracle-technology,2026-03-13,day,NMPA,Hand-grasp compensation after chronic cervical spinal cord injury,https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html,\"The regulator’s March 13, 2026 publication confirms NMPA registration for an epidural wireless BCI that controls a pneumatic glove. Its approved use is hand-grasp compensation in a defined group of patients with chronic cervical spinal cord injury. Regulatory decision date: unspecified.\",reported"
+                ],
+                "after": [
+                  "neuracle-technology,2026-03-13,day,NMPA,Hand-grasp compensation after chronic cervical spinal cord injury,https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html,\"China’s National Medical Products Administration approved Neuracle NEO for hand-grasp assistance in eligible people with chronic cervical spinal cord injury. Neuracle’s prospectus lists first approval on March 13, 2026 (certificate 国械注准20263120537).\",event"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "1ca10ce3c89f715bda92e07cdda0c689643bdb42afe1b8e2438db59228b5993e",
+      "afterSha256": "6ad180d70fb5a9fe621e0cc44db70f06c8bc9e0b24d5c6e910c9927350bbddc3",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 131,
+            "afterLength": 133,
+            "edits": [
+              {
+                "beforeIndex": 10,
+                "afterIndex": 10,
+                "before": [
+                  "Neuracle,neuracle,approval,commercial,,2026-03-13,day,\"Regulator publication confirms NMPA registration for epidural wireless BCI plus pneumatic glove for bounded chronic cervical spinal cord injury. March 13 is publication date, not established agency-action date. Does not imply broad reimbursement or generalized motor restoration.\",https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html,bci,reported,"
+                ],
+                "after": [
+                  "Neuracle,neuracle,approval,commercial,,2026-03-13,day,\"China’s National Medical Products Administration approved Neuracle NEO for hand-grasp assistance in eligible people with chronic cervical spinal cord injury. Neuracle’s prospectus lists first approval on March 13, 2026 (certificate 国械注准20263120537).\",https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html,bci,event,"
+                ]
+              },
+              {
+                "beforeIndex": 130,
+                "afterIndex": 130,
+                "before": [],
+                "after": [
+                  "Neuracle,neuracle,first commercial implant,commercial,,2026-07-13,day,\"Huashan Hospital at Fudan University issued the first post-approval prescription and completed the first commercial implant the same day. Xinmin Evening News identifies the device as Neuracle NEO.\",https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm,bci,event,",
+                  "Neuracle,neuracle,14 commercial implants,commercial,,2026-12-07,day,Yicai reported on December 7 that Neuracle NEO had reached a cumulative total of 14 commercial implant procedures as of December 5.,https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120,bci,reported,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/funding-index.json",
+      "beforeSha256": "d3395f445e1d0f1d2ab533e007e57854dc4c24a449c127cc6cadddb23c886a17",
+      "afterSha256": "687ab9e97eb2cab6c598eda900e79876d26537a85d29f33348e39ea67d04f866",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "milestones"
+            ],
+            "beforeLength": 16,
+            "afterLength": 16,
+            "edits": [
+              {
+                "beforeIndex": 7,
+                "afterIndex": 7,
+                "before": [
+                  {
+                    "companySlug": "neuracle-technology",
+                    "announcedOn": "2026-03-13",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "marker": "NMPA",
+                    "indication": "Hand-grasp compensation after chronic cervical spinal cord injury",
+                    "sourceUrl": "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "note": "The regulator’s March 13, 2026 publication confirms NMPA registration for an epidural wireless BCI that controls a pneumatic glove. Its approved use is hand-grasp compensation in a defined group of patients with chronic cervical spinal cord injury. Regulatory decision date: unspecified."
+                  }
+                ],
+                "after": [
+                  {
+                    "companySlug": "neuracle-technology",
+                    "announcedOn": "2026-03-13",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "marker": "NMPA",
+                    "indication": "Hand-grasp compensation after chronic cervical spinal cord injury",
+                    "sourceUrl": "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "note": "China’s National Medical Products Administration approved Neuracle NEO for hand-grasp assistance in eligible people with chronic cervical spinal cord injury. Neuracle’s prospectus lists first approval on March 13, 2026 (certificate 国械注准20263120537)."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "be14e408c0f163747de86c554295095e3fa72ed77fc1a267ede277d5d46de913",
+      "afterSha256": "80afb874638e132dc36b21ce7d15aafe2d6c8500fb681567751a192a54971446",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 129,
+            "afterLength": 131,
+            "edits": [
+              {
+                "beforeIndex": 9,
+                "afterIndex": 9,
+                "before": [
+                  {
+                    "company": "Neuracle",
+                    "slug": "neuracle",
+                    "activity": "approval",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-03-13",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Regulator publication confirms NMPA registration for epidural wireless BCI plus pneumatic glove for bounded chronic cervical spinal cord injury. March 13 is publication date, not established agency-action date. Does not imply broad reimbursement or generalized motor restoration.",
+                    "sourceUrl": "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "logo": "/logos/neuracle.png",
+                    "scope": "bci"
+                  }
+                ],
+                "after": [
+                  {
+                    "company": "Neuracle",
+                    "slug": "neuracle",
+                    "activity": "approval",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-03-13",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "note": "China’s National Medical Products Administration approved Neuracle NEO for hand-grasp assistance in eligible people with chronic cervical spinal cord injury. Neuracle’s prospectus lists first approval on March 13, 2026 (certificate 国械注准20263120537).",
+                    "sourceUrl": "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "logo": "/logos/neuracle.png",
+                    "scope": "bci"
+                  }
+                ]
+              },
+              {
+                "beforeIndex": 129,
+                "afterIndex": 129,
+                "before": [],
+                "after": [
+                  {
+                    "company": "Neuracle",
+                    "slug": "neuracle",
+                    "activity": "first commercial implant",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-07-13",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "note": "Huashan Hospital at Fudan University issued the first post-approval prescription and completed the first commercial implant the same day. Xinmin Evening News identifies the device as Neuracle NEO.",
+                    "sourceUrl": "https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm",
+                    "logo": "/logos/neuracle.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Neuracle",
+                    "slug": "neuracle",
+                    "activity": "14 commercial implants",
+                    "stage": "commercial",
+                    "amountUsdM": null,
+                    "date": "2026-12-07",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Yicai reported on December 7 that Neuracle NEO had reached a cumulative total of 14 commercial implant procedures as of December 5.",
+                    "sourceUrl": "https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120",
+                    "logo": "/logos/neuracle.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "08b6ce56f61eab0be208763eee33e99579af2657ccc9b00dafd266bbfcce4ee1",
+      "afterSha256": "ea7d5587ef813f52c53bb99dac0e09649b2e96aa336a7cafc43be10786360158",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 283,
+            "afterLength": 285,
+            "edits": [
+              {
+                "beforeIndex": 214,
+                "afterIndex": 214,
+                "before": [
+                  [
+                    "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "China financing backfill — yjj.sh.gov.cn"
+                  ]
+                ],
+                "after": [
+                  [
+                    "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html",
+                    "China’s National Medical Products Administration, published by Shanghai’s drug regulator — NEO registration and approved use"
+                  ],
+                  [
+                    "https://static.sse.com.cn/stock/disclosure/announcement/c/202609/002198_20260929_0YC5.pdf#page=205",
+                    "Neuracle prospectus, published by the Shanghai Stock Exchange — NEO first approval date (certificate 国械注准20263120537)"
+                  ],
+                  [
+                    "https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm",
+                    "Huashan Hospital, published by Fudan University — first NEO prescription and commercial implant"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "discovery"
+            ],
+            "beforeLength": 56,
+            "afterLength": 58,
+            "edits": [
+              {
+                "beforeIndex": 54,
+                "afterIndex": 54,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120",
+                    "Yicai — NEO commercial implant procedures as of December 5, 2026"
+                  ],
+                  [
+                    "https://finance.sina.com.cn/stock/hyyj/2026-12-07/doc-inkchcza3498532.shtml",
+                    "Shanghai Securities News, published on Sina — NEO commercial implant procedures as of December 5, 2026"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "ecosystems"
+            ],
+            "beforeLength": 5,
+            "afterLength": 6,
+            "edits": [
+              {
+                "beforeIndex": 4,
+                "afterIndex": 4,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.cartersciences.com/neurotech-globe",
+                    "Carter Sciences’ Neurotech Globe"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/app/methodology/page.tsx",
+      "beforeSha256": "4151ded693274579fea70e305cd7fbf0201eb95581aa8fb3f9b7167a8ec2d9cb",
+      "afterSha256": "96b0d4930f95dc35402f1a8e78dc45275b3c59b4c7c327dc45cfbe8c1ceab60a",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 97,
+            "afterLength": 97,
+            "edits": [
+              {
+                "beforeIndex": 15,
+                "afterIndex": 15,
+                "before": [
+                  "  ecosystems: { title: \"External ecosystem and forecast sources\", description: \"The Neurofounders startup map and selected Kalshi, Polymarket, and Metaculus questions linked to inflection points. Forecast links lead to the platforms’ own current questions.\" },"
+                ],
+                "after": [
+                  "  ecosystems: { title: \"External ecosystem and forecast sources\", description: \"The Neurofounders startup map, Carter Sciences’ Neurotech Globe, and selected Kalshi, Polymarket, and Metaculus questions linked to inflection points. Forecast links lead to the platforms’ own current questions.\" },"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/funding-index-dashboard.tsx",
+      "beforeSha256": "c3b136620457cf8a234f1929158ec99af97a28e76634bc717a44b1bd77d79556",
+      "afterSha256": "4ef5eb206186161271cc5771e6935f4a7b72ba9ca607e5422e77ed812c14bd83",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 563,
+            "afterLength": 565,
+            "edits": [
+              {
+                "beforeIndex": 5,
+                "afterIndex": 5,
+                "before": [],
+                "after": [
+                  "import { SupportingRecordSource } from \"@/components/supporting-record-source\";"
+                ]
+              },
+              {
+                "beforeIndex": 548,
+                "afterIndex": 549,
+                "before": [],
+                "after": [
+                  "                        <SupportingRecordSource primary={milestone.sourceUrl} className=\"inline-flex text-xs font-semibold underline decoration-black/20 underline-offset-4\" />"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/funding-source-context.tsx",
+      "beforeSha256": "39a696be7018c71f6311e67e9ee02f908480986bbc089a07099c4edfff8aef96",
+      "afterSha256": "fe797e8edc9b0d666a23284e854918b6ffd01ef5698b27f3f1fc1812e7c57cfe",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 94,
+            "afterLength": 96,
+            "edits": [
+              {
+                "beforeIndex": 4,
+                "afterIndex": 4,
+                "before": [],
+                "after": [
+                  "import { SupportingRecordSource } from \"@/components/supporting-record-source\";"
+                ]
+              },
+              {
+                "beforeIndex": 84,
+                "afterIndex": 85,
+                "before": [],
+                "after": [
+                  "                  <SupportingRecordSource primary={milestone.sourceUrl} className=\"inline-block underline underline-offset-4\" />"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/milestone-source-context.tsx",
+      "beforeSha256": "850d70f844997c992a2ee374e3e70f95521a92419936539aae7c37de00aaa2d6",
+      "afterSha256": "03b20f915ac757114d13b637f23b631b61a6305ae0ef212227d734345afd2106",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 42,
+            "afterLength": 44,
+            "edits": [
+              {
+                "beforeIndex": 1,
+                "afterIndex": 1,
+                "before": [],
+                "after": [
+                  "import { SupportingRecordSource } from \"@/components/supporting-record-source\";"
+                ]
+              },
+              {
+                "beforeIndex": 35,
+                "afterIndex": 36,
+                "before": [],
+                "after": [
+                  "            <SupportingRecordSource primary={row.sourceUrl} className=\"inline-block text-sm underline underline-offset-4\" />"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
