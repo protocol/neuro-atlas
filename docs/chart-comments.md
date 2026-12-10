@@ -24,7 +24,7 @@ Readers signed in with LabOS can discuss a chart where they read it: beside the 
 | `ATLAS_COMMENTS_DATABASE_URL` | Private PostgreSQL URL. Apply `db/comments/001-comments.sql` once with a migration role; the app never migrates at request time. |
 | LabOS sign-in | Required. See [labos-sign-in.md](labos-sign-in.md), including `NEXT_PUBLIC_LABOS_SIGN_IN=true`. |
 
-If the server configuration is missing, the comment reads answer `{enabled:false}`. Overview and deep-page controls stay hidden, and a build-enabled pop-out shows an unavailable message without sign-in or write controls.
+If the server configuration is missing, the comment reads answer `{enabled:false}`. The overview and deep-page controls stay hidden, and a build-enabled pop-out returns to the chart-only layout.
 
 ### Isolated staging
 

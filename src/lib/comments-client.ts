@@ -28,9 +28,12 @@ export async function loadThread(chart: string): Promise<CommentThread> {
   try { return await (await call(`/api/comments?chart=${encodeURIComponent(chart)}`)).json() as CommentThread; }
   catch { return { enabled: false }; }
 }
-export async function loadCommentOverview(signal: AbortSignal): Promise<CommentOverview> {
+export async function loadCommentOverview(signal: AbortSignal): Promise<CommentOverview | null> {
   try { return await (await call('/api/comments/overview', { signal, credentials: 'omit' })).json() as CommentOverview; }
-  catch { return { enabled: false }; }
+  catch (error) {
+    if (error instanceof CommentsError && [401, 403, 404].includes(error.status)) return { enabled: false };
+    return null; // Keep the last confirmed public teaser on a temporary refresh failure.
+  }
 }
 export async function postComment(input: { chart: string; body: string; parentId?: string | null; pin?: CommentPin | null; view?: string | null }) {
   return (await call('/api/comments', { method: 'POST', body: JSON.stringify(input) })).json() as Promise<{ id: string }>;

@@ -21,6 +21,7 @@ import PUBLICATIONS from "@/data/publications/publication-charts.snapshot.json";
 import { PublicationCharts, PUBLICATION_SEARCH_TEXT } from "@/components/publication-charts";
 import { revealFocusedTile } from "@/components/metric-rail-focus";
 import { ChartCommentsOverview } from "@/components/comments/chart-comments";
+import { commentsBuildEnabled } from "@/lib/comments-client";
 
 const neuronText = JSON.stringify([SNAPSHOT.records.filter(row => row.instrument === "performance_curves"), HISTORICAL_RECORDING, RECORDING_VIEWS, "Simultaneous neural recordings", "Simultaneously recorded neurons"]).toLocaleLowerCase();
 const engagementPreviewText = JSON.stringify([TRENDS.groups.filter(group => group.id === "neurotech"), "Google Trends Public attention"]).toLocaleLowerCase();
@@ -146,7 +147,7 @@ export function MetricsSection({ performance, references, engagementPreview }: {
     return () => { observer.disconnect(); window.cancelAnimationFrame(frame); };
   }, [cardHeightRef]);
   const totalCharts = Object.values(chartCounts).reduce((sum, count) => sum + count, 0);
-  return <ChartCommentsOverview><section ref={cardHeightRef} className="metrics-index" aria-label="Metrics catalog">
+  return <ChartCommentsOverview><section ref={cardHeightRef} className="metrics-index" data-comments-catalog={commentsBuildEnabled() || undefined} aria-label="Metrics catalog">
     <div className="metrics-tools">
       <label htmlFor="metrics-search" className="sr-only">Search charts</label>
       <input id="metrics-search" type="search" value={query} onInput={event => setQuery(event.currentTarget.value)} placeholder={totalCharts ? `Search ${totalCharts} charts — try H01, mouse, recording hours…` : "Search charts — try H01, mouse, recording hours…"} />

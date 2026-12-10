@@ -54,7 +54,7 @@ export function ChartCommentsOverview({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!commentsBuildEnabled()) return;
     const request = new AbortController();
-    void loadCommentOverview(request.signal).then(value => { if (!request.signal.aborted) setOverview(value); });
+    void loadCommentOverview(request.signal).then(value => { if (value && !request.signal.aborted) setOverview(value); });
     return () => request.abort();
   }, [revision]);
   return <OverviewContext.Provider value={useMemo(() => ({ overview, refresh }), [overview, refresh])}>{children}</OverviewContext.Provider>;
@@ -253,11 +253,12 @@ export function ChartCommentsPanel({ entry }: { entry: FieldVelocityGraph }) {
   const { thread, reload } = useThread(entry);
   const anchor = useRef<HTMLElement>(null);
   const chartRoot = useCallback(() => anchor.current?.closest(".pc-modal-split")?.querySelector<HTMLElement>(":scope > .pc-detail") ?? null, []);
+  if (thread && !thread.enabled) return null;
   return <aside ref={anchor} className="atlas-comments-panel" aria-label="Comments" data-chart-comments="panel">
     <div className="atlas-comments-head"><h3>Comments</h3>{thread?.enabled && <span>{commentCount(thread)}</span>}</div>
     <div className="atlas-comments-scroll" aria-busy={thread === null}>{thread?.enabled
       ? <CommentsBody entry={entry} thread={thread} reload={reload} chartRoot={chartRoot} />
-      : <p className="atlas-comments-empty" role="status">{thread ? "Comments are unavailable." : "Loading comments…"}</p>}</div>
+      : <p className="atlas-comments-empty" role="status">Loading comments…</p>}</div>
   </aside>;
 }
 

@@ -9,7 +9,7 @@ import { MetricsSection } from '../src/components/sections/metrics-section.tsx';
 import { FIELD_VELOCITY_GRAPHS } from '../src/data/field-velocity-links.ts';
 import { parseFeed } from '../src/lib/field-velocity/schema.ts';
 import { selectPace, selectPerformance } from '../src/lib/field-velocity/performance.ts';
-import { click, mount } from './modal-helpers.mjs';
+import { click, mount, settle } from './modal-helpers.mjs';
 
 const slug = 'neurotech-search-terms';
 const overview = {enabled:true, charts:{[slug]:{count:4,people:['Sam','Maya','Lukas','Drew']}}};
@@ -23,23 +23,28 @@ const root = () => React.createElement(MetricsSection, {
 
 async function withCatalog(t, flag, verify) {
   const original = globalThis.fetch;
+  const resizeObserver = globalThis.ResizeObserver;
+  globalThis.ResizeObserver = class { observe() {} disconnect() {} };
   const previous = process.env.NEXT_PUBLIC_ATLAS_COMMENTS;
   process.env.NEXT_PUBLIC_ATLAS_COMMENTS = flag;
   const calls = [];
   const delayed = Promise.withResolvers();
+  let overviewRequests = 0;
   globalThis.fetch = (url, init) => {
     const path = String(url);
     if (!path.includes('/api/comments')) return Promise.reject(new Error('Not used by the comments test'));
     calls.push({path, credentials:init.credentials});
-    if (path.endsWith('/overview')) return Promise.resolve(Response.json(overview));
-    return delayed.promise;
+    if (path.endsWith('/overview')) return Promise.resolve(++overviewRequests === 1 ? Response.json(overview) : Response.json({error:'unavailable'}, {status:503}));
+    if (init.method === 'DELETE') return Promise.resolve(new Response(null, {status:204}));
+    return delayed.promise.then(body => Response.json(body));
   };
   t.after(() => {
     globalThis.fetch = original;
+    globalThis.ResizeObserver = resizeObserver;
     if (previous === undefined) delete process.env.NEXT_PUBLIC_ATLAS_COMMENTS;
     else process.env.NEXT_PUBLIC_ATLAS_COMMENTS = previous;
   });
-  const cleanup = await mount(root());
+  const cleanup = await mount(root(), '', window => { window.confirm = () => true; });
   try { await verify(calls, delayed); }
   finally { await cleanup(); }
 }
@@ -69,7 +74,7 @@ test('the pop-out comments column is already present while its thread request is
     assert.ok(panel, 'opening the pop-out mounts chart and rail before the network responds');
     assert.match(panel.textContent, /Loading comments/);
     assert.equal(panel.querySelector('[data-comments-sign-in]'), null);
-    await act(async () => delayed.resolve(Response.json({enabled:true,signedIn:false,teaser:overview.charts[slug]})));
+    await act(async () => delayed.resolve({enabled:true,signedIn:false,teaser:overview.charts[slug]}));
     assert.ok(panel === dialog.querySelector('[data-chart-comments="panel"]'), 'loading does not replace the column');
     assert.ok(panel.querySelector('[data-comments-sign-in]'));
   });
@@ -82,5 +87,32 @@ test('feature-off catalog and pop-out neither render nor fetch comments', async 
     assert.ok(document.querySelector('dialog[open]'));
     assert.equal(document.querySelector('.pc-modal-split'), null);
     assert.deepEqual(calls, []);
+  });
+});
+
+test('a temporary overview refresh error retains the comment badge and its focus return', async t => {
+  await withCatalog(t, 'true', async (calls, delayed) => {
+    const badge = document.querySelector(`[data-chart-comments-availability="${slug}"]`);
+    badge.focus();
+    await click(badge);
+    await act(async () => delayed.resolve({enabled:true,signedIn:true,viewer:'Local fixture',comments:[{
+      id:'fixture', author:'Local fixture', mine:true, body:'QA fixture only', createdAt:'2026-12-10T00:00:00Z', replies:[],
+      reactions:Object.fromEntries(['agree','question','love'].map(key => [key,{count:0,mine:false}])),
+    }]}));
+    await click(document.querySelector('dialog[open] .atlas-comment-link.is-danger'));
+    assert.equal(calls.filter(c => c.path.endsWith('/overview')).length, 2);
+    assert.ok(badge.isConnected, 'a refresh failure must not detach the existing badge');
+    await click(document.querySelector('dialog[open] .pc-modal-close'));
+    for (let i = 0; i < 20 && document.querySelector('dialog[open]'); i++) await settle();
+    assert.ok(document.activeElement === badge, 'closing returns to the exact badge');
+  });
+});
+
+test('a server-disabled response leaves the pop-out in its chart-only layout', async t => {
+  await withCatalog(t, 'true', async (_calls, delayed) => {
+    await click(document.querySelector('[data-trends-card="neurotech"] button.pc-trigger'));
+    await act(async () => delayed.resolve({enabled:false}));
+    assert.ok(document.querySelector('dialog[open]'));
+    assert.ok(!document.querySelector('dialog[open] [data-chart-comments="panel"]'), 'explicit disable removes the loading rail');
   });
 });
