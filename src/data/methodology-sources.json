@@ -1,6 +1,10 @@
 {
   "datasets": [
     [
+      "https://paper.cneuromod.ca/data-availability/",
+      "The CNeuroMod Dataset — Data Availability and participant consent"
+    ],
+    [
       "https://doi.org/10.7910/dvn/5rm3ot",
       "JapanEEG — author-reported Harvard Dataverse release (access not independently verified)"
     ],
@@ -246,6 +250,22 @@
     ]
   ],
   "studies": [
+    [
+      "https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf#page=2",
+      "Careil et al. (2026) — Brain Perception Decoder: reported fMRI duration"
+    ],
+    [
+      "https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf#page=12",
+      "Careil et al. (2026) — Brain Perception Decoder: CNeuroMod subset and duration methods"
+    ],
+    [
+      "https://raw.githubusercontent.com/facebookresearch/universal-brain/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=43",
+      "Banville et al. (2026) — Universal Brain Model: pretraining corpus summary"
+    ],
+    [
+      "https://raw.githubusercontent.com/facebookresearch/universal-brain/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=5",
+      "Banville et al. (2026) — Universal Brain Model: NeuralBench benchmark results"
+    ],
     [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC1567708/",
       "Herculano-Houzel et al. (2006) — rodent brain cellular scaling, mouse anatomical neuron estimate (Table 1)"
@@ -1320,6 +1340,14 @@
     ]
   ],
   "disclosures": [
+    [
+      "https://aidemos.atmeta.com/universal-brain/blog/",
+      "Meta FAIR — Universal Brain Model research overview"
+    ],
+    [
+      "https://x.com/JeanRemiKing/status/2130973845553090665",
+      "Jean-Rémi King — Brain Perception Decoder announcement"
+    ],
     [
       "https://www.sec.gov/Archives/edgar/data/1873836/000187383625000001/xslFormDX01/primary_doc.xml",
       "Science Corp — Form D: convertible notes and amount sold (April 2025)"
@@ -2702,6 +2730,14 @@
     ]
   ],
   "reference": [
+    [
+      "https://github.com/facebookresearch/brain-perception-decoder",
+      "Meta FAIR — Brain Perception Decoder study overview"
+    ],
+    [
+      "https://huggingface.co/facebook/universal-brain-base",
+      "Meta FAIR — Universal Brain Model Base checkpoint and model card"
+    ],
     [
       "https://github.com/Neuroprosthetics-Lab/NatMed_independent_personal_use",
       "Card et al. (2026) — public figure and statistical reproduction summaries"

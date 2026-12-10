@@ -19,6 +19,7 @@ const pairs = [
   ['poyo-primate-training-2023-10-24', '>100 h · 7 nonhuman primates · >158 sessions'],
   ['japaneeg-scalp-eeg-2026-05-31', '1,020 h · 3 participants'],
   ['braingate-t15-independent-use-2026-06-15', '≈3,800 h · 1 participant'],
+  ['cneuromod-fmri-decoder-subset-2026-12-10', '263 h · 4 participants'],
 ];
 
 test('the current shared chart exposes matched coverage at rest, on selected points, in the source table and accessible marks, without growing previews', async () => {
@@ -52,8 +53,9 @@ test('the current shared chart exposes matched coverage at rest, on selected poi
       '>14.2 h/animal · — h/session (both values are lower bounds)',
       '≈340.0 h/participant · — h/session (count not reported)',
       '≈3,800.0 h/participant · — h/session (count not reported)',
+      '≈65.8 h/participant · — h/session (count not reported)',
     ];
-    assert.equal(comparison.querySelectorAll('[data-recording-bar-fill]').length, 25);
+    assert.equal(comparison.querySelectorAll('[data-recording-bar-fill]').length, 27);
     const bar = (id, metric) => comparison.querySelector(`[data-recording-coverage-row="${id}"] [data-recording-bar="${metric}"]`);
     const width = (id, metric) => Number.parseFloat(bar(id, metric).querySelector('[data-recording-bar-fill]').style.width);
     assert.ok(Math.abs(width(pairs[1][0], 'hours') - 100 * 170 / 50000) < 1e-9);
@@ -63,7 +65,7 @@ test('the current shared chart exposes matched coverage at rest, on selected poi
     assert.deepEqual([...comparison.querySelectorAll('[data-recording-bar-lower-bound]')].map(fill => fill.closest('li').dataset.recordingCoverageRow), [pairs[0][0], pairs[10][0]]);
     assert.ok(dialog.querySelector('[data-draft-group-legend]').compareDocumentPosition(comparison) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'The modality/access legend stays immediately above the coverage list');
     assert.ok([...dialog.querySelectorAll('thead th')].some(th => th.textContent === 'Recording hours / coverage'));
-    assert.equal(comparison.querySelectorAll('[data-recording-coverage-row]').length, 13);
+    assert.equal(comparison.querySelectorAll('[data-recording-coverage-row]').length, 14);
     const sourceRows = [...dialog.querySelectorAll('tbody tr')];
     for (const [index, [id, pair]] of pairs.entries()) {
       assert.ok(comparison.querySelector(`[data-recording-coverage-row="${id}"]`).textContent.includes(pair), `${id}: comparison`);

@@ -20,7 +20,7 @@ export const RELATED_MEASUREMENTS: Record<string, readonly RelatedMeasurement[]>
       anchor: "metric-recording-hours",
       label: "Neural recording hours",
       relationship: "Data supply",
-      scope: "Human scalp EEG and intracranial recordings, plus nonhuman-primate training data; datasets shown separately.",
+      scope: "Selected datasets with access and reuse shown separately. UBM’s training corpus reused existing recordings.",
     },
   ],
   "The neuromorphic energy pivot": [

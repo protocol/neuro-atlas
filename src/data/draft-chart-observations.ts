@@ -3,7 +3,7 @@ import { RECORDING_HOURS_REFERENCES, RECORDING_HOURS_COVERAGE } from "./recordin
 import { CONNECTOMICS_BACKFILL, CONNECTOMICS_CURATION_SOURCE, connectomicsCheckpoints } from "./connectomics-backfill";
 import type { DraftChartEvidence, DraftPlot } from "@/lib/draft-chart-types";
 
-// New public-source checkpoint; the archived provider corpus remains immutable.
+// Curated checkpoints; the archived provider corpus remains immutable.
 const braingateT15: DraftPlot = {
   id: "braingate-t15-independent-use",
   title: "BrainGate T15 · human intracortical, non-public",
@@ -26,6 +26,33 @@ const braingateT15: DraftPlot = {
       title: "Card et al. · figure and statistical reproduction data",
       url: "https://github.com/Neuroprosthetics-Lab/NatMed_independent_personal_use",
     }],
+  }],
+};
+
+const cneuromodFmri: DraftPlot = {
+  id: "cneuromod-fmri-decoder-subset",
+  title: "CNeuroMod subset · human fMRI, open access",
+  xLabel: "Study disclosure year", xKind: "year",
+  yLabel: "Recording hours", scale: "linear",
+  scope: "Four participants’ previously collected human fMRI from the public Algonauts challenge subset of CNeuroMod, reported in the Brain Perception Decoder study.",
+  points: [{
+    id: "cneuromod-fmri-decoder-subset-2026-12-10",
+    x: 2026.9397260273972, y: 263,
+    label: "CNeuroMod fMRI · Brain Perception Decoder subset",
+    dateLabel: "2026-12-10 · study disclosure",
+    sourceUrl: "https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf#page=2",
+    sourceTitle: "Careil et al. (2026) · Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from fMRI",
+    sourceRole: "Reported fMRI duration for the four-person study subset",
+    quote: "263 h of fMRI in total",
+    note: "The study reports 263 h of previously collected fMRI from four participants watching Friends seasons 1–6 and four films (including a documentary excerpt). The Methods give 262.5 h (65.6 h/participant); the chart uses the rounded study total. All four participants openly consented to sharing these data. The full CNeuroMod cohort is broader and has different access terms; the study excluded season 7 of Friends, which was withheld from the challenge release. The date marks study disclosure; this subset may overlap other reports of the same recordings.",
+    recordingCoverage: {
+      count: 4, unit: "participants", durationSummary: "Duration basis: rounded study total",
+      detail: "The calculated mean divides the rounded study total of 263 h by the four participants in this subset. The Methods report 262.5 h and 65.6 h/participant at higher precision.",
+    },
+    supportingReferences: [
+      { role: "Subset and precise duration", title: "Brain Perception Decoder · Methods, Data and preprocessing", url: "https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf#page=12" },
+      { role: "Data access and participant consent", title: "The CNeuroMod Dataset · Data Availability", url: "https://paper.cneuromod.ca/data-availability/" },
+    ],
   }],
 };
 
@@ -54,7 +81,7 @@ const summaries: Record<string, Pick<DraftChartEvidence, "summary"> & Partial<Pi
     summary: "Selected chronic intracortical research cohorts, shown as separate program checkpoints.",
   },
   "Neural recording hours collected over time": {
-    summary: "Reported recording durations across selected intracortical, scalp EEG, intracranial and primate training datasets, with access and reuse distinguished.",
+    summary: "Reported recording durations across selected intracortical, scalp EEG, intracranial, fMRI, and primate training datasets, with access and reuse distinguished.",
   },
   "Paired structure–function dataset scale over time": {
     summary: "Neuronal identities matched between anatomy and activity in the same specimen, using study-specific matching methods.",
@@ -254,7 +281,7 @@ export const DRAFT_CHART_EVIDENCE: Record<string, DraftChartEvidence> = Object.f
           ...additions,
         ],
       };
-    }).concat(title === "Neural recording hours collected over time" ? [braingateT15] : []),
+    }).concat(title === "Neural recording hours collected over time" ? [braingateT15, cneuromodFmri] : []),
     ...(evidence.timeline ? { timeline: {
       ...evidence.timeline,
       scope: "Selected synaptic-connectome research applications, grouped by demonstration or biological-validation stage. Dates identify publications; first-use timing remains uncertain. The selection covers synaptic-connectome studies.",

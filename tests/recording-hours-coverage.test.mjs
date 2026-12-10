@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
 import { DRAFT_CHART_EVIDENCE } from '../src/data/draft-chart-observations.ts';
+import { beforeCNeuroModAddition } from './helpers/cneuromod-recording-hours-baseline.mjs';
 
 import * as coverageMetrics from '../src/data/recording-hours-coverage.ts';
 
@@ -22,6 +23,7 @@ export const expectedCoverage = [
   ['poyo-primate-training-2023-10-24', 7, 'nonhuman primates', 158],
   ['japaneeg-scalp-eeg-2026-05-31', 3, 'participants', undefined],
   ['braingate-t15-independent-use-2026-06-15', 1, 'participants', undefined],
+  ['cneuromod-fmri-decoder-subset-2026-12-10', 4, 'participants', undefined],
 ];
 
 test('each duration has its own matched participant/animal denominator and release-specific sessions', () => {
@@ -83,7 +85,8 @@ test('JapanEEG uses dated v2 controlled-access evidence and a qualified calculat
 
 
 test('historical-golden normalization checks the exact coverage delta and rejects mutated or missing recording evidence', async () => {
-  const { beforeRecordingCoverage } = await import('./helpers/recording-hours-coverage-baseline.mjs');
+  const helpers = await import('./helpers/recording-hours-coverage-baseline.mjs');
+  const beforeRecordingCoverage = evidence => helpers.beforeRecordingCoverage(beforeCNeuroModAddition(evidence));
   const original = structuredClone(METRIC_CHART_EVIDENCE);
   const restored = beforeRecordingCoverage(METRIC_CHART_EVIDENCE);
   assert.deepEqual(METRIC_CHART_EVIDENCE, original, 'Normalization is non-mutating');
