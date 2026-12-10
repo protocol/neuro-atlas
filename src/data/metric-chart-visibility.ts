@@ -8,7 +8,7 @@ import { WHOLE_BRAIN_NEURON_REFERENCES } from "./whole-brain-neuron-references";
 
 // Shared axes change presentation, not source records, dates or measured values.
 const recordingHours = DRAFT_CHART_EVIDENCE["Neural recording hours collected over time"];
-const recordingColors = ["#9275ca", "#238e91", "#cd732f", "#647d3d", "#cb6285", "#4b79b8"];
+const recordingColors = ["#9275ca", "#238e91", "#cd732f", "#647d3d", "#cb6285", "#4b79b8", "#aa493a"];
 const recordingHoursPlot: DraftPlot = {
   id: "recording-hours", // Internal presentation identity; all dataset links remain aliases.
   title: "Neural recording hours — selected datasets",

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
 import { DRAFT_CHART_EVIDENCE } from '../src/data/draft-chart-observations.ts';
+import { beforeCNeuroModAddition } from './helpers/cneuromod-recording-hours-baseline.mjs';
 
 const plotId = 'largest-connectome-neurons';
 const plots = Object.values(METRIC_CHART_EVIDENCE).flatMap(e => e.plots);
@@ -172,8 +173,9 @@ const normalize = s => s.replace(/_r_[^" ]+/g, 'CHART_ID').replace(/_R_[^" ]+/g,
 test('every source/presentation value except the exact new context field matches the independent current-main baseline', () => {
   assert.equal(baseline.base, 'df97d0d70736465657ac50bc9569bbc1b60e6095');
   assert.equal(Object.keys(baseline.plots).length, 15);
-  assert.equal(hash(JSON.stringify(beforeNeuronReferences(METRIC_CHART_EVIDENCE))), baseline.evidence);
-  for (const item of plots) assert.equal(hash(JSON.stringify(item.points)), baseline.plots[item.id].points, `${item.id}: exact observations`);
+  const historicalEvidence = beforeCNeuroModAddition(METRIC_CHART_EVIDENCE);
+  assert.equal(hash(JSON.stringify(beforeNeuronReferences(historicalEvidence))), baseline.evidence);
+  for (const item of Object.values(historicalEvidence).flatMap(e => e.plots)) assert.equal(hash(JSON.stringify(item.points)), baseline.plots[item.id].points, `${item.id}: exact observations`);
 });
 
 test('all unrelated preview/modal markup and registered image exports preserve exact current-main baseline output', async () => {

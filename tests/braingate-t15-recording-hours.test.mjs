@@ -1,5 +1,6 @@
 import test from 'node:test';
 import { beforeScientificCopy } from './helpers/sitewide-copy-scientific.mjs';
+import { beforeCNeuroModAddition } from './helpers/cneuromod-recording-hours-baseline.mjs';
 import assert from 'node:assert/strict';
 import React, { act } from 'react';
 import { JSDOM } from 'jsdom';
@@ -103,15 +104,15 @@ test('BrainGate compatibility normalization removes only the exact additive chec
   const helpers = await import('./helpers/recording-hours-coverage-baseline.mjs');
   assert.equal(typeof helpers.beforeBrainGateAddition, 'function');
   const original = structuredClone(METRIC_CHART_EVIDENCE);
-  const normalized = helpers.beforeBrainGateAddition(METRIC_CHART_EVIDENCE);
-  const before = beforeScientificCopy(original)[title].plots[0];
+  const normalized = helpers.beforeBrainGateAddition(beforeCNeuroModAddition(METRIC_CHART_EVIDENCE));
+  const before = beforeScientificCopy(beforeCNeuroModAddition(original))[title].plots[0];
   const after = normalized[title].plots[0];
   assert.deepEqual(after.points, before.points.slice(0, -1));
   assert.deepEqual(after.legend, before.legend.slice(0, -1));
   assert.deepEqual(METRIC_CHART_EVIDENCE, original, 'Normalization must not change the live chart');
   const altered = structuredClone(original);
   altered[title].plots[0].points.find(point => point.id === id).y += 1;
-  assert.throws(() => helpers.beforeBrainGateAddition(altered), /Exact BrainGate T15 metric addition/);
+  assert.throws(() => helpers.beforeBrainGateAddition(beforeCNeuroModAddition(altered)), /Exact BrainGate T15 metric addition/);
 });
 
 test('BrainGate public figure summaries appear in the classified source directory', () => {

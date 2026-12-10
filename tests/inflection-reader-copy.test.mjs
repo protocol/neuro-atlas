@@ -22,7 +22,7 @@ test('inflection copy positively distinguishes signals, supporting measurements,
 
     const expectedScopes = new Map([
       ['metric-implanted-bci-humans', 'Selected chronic intracortical research recipients.'],
-      ['metric-recording-hours', 'Human scalp EEG and intracranial recordings, plus nonhuman-primate training data; datasets shown separately.'],
+      ['metric-recording-hours', 'Selected datasets with access and reuse shown separately. UBM’s training corpus reused existing recordings.'],
       ['metric-panel-neuroai-imagenet', 'ImageNet accuracy versus estimated inference energy.'],
       ['metric-paired-structure-function', 'Anatomy and activity matched in the same mouse specimen.'],
       ['metric-panel-flyvis-contrast', 'Fly visual-system contrast preference.'],
