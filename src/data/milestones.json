@@ -787,8 +787,8 @@
     "scope": "broader"
   },
   {
-    "company": "Echo Neurotech",
-    "slug": "echo-neurotech",
+    "company": "Kaon",
+    "slug": "kaon",
     "activity": "~$50m",
     "stage": "capital",
     "amountUsdM": 50,
@@ -2121,6 +2121,21 @@
     "note": "Neuralink announced FDA authorization to launch the LINK pivotal study of digital-device control for people with severe paralysis due to ALS, with enrollment open. The company trial explainer describes investigational use under an IDE. November 25 is the announcement date; the FDA decision date and first pivotal procedure are undisclosed. Evidence is company-reported; the N1 Implant remains investigational.",
     "sourceUrl": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
     "logo": "/logos/neuralink.png",
+    "scope": "bci"
+  },
+  {
+    "company": "Kaon",
+    "slug": "kaon",
+    "activity": "$265m raised to date",
+    "stage": "capital",
+    "amountUsdM": 265,
+    "capitalTreatment": "scope-unresolved",
+    "date": "2026-12-09",
+    "datePrecision": "day",
+    "dateBasis": "announcement",
+    "note": "Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.",
+    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+    "logo": null,
     "scope": "bci"
   }
 ]

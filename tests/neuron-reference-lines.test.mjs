@@ -220,12 +220,14 @@ test('neuron-only compact caption and 152px preview fit marks and date axes insi
 test('historical byte reconstruction reverses only the three exact neuron feature file deltas and rejects unreviewed changes', async () => {
   const helpers = await import('./helpers/neuron-reference-baseline.mjs');
   const { restoreBeforeCorTecDateFile } = await import('./helpers/cortec-date-baseline.mjs');
+  const { projectCurrentKaonFile } = await import('./helpers/kaon-milestone-current.mjs');
   assert.equal(typeof helpers.restoreBeforeNeuronLinesFile, 'function', 'Exact bounded file reconstruction is available to historical suites');
   const delta = JSON.parse(readFileSync(new URL('./fixtures/neuron-reference-file-delta.json', import.meta.url), 'utf8'));
   assert.equal(delta.baselineSha, baseline.base);
   assert.deepEqual(delta.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/data/metric-chart-visibility.ts', 'src/data/methodology-sources.json']);
   for (const file of delta.files) {
-    const current = restoreBeforeCorTecDateFile(restorePr144Integration(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'), file.path), file.path);
+    const raw = projectCurrentKaonFile(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'), file.path);
+    const current = restoreBeforeCorTecDateFile(restorePr144Integration(raw, file.path), file.path);
     const withoutToggles = helpers.restoreBeforeNeuronTogglesFile(current, file.path);
     // Concurrent financing adds its own exact catalog delta; do not erase it or refresh this original fixture.
     const reviewedCurrent = restoreReviewedFile(withoutToggles, financeCatalogDelta, file.path);
