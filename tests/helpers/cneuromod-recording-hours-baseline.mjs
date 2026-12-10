@@ -17,7 +17,7 @@ export function beforeCNeuroModAddition(evidence) {
   const plot = chart.plots.find(plot => plot.id === 'recording-hours');
   if (plot) {
     assert.equal(plot.points.filter(point => point.id === `${id}-2026-12-10`).length, 1);
-    assert.equal(sha(plot.points.at(-1)), 'b5972c1cb28370d78e2bb6bf9abe1df48e18c54973213c6766a265b6687f04ce', 'Exact appended CNeuroMod observation');
+    assert.equal(sha(plot.points.at(-1)), 'db1ffc25c54ac43f100bafccb1b79006e83ed5abddf3274e379c4edeea7f8284', 'Exact appended CNeuroMod observation');
     plot.points.pop();
     assert.equal(plot.legend.filter(entry => entry.label === label).length, 1);
     assert.deepEqual(plot.legend.pop(), { label, color: '#aa493a' });
@@ -25,7 +25,7 @@ export function beforeCNeuroModAddition(evidence) {
     plot.seriesNote = plot.seriesNote.slice(0, -note.length);
   } else {
     assert.equal(chart.plots.filter(plot => plot.id === id).length, 1);
-    assert.equal(sha(chart.plots.at(-1)), 'd4ccce7f2697af63bfd62fd4889e42f585ade4d125b45006de27c3b674d6c34d', 'Exact appended CNeuroMod source plot');
+    assert.equal(sha(chart.plots.at(-1)), '98b3805200713c2a2ae4a2b8b1edb0a90a1ef9ff81af0ed8b6813cf68c045860', 'Exact appended CNeuroMod source plot');
     chart.plots.pop();
   }
   return copy;
