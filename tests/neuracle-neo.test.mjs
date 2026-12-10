@@ -8,7 +8,7 @@ import { MilestoneSourceContext } from '../src/components/milestone-source-conte
 import { FundingSourceContext } from '../src/components/funding-source-context.tsx';
 import { countedCapital } from '../src/lib/funding-capital.mjs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
-import { NEURACLE_NEO_DELTA, rewindNeoFile } from './helpers/neuracle-neo-delta.mjs';
+import { NEURACLE_NEO_DELTA, rewindNeoFile, rewindNeuroAiCatalog } from './helpers/neuracle-neo-delta.mjs';
 
 const readData = file => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
 const huashan = 'https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm';
@@ -81,7 +81,7 @@ test('the existing March approval and regulatory marker use the certificate’s 
 test('the exact Neuracle and Globe edits reverse to the pre-update bytes and reject tampering', () => {
   assert.equal(NEURACLE_NEO_DELTA.baselineSha, 'b57c7ba769ebba69579ce6ee7fa8e64e760c12eb');
   for (const entry of NEURACLE_NEO_DELTA.files) {
-    const raw = readFileSync(new URL(`../${entry.path}`, import.meta.url), 'utf8');
+    const raw = rewindNeuroAiCatalog(readFileSync(new URL(`../${entry.path}`, import.meta.url), 'utf8'), entry.path);
     assert.equal(sha256(raw), entry.afterSha256, entry.path);
     const prior = rewindNeoFile(raw, entry.path, true);
     assert.equal(sha256(prior), entry.beforeSha256, entry.path);

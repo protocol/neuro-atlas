@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { beforeNeuronReferences } from './neuron-reference-baseline.mjs';
 import { beforeRecordingCoverage } from './recording-hours-coverage-baseline.mjs';
+import { beforeCNeuroModAddition } from './cneuromod-recording-hours-baseline.mjs';
 
 // Exact, enumerated deltas from the runtime projections at the three immutable
 // commits recorded in the fixture. Original historical hashes are never updated.
@@ -39,7 +40,8 @@ export function reverseFafbAttribution(evidence, mode) {
 // date, note and presentation fields still reach the original full goldens.
 export function withoutConnectomicsBackfill(evidence) {
   const metric = evidence['Neural recording hours collected over time']?.plots.some(plot => plot.id === 'recording-hours');
-  const restored = beforeRecordingCoverage(metric ? beforeNeuronReferences(evidence) : evidence);
+  const beforeDecember = beforeCNeuroModAddition(evidence);
+  const restored = beforeRecordingCoverage(metric ? beforeNeuronReferences(beforeDecember) : beforeDecember);
   const plots = Object.values(restored).flatMap(entry => entry.plots);
   for (const change of delta.backfill.points) {
     const plot = one(plots, change.plotId);

@@ -11,9 +11,25 @@ const entryFor = file => NEURACLE_NEO_DELTA.files.find(entry => entry.path === f
 const currentTokens = ['国械注准20263120537', 'prospectus lists first approval on March 13, 2026', 'c237a149847/page.htm', 'doc-inkchcza3498532.shtml', 'cartersciences.com/neurotech-globe', 'Carter Sciences’ Neurotech Globe', '@/components/supporting-record-source'];
 const hasNeoDelta = text => currentTokens.some(token => text.includes(token));
 
+// Historical source-directory checks remove the exact NeuroAI addition first.
+export function rewindNeuroAiCatalog(raw, file) {
+  if (file === 'src/data/methodology-sources.json' && /paper\.cneuromod\.ca\/data-availability|\/facebookresearch\/(?:brain-perception-decoder|universal-brain)\/|\/facebook\/universal-brain-base|2130973845553090665/.test(raw.toString())) {
+    const text = raw.toString();
+    const catalog = JSON.parse(text);
+    assert.equal(JSON.stringify(catalog, null, 2) + '\n', text, 'Canonical NeuroAI catalog format');
+    const prefixes = [['datasets', 1], ['studies', 4], ['disclosures', 2], ['reference', 2]];
+    const additions = prefixes.map(([key, count]) => [key, catalog[key].slice(0, count)]);
+    assert.equal(sha256(JSON.stringify(additions)), '58ddf1848b8df69d54dc161fb6d6b53da011a9d5231518b7ef6532fc67743f7a', 'Exact nine reviewed NeuroAI catalog records');
+    for (const [key, count] of prefixes) catalog[key].splice(0, count);
+    raw = JSON.stringify(catalog, null, 2) + '\n';
+  }
+  return raw;
+}
+
 // Only for historical test projections. Rewind before Kaon and keep other
 // mutations visible to their original assertions, or bind the exact raw endpoint.
 export function rewindNeoFile(raw, file, strict = false) {
+  raw = rewindNeuroAiCatalog(raw, file);
   const entry = entryFor(file);
   if (!entry || !hasNeoDelta(raw.toString())) return raw;
   const text = raw.toString();

@@ -16,6 +16,8 @@ const PLATFORM_LABEL: Record<string, string> = {
   metaculus: "Metaculus",
 };
 
+const researchDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 export function ExpectationsSection() {
   const current = useContext(FieldVelocityRouteContext);
   const hash = usePerformanceHash();
@@ -49,6 +51,7 @@ export function ExpectationsSection() {
     </p>
     <div className="flex flex-col gap-4">
       {INFLECTIONS.points.map((point, index) => {
+        const copy = INFLECTION_COPY[point.title];
         const market = MARKETS.mappings.find(mapping => mapping.title === point.title);
         const primary = market?.match === "proxy" ? market.primary : undefined;
         const fallback = market && "fallback" in market ? market.fallback : undefined;
@@ -56,10 +59,23 @@ export function ExpectationsSection() {
           <div className="grid gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-8">
             <div className="min-w-0">
               <h3 id={`inflection-${index}-title`} className="text-base font-semibold tracking-tight">{point.title}</h3>
-              <p data-inflection-signal className="mt-2 text-sm leading-relaxed text-muted">{INFLECTION_COPY[point.title]?.signal ?? point.signal}</p>
+              <p data-inflection-signal className="mt-2 text-sm leading-relaxed text-muted">{copy?.signal ?? point.signal}</p>
+              {copy?.research && <section data-inflection-research aria-labelledby={`inflection-${index}-research`} className="mt-4 border-t border-border pt-4">
+                <h4 id={`inflection-${index}-research`} className="text-[11px] font-semibold uppercase tracking-wider text-muted">Research progress</h4>
+                <ul className="mt-3 space-y-3">
+                  {copy.research.map(entry => <li key={entry.date}>
+                    <h5 className="text-sm font-semibold">{entry.title}</h5>
+                    <time className="text-xs text-muted" dateTime={entry.date}>{researchDate.format(new Date(entry.date))}</time>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{entry.summary}</p>
+                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                      {entry.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{source.label}</a>)}
+                    </div>
+                  </li>)}
+                </ul>
+              </section>}
               {primary && <details data-related-forecasts className="mt-4 text-xs text-muted">
                 <summary className="w-fit cursor-pointer rounded-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Related forecasts</summary>
-                <p className="mt-2 leading-relaxed">{INFLECTION_COPY[point.title]?.forecastScope ?? "External forecasts address related proxy questions."}</p>
+                <p className="mt-2 leading-relaxed">{copy?.forecastScope ?? "External forecasts address related proxy questions."}</p>
                 <a href={primary.url} target="_blank" rel="noreferrer" className="mt-2 block rounded-sm leading-relaxed text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                   {PLATFORM_LABEL[primary.platform] ?? primary.platform}: “{primary.question}” ↗
                 </a>
