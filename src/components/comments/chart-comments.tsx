@@ -100,6 +100,7 @@ const enterToSend = (send: () => void) => (event: ReactKeyboardEvent<HTMLTextAre
   if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(); }
 };
 type Ctx = {
+  canModerate: boolean;
   entry: FieldVelocityGraph; busy: boolean; hot: string | null; flash: string | null; editing: string | null; replying: string | null; currentView: string | null;
   setHot: (id: string | null) => void; setEditing: (id: string | null) => void; setReplying: (id: string | null) => void;
   run: (action: () => Promise<unknown>) => Promise<boolean>; applyView: (c: ChartComment) => void; pinNumber: (c: ChartComment) => number; chartRoot: () => HTMLElement | null;
@@ -135,8 +136,11 @@ const { entry, busy, hot, flash, editing, replying, setHot, setEditing, setReply
           <span aria-hidden="true">{REACTION_LABEL[r][0]}</span>{c.reactions[r].count > 0 && c.reactions[r].count}</button>)}
         {!isReply && <button type="button" className="atlas-comment-link" onClick={() => { setReplying(c.id); setEditing(null); }}>Reply</button>}
         <span className="atlas-comment-spacer" />
-        {c.mine && <><button type="button" className="atlas-comment-link" onClick={() => { setEditing(c.id); setReplying(null); }}>Edit</button>
-          <button type="button" className="atlas-comment-link is-danger" onClick={() => { if (window.confirm(`Delete this comment${!isReply && c.replies.length ? " and its replies" : ""}?`)) void run(() => deleteComment(c.id)); }}>Delete</button></>}
+        {c.mine && <button type="button" className="atlas-comment-link" onClick={() => { setEditing(c.id); setReplying(null); }}>Edit</button>}
+        {(c.mine || ctx.canModerate) && <button type="button" className="atlas-comment-link is-danger" onClick={() => {
+          const action = c.mine ? "Delete" : "Remove";
+          if (window.confirm(`${action} this comment${!isReply && c.replies.length ? " and its replies" : ""}?`)) void run(() => deleteComment(c.id));
+        }}>{c.mine ? "Delete" : "Remove"}</button>}
       </div>
       {!isReply && (c.replies.length > 0 || replying === c.id) && <div className="atlas-comment-replies">
         {c.replies.map(r => <Comment key={r.id} c={r} isReply ctx={ctx} />)}
@@ -198,7 +202,7 @@ function CommentsBody({ entry, thread, reload, chartRoot, onApplyView, onWantOpe
     row?.scrollIntoView({ block: "center", behavior: "smooth" }); setFlash(id); window.setTimeout(() => setFlash(f => f === id ? null : f), 1600);
   }
 
-  const ctx: Ctx = { entry, busy, hot, flash, editing, replying, currentView, setHot, setEditing, setReplying, run, applyView, pinNumber, chartRoot };
+  const ctx: Ctx = { canModerate: thread.signedIn && thread.canModerate, entry, busy, hot, flash, editing, replying, currentView, setHot, setEditing, setReplying, run, applyView, pinNumber, chartRoot };
   const pins = thread.signedIn ? <CommentPins root={chartRoot} pins={pinned.map(c => ({ id: c.id, pin: c.pin!, author: c.author, hot: hot === c.id }))}
     pending={pending} canPlace onPlace={pin => { setPending(pin); onWantOpen?.(); window.setTimeout(() => textarea.current?.focus({ preventScroll: true }), onWantOpen ? 320 : 0); }}
     onPinEnter={id => setHot(id)} onPinLeave={() => setHot(null)} onPinClick={id => { onWantOpen?.(); window.setTimeout(() => showComment(id), onWantOpen ? 320 : 0); }} /> : null;

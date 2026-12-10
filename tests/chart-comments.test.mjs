@@ -5,6 +5,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {createCommentRoutes} from '../src/lib/comments/server.ts';
 import {createCommentStore} from '../src/lib/comments/store.ts';
 import {createLabosSignIn} from '../src/lib/labos-sign-in/server.ts';
+import {commentsDatabaseFixture} from './comments-database-fixture.mjs';
 
 const origin = 'https://www.plneuro.xyz';
 const chart = 'neurotech-search-terms';
@@ -15,10 +16,11 @@ async function setup(t, {env = {ATLAS_COMMENTS_ENABLED:'true'}, required = true}
   const pg = new PGlite();
   t.after(() => pg.close());
   await pg.exec(await readFile(new URL('../db/comments/001-comments.sql', import.meta.url), 'utf8'));
-  const db = {query: async (sql, params = []) => { const result = await pg.query(sql, params); return {rows:result.rows, rowCount:result.affectedRows ?? result.rows.length}; }};
+  const db = commentsDatabaseFixture(pg);
   // The session cookie is stood in by a header so the tests exercise identity handling, not cookie signing (covered in labos-sign-in.test.mjs).
   const signIn = {required, reader: request => ({ada, bo})[request.headers.get('X-Test-Member')] ?? null};
-  return {pg, routes:createCommentRoutes({env, store:createCommentStore(db), signIn})};
+  const factory = (configuration = env) => createCommentRoutes({env:configuration, store:createCommentStore(db), signIn});
+  return {pg, routes:factory(), factory};
 }
 const req = (path, {method = 'GET', member, body, headers = {}} = {}) => new Request(`${origin}/api/comments${path}`, {method, headers:{...(method !== 'GET' ? {Origin:origin, 'Content-Type':'application/json'} : {}), ...(member ? {'X-Test-Member':member} : {}), ...headers}, body:body === undefined ? undefined : JSON.stringify(body)});
 const post = (routes, member, body) => routes.create(req('', {method:'POST', member, body}));
@@ -141,4 +143,64 @@ test('overview returns only public per-chart counts and names, never a signed-in
   assert.equal((await routes.overview(req('/overview', {headers:{Origin:'https://different.example'}}))).status, 403);
   const off = createCommentRoutes({env:{}, signIn:{required:true, reader:() => ada}});
   assert.deepEqual(await (await off.overview(request)).json(), {enabled:false});
+});
+
+test('a rolling five-post budget is shared across instances, replies, charts, and deleted posts', async t => {
+  const {routes, factory, pg} = await setup(t);
+  const other = factory();
+  const parent = await (await post(routes,'bo',{chart,body:'Parent'})).json();
+  const first = await post(routes,'ada',{chart,body:'First'});
+  const {id} = await first.json();
+  assert.equal(first.status,201);
+  assert.equal((await routes.remove(req(`/${id}`, {method:'DELETE', member:'ada'}), id)).status,204);
+  const results = await Promise.all(Array.from({length:8}, (_, i) => post(i % 2 ? other : routes, 'ada', i % 2
+    ? {chart,body:'Reply',parentId:parent.id}
+    : {chart:'latency-compression',body:'Another chart'})));
+  assert.equal(results.filter(r=>r.status===201).length,4);
+  assert.equal(results.filter(r=>r.status===429).length,4);
+  for (const r of results.filter(r=>r.status===429)) {
+    assert.deepEqual(await r.json(),{error:'post_limit'});
+    assert.match(r.headers.get('Retry-After'), /^(?:[1-9]|[1-5]\d|60)$/);
+  }
+  assert.equal((await post(other,'bo',{chart,body:'Separate member'})).status,201);
+  await pg.query("UPDATE atlas_comments.comments SET created_at = created_at - interval '61 seconds' WHERE author_uid = $1",[ada.memberUid]);
+  assert.equal((await post(other,'ada',{chart,body:'Window elapsed'})).status,201);
+});
+
+test('moderation is default-off, rejects unauthorized actors, and grants audited removal only', async t => {
+  const {routes, factory, pg} = await setup(t);
+  const {id} = await (await post(routes,'ada',{chart,body:'Original'})).json();
+  const remove = r => r.remove(req(`/${id}`,{method:'DELETE',member:'bo'}),id);
+  assert.equal((await remove(routes)).status,404);
+  assert.equal((await list(routes,'bo')).canModerate,false);
+  const stagingOnly = factory({ATLAS_COMMENTS_ENABLED:'true', ATLAS_COMMENTS_STAGING_MODERATOR_UIDS:bo.memberUid});
+  assert.equal((await list(stagingOnly,'bo')).canModerate,false, 'dev allowlist does not grant a production role');
+  assert.equal((await remove(stagingOnly)).status,404);
+  const mod = factory({ATLAS_COMMENTS_ENABLED:'true', ATLAS_COMMENTS_MODERATOR_UIDS:bo.memberUid});
+  assert.equal((await remove(mod)).status,503,'cannot remove without an audit record');
+  assert.equal((await list(routes,'ada')).comments.length,1,'removal rolls back when audit insertion fails');
+  await pg.exec(await readFile(new URL('../db/comments/002-moderation.sql', import.meta.url), 'utf8'));
+  assert.equal((await list(mod,'bo')).canModerate,true);
+  assert.equal((await list(mod,'ada')).canModerate,false);
+  assert.equal((await list(mod)).canModerate,undefined);
+  const patch = req(`/${id}`,{method:'PATCH',member:'bo',body:{body:'Rewritten'}});
+  assert.equal((await mod.edit(patch,id)).status,404);
+  assert.equal((await mod.remove(req(`/${id}`,{method:'DELETE',member:'bo',headers:{Origin:'https://different.example'}}),id)).status,403);
+  assert.equal((await mod.remove(req(`/${id}`,{method:'DELETE'}),id)).status,401);
+  assert.equal((await remove(mod)).status,204);
+  assert.equal((await remove(mod)).status,404);
+  assert.deepEqual((await list(mod,'ada')).comments,[]);
+  const audit = await pg.query('SELECT comment_id, moderator_uid, removed_at IS NOT NULL AS recorded FROM atlas_comments.moderation_log');
+  assert.deepEqual(audit.rows,[{comment_id:id,moderator_uid:bo.memberUid,recorded:true}]);
+});
+
+test('oversize streaming writes stop at the byte cap without waiting for EOF', async t => {
+  const {routes} = await setup(t);
+  const stream = new ReadableStream({start(controller) { controller.enqueue(new Uint8Array(8193)); }});
+  const controller = new AbortController();
+  t.after(()=>controller.abort());
+  const request = new Request(origin + '/api/comments', {method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Test-Member':'ada'},body:stream,duplex:'half',signal:controller.signal});
+  const response = await Promise.race([routes.create(request),new Promise(resolve=>{const timeout=setTimeout(()=>resolve(null),500);t.after(()=>clearTimeout(timeout));})]);
+  assert.ok(response, 'request must be refused before the sender closes the stream');
+  assert.equal(response.status,413);
 });

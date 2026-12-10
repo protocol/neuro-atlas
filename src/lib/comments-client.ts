@@ -19,6 +19,12 @@ async function call(path: string, init: RequestInit = {}) {
     response = await fetch(atlasPath(path), { credentials: 'same-origin', cache: 'no-store', redirect: 'error', ...init,
       headers: { Accept: 'application/json', ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers } });
   } catch { throw new CommentsError(0, 'Comments could not be reached. Check your connection and try again.'); }
+  if (response.status === 429 && response.headers.has('Retry-After')) {
+    const seconds = Number(response.headers.get('Retry-After'));
+    throw new CommentsError(429, Number.isInteger(seconds) && seconds >= 1 && seconds <= 60
+      ? `You can post up to five comments or replies per minute. Try again in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`
+      : 'You can post up to five comments or replies per minute. Try again shortly.');
+  }
   if (!response.ok) throw new CommentsError(response.status, messages[response.status] ?? 'Comments are unavailable right now. Try again shortly.');
   return response;
 }

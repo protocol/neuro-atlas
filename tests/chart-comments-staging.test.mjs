@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
+import {commentsDatabaseFixture} from './comments-database-fixture.mjs';
 // Each node:test file runs in an isolated process; import after setting the actual mounted base path.
 process.env.NEXT_PUBLIC_BASE_PATH = '/neuro-atlas';
 const {createLabosSignIn} = await import('../src/lib/labos-sign-in/server.ts');
@@ -26,7 +27,7 @@ test('staging uses the registered preview callback and a session can post and re
   const pg = await PGlite.create();
   t.after(() => pg.close());
   await pg.exec(await readFile(new URL('../db/comments/001-comments.sql', import.meta.url), 'utf8'));
-  const store = createCommentStore({query: async (sql, params) => { const result = await pg.query(sql, params); return {rows:result.rows, rowCount:result.affectedRows ?? result.rows.length}; }});
+  const store = createCommentStore(commentsDatabaseFixture(pg));
   const signIn = createLabosSignIn({env, fetch: async (url, settings) => {
     assert.equal(url, 'https://dev-directory.os.pl.xyz/v1/integrations/sign-in/redeem');
     assert.equal(settings.headers.Authorization, 'Bearer synthetic-test-only');
@@ -42,13 +43,23 @@ test('staging uses the registered preview callback and a session can post and re
   const done = await signIn.callback(make(preview, `labos/callback?state=${location.searchParams.get('state')}&code=synthetic`, {headers:{Cookie:pair(stateCookie)}}));
   assert.equal(done.status, 200);
   const Cookie = pair(done.headers.getSetCookie()[0]);
-  const routes = createCommentRoutes({env, store, signIn});
+  const routes = createCommentRoutes({env:{...env, ATLAS_COMMENTS_MODERATOR_UIDS:'staging-fixture'}, store, signIn});
   const init = {method:'POST', headers:{Origin:preview, Cookie, 'Content-Type':'application/json'}, body:JSON.stringify({chart, body:'Disposable staging test comment'})};
   assert.equal((await routes.create(make(preview, 'comments', init))).status, 201);
   const reloaded = await routes.list(make(preview, `comments?chart=${chart}`, {headers:{Cookie}}));
   const thread = await reloaded.json();
+  assert.equal(thread.canModerate, false, 'a production moderator list never applies to staging');
+  const stagingRole = createCommentRoutes({env:{...env, ATLAS_COMMENTS_STAGING_MODERATOR_UIDS:'staging-fixture'}, store, signIn});
+  assert.equal((await (await stagingRole.list(make(preview, `comments?chart=${chart}`, {headers:{Cookie}}))).json()).canModerate,true);
   assert.equal(thread.comments[0].body, 'Disposable staging test comment');
   assert.equal(thread.comments[0].author, 'Staging fixture');
+  await pg.exec(await readFile(new URL('../db/comments/002-moderation.sql', import.meta.url), 'utf8'));
+  const other = await store.add({chart,parentId:null,authorUid:'another-fixture',authorName:'Other fixture',body:'Other comment',pin:null,view:null});
+  const remove = (routes, id) => routes.remove(make(preview, `comments/${id}`, {method:'DELETE',headers:{Origin:preview,Cookie}}),id);
+  assert.equal((await remove(routes,other)).status,404);
+  assert.equal((await remove(stagingRole,other)).status,204);
+  assert.equal((await remove(routes,thread.comments[0].id)).status,204);
+  assert.deepEqual((await pg.query('SELECT comment_id, moderator_uid FROM atlas_comments.moderation_log')).rows,[{comment_id:other,moderator_uid:'staging-fixture'}]);
   const logout = await signIn.signOut(make(preview, 'labos/sign-out', {method:'POST', headers:{Origin:preview, Cookie}}));
   assert.equal(logout.status, 204);
 });

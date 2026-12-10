@@ -95,7 +95,7 @@ test('a temporary overview refresh error retains the comment badge and its focus
     const badge = document.querySelector(`[data-chart-comments-availability="${slug}"]`);
     badge.focus();
     await click(badge);
-    await act(async () => delayed.resolve({enabled:true,signedIn:true,viewer:'Local fixture',comments:[{
+    await act(async () => delayed.resolve({enabled:true,signedIn:true,viewer:'Local fixture',canModerate:false,comments:[{
       id:'fixture', author:'Local fixture', mine:true, body:'QA fixture only', createdAt:'2026-12-10T00:00:00Z', replies:[],
       reactions:Object.fromEntries(['agree','question','love'].map(key => [key,{count:0,mine:false}])),
     }]}));
@@ -114,5 +114,18 @@ test('a server-disabled response leaves the pop-out in its chart-only layout', a
     await act(async () => delayed.resolve({enabled:false}));
     assert.ok(document.querySelector('dialog[open]'));
     assert.ok(!document.querySelector('dialog[open] [data-chart-comments="panel"]'), 'explicit disable removes the loading rail');
+  });
+});
+
+for (const canModerate of [false,true]) test(canModerate ? 'moderators see Remove, not Edit, on others’ comments' : 'ordinary readers have no edit or removal control on others’ comments', async t => {
+  await withCatalog(t, 'true', async (_calls, delayed) => {
+    await click(document.querySelector('[data-trends-card="neurotech"] button.pc-trigger'));
+    await act(async () => delayed.resolve({enabled:true,signedIn:true,viewer:'Local fixture',canModerate,comments:[{
+      id:'other-fixture', author:'Another reader', mine:false, body:'QA fixture only', createdAt:'2026-12-10T00:00:00Z', replies:[],
+      reactions:Object.fromEntries(['agree','question','love'].map(key => [key,{count:0,mine:false}])),
+    }]}));
+    const buttons=[...document.querySelectorAll('[data-comment-id="other-fixture"] button')].map(b=>b.textContent);
+    assert.equal(buttons.includes('Remove'),canModerate);
+    assert.ok(!buttons.includes('Edit') && !buttons.includes('Delete'));
   });
 });

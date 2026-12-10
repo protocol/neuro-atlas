@@ -22,4 +22,4 @@ export type CommentOverview = { enabled: false } | { enabled: true; charts: Reco
 export type CommentThread =
   | { enabled: false }
   | { enabled: true; signedIn: false; teaser: CommentTeaser }
-  | { enabled: true; signedIn: true; viewer: string; comments: ChartComment[] };
+  | { enabled: true; signedIn: true; viewer: string; canModerate: boolean; comments: ChartComment[] };

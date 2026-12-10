@@ -39,9 +39,10 @@ For `feat/field-velocity-chart-comments`, opt in with `ATLAS_COMMENTS_STAGING=tr
 - `__Secure-atlas-labos-state`: HttpOnly, SameSite=Lax, 10 minutes, path `/neuro-atlas/api/labos`. Binds the returned code to the browser that started.
 - `__Secure-atlas-labos`: HttpOnly, SameSite=Lax, 7 days, path `/neuro-atlas`. Holds name, member id and expiry, signed with HMAC-SHA256. `POST /api/labos/sign-out` clears it.
 
+Any signed-in LabOS member can post within the comment limit. Moderator rights are specific to Neuro Atlas and configured separately; see [chart comments](chart-comments.md#moderation-rollout).
+
 ## Not included
 
-- No permission check: any signed-in LabOS member can comment. The redeem response carries `permissions` (for example `neuro_atlas.comment`) if a later change wants one.
 - No re-check of the member with LabOS during the 7 days. The comments panel has a Sign out control (`POST /api/labos/sign-out`).
 
 ## Tests
