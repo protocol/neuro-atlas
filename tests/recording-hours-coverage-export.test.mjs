@@ -22,7 +22,7 @@ const pairedKeys = [
   'POYO-1 training corpus · >100 h · 7 nonhuman primates · >158 sessions',
   'JapanEEG descriptor · 1,020 h · 3 participants · ≈60–814 h per participant (calculated from Table 4)',
   'BrainGate T15 · ≈3,800 h · 1 participant · Duration basis: reported BCI-use time',
-  'CNeuroMod fMRI · 263 h · 4 participants · Duration basis: rounded study total',
+  'CNeuroMod fMRI · 262.5 h · 4 participants · Duration basis: reported study subset',
 ];
 
 test('the actual recording-hours export callback retains every paired value and strict bound in the visible PNG key and full metadata', async () => {

@@ -19,7 +19,7 @@ const pairs = [
   ['poyo-primate-training-2023-10-24', '>100 h · 7 nonhuman primates · >158 sessions'],
   ['japaneeg-scalp-eeg-2026-05-31', '1,020 h · 3 participants'],
   ['braingate-t15-independent-use-2026-06-15', '≈3,800 h · 1 participant'],
-  ['cneuromod-fmri-decoder-subset-2026-12-10', '263 h · 4 participants'],
+  ['cneuromod-fmri-decoder-subset-2026-12-10', '262.5 h · 4 participants'],
 ];
 
 test('the current shared chart exposes matched coverage at rest, on selected points, in the source table and accessible marks, without growing previews', async () => {
@@ -53,7 +53,7 @@ test('the current shared chart exposes matched coverage at rest, on selected poi
       '>14.2 h/animal · — h/session (both values are lower bounds)',
       '≈340.0 h/participant · — h/session (count not reported)',
       '≈3,800.0 h/participant · — h/session (count not reported)',
-      '≈65.8 h/participant · — h/session (count not reported)',
+      '≈65.6 h/participant · — h/session (count not reported)',
     ];
     assert.equal(comparison.querySelectorAll('[data-recording-bar-fill]').length, 27);
     const bar = (id, metric) => comparison.querySelector(`[data-recording-coverage-row="${id}"] [data-recording-bar="${metric}"]`);
