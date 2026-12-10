@@ -77,15 +77,32 @@ for (const prefix of ["", "/neuro-atlas"]) {
         const imported = await import('./src/app' + (route === '/' ? '' : route) + '/page.tsx');
         const metadata = imported.metadata ?? imported.default?.metadata;
         assert.ok(metadata?.alternates?.canonical, 'Missing canonical for ' + route);
-        const expected = 'https://www.plrd.org' + process.env.NEXT_PUBLIC_BASE_PATH + route;
+        const prefix = process.env.NEXT_PUBLIC_BASE_PATH;
+        const canonicalPath = route === '/' && prefix ? prefix : prefix + route;
+        const expected = 'https://www.plrd.org' + canonicalPath;
         assert.equal(metadata.alternates.canonical, expected);
         assert.equal(metadata.openGraph.url, expected);
-        assert.equal(metadata.openGraph.title, metadata.title);
+        assert.equal(metadata.openGraph.title, route === '/' ? 'Neuro Atlas' : metadata.title);
         assert.deepEqual(metadata.robots, { index: false, follow: false });
       }
     `, prefix, { ATLAS_SITE_URL: "https://www.plrd.org" });
   });
 }
+
+test("the published mount is the same no-slash URL in home metadata and the sitemap", () => {
+  passes(`
+    const home = await import('./src/app/page.tsx');
+    const metadata = home.metadata ?? home.default.metadata;
+    const imported = (await import('./src/app/sitemap.ts')).default;
+    const sitemap = imported.default ?? imported;
+    const mount = 'https://www.plneuro.xyz/neuro-atlas';
+    assert.deepEqual({
+      canonical: metadata.alternates.canonical,
+      openGraph: metadata.openGraph.url,
+      sitemap: sitemap()[0].url,
+    }, { canonical: mount, openGraph: mount, sitemap: mount });
+  `, '/neuro-atlas', { ATLAS_SITE_URL: 'https://www.plneuro.xyz', ATLAS_INDEXABLE: 'true' });
+});
 
 test("shared metadata describes neurotechnology broadly and qualifies BCI funding", () => {
   passes(`
@@ -121,8 +138,9 @@ for (const prefix of ["", "/neuro-atlas"]) {
         const overviewRoutes = ['/', '/milestones', '/funding', '/field-velocity', '/methodology'];
         const inventory = JSON.parse(fs.readFileSync('./tests/fixtures/readable-atlas-urls.json', 'utf8'));
         const graphRoutes = inventory.map(([, slug]) => '/field-velocity/' + slug);
-        const origin = 'https://www.plrd.org' + process.env.NEXT_PUBLIC_BASE_PATH;
-        assert.deepEqual(rows.slice(0, overviewRoutes.length).map(row => row.url), overviewRoutes.map(route => origin + route));
+        const prefix = process.env.NEXT_PUBLIC_BASE_PATH;
+        const origin = 'https://www.plrd.org' + prefix;
+        assert.deepEqual(rows.slice(0, overviewRoutes.length).map(row => row.url), overviewRoutes.map(route => route === '/' && prefix ? origin : origin + route));
         assert.deepEqual(rows.slice(overviewRoutes.length).map(row => row.url).sort(), graphRoutes.map(route => origin + route).sort());
         assert.deepEqual(metadata.robots, { index: true, follow: true });
       } else {
@@ -145,6 +163,8 @@ test("raw URL helper preserves query/hash, existing prefixes and external/blob d
     import { atlasPath, atlasPathname } from './src/lib/atlas-path.ts';
     for (const url of ['https://www.plrd.org/', '//cdn.example/logo.png', 'mailto:a@example.org', 'blob:https://example.org/a', 'data:image/png;base64,a', '#explore', '?view=table']) assert.equal(atlasPath(url), url);
     for (const url of ['/neuro-atlas', '/neuro-atlas/', '/neuro-atlas?view=table', '/neuro-atlas#explore', '/neuro-atlas/logos/a.png']) assert.equal(atlasPath(url), url);
+    assert.equal(atlasPath('/'), '/neuro-atlas/');
+    assert.equal(atlasPath('/?utm_content=p04rd#explore'), '/neuro-atlas/?utm_content=p04rd#explore');
     assert.equal(atlasPath('/field-velocity?view=table#tissue-mapped'), '/neuro-atlas/field-velocity?view=table#tissue-mapped');
     assert.equal(atlasPath('/neuro-atlas-other/a'), '/neuro-atlas/neuro-atlas-other/a');
     assert.equal(atlasPathname('/neuro-atlas-other/funding'), '/neuro-atlas-other/funding');

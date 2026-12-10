@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { atlasPath } from "./atlas-path";
+import { atlasBasePath, atlasPath } from "./atlas-path";
 
 export const atlasDescription = "An interactive atlas of neurotechnology — milestones, BCI funding, and field velocity.";
 export const atlasSiteUrl = process.env.ATLAS_SITE_URL || undefined;
@@ -21,11 +21,17 @@ if (![undefined, "", "true", "false"].includes(process.env.ATLAS_INDEXABLE) || (
   throw new Error("ATLAS_INDEXABLE must be true or false; true requires ATLAS_SITE_URL");
 }
 
+/** Absolute canonical URL for an app-relative content path, without request state. */
+export function atlasCanonicalUrl(path: string, origin: string): string {
+  const pathname = path === "/" ? atlasBasePath || "/" : `${atlasBasePath}${path}`;
+  return new URL(pathname, origin).href;
+}
+
 /** Absolute URLs avoid Next metadataBase's surprising path-composition rules. */
 export function atlasMetadata(path: string, title: string, description = atlasDescription): Metadata {
   const basic = { title, description };
   if (!atlasSiteUrl) return basic;
-  const canonical = new URL(atlasPath(path), atlasSiteUrl).href;
+  const canonical = atlasCanonicalUrl(path, atlasSiteUrl);
   const image = {
     url: new URL(atlasPath("/social/neuro-atlas-launch.png"), atlasSiteUrl).href,
     width: 2400,

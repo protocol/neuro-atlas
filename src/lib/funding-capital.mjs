@@ -4,7 +4,7 @@ export const CAPITAL_EXCLUSION_LABEL = "Excluded from indexed total — financin
 // canonical generator and client aggregates; unknown treatments fail closed.
 export function countedCapital(record) {
   const held = record.capitalTreatment !== undefined && record.capitalTreatment !== "";
-  if (held && (!["overlap-unresolved", "superseded", "scope-unresolved"].includes(record.capitalTreatment) ||
+  if (held && (!["overlap-unresolved", "superseded", "scope-unresolved", "cumulative-disclosure"].includes(record.capitalTreatment) ||
       typeof record.note !== "string" || !record.note.trim())) {
     throw new Error(`Invalid capital treatment: ${record.capitalTreatment}`);
   }
@@ -17,6 +17,10 @@ export function countedCapital(record) {
 
 export function capitalExclusionLabel(record, total = "indexed total") {
   countedCapital(record); // Labels and aggregates accept the same validated treatments.
+  if (record.capitalTreatment === "cumulative-disclosure") {
+    const year = /^(\d{4})(?:-|$)/.exec(record.date ?? "")?.[1];
+    return `How much was raised in ${year ?? "that year"} is unclear. This amount isn’t included in the annual total.`;
+  }
   const reason = record.capitalTreatment === "overlap-unresolved" ? "financing overlap unresolved"
     : record.capitalTreatment === "superseded" ? "superseded disclosure"
     : record.capitalTreatment === "scope-unresolved" ? "financing scope unresolved" : null;

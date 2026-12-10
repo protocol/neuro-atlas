@@ -9,6 +9,7 @@ import {CORTEC_DATE_DELTA,currentCorTecDateFileHash,projectCurrentCorTecDate} fr
 import {PR144_CURRENT_MAIN_INTEGRATION,PUBLICATION_COPY_MAIN_DELTA,PR144_NEURON_MAIN_INTEGRATION,PR144_COPY_RUNTIME_DELTA,currentPublicationCopyHash,restorePr144Integration,restoreBeforePublicationCopyMain,restoreCopyRuntimeSource} from './helpers/pr144-main-integration.mjs';
 import {SITEWIDE_COPY_DELTA,restoreCopyMainFile} from './helpers/sitewide-copy-baseline.mjs';
 import {LEADERSHIP_CORRECTION,beforeLeadershipCorrection} from './helpers/notables-63-leadership-baseline.mjs';
+import {projectCurrentKaonFile} from './helpers/kaon-milestone-current.mjs';
 
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -67,7 +68,7 @@ test('accepted financing, CorTec and anatomical source fields remain raw-locked 
   ['src/data/methodology-sources.json',data=>{data.studies.push(structuredClone(data.studies[0]));}],
  ];
  for(const [path,mutate] of cases) {
-  const current=read(path),data=JSON.parse(current);
+  const current=projectCurrentKaonFile(read(path),path),data=JSON.parse(current);
   assertRaw(current,path);
   const serialize=exactJsonSerializer(data,current);
   assert.equal(sha256(serialize(data)),sha256(current),path+': mutation keeps the accepted formatting, so rejection is not vacuous');
@@ -83,7 +84,7 @@ test('accepted financing, CorTec and anatomical source fields remain raw-locked 
 
 test('every approved CorTec row field and catalogue label is exact, once, and in order before date normalization',()=>{
  for(const path of ['src/data/milestones.json','src/data/methodology-sources.json']) {
-  const raw=read(path);
+  const raw=projectCurrentKaonFile(read(path),path);
   // Exercise CorTec's original positional and field locks at its accepted
   // checkpoint. The only later removal is independently verified on raw data.
   const checkpoint=beforeLeadershipCorrection(raw,path);

@@ -1,0 +1,5 @@
+# Kaon wordmark
+
+- Official site: [kaon.bio](https://kaon.bio/); its [careers page](https://kaon.bio/careers) serves the Kaon job board, whose `Kaon_Wordmark_Black_64.png` shows the same mark. The [former Echo site](https://www.echo.bio/) links to that same board. The artwork also matches the supplied reference.
+- Rendering source: [a16z’s announcement](https://a16z.com/announcement/investing-in-kaon/), which directly embeds the [Kaon wordmark SVG](https://d1lamhf6l6yk6d.cloudfront.net/uploads/2026/12/logo_0018b00002UFsiWAAT-20261208170738.svg). Source SVG SHA-256: `8e1b422d9663177531fd6d77eee780ef3b4c38f9c65ed681206ab7404ec24edd`.
+- `kaon.png`: rasterized the intact vector, trimmed its transparent padding, scaled the full wordmark proportionally to 120 × 38 pixels, and centered it on a 128 × 128 white tile to preserve dark-mode contrast. No glyphs were recreated or cropped. Output SHA-256: `1a923a7ccc7f845df04336a646792c1d19a241378ddcd15b831c9eef29ef6d31`. The shared logo generator copies the identical pixels for Milestones and the BCI Funding Index.

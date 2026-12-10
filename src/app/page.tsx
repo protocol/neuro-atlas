@@ -2,7 +2,10 @@ import Link from "next/link";
 import { atlasMetadata } from "@/lib/atlas-metadata";
 import { LandingVisual } from "@/components/landing-visual";
 
-export const metadata = atlasMetadata("/", "Neuro Atlas");
+export const metadata = {
+  ...atlasMetadata("/", "Neuro Atlas"),
+  title: "Neuro Atlas | Neurotechnology Data & Trends",
+};
 
 const PLATES = [
   {

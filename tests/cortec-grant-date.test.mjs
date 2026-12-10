@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
+import { projectCurrentKaonRows } from './helpers/kaon-milestone-current.mjs';
 const load = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const evidence = load('../data/market-memo-q1-2026/sources/cortec-bic-one-20261130.json');
 const baseline = load('./fixtures/cortec-grant-before-20261130.json');
@@ -59,9 +60,10 @@ test('the corrected 2023 grant remains visible as a dated record beside the unch
 
 test('this correction changes no unrelated milestone, amount, source, order or accounting treatment', () => {
   const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key,stable(value[key])])) : value;
-  const others = rows.filter(row => row.sourceUrl !== baseline.sourceUrl);
+  const checkpoint = projectCurrentKaonRows(rows, 'src/data/milestones.json');
+  const others = checkpoint.filter(row => row.sourceUrl !== baseline.sourceUrl);
   assert.equal(createHash('sha256').update(JSON.stringify(stable(others))).digest('hex'), baseline.otherRowsSha256);
-  assert.equal(rows.length, baseline.rowCount);
+  assert.equal(checkpoint.length, baseline.rowCount);
   const ignore = ({date, datePrecision, dateBasis, note, ...rest}) => rest;
   assert.deepEqual(ignore(record), ignore(baseline.before));
 });

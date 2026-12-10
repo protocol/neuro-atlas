@@ -38,5 +38,15 @@
     "scope": "Company-reported cumulative amount raised at Series B",
     "reviewedOn": "2026-11-25",
     "note": "INBRAIN’s announcement, hosted by imec, reports $68m raised since inception and separately describes additional unquantified Merck funding. EIC equity ceilings, grant allocations and the EIB facility have distinct scope."
+  },
+  {
+    "companySlug": "echo-neurotech",
+    "amountUsdM": 265,
+    "reportedOn": "2026-12-09",
+    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+    "sourceKind": "primary",
+    "scope": "Raised to date. How much was raised in 2026 is unclear.",
+    "reviewedOn": "2026-12-10",
+    "note": "Kaon announced $265 million raised to date and named Andreessen Horowitz (a16z) and UC Investments as lead investors. The index lists the approximately $50 million reported in January 2025 under the Echo name as a separate historical financing."
   }
 ]

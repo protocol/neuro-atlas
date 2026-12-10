@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "baselineSha": "167ee4a42c992c93214b9d511aa888d4d3126cc9",
+  "files": [
+    {
+      "path": "data/funding-index/companies.csv",
+      "beforeSha256": "72b6fb5115eedd92d512644f9d2e4190d988bcc92b0439a3d99350aab52eb61c",
+      "afterSha256": "2965ff75a3e455231e08b165ccdd9d1157599c37ce8714e5b23f3849d0b691e0",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 33,
+            "afterLength": 33,
+            "edits": [
+              {
+                "beforeIndex": 13,
+                "afterIndex": 13,
+                "before": [
+                  "echo-neurotech,Echo Neurotech,\"Fremont, USA\",Microneedle Neural Interface,Intracortical,Neurological disorders,https://www.echo.bio/,Implanted"
+                ],
+                "after": [
+                  "echo-neurotech,Kaon (formerly Echo),\"Fremont, USA\",Microneedle Neural Interface,Intracortical,Neurological disorders,https://kaon.bio/,Implanted"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/funding-index/reported-totals.json",
+      "beforeSha256": "e2f63f3d0dc2a347a0677f5bc5f2ed1629bc129f20b17bb8adc561e6ca11aa6e",
+      "afterSha256": "9eec8f27c94bee0dd57c177009a383882808a91871508e7a372e9a8b527fcde7",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 4,
+            "afterLength": 5,
+            "edits": [
+              {
+                "beforeIndex": 4,
+                "afterIndex": 4,
+                "before": [],
+                "after": [
+                  {
+                    "companySlug": "echo-neurotech",
+                    "amountUsdM": 265,
+                    "reportedOn": "2026-12-09",
+                    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+                    "sourceKind": "primary",
+                    "scope": "Raised to date. How much was raised in 2026 is unclear.",
+                    "reviewedOn": "2026-12-10",
+                    "note": "Kaon announced $265 million raised to date and named Andreessen Horowitz (a16z) and UC Investments as lead investors. The index lists the approximately $50 million reported in January 2025 under the Echo name as a separate historical financing."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "4767ee4f312c348038a1d3db627bc76f50c5a0498277321ba745ad30e3ccdc1e",
+      "afterSha256": "1ca10ce3c89f715bda92e07cdda0c689643bdb42afe1b8e2438db59228b5993e",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 131,
+            "afterLength": 131,
+            "edits": [
+              {
+                "beforeIndex": 129,
+                "afterIndex": 129,
+                "before": [
+                  "Kaon,echo-neurotech,$265m raised to date,capital,265,2026-12-09,day,\"Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.\",https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code,bci,announcement,scope-unresolved"
+                ],
+                "after": [
+                  "Kaon,echo-neurotech,$265m raised to date,capital,265,2026-12-09,day,\"Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.\",https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code,bci,announcement,cumulative-disclosure"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/funding-index.json",
+      "beforeSha256": "cf463176ac49b7f87fd403238afb3b6fc7c8d10c570feb2b26e1d4687b20d715",
+      "afterSha256": "d3395f445e1d0f1d2ab533e007e57854dc4c24a449c127cc6cadddb23c886a17",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "companies"
+            ],
+            "beforeLength": 31,
+            "afterLength": 31,
+            "edits": [
+              {
+                "beforeIndex": 12,
+                "afterIndex": 12,
+                "before": [
+                  {
+                    "slug": "echo-neurotech",
+                    "name": "Echo Neurotech",
+                    "hq": "Fremont, USA",
+                    "modality": "Microneedle Neural Interface",
+                    "interfaceDepth": "Intracortical",
+                    "indication": "Neurological disorders",
+                    "website": "https://www.echo.bio/",
+                    "scope": "Implanted",
+                    "founding": {
+                      "year": 2023,
+                      "sourceUrl": "https://pitchbook.com/profiles/company/588916-09",
+                      "sourceKind": "reporting",
+                      "reviewedOn": "2026-10-15",
+                      "note": "PitchBook dates Echo Neurotechnologies’ founding to 2023. The BCI business matches the index's Bloomberg financing source. A primary founding statement remains unavailable. California registration dates to December 2023; the original Delaware incorporation date remains unverified."
+                    },
+                    "logo": ""
+                  }
+                ],
+                "after": [
+                  {
+                    "slug": "echo-neurotech",
+                    "name": "Kaon (formerly Echo)",
+                    "hq": "Fremont, USA",
+                    "modality": "Microneedle Neural Interface",
+                    "interfaceDepth": "Intracortical",
+                    "indication": "Neurological disorders",
+                    "website": "https://kaon.bio/",
+                    "scope": "Implanted",
+                    "founding": {
+                      "year": 2023,
+                      "sourceUrl": "https://pitchbook.com/profiles/company/588916-09",
+                      "sourceKind": "reporting",
+                      "reviewedOn": "2026-10-15",
+                      "note": "PitchBook dates Echo Neurotechnologies’ founding to 2023. The BCI business matches the index's Bloomberg financing source. A primary founding statement remains unavailable. California registration dates to December 2023; the original Delaware incorporation date remains unverified."
+                    },
+                    "logo": "/logos/kaon.png"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "reportedTotals"
+            ],
+            "beforeLength": 4,
+            "afterLength": 5,
+            "edits": [
+              {
+                "beforeIndex": 4,
+                "afterIndex": 4,
+                "before": [],
+                "after": [
+                  {
+                    "companySlug": "echo-neurotech",
+                    "amountUsdM": 265,
+                    "reportedOn": "2026-12-09",
+                    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+                    "sourceKind": "primary",
+                    "scope": "Raised to date. How much was raised in 2026 is unclear.",
+                    "reviewedOn": "2026-12-10",
+                    "note": "Kaon announced $265 million raised to date and named Andreessen Horowitz (a16z) and UC Investments as lead investors. The index lists the approximately $50 million reported in January 2025 under the Echo name as a separate historical financing."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "19bb6ca380e5309412bb5902885726ee57318561eacee77396c829feacf4fa16",
+      "afterSha256": "be14e408c0f163747de86c554295095e3fa72ed77fc1a267ede277d5d46de913",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 129,
+            "afterLength": 129,
+            "edits": [
+              {
+                "beforeIndex": 52,
+                "afterIndex": 52,
+                "before": [
+                  {
+                    "company": "Kaon",
+                    "slug": "kaon",
+                    "activity": "~$50m",
+                    "stage": "capital",
+                    "amountUsdM": 50,
+                    "date": "2025-01-30",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Reporting on January 30 described approximately $50m of financing for Echo Neurotech with Andreessen Horowitz backing. N24 reports the financing could grow; the final closing amount, named round stage and wider syndicate remain undisclosed in the readable reporting.",
+                    "sourceUrl": "https://n24.com.tr/en/andreessen-horowitz-invests-in-brain-implant-startup-echo-neurotechnologies/",
+                    "logo": null,
+                    "scope": "bci"
+                  }
+                ],
+                "after": [
+                  {
+                    "company": "Kaon",
+                    "slug": "kaon",
+                    "activity": "~$50m",
+                    "stage": "capital",
+                    "amountUsdM": 50,
+                    "date": "2025-01-30",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Reporting on January 30 described approximately $50m of financing for Echo Neurotech with Andreessen Horowitz backing. N24 reports the financing could grow; the final closing amount, named round stage and wider syndicate remain undisclosed in the readable reporting.",
+                    "sourceUrl": "https://n24.com.tr/en/andreessen-horowitz-invests-in-brain-implant-startup-echo-neurotechnologies/",
+                    "logo": "/logos/kaon.png",
+                    "scope": "bci"
+                  }
+                ]
+              },
+              {
+                "beforeIndex": 128,
+                "afterIndex": 128,
+                "before": [
+                  {
+                    "company": "Kaon",
+                    "slug": "kaon",
+                    "activity": "$265m raised to date",
+                    "stage": "capital",
+                    "amountUsdM": 265,
+                    "capitalTreatment": "scope-unresolved",
+                    "date": "2026-12-09",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.",
+                    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+                    "logo": null,
+                    "scope": "bci"
+                  }
+                ],
+                "after": [
+                  {
+                    "company": "Kaon",
+                    "slug": "kaon",
+                    "activity": "$265m raised to date",
+                    "stage": "capital",
+                    "amountUsdM": 265,
+                    "capitalTreatment": "cumulative-disclosure",
+                    "date": "2026-12-09",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.",
+                    "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
+                    "logo": "/logos/kaon.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "969dbab0081a2ef246f953783f7846de18b4b8ebe95e395439be280fae40da23",
+      "afterSha256": "08b6ce56f61eab0be208763eee33e99579af2657ccc9b00dafd266bbfcce4ee1",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 282,
+            "afterLength": 283,
+            "edits": [
+              {
+                "beforeIndex": 42,
+                "afterIndex": 42,
+                "before": [
+                  [
+                    "https://www.echo.bio/",
+                    "Echo"
+                  ]
+                ],
+                "after": [
+                  [
+                    "https://www.echo.bio/",
+                    "Echo Neurotechnologies — former company website"
+                  ],
+                  [
+                    "https://kaon.bio/",
+                    "Kaon — company website"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
