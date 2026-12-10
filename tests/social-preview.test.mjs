@@ -27,6 +27,17 @@ test("Neuro Atlas home advertises the supplied launch graphic as a large social 
   `);
 });
 
+test("the homepage search title is distinct from the unchanged social card title", () => {
+  run(`
+    import assert from 'node:assert/strict';
+    const home = await import('./src/app/page.tsx');
+    const metadata = home.metadata ?? home.default.metadata;
+    assert.equal(metadata.title, 'Neuro Atlas | Neurotechnology Data & Trends');
+    assert.equal(metadata.openGraph.title, 'Neuro Atlas');
+    assert.equal(metadata.twitter.title, 'Neuro Atlas');
+  `);
+});
+
 for (const basePath of ["", "/neuro-atlas"]) {
   test(`every page keeps its own copy/canonical and uses the launch card (${basePath || "root"})`, () => {
     run(`
@@ -38,11 +49,14 @@ for (const basePath of ["", "/neuro-atlas"]) {
         assert.equal(metadata.twitter.card, 'summary_large_image', route);
         assert.equal(metadata.openGraph.images[0].url, expectedImage, route);
         assert.equal(metadata.twitter.images[0].url, expectedImage, route);
-        assert.equal(metadata.twitter.title, metadata.title, route);
+        const socialTitle = route === '/' ? 'Neuro Atlas' : metadata.title;
+        assert.equal(metadata.twitter.title, socialTitle, route);
         assert.equal(metadata.twitter.description, metadata.description, route);
-        assert.equal(metadata.openGraph.title, metadata.title, route);
+        assert.equal(metadata.openGraph.title, socialTitle, route);
         assert.equal(metadata.openGraph.description, metadata.description, route);
-        assert.equal(metadata.alternates.canonical, 'https://www.plneuro.xyz' + process.env.NEXT_PUBLIC_BASE_PATH + route, route);
+        const prefix = process.env.NEXT_PUBLIC_BASE_PATH;
+        const canonicalPath = route === '/' && prefix ? prefix : prefix + route;
+        assert.equal(metadata.alternates.canonical, 'https://www.plneuro.xyz' + canonicalPath, route);
         assert.deepEqual(metadata.robots, {index: true, follow: true}, route);
       }
     `, basePath, { ATLAS_SITE_URL: 'https://www.plneuro.xyz/' });
