@@ -66,7 +66,8 @@ test('Milestones keeps philanthropic commitments out of cash-raised wording', as
 
 
 test('approximate financing labels retain their source approximation marker', async () => {
-  const row = rows.find(r => r.slug === 'echo-neurotech');
+  const row = rows.find(r => r.slug === 'kaon' && r.date === '2025-01-30');
+  assert.ok(row, 'The 2025 financing remains available under Kaon');
   const cleanup = await mount(React.createElement(MilestoneTimeline));
   try {
     await click(document.querySelector('button[aria-label^="Focus 2025:"]'));

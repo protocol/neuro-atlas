@@ -48,10 +48,10 @@ test('the actual newly source-qualified Zhiran disclosure preserves its lower bo
 test('actual approximate financing keeps its existing tilde headline behavior, including the newly added BCI-Sonics record', async t => {
   const cleanup = await mount(React.createElement(MilestoneTimeline));
   t.after(cleanup);
-  for (const [slug, year, prefix] of [['echo-neurotech', 2025, '~$50m financing'], ['bci-sonics', 2026, '~$14.77m financing']]) {
+  for (const [slug, year, prefix] of [['kaon', 2025, '~$50m financing'], ['bci-sonics', 2026, '~$14.77m financing']]) {
     const focus = document.querySelector(`button[aria-label^="Focus ${year}:"]`);
     if (focus) await click(focus);
-    const record = milestones.find(row => row.slug === slug && row.activity.startsWith('~') && !row.capitalTreatment);
+    const record = milestones.find(row => row.slug === slug && row.date?.startsWith(`${year}-`) && row.activity.startsWith('~') && !row.capitalTreatment);
     assert.ok(record, `Exercise actual approximate financing: ${slug}`);
     await act(async () => markerFor(record).focus());
     const headline = document.querySelector('[data-milestone-detail] .tnum').textContent;
