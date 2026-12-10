@@ -7,7 +7,11 @@ import { NEURON_CURRENT_DELTA, NEURON_SINGLE_TOGGLE_DELTA, currentNeuronFileHash
 import { restoreBeforeNeuronTogglesFile } from './helpers/neuron-reference-baseline.mjs';
 import { restoreBeforeCorTecDateFile } from './helpers/cortec-date-baseline.mjs';
 import { restorePr144Integration } from './helpers/pr144-main-integration.mjs';
-const read = file => restoreBeforeCorTecDateFile(restorePr144Integration(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file), file);
+import { projectCurrentKaonFile } from './helpers/kaon-milestone-current.mjs';
+const read = file => {
+  const raw = projectCurrentKaonFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
+  return restoreBeforeCorTecDateFile(restorePr144Integration(raw, file), file);
+};
 const fixture = name => JSON.parse(read('tests/fixtures/' + name));
 
 test('exact neuron delta edges reconstruct frozen main and PR154 source bytes while rejecting unlisted mutations', () => {

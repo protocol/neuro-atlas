@@ -5,6 +5,7 @@ import { parseCsv, buildFundingIndex, loadFundingIndexSources } from '../scripts
 import { countedCapital } from '../src/lib/funding-capital.mjs';
 import { buildCompanyRows } from '../src/lib/funding-index.ts';
 import { projectCurrentCorTecDate } from './helpers/cortec-date-current.mjs';
+import { projectCurrentKaonRows } from './helpers/kaon-milestone-current.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/financing-copy-current-assertions-20261125.json', import.meta.url)));
 const funding = () => JSON.parse(readFileSync(new URL('../src/data/funding-index.json', import.meta.url)));
@@ -17,7 +18,8 @@ for (const file of fixture.files) {
   // Preserve the archived November 25 field assertions through the exact, raw-only
   // CorTec signing-date projection. Current source/date checks below and in
   // cortec-grant-date.test.mjs continue to read the real corrected payload.
-  const actual = projectCurrentCorTecDate(parseCsv(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8')), file.path);
+  const parsed = parseCsv(readFileSync(new URL('../' + file.path, import.meta.url), 'utf8'));
+  const actual = projectCurrentCorTecDate(projectCurrentKaonRows(parsed, file.path), file.path);
   for (const change of file.changes) {
     test('financing correction ' + change.id + ' matches every approved canonical field', () => {
       const r = change.after;
@@ -81,9 +83,9 @@ test('the selective financing review checkpoint is November 25 without claiming 
 test('raw integrated inventory and real counted capital preserve the accepted financing checkpoint', () => {
   const index = funding(), rows = timeline();
   assert.equal(index.rounds.length, 78);
-  assert.equal(rows.length, 126 + 3, 'Original 126 records plus the three exact Notables 67 additions');
-  assert.equal(rows.filter(row => row.stage === 'capital').length, 70);
-  assert.equal(rows.filter(row => row.stage !== 'capital').length, 56 + 3);
+  assert.equal(rows.length, 126 + 3 - 1 + 1, 'Original records plus Notables 67, minus the routine leadership item, plus Kaon');
+  assert.equal(rows.filter(row => row.stage === 'capital').length, 70 + 1);
+  assert.equal(rows.filter(row => row.stage !== 'capital').length, 56 + 3 - 1);
   assert.equal(index.companies.length, 31);
   assert.equal(index.milestones.length, 15 + 1, 'Existing markers plus company-announced LINK authorization');
   assert.equal(Number(index.rounds.reduce((sum, round) => sum + countedCapital(round), 0).toFixed(2)), 4316.65);

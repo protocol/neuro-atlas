@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256, restoreReviewedFile, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { beforeLeadershipCorrection } from './notables-63-leadership-baseline.mjs';
+import { rewindKaonIfPresent } from './kaon-milestone-baseline.mjs';
 
 // Historical-only exact inverse. No application/current-data reader imports this.
 // The complete new delta is separately tested against its original Git bytes.
@@ -14,6 +15,7 @@ const sources = [
   'https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/',
 ];
 export function beforeNotables67File(value, file) {
-  if (!NOTABLES_67_DELTA.files.some(entry => entry.path === file) || !sources.some(source => value.includes(source))) return value;
-  return restoreReviewedFile(beforeLeadershipCorrection(value, file), NOTABLES_67_DELTA, file);
+  const prior = rewindKaonIfPresent(value, file);
+  if (!NOTABLES_67_DELTA.files.some(entry => entry.path === file) || !sources.some(source => prior.includes(source))) return prior;
+  return restoreReviewedFile(beforeLeadershipCorrection(prior, file), NOTABLES_67_DELTA, file);
 }

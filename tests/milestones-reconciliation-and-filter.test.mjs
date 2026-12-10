@@ -13,6 +13,7 @@ test("milestones dataset reconciles all 25 Funding Index companies and events", 
 
   const msCompanySlugs = new Set(milestones.map((m) => m.slug));
   const fiAliases = {
+    "echo-neurotech": "kaon", // Same company; the Funding Index retains its original slug.
     "science-corporation": "science-corp",
     "neuracle-technology": "neuracle",
   };

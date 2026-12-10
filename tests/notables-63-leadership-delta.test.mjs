@@ -4,6 +4,7 @@ import test from 'node:test';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { beforeLeadershipCorrection, LEADERSHIP_CORRECTION } from './helpers/notables-63-leadership-baseline.mjs';
+import { projectCurrentKaonFile } from './helpers/kaon-milestone-current.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const formerSource = 'https://science.xyz/news/leadership-shahida/';
@@ -12,7 +13,7 @@ const generated = 'src/data/milestones.json';
 
 for (const entry of LEADERSHIP_CORRECTION.files) {
   test(`Science leadership correction is exactly one removal: ${entry.path}`, () => {
-    const raw = read(entry.path);
+    const raw = projectCurrentKaonFile(read(entry.path), entry.path);
     const previous = beforeLeadershipCorrection(raw, entry.path);
     const isJson = entry.encoding === 'json';
     const parse = text => isJson ? JSON.parse(text) : text.split('\n');

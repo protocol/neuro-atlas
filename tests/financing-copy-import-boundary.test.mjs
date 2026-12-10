@@ -7,6 +7,7 @@ const boundary = await import('./helpers/financing-copy-import-boundary.mjs').ca
   throw error;
 });
 const historicalNames = [
+  'kaon-milestone-baseline',
   'notables-67-baseline',
   'cortec-date-baseline',
   'financing-fixes-reader', 'financing-fixes-baseline', 'financing-merge-baseline',
@@ -16,13 +17,16 @@ const historicalNames = [
 ];
 const historical = historicalNames.map(name => 'tests/helpers/' + name + '.mjs');
 const allowlist = {
-  'tests/notables-67-history.test.mjs': ['notables-67-baseline'],
+  'tests/kaon-milestone-compatibility.test.mjs': ['kaon-milestone-baseline'],
+  'tests/helpers/notables-67-baseline.mjs': ['kaon-milestone-baseline'],
+  'tests/notables-67.test.mjs': ['kaon-milestone-baseline'],
+  'tests/notables-67-history.test.mjs': ['notables-67-baseline', 'kaon-milestone-baseline'],
   'tests/helpers/cortec-date-baseline.mjs': ['notables-67-baseline'],
   'tests/helpers/financing-fixes-reader.mjs': ['notables-67-baseline'],
   'tests/helpers/connectomics-provenance-baseline.mjs': ['recording-hours-coverage-baseline'],
   'tests/helpers/paradromics-funding-baseline.mjs': ['financing-merge-baseline'],
   'tests/helpers/financing-fixes-baseline.mjs': ['financing-fixes-reader', 'sitewide-copy-baseline', 'cortec-date-baseline'],
-  'tests/helpers/sitewide-copy-baseline.mjs': ['cortec-date-baseline'],
+  'tests/helpers/sitewide-copy-baseline.mjs': ['cortec-date-baseline', 'kaon-milestone-baseline'],
   'tests/neuron-reference-lines.test.mjs': ['cortec-date-baseline'],
   'tests/neuron-reference-ledgers.test.mjs': ['cortec-date-baseline'],
   'tests/cortec-date-compatibility.test.mjs': ['cortec-date-baseline'],
@@ -60,6 +64,7 @@ const allowlist = {
 };
 const fullAllowlist = Object.fromEntries(Object.entries(allowlist).map(([file, names]) => [file, names.map(name => 'tests/helpers/' + name + '.mjs')]));
 const native = [
+  'tests/kaon-milestone.test.mjs', 'tests/helpers/kaon-milestone-current.mjs', 'tests/helpers/financing-copy-contract.mjs',
   'tests/financing-fixes-current-data.test.mjs', 'tests/financing-fixes-data.test.mjs',
   'tests/coherence-seed-investors.test.mjs', 'tests/financing-copy-lock.test.mjs',
   'tests/financing-date-precision-runtime-20261125.test.mjs',
@@ -93,8 +98,7 @@ test('import boundary rejects direct, transitive, dynamic and alias historical r
   check({ 'tests/current.test.mjs': "// import './helpers/financing-fixes-baseline.mjs';\nconst text = 'not an import';", [f]: '' }, ['tests/current.test.mjs']);
 });
 
-test('repository historical imports stay on an exact explicit allowlist; all native/runtime/source graphs remain raw', () => {
-  assert.equal(typeof boundary.assertHistoricalImportBoundaries, 'function');
+const readRepository = () => {
   const root = new URL('../', import.meta.url).pathname;
   const files = new Map();
   const walk = directory => {
@@ -106,5 +110,18 @@ test('repository historical imports stay on an exact explicit allowlist; all nat
   };
   for (const directory of ['src', 'scripts', 'tests']) walk(directory);
   for (const file of native) assert.ok(files.has(file), 'named native entrypoint must exist: ' + file);
-  boundary.assertHistoricalImportBoundaries(files, historical, fullAllowlist, [...native, ...[...files.keys()].filter(file => file.startsWith('src/') || file.startsWith('scripts/'))]);
+  return files;
+};
+const rawEntrypoints = files => [...native, ...[...files.keys()].filter(file => file.startsWith('src/') || file.startsWith('scripts/'))];
+
+test('Kaon historical reads are reachable only through their exact test-only edges', () => {
+  const files = readRepository();
+  const kaonHistory = 'tests/helpers/kaon-milestone-baseline.mjs';
+  boundary.assertHistoricalImportBoundaries(files, [kaonHistory], fullAllowlist, rawEntrypoints(files));
+});
+
+test('repository historical imports stay on an exact explicit allowlist; all native/runtime/source graphs remain raw', () => {
+  assert.equal(typeof boundary.assertHistoricalImportBoundaries, 'function');
+  const files = readRepository();
+  boundary.assertHistoricalImportBoundaries(files, historical, fullAllowlist, rawEntrypoints(files));
 });
