@@ -23,7 +23,11 @@ No LabOS token reaches Atlas or the browser. The page only ever learns `{enabled
 | `LABOS_INTEGRATION_KEY` | Server-only secret from the LabOS team (`labos_ik_…`, scope `members:sign-in`). |
 | `LABOS_SESSION_SECRET` | Server-only random string, 32 characters or more. Rotating it signs everyone out. |
 
-Both origins must be https on `os.pl.xyz` or a host under it, with no path. If `LABOS_SIGN_IN_ENABLED` is `true` and anything else is missing or invalid, it fails closed: comments ask for a sign-in that cannot succeed. The LabOS team has to allow the Atlas origin on their side; the callback is always `https://www.plneuro.xyz/neuro-atlas/api/labos/callback`.
+Both origins must be https on `os.pl.xyz` or a host under it, with no path. The LabOS team has to register the callback; for production it is `https://www.plneuro.xyz/neuro-atlas/api/labos/callback`.
+
+### Staging
+
+For `feat/field-velocity-chart-comments`, opt in with `ATLAS_COMMENTS_STAGING=true` on that Vercel Preview branch only. The callback is `https://neuro-atlas-git-feat-field-velocity-chart-comments-protocol.vercel.app/neuro-atlas/api/labos/callback`. Use the dev origins `https://directoryv2.dev.os.pl.xyz` and `https://dev-directory.os.pl.xyz`, the usual public and server switches, and the separate Preview secrets `LABOS_STAGING_INTEGRATION_KEY` and `LABOS_STAGING_SESSION_SECRET`. Staging cannot fall back to the live key or secret and does not activate on a production deployment.
 
 ## What the session is used for
 

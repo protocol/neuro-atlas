@@ -2,6 +2,7 @@
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 import {z} from 'zod';
 import {atlasBasePath} from '../atlas-path';
+import {atlasDiscussionOrigin, discussionRequestOnHost} from '../discussion-origin';
 import {LABOS_SIGN_IN_MESSAGE, type LabosSessionState} from './contracts';
 
 /**
@@ -47,23 +48,16 @@ export function createLabosSignIn(options: Options = {}) {
   const env = options.env ?? process.env;
   const fetcher = options.fetch ?? fetch;
   const now = options.now ?? Date.now;
-  const requested = env.LABOS_SIGN_IN_ENABLED === 'true';
+  const config = atlasDiscussionOrigin(env);
+  const {origin, staging} = config;
+  const requested = config.valid && env.LABOS_SIGN_IN_ENABLED === 'true';
   const signInOrigin = labosOrigin(env.LABOS_SIGN_IN_ORIGIN);
   const apiOrigin = labosOrigin(env.LABOS_API_ORIGIN);
-  const key = env.LABOS_INTEGRATION_KEY?.trim() ?? '';
-  const secret = env.LABOS_SESSION_SECRET?.trim() ?? '';
+  const key = (staging ? env.LABOS_STAGING_INTEGRATION_KEY : env.LABOS_INTEGRATION_KEY)?.trim() ?? '';
+  const secret = (staging ? env.LABOS_STAGING_SESSION_SECRET : env.LABOS_SESSION_SECRET)?.trim() ?? '';
   /** Requested but incomplete fails closed: sign-in is offered and required, and cannot succeed. */
-  const ready = requested && !!signInOrigin && !!apiOrigin && !!key && secret.length >= 32;
-
-  let origin = 'https://www.plneuro.xyz';
-  // Same explicit loopback-only test seam as the public feedback intake.
-  if (env.NODE_ENV === 'test' && env.FEEDBACK_PUBLIC_INTAKE_TEST_MODE === 'true' && !env.VERCEL && !env.VERCEL_ENV) {
-    const local = env.FEEDBACK_PUBLIC_INTAKE_TEST_ORIGIN;
-    try {
-      const url = new URL(local!);
-      if (url.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(url.hostname) && url.origin === local) origin = local!;
-    } catch { /* Invalid fixture settings never broaden the production origin. */ }
-  }
+  const ready = requested && !!signInOrigin && !!apiOrigin && !!key && secret.length >= 32
+    && (!staging || (atlasBasePath === '/neuro-atlas' && signInOrigin === 'https://directoryv2.dev.os.pl.xyz' && apiOrigin === 'https://dev-directory.os.pl.xyz'));
   const secure = origin.startsWith('https:');
   const sessionCookie = secure ? '__Secure-atlas-labos' : 'atlas-labos';
   const stateCookie = `${sessionCookie}-state`;
@@ -75,7 +69,7 @@ export function createLabosSignIn(options: Options = {}) {
   const sign = (payload: string) => createHmac('sha256', secret).update(`atlas-labos-session-v1:${payload}`).digest('base64url');
 
   function reader(request: Request): LabosReader | null {
-    if (!ready) return null;
+    if (!ready || !discussionRequestOnHost(request, config)) return null;
     const [payload, signature, extra] = (cookieValue(request, sessionCookie) ?? '').split('.');
     if (!payload || !signature || extra !== undefined || !same(signature, sign(payload))) return null;
     try {
@@ -85,7 +79,8 @@ export function createLabosSignIn(options: Options = {}) {
   }
   const sameOrigin = (request: Request, required: boolean) => {
     const value = request.headers.get('Origin');
-    return (!required && value === null || value === origin) && !['cross-site', 'same-site'].includes(request.headers.get('Sec-Fetch-Site') ?? '');
+    return discussionRequestOnHost(request, config) && (!required && value === null || value === origin)
+      && !['cross-site', 'same-site'].includes(request.headers.get('Sec-Fetch-Site') ?? '');
   };
   function page(title: string, text: string, done: boolean, status: number, cookies: string[]) {
     const nonce = randomBytes(18).toString('base64');
@@ -107,6 +102,7 @@ export function createLabosSignIn(options: Options = {}) {
     return new Response(null, {status:302, headers:{...headers, Location:target.toString(), 'Set-Cookie':setState(state, STATE_SECONDS)}});
   }
   async function callback(request: Request) {
+    if (!discussionRequestOnHost(request, config)) return json({error:'forbidden'}, 403);
     if (!ready) return json({error:'unavailable'}, 503);
     const params = new URL(request.url).searchParams;
     const state = params.get('state') ?? '', code = params.get('code') ?? '';
@@ -134,5 +130,5 @@ export function createLabosSignIn(options: Options = {}) {
     if (!sameOrigin(request, true)) return json({error:'forbidden'}, 403);
     return new Response(null, {status:204, headers:{...headers, 'Set-Cookie':setSession('', 0)}});
   }
-  return {required:requested, reader, start, callback, session, signOut};
+  return {required:requested, ready, reader, start, callback, session, signOut};
 }

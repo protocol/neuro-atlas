@@ -43,6 +43,7 @@ jobs:
           tests/public-data-inventory.test.mjs
           tests/labos-sign-in.test.mjs
           tests/chart-comments.test.mjs
+          tests/chart-comments-staging.test.mjs
       - name: Typecheck routes and application code
         run: npm run typecheck
       - name: Build the bundled application

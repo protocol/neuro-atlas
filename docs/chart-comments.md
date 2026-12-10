@@ -25,6 +25,12 @@ Readers signed in with LabOS can discuss a chart where they read it: beside the 
 
 If anything is missing, `GET /api/comments` answers `{enabled:false}` and the UI renders nothing.
 
+### Isolated staging
+
+Use the `feat/field-velocity-chart-comments` Vercel Preview branch only. Scope all staging values to that branch. Set `ATLAS_COMMENTS_STAGING=true` with the normal comments and LabOS flags. Use `ATLAS_COMMENTS_STAGING_DATABASE_URL` for an empty test-only PostgreSQL database; the staging runtime never falls back to the production variable. Apply `db/comments/001-comments.sql` using the migration role, then give the runtime role schema `USAGE` and only the table privileges it needs: `SELECT`, `INSERT`, `UPDATE` on comments and `SELECT`, `INSERT`, `DELETE` on reactions. Use the stable branch URL for all testing; the unique deployment URL and other hosts are refused in staging mode. See [LabOS staging configuration](labos-sign-in.md#staging).
+
+Acceptance: on the preview's Latency compression chart, sign in with a dev LabOS account, post one disposable comment, reload and see the same comment, then delete it. Check that the normal Feedback trigger still accepts anonymous input without submitting a test issue, and that production comments and sign-in were left off.
+
 ## API
 
 All responses are `private, no-store`. Writes need the site `Origin`, `Content-Type: application/json`, and a LabOS session; the author is always taken from the session cookie, never the body. A best-effort per-process budget limits each member to about one write every six seconds after a burst of 20.

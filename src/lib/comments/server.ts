@@ -1,6 +1,7 @@
 // Server-only: imports the LabOS session reader and the PostgreSQL store.
 import { z } from "zod";
 import { fieldVelocityGraph } from "@/data/field-velocity-links";
+import { atlasDiscussionOrigin, discussionRequestOnHost } from "../discussion-origin";
 import type { LabosReader } from "../labos-sign-in/server";
 import { COMMENT_REACTIONS, type CommentThread } from "./contracts";
 import { CommentNotFound, createCommentStore, createCommentsDatabase, type CommentStore } from "./store";
@@ -11,7 +12,7 @@ import { CommentNotFound, createCommentStore, createCommentsDatabase, type Comme
  * Reading the discussion and writing need a LabOS session; signed-out readers only learn how many comments there are
  * and who wrote them. Identity always comes from the server-side session cookie, never from the request body.
  */
-type SignIn = { required: boolean; reader(request: Request): LabosReader | null };
+type SignIn = { required: boolean; ready?: boolean; reader(request: Request): LabosReader | null };
 type Options = { env?: Record<string, string | undefined>; store?: CommentStore; signIn: SignIn };
 
 const headers = { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff" };
@@ -41,22 +42,20 @@ async function readJson(request: Request, limit = 8192) {
 
 export function createCommentRoutes(options: Options) {
   const env = options.env ?? process.env;
+  const config = atlasDiscussionOrigin(env);
+  const { origin, staging } = config;
   const requested = env.ATLAS_COMMENTS_ENABLED === "true";
   let store = options.store ?? null;
-  const databaseUrl = env.ATLAS_COMMENTS_DATABASE_URL?.trim() ?? "";
+  const databaseUrl = (staging ? env.ATLAS_COMMENTS_STAGING_DATABASE_URL : env.ATLAS_COMMENTS_DATABASE_URL)?.trim() ?? "";
   /** Comments need both the switch and LabOS sign-in; anything missing reads as "comments are off". */
-  const enabled = requested && options.signIn.required && (!!store || /^postgres(?:ql)?:\/\//.test(databaseUrl));
+  const enabled = config.valid && requested && options.signIn.required && (!staging || options.signIn.ready === true)
+    && (!!store || /^postgres(?:ql)?:\/\//.test(databaseUrl));
   const db = () => store ??= createCommentStore(createCommentsDatabase(databaseUrl));
 
-  let origin = "https://www.plneuro.xyz";
-  // Same explicit loopback-only test seam as the public feedback intake and LabOS sign-in.
-  if (env.NODE_ENV === "test" && env.FEEDBACK_PUBLIC_INTAKE_TEST_MODE === "true" && !env.VERCEL && !env.VERCEL_ENV) {
-    const local = env.FEEDBACK_PUBLIC_INTAKE_TEST_ORIGIN;
-    try { const url = new URL(local!); if (url.protocol === "http:" && ["127.0.0.1", "[::1]"].includes(url.hostname) && url.origin === local) origin = local!; } catch { /* never broadens */ }
-  }
   const sameOrigin = (request: Request, required: boolean) => {
     const value = request.headers.get("Origin");
-    return (!required && value === null || value === origin) && !["cross-site", "same-site"].includes(request.headers.get("Sec-Fetch-Site") ?? "");
+    return discussionRequestOnHost(request, config) && (!required && value === null || value === origin)
+      && !["cross-site", "same-site"].includes(request.headers.get("Sec-Fetch-Site") ?? "");
   };
   // Best-effort per-process write budget per member; not a distributed guarantee.
   const budget = new Map<string, { tokens: number; at: number }>();
