@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { restoreReviewedFile, sha256 } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { KAON_MILESTONE_DELTA, kaonEntry, kaonSources } from './kaon-milestone-delta.mjs';
+import { rewindKaonPresentation, rewindKaonMilestoneRows } from './kaon-presentation-delta.mjs';
 
 const CSV_HEADER = 'company,nf_slug,activity,stage,amount_usd_m,date,date_precision,note,source_url,scope,date_basis,capital_treatment';
 
@@ -9,6 +10,7 @@ const CSV_HEADER = 'company,nf_slug,activity,stage,amount_usd_m,date,date_precis
 // an existing lock unchanged. This cannot approve a caller-supplied hash or
 // reconcile any other difference from that lock's older checkpoint.
 export function projectCurrentKaonFile(raw, file) {
+  raw = rewindKaonPresentation(raw, file, true);
   const entry = kaonEntry(file);
   if (!entry) return raw;
   assert.equal(sha256(raw), entry.afterSha256, file + ': exact raw Kaon endpoint');
@@ -20,6 +22,7 @@ export function projectCurrentKaonFile(raw, file) {
 // Parsed conservation projection for current-data checks. No legacy reader
 // is imported; only the pinned launch and historical display identity rewind.
 export function projectCurrentKaonRows(value, file) {
+  value = rewindKaonMilestoneRows(value, file);
   const entry = kaonEntry(file);
   if (!entry) return value;
   const [change] = entry.delta.changes;

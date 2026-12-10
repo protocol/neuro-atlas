@@ -8,7 +8,9 @@ import { beforeKaonMilestoneFile, rewindKaonIfPresent } from './helpers/kaon-mil
 import { projectCurrentKaonFile, projectCurrentKaonRows } from './helpers/kaon-milestone-current.mjs';
 import { KAON_MILESTONE_DELTA, validateKaonMilestoneDelta } from './helpers/kaon-milestone-delta.mjs';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+import { rewindKaonPresentation } from './helpers/kaon-presentation-delta.mjs';
+
+const read = file => rewindKaonPresentation(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file, true);
 const parse = (entry, text) => entry.encoding === 'json' ? JSON.parse(text) : text.split('\n');
 const encode = (entry, value) => entry.encoding === 'json'
   ? JSON.stringify(value, null, entry.afterFormat.space) + (entry.afterFormat.finalNewline ? '\n' : '')

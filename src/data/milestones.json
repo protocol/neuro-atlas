@@ -797,7 +797,7 @@
     "dateBasis": "reported",
     "note": "Reporting on January 30 described approximately $50m of financing for Echo Neurotech with Andreessen Horowitz backing. N24 reports the financing could grow; the final closing amount, named round stage and wider syndicate remain undisclosed in the readable reporting.",
     "sourceUrl": "https://n24.com.tr/en/andreessen-horowitz-invests-in-brain-implant-startup-echo-neurotechnologies/",
-    "logo": null,
+    "logo": "/logos/kaon.png",
     "scope": "bci"
   },
   {
@@ -2129,13 +2129,13 @@
     "activity": "$265m raised to date",
     "stage": "capital",
     "amountUsdM": 265,
-    "capitalTreatment": "scope-unresolved",
+    "capitalTreatment": "cumulative-disclosure",
     "date": "2026-12-09",
     "datePrecision": "day",
     "dateBasis": "announcement",
     "note": "Kaon, formerly Echo Neurotechnologies, emerged from stealth with a speech-restoration interface in development. The company named Andreessen Horowitz (a16z) and UC Investments as lead investors. Individual round sizes and closing dates are undisclosed.",
     "sourceUrl": "https://www.businesswire.com/news/home/20261209592296/en/Kaon-Emerges-From-Stealth-With-%24265-Million-to-Decipher-the-Brains-Neural-Code",
-    "logo": null,
+    "logo": "/logos/kaon.png",
     "scope": "bci"
   }
 ]

@@ -192,3 +192,19 @@ test("new runtime helper literals introduce no additional source-directory inven
     for (const [url] of text.matchAll(/https?:\/\/[^\s<>"'`\\]+/g)) assert.ok(existing.has(normalizeSourceContextUrl(url)), `${file} introduces ${url}`);
   }
 });
+test('both current Kaon and former Echo website links resolve to the same Funding Index record', async () => {
+  const { fundingRecordsForSource, recordSourceContextsForUrl } = await import('../src/lib/source-context-records.ts');
+  const old = 'https://www.echo.bio/', current = 'https://kaon.bio/';
+  const former = fundingRecordsForSource(old);
+  const active = fundingRecordsForSource(current);
+  assert.equal(former.length, 1);
+  assert.equal(active.length, 1);
+  assert.equal(former[0].company.slug, 'echo-neurotech');
+  assert.deepEqual(former[0].company, active[0].company);
+  assert.equal(former[0].formerWebsite, old);
+  assert.equal(former[0].website, false);
+  assert.equal(active[0].website, true);
+  for (const site of [old, current]) {
+    assert.equal(recordSourceContextsForUrl(site)[0].href, `/funding?source=${encodeURIComponent(site)}#source-context`);
+  }
+});

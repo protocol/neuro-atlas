@@ -103,6 +103,7 @@ fs.writeFileSync(
 // ── Screened funding index ───────────────────────────────────────────────────
 const fundingIndex = buildFundingIndex(await loadFundingIndexSources(path.join(DATA, "funding-index")));
 const fundingLogoAliases = {
+  "echo-neurotech": "kaon",
   "science-corporation": "science-corp",
   "neuracle-technology": "neuracle",
   "neucyber-neurotech": "neu-cyber-technology",
