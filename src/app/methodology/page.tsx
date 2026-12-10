@@ -13,7 +13,7 @@ const SOURCE_GROUPS = {
   studies: { title: "Papers, preprints, and study evidence", description: "Research publications and supporting materials behind chart observations, comparisons, and historical series." },
   disclosures: { title: "Company and institutional disclosures", description: "Company sites, investor and institution statements, and company or institution announcements published by newswires. Organization homepages identify the organization; individual announcements support specific events." },
   discovery: { title: "Reporting, curation, and discovery", description: "The initial Milestones data was compiled from Neurotech Futures’ BCI Market Memo. Notables, trade publications, and general news help identify events and sources; the EM Datasets compilation shared by Forrest Collman guides connectomics curation." },
-  ecosystems: { title: "External ecosystem and forecast sources", description: "The Neurofounders startup map and selected Kalshi, Polymarket, and Metaculus questions linked to inflection points. Forecast links lead to the platforms’ own current questions." },
+  ecosystems: { title: "External ecosystem and forecast sources", description: "The Neurofounders startup map, Carter Sciences’ Neurotech Globe, and selected Kalshi, Polymarket, and Metaculus questions linked to inflection points. Forecast links lead to the platforms’ own current questions." },
   reference: { title: "Methodology and reference", description: "The PL R&D field-velocity framework, OpenAlex and Google Trends definitions, source-selection methods, conversion assumptions, and contextual references." },
 } satisfies Record<keyof typeof sourceCatalog, { title: string; description: string }>;
 
