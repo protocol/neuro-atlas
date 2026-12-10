@@ -1,0 +1,14 @@
+{
+  "https://news.fudan.edu.cn/2026/0715/c237a149847/page.htm": {
+    "url": "https://paper.xinmin.cn/html/xmwb/2026-11-13/6/252131.html",
+    "label": "Xinmin Evening News — NEO device identification"
+  },
+  "https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120": {
+    "url": "https://finance.sina.com.cn/stock/hyyj/2026-12-07/doc-inkchcza3498532.shtml",
+    "label": "Shanghai Securities News, published on Sina — December adoption count"
+  },
+  "https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html": {
+    "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202609/002198_20260929_0YC5.pdf#page=205",
+    "label": "Neuracle prospectus, published by the Shanghai Stock Exchange — first approval date"
+  }
+}

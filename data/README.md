@@ -6,6 +6,8 @@ Source datasets for Neuro Atlas. Canonical files live here; the app consumes the
 
 Ecosystem links to the [Neurofounders startup map](https://www.neurofounders.co/resources/start-up-map), maintained by Neurofounders. The copied directory, tags, derived landscape dataset, and Neurofounders-sourced logos were removed from the current tree on **2026-09-11**. The generator no longer imports or republishes their directory. Git history and earlier deployments are not purged by this change.
 
+Sources & methodology lists the Neurofounders startup map and [Carter Sciences’ Neurotech Globe](https://www.cartersciences.com/neurotech-globe) as external ecosystem resources.
+
 ## `market-memo-q1-2026/` — Q1+ 2026 Global BCI Market Memo
 
 Extracted from the infographic **"Q1+ 2026 Market Memo: Global BCI Industry"** by Patchwise Labs, LLC / Neurotech Futures, in collaboration with PL Neuro. Covers **implanted BCI only, Jan–Apr 2026** (excludes stealth, wearables, related subsets). Source memo: [neurotechnology.substack.com/p/representations2](https://neurotechnology.substack.com/p/representations2) (via bit.ly/Q126BCImemo).

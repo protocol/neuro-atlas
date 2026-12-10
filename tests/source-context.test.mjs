@@ -134,10 +134,13 @@ const recordImplementation = await import("../src/lib/source-context-records.ts"
 test("Milestones source-filter bindings return exact canonical events and matched-record URLs", () => {
   assert.equal(typeof recordImplementation.milestoneRecordsForSource, "function", "matched milestone records API exists");
   const milestones = readJson("../src/data/milestones.json");
-  for (const milestone of milestones.filter(record => record.sourceUrl)) {
-    const expected = milestones.filter(record => record.sourceUrl === milestone.sourceUrl);
-    assert.deepEqual(recordImplementation.milestoneRecordsForSource(milestone.sourceUrl), expected);
-    assert.ok(implementation.sourceContextsForUrl(milestone.sourceUrl).some(context => context.href.startsWith("/milestones?source=") && normalizeSourceContextUrl(new URL(context.href, "https://neuro-atlas.invalid").searchParams.get("source")) === normalizeSourceContextUrl(milestone.sourceUrl)));
+  const supporting = readJson("../data/market-memo-q1-2026/sources/neuracle-neo-20261210.json");
+  const primaryUrls = new Set(milestones.flatMap(row => row.sourceUrl ? [row.sourceUrl] : []));
+  for (const url of Object.keys(supporting)) assert.ok(primaryUrls.has(url), `Orphan supporting citation: ${url}`);
+  for (const url of new Set([...primaryUrls, ...Object.values(supporting).map(source => source.url)])) {
+    const expected = milestones.filter(row => row.sourceUrl === url || supporting[row.sourceUrl]?.url === url);
+    assert.deepEqual(recordImplementation.milestoneRecordsForSource(url), expected);
+    assert.ok(implementation.sourceContextsForUrl(url).some(context => context.href.startsWith("/milestones?source=") && normalizeSourceContextUrl(new URL(context.href, "https://neuro-atlas.invalid").searchParams.get("source")) === normalizeSourceContextUrl(url)));
   }
 });
 

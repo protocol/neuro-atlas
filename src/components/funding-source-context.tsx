@@ -2,6 +2,7 @@ import { capitalExclusionLabel } from "@/lib/funding-capital.mjs";
 import { fundingRecordsForSource } from "@/lib/source-context-records";
 import { normalizeSourceContextUrl } from "@/lib/source-context-url";
 import { formatCapital, formatFundingDate, reportedTotalFootnote } from "@/lib/funding-index";
+import { SupportingRecordSource } from "@/components/supporting-record-source";
 
 /** Only the facts and evidence actually bound to the requested canonical source. */
 export function FundingSourceContext({ source }: { source: unknown }) {
@@ -82,6 +83,7 @@ export function FundingSourceContext({ source }: { source: unknown }) {
                   </p>
                   <p>{milestone.note}</p>
                   <a href={milestone.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block underline underline-offset-4">Regulatory milestone source</a>
+                  <SupportingRecordSource primary={milestone.sourceUrl} className="inline-block underline underline-offset-4" />
                 </li>
               ))}
             </ul>

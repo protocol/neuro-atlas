@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 import { KAON_PRESENTATION_DELTA, rewindKaonPresentation } from './helpers/kaon-presentation-delta.mjs';
+import { rewindNeoFile } from './helpers/neuracle-neo-delta.mjs';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => rewindNeoFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file, true);
 
 test('each current Kaon presentation file matches the exact reviewed delta and restores the prior bytes', () => {
   assert.equal(KAON_PRESENTATION_DELTA.baselineSha, '167ee4a42c992c93214b9d511aa888d4d3126cc9');

@@ -1,5 +1,6 @@
 import MILESTONES from "../data/milestones.json";
 import FUNDING from "../data/funding-index.json";
+import { supportingRecordSource } from "./record-supporting-source";
 import type { FundingCompany, FundingRound, FundingMilestone, FundingIndexData, FundingReportedTotal } from "./funding-index";
 import { normalizeSourceContextUrl } from "./source-context-url";
 
@@ -20,6 +21,8 @@ export type FundingSourceMatch = {
 const data = FUNDING as FundingIndexData;
 const { companies, rounds, milestones, reportedTotals = [] } = data;
 const sameSource = (candidate: unknown, key: string) => normalizeSourceContextUrl(candidate) === key;
+const recordCitesSource = (primary: string | null, key: string) =>
+  sameSource(primary, key) || sameSource(supportingRecordSource(primary)?.url, key);
 // Preserve source-context links to sites formerly cited by a company record.
 const formerCompanyWebsites: Readonly<Partial<Record<string, string>>> = {
   "echo-neurotech": "https://www.echo.bio/",
@@ -28,7 +31,7 @@ const formerCompanyWebsites: Readonly<Partial<Record<string, string>>> = {
 /** Canonical records, never a company/domain heuristic or an invented timeline item. */
 export function milestoneRecordsForSource(url: unknown): SourceMilestone[] {
   const key = normalizeSourceContextUrl(url);
-  return key ? MILESTONES.filter(record => sameSource(record.sourceUrl, key)) : [];
+  return key ? MILESTONES.filter(record => recordCitesSource(record.sourceUrl, key)) : [];
 }
 
 export function fundingRecordsForSource(url: unknown): FundingSourceMatch[] {
@@ -42,7 +45,7 @@ export function fundingRecordsForSource(url: unknown): FundingSourceMatch[] {
       ...(previous && sameSource(previous, key) ? { formerWebsite: previous } : {}),
       founding: sameSource(company.founding?.sourceUrl, key),
       rounds: rounds.filter(round => round.companySlug === company.slug && (sameSource(round.sourceUrl, key) || round.investorEvidence?.some(evidence => sameSource(evidence.sourceUrl, key)))),
-      milestones: milestones.filter(record => record.companySlug === company.slug && sameSource(record.sourceUrl, key)),
+      milestones: milestones.filter(record => record.companySlug === company.slug && recordCitesSource(record.sourceUrl, key)),
       reportedTotals: reportedTotals.filter(total => total.companySlug === company.slug && sameSource(total.sourceUrl, key)),
     };
   }).filter(match => match.website || match.formerWebsite || match.founding || match.rounds.length || match.milestones.length || match.reportedTotals.length);
@@ -50,11 +53,11 @@ export function fundingRecordsForSource(url: unknown): FundingSourceMatch[] {
 
 /** Exact URLs already bound to rendered company facts or timeline events. */
 export const RECORD_CONTEXT_SOURCE_URLS: readonly string[] = [...new Set([
-  ...MILESTONES.map(record => record.sourceUrl),
+  ...MILESTONES.flatMap(record => [record.sourceUrl, supportingRecordSource(record.sourceUrl)?.url]),
   ...companies.flatMap(company => [company.website, company.founding?.sourceUrl]),
   ...Object.values(formerCompanyWebsites),
   ...rounds.flatMap(round => [round.sourceUrl, ...round.investorEvidence?.map(evidence => evidence.sourceUrl) ?? []]),
-  ...milestones.map(record => record.sourceUrl),
+  ...milestones.flatMap(record => [record.sourceUrl, supportingRecordSource(record.sourceUrl)?.url]),
   ...reportedTotals.map(total => total.sourceUrl),
 ].filter((url): url is string => !!normalizeSourceContextUrl(url)))].sort();
 
