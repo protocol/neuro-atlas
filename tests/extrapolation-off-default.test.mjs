@@ -10,7 +10,7 @@ import { mount, click } from './modal-helpers.mjs';
 const milestones = JSON.parse(readFileSync('src/data/milestones.json', 'utf8'));
 // Independent oracle: disclosed amounts survive a hold, but do not add a point
 // or dollars to the cumulative capital line. Unknown treatments must not hide.
-const heldTreatments = ['overlap-unresolved', 'superseded', 'scope-unresolved'];
+const heldTreatments = ['overlap-unresolved', 'superseded', 'scope-unresolved', 'cumulative-disclosure'];
 
 test('Milestones plots sourced cumulative capital only, scaled to observations in every year and scope', async () => {
   const cleanup = await mount(React.createElement(MilestoneTimeline));

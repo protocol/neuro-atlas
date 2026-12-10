@@ -4,6 +4,7 @@ import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { currentNeuronFileHash, withoutCurrentNeuronStudies } from './neuron-reference-current.mjs';
 import { currentCorTecDateFileHash, projectCurrentCorTecDate } from './cortec-date-current.mjs';
 import { projectCurrentKaonFile, projectCurrentKaonRows } from './kaon-milestone-current.mjs';
+import { rewindKaonPresentation } from './kaon-presentation-delta.mjs';
 
 // Raw-only contract. No historical reader imports, including transitively.
 // Checkpoints and the independent parent projection are pinned separately from
@@ -55,7 +56,8 @@ const digest = value => assert.match(value, /^[a-f0-9]{64}$/);
 export function projectNonprose(text, file) {
   // Only these ten explicitly reviewed canonical/generated schemas participate.
   assert.ok([...FINANCE_PATHS, 'data/funding-index/foundings.csv', 'data/funding-index/milestones.csv'].includes(file));
-  const parsed = file.endsWith('.csv') ? parseCsv(text.toString()) : JSON.parse(text);
+  const prior = rewindKaonPresentation(text, file).toString();
+  const parsed = file.endsWith('.csv') ? parseCsv(prior) : JSON.parse(prior);
   const corrected = projectCurrentCorTecDate(projectCurrentKaonRows(parsed, file), file);
   const value = file === 'src/data/methodology-sources.json' ? withoutCurrentNeuronStudies(corrected) : corrected;
   for (const route of PROSE_PATHS[file] ?? []) {

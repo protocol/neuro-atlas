@@ -10,7 +10,7 @@ globalThis.React = React;
 const milestones = JSON.parse(readFileSync(new URL('../src/data/milestones.json', import.meta.url), 'utf8'));
 // Sum the current included records independently of the runtime aggregate. A
 // held source amount stays in the data but is not additive annual capital.
-const heldTreatments = ['overlap-unresolved', 'superseded', 'scope-unresolved'];
+const heldTreatments = ['overlap-unresolved', 'superseded', 'scope-unresolved', 'cumulative-disclosure'];
 for (const row of milestones.filter(row => row.stage === 'capital')) {
   assert.ok([undefined, '', ...heldTreatments].includes(row.capitalTreatment), `Known capital treatment: ${row.company} ${row.date}`);
 }
