@@ -43,10 +43,26 @@ export function createCommentStore(db: QueryDatabase) {
     }
     return top;
   }
+  async function teasers(charts: readonly string[]): Promise<Record<string, CommentTeaser>> {
+    const { rows } = await db.query<{ chart: string; count: string | number; people: string[] }>(`
+      WITH authors AS (
+        SELECT c.chart, c.author_name, count(*) AS n, min(c.created_at) AS first_at
+        FROM atlas_comments.comments c
+        WHERE c.chart = ANY($1::text[]) AND c.deleted_at IS NULL
+          AND (c.parent_id IS NULL OR EXISTS (
+            SELECT 1 FROM atlas_comments.comments p WHERE p.id = c.parent_id AND p.deleted_at IS NULL
+          ))
+        GROUP BY c.chart, c.author_name
+      ), ranked AS (
+        SELECT *, row_number() OVER (PARTITION BY chart ORDER BY first_at, author_name) AS rank FROM authors
+      )
+      SELECT chart, sum(n)::bigint AS count,
+        array_agg(author_name ORDER BY rank) FILTER (WHERE rank <= 4) AS people
+      FROM ranked GROUP BY chart`, [[...charts]]);
+    return Object.fromEntries(rows.map(row => [row.chart, { count: Number(row.count), people: row.people }]));
+  }
   async function teaser(chart: string): Promise<CommentTeaser> {
-    const { rows } = await db.query<{ count: string | number; people: string[] | null }>(
-      "SELECT count(*) AS count, (SELECT array_agg(name) FROM (SELECT author_name AS name FROM atlas_comments.comments WHERE chart = $1 AND deleted_at IS NULL GROUP BY author_name ORDER BY min(created_at) LIMIT 4) names) AS people FROM atlas_comments.comments WHERE chart = $1 AND deleted_at IS NULL", [chart]);
-    return { count: Number(rows[0]?.count ?? 0), people: rows[0]?.people ?? [] };
+    return (await teasers([chart]))[chart] ?? { count: 0, people: [] };
   }
   async function add(input: NewComment): Promise<string> {
     if (input.parentId) {
@@ -77,6 +93,6 @@ export function createCommentStore(db: QueryDatabase) {
     const { rows } = await db.query<{ chart: string }>("SELECT chart FROM atlas_comments.comments WHERE id = $1 AND deleted_at IS NULL", [id]);
     return rows[0]?.chart ?? null;
   }
-  return { thread, teaser, add, edit, remove, react, chartOf };
+  return { thread, teaser, teasers, add, edit, remove, react, chartOf };
 }
 export type CommentStore = ReturnType<typeof createCommentStore>;

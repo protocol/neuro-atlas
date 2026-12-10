@@ -11,6 +11,7 @@ import { fieldVelocityGraph, canonicalPerformanceAnchor } from "@/data/field-vel
 import React, { useId, useLayoutEffect, useRef, useState, useContext, useSyncExternalStore } from "react";
 import { recordingViewQuery, recordingViewToken, type RecordingViewId } from "@/lib/recording-view";
 import { ChartModal } from "@/components/chart-modal";
+import { ChartCommentsAvailability } from "@/components/comments/chart-comments";
 import { ChartShare } from "@/components/chart-share";
 import { EmptySeries, SeriesButton, toggleSeries } from "@/components/exploration-legend";
 import { ChartExplorationContext } from "@/components/chart-exploration-context";
@@ -410,6 +411,7 @@ function CurvePreviewCard(props: CurveCardProps) {
       {share}
       {plot && <CardPngButton anchor={id} title={title} />}
     </div>
+    {!href && <ChartCommentsAvailability anchor={id} />}
     {(open || (!href && exporting)) && <ChartModal id={id} title={title} returnFocus={ref} offscreen={!open}>
       <CurveDetail {...props} />
     </ChartModal>}

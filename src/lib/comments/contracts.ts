@@ -18,6 +18,7 @@ export type ChartComment = {
 };
 /** Signed-out readers get who is talking and how much, never what was said. */
 export type CommentTeaser = { count: number; people: string[] };
+export type CommentOverview = { enabled: false } | { enabled: true; charts: Record<string, CommentTeaser> };
 export type CommentThread =
   | { enabled: false }
   | { enabled: true; signedIn: false; teaser: CommentTeaser }

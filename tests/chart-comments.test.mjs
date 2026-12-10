@@ -117,3 +117,28 @@ test('the schema itself refuses a reply to a reply', async t => {
   await insert(top, null); await insert(reply, top);
   await assert.rejects(insert('00000000-0000-4000-8000-000000000003', reply), /one level deep/);
 });
+
+test('overview returns only public per-chart counts and names, never a signed-in thread', async t => {
+  const {routes, pg} = await setup(t);
+  const {id} = await (await post(routes, 'ada', {chart, body:'private discussion'})).json();
+  await post(routes, 'bo', {chart, body:'hidden reply', parentId:id});
+  const {id: keep} = await (await post(routes, 'bo', {chart:'latency-compression', body:'another chart'})).json();
+  await pg.query("INSERT INTO atlas_comments.comments (id, chart, author_uid, author_name, body) VALUES (gen_random_uuid(), 'retired-chart', 'u', 'Retired', 'hidden')");
+  const request = req('/overview', {member:'ada'});
+  assert.equal(typeof routes.overview, 'function', 'catalog needs batched public comment availability');
+  const response = await routes.overview(request);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'private, no-store');
+  assert.deepEqual(await response.json(), {enabled:true, charts:{
+    [chart]:{count:2, people:['Ada Reader','Bo Writer']},
+    'latency-compression':{count:1, people:['Bo Writer']},
+  }});
+  assert.equal((await routes.remove(req(`/${id}`, {method:'DELETE', member:'ada'}), id)).status, 204);
+  assert.deepEqual(await (await routes.overview(request)).json(), {enabled:true, charts:{'latency-compression':{count:1, people:['Bo Writer']}}});
+  assert.deepEqual((await list(routes)).teaser, {count:0, people:[]});
+  assert.equal((await routes.remove(req(`/${keep}`, {method:'DELETE', member:'bo'}), keep)).status, 204);
+  assert.deepEqual(await (await routes.overview(request)).json(), {enabled:true, charts:{}});
+  assert.equal((await routes.overview(req('/overview', {headers:{Origin:'https://different.example'}}))).status, 403);
+  const off = createCommentRoutes({env:{}, signIn:{required:true, reader:() => ada}});
+  assert.deepEqual(await (await off.overview(request)).json(), {enabled:false});
+});

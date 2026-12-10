@@ -1,9 +1,9 @@
 // Server-only: imports the LabOS session reader and the PostgreSQL store.
 import { z } from "zod";
-import { fieldVelocityGraph } from "@/data/field-velocity-links";
+import { FIELD_VELOCITY_GRAPHS, fieldVelocityGraph } from "@/data/field-velocity-links";
 import { atlasDiscussionOrigin, discussionRequestOnHost } from "../discussion-origin";
 import type { LabosReader } from "../labos-sign-in/server";
-import { COMMENT_REACTIONS, type CommentThread } from "./contracts";
+import { COMMENT_REACTIONS, type CommentOverview, type CommentThread } from "./contracts";
 import { CommentNotFound, createCommentStore, createCommentsDatabase, type CommentStore } from "./store";
 
 /**
@@ -86,6 +86,11 @@ export function createCommentRoutes(options: Options) {
 
   return {
     enabled,
+    overview: (request: Request) => handle(async () => {
+      if (!sameOrigin(request, false)) throw new Rejected(403, "forbidden");
+      if (!enabled) return json({ enabled: false } satisfies CommentOverview);
+      return json({ enabled: true, charts: await db().teasers(FIELD_VELOCITY_GRAPHS.map(graph => graph.slug)) } satisfies CommentOverview);
+    }),
     list: (request: Request) => handle(async () => {
       if (!sameOrigin(request, false)) throw new Rejected(403, "forbidden");
       if (!enabled) return json({ enabled: false } satisfies CommentThread);

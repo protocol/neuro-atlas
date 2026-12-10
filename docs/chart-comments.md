@@ -4,7 +4,8 @@ Readers signed in with LabOS can discuss a chart where they read it: beside the 
 
 ## What readers see
 
-- **Pop-out** (`/field-velocity#<chart>`): a Comments panel to the right of the chart.
+- **Overview** (`/field-velocity`): a comment count beside each chart's expand control. When people have commented, desktop shows up to three initials. Both controls open the same chart.
+- **Pop-out** (`/field-velocity#<chart>`): the chart and Comments panel open together. The panel shows a loading status until its thread arrives and stacks below the chart on narrow screens.
 - **Deep page** (`/field-velocity/<chart>`): a 💬 count button next to the Chart/Data tabs opens a drawer from the right, modelled on newspaper comment drawers. Esc, × or the scrim closes it.
 - **Signed out**: a "Join the conversation" card with the Protocol Labs mark, the number of people in the thread, **Continue with LabOS** and **Create a free account** (both open LabOS sign-in, where new members can register). Below it, a blurred placeholder. The server sends signed-out readers only the count and commenter names, never comment text.
 - **Signed in**:
@@ -23,7 +24,7 @@ Readers signed in with LabOS can discuss a chart where they read it: beside the 
 | `ATLAS_COMMENTS_DATABASE_URL` | Private PostgreSQL URL. Apply `db/comments/001-comments.sql` once with a migration role; the app never migrates at request time. |
 | LabOS sign-in | Required. See [labos-sign-in.md](labos-sign-in.md), including `NEXT_PUBLIC_LABOS_SIGN_IN=true`. |
 
-If anything is missing, `GET /api/comments` answers `{enabled:false}` and the UI renders nothing.
+If the server configuration is missing, the comment reads answer `{enabled:false}`. Overview and deep-page controls stay hidden, and a build-enabled pop-out shows an unavailable message without sign-in or write controls.
 
 ### Isolated staging
 
@@ -36,6 +37,7 @@ Acceptance: on the preview's Latency compression chart, sign in with a dev LabOS
 All responses are `private, no-store`. Writes need the site `Origin`, `Content-Type: application/json`, and a LabOS session; the author is always taken from the session cookie, never the body. A best-effort per-process budget limits each member to about one write every six seconds after a burst of 20.
 
 - `GET /api/comments?chart=<slug>` → `{enabled:false}` · `{enabled:true, signedIn:false, teaser:{count, people}}` · `{enabled:true, signedIn:true, viewer, comments}`. Member ids never reach the page; `mine` flags mark the viewer's own comments and reactions.
+- `GET /api/comments/overview` → `{enabled:false}` or `{enabled:true, charts:{[slug]:{count, people}}}`. One cookie-free request for the catalog; the server returns only public teasers for supported charts with activity.
 - `POST /api/comments` `{chart, body, parentId?, pin?: {x, y}, view?}` → `201 {id}`. `body` 1–2000 characters; `pin` fractions of the plot box (top-level only); `view` the chart's canonical query string.
 - `PATCH /api/comments/<id>` `{body}` and `DELETE /api/comments/<id>`: author only (`404` otherwise).
 - `POST /api/comments/<id>/reactions` `{reaction: "agree" | "question" | "love"}`: toggles.

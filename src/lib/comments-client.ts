@@ -1,6 +1,6 @@
 'use client';
 import { atlasPath } from './atlas-path';
-import type { CommentPin, CommentReaction, CommentThread } from './comments/contracts';
+import type { CommentOverview, CommentPin, CommentReaction, CommentThread } from './comments/contracts';
 
 /** Build-time switch. Without it the page renders no comment UI and makes no comment request. */
 export const commentsBuildEnabled = () => process.env.NEXT_PUBLIC_ATLAS_COMMENTS === 'true';
@@ -26,6 +26,10 @@ async function call(path: string, init: RequestInit = {}) {
 export async function loadThread(chart: string): Promise<CommentThread> {
   if (!commentsBuildEnabled()) return { enabled: false };
   try { return await (await call(`/api/comments?chart=${encodeURIComponent(chart)}`)).json() as CommentThread; }
+  catch { return { enabled: false }; }
+}
+export async function loadCommentOverview(signal: AbortSignal): Promise<CommentOverview> {
+  try { return await (await call('/api/comments/overview', { signal, credentials: 'omit' })).json() as CommentOverview; }
   catch { return { enabled: false }; }
 }
 export async function postComment(input: { chart: string; body: string; parentId?: string | null; pin?: CommentPin | null; view?: string | null }) {

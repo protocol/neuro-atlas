@@ -1,6 +1,19 @@
 /* Chart comments (docs/chart-comments.md). Pop-out side panel, deep-page drawer, pins and the LabOS gate. */
 .atlas-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Overview: beside the existing expand affordance, above the whole-card click target. */
+.atlas-comments-availability { position: absolute; z-index: 3; top: 9px; right: 45px; min-height: 30px; display: inline-flex; align-items: center; gap: .3rem; padding: 0 .45rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--foreground); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.atlas-comments-availability:hover { border-color: var(--accent); color: var(--accent); }
+.atlas-comments-availability:focus-visible { outline-offset: 1px; }
+.atlas-comments-availability .atlas-comment-avatar.is-sm { width: 16px; height: 16px; font-size: .5rem; }
+.metric-chart-rail :is(.metric-chart-card, .pc-card):has(.atlas-comments-availability) :is(.pc-card-title, .pc-trigger h3, .draft-popout-preview .draft-plot > figcaption) { padding-inline-end: 88px; }
+.metric-chart-rail :is(.metric-chart-card, .pc-card):has(.atlas-comments-availability .atlas-comments-faces) :is(.pc-card-title, .pc-trigger h3, .draft-popout-preview .draft-plot > figcaption) { padding-inline-end: 128px; }
+@media (max-width: 560px) {
+  .atlas-comments-availability { min-height: 44px; margin-top: -7px; }
+  .atlas-comments-availability .atlas-comments-faces { display: none; }
+  .metric-chart-rail :is(.metric-chart-card, .pc-card):has(.atlas-comments-availability .atlas-comments-faces) :is(.pc-card-title, .pc-trigger h3, .draft-popout-preview .draft-plot > figcaption) { padding-inline-end: 88px; }
+}
+
 /* Pop-out: chart and comments side by side. */
 .pc-modal:has(.atlas-comments-panel) { width: min(1340px, calc(100% - 2rem)); }
 .pc-modal-split { display: flex; flex: 1 1 auto; min-height: 0; }
@@ -19,12 +32,17 @@
 }
 
 /* Deep page: comment count button and slide-out drawer. */
-.graph-view-toolbar:has(.graph-view-comments) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "actions comments tabs"; }
-.graph-view-comments { grid-area: comments; }
+.graph-view-toolbar:has(.atlas-comments-trigger) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "actions comments tabs"; align-items: center; }
+.graph-view-toolbar:has(.atlas-comments-trigger) .chart-actions { margin: 0; }
+.graph-view-comments { grid-area: comments; display: flex; }
 .graph-view-comments:empty { display: none; }
 .atlas-comments-trigger { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: .3rem .75rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--foreground); font-size: .8125rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
 .atlas-comments-trigger:hover, .atlas-comments-trigger[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .atlas-comments-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 550px) {
+  .graph-view-toolbar:has(.atlas-comments-trigger) { grid-template-areas: ". comments tabs" "actions actions actions"; }
+  .atlas-comments-trigger { min-height: 44px; }
+}
 .atlas-comments-scrim { position: fixed; inset: 0; z-index: 60; background: #09090b47; opacity: 0; pointer-events: none; transition: opacity .25s; }
 .atlas-comments-scrim.is-open { opacity: 1; pointer-events: auto; }
 .atlas-comments-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 61; width: min(520px, 100vw); display: flex; flex-direction: column; background: var(--surface); color: var(--foreground); border-left: 3px solid var(--accent); box-shadow: -12px 0 40px #0000002e; transform: translateX(105%); transition: transform .32s cubic-bezier(.2, .8, .2, 1); visibility: hidden; }

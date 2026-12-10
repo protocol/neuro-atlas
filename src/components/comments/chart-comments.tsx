@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import type { FieldVelocityGraph } from "@/data/field-velocity-links";
+import { fieldVelocityGraph, type FieldVelocityGraph } from "@/data/field-velocity-links";
 import { useStandaloneChartSettings } from "@/components/use-standalone-chart-settings";
-import { COMMENT_REACTIONS, type ChartComment, type CommentPin, type CommentReaction, type CommentThread } from "@/lib/comments/contracts";
+import { COMMENT_REACTIONS, type ChartComment, type CommentOverview, type CommentPin, type CommentReaction, type CommentThread } from "@/lib/comments/contracts";
 import { commentView, describeView, viewChange } from "@/lib/comments/view";
-import { commentsBuildEnabled, deleteComment, editComment, loadThread, postComment, reactToComment, signOutOfLabos, CommentsError } from "@/lib/comments-client";
+import { commentsBuildEnabled, deleteComment, editComment, loadCommentOverview, loadThread, postComment, reactToComment, signOutOfLabos, CommentsError } from "@/lib/comments-client";
+import { navigatePerformance, setPerformanceFocusReturn } from "@/lib/field-velocity/navigation";
 import { openLabosSignIn } from "@/lib/labos-sign-in-client";
 import { LabosMark } from "./labos-mark";
 import { CommentPins } from "./comment-pins";
@@ -41,6 +42,43 @@ function sorted(comments: ChartComment[], sort: Sort) {
 }
 function Avatar({ name, size }: { name: string; size?: "sm" | "lg" }) {
   return <span className={`atlas-comment-avatar${size ? ` is-${size}` : ""}`} style={{ background: colorFor(name) }} aria-hidden="true">{initial(name)}</span>;
+}
+
+const OverviewContext = createContext<{ overview: CommentOverview | null; refresh: () => void } | null>(null);
+
+/** One cookie-free metadata read for the catalog, never a per-card thread fetch. */
+export function ChartCommentsOverview({ children }: { children: ReactNode }) {
+  const [overview, setOverview] = useState<CommentOverview | null>(null);
+  const [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => setRevision(value => value + 1), []);
+  useEffect(() => {
+    if (!commentsBuildEnabled()) return;
+    const request = new AbortController();
+    void loadCommentOverview(request.signal).then(value => { if (!request.signal.aborted) setOverview(value); });
+    return () => request.abort();
+  }, [revision]);
+  return <OverviewContext.Provider value={useMemo(() => ({ overview, refresh }), [overview, refresh])}>{children}</OverviewContext.Provider>;
+}
+
+function CommentIcon() {
+  return <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7.5H7l-3 2.5V11H2.5z" /></svg>;
+}
+
+export function ChartCommentsAvailability({ anchor }: { anchor: string }) {
+  const overview = useContext(OverviewContext)?.overview;
+  if (!overview?.enabled) return null;
+  const chart = fieldVelocityGraph(anchor);
+  if (!chart) return null;
+  const { count, people } = overview.charts[chart.slug] ?? { count: 0, people: [] };
+  const label = `${count} ${count === 1 ? "comment" : "comments"} on ${chart.title}`;
+  return <button type="button" className="atlas-comments-availability" data-chart-comments-availability={chart.slug}
+    aria-label={label} title={label} aria-haspopup="dialog" onClick={event => {
+      setPerformanceFocusReturn(event.currentTarget);
+      navigatePerformance(anchor);
+    }}>
+    {people.length > 0 && <span className="atlas-comments-faces" aria-hidden="true">{people.slice(0, 3).map(name => <Avatar key={name} name={name} size="sm" />)}</span>}
+    <CommentIcon />{count > 999 ? "999+" : count}
+  </button>;
 }
 
 /** Shared state for one chart's thread. */
@@ -128,6 +166,7 @@ function CommentsBody({ entry, thread, reload, chartRoot, onApplyView, onWantOpe
   const textarea = useRef<HTMLTextAreaElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const stopSignIn = useRef<(() => void) | null>(null);
+  const refreshOverview = useContext(OverviewContext)?.refresh;
   useEffect(() => () => { stopSignIn.current?.(); }, []);
 
   const currentView = commentView(entry, settings);
@@ -142,7 +181,7 @@ function CommentsBody({ entry, thread, reload, chartRoot, onApplyView, onWantOpe
   }
   async function run(action: () => Promise<unknown>) {
     setBusy(true); setError("");
-    try { await action(); await reload(); return true; }
+    try { await action(); refreshOverview?.(); await reload(); return true; }
     catch (cause) { setError(cause instanceof CommentsError ? cause.message : "Something went wrong. Try again."); if (cause instanceof CommentsError && cause.status === 401) await reload(); return false; }
     finally { setBusy(false); }
   }
@@ -209,15 +248,16 @@ function CommentsBody({ entry, thread, reload, chartRoot, onApplyView, onWantOpe
   </div>;
 }
 
-/** Pop-out side panel. Renders nothing unless comments are switched on at build time and on the server. */
+/** Build-enabled pop-outs reserve this column on the first render. Access still depends on the server. */
 export function ChartCommentsPanel({ entry }: { entry: FieldVelocityGraph }) {
   const { thread, reload } = useThread(entry);
   const anchor = useRef<HTMLElement>(null);
   const chartRoot = useCallback(() => anchor.current?.closest(".pc-modal-split")?.querySelector<HTMLElement>(":scope > .pc-detail") ?? null, []);
-  if (!thread?.enabled) return null;
   return <aside ref={anchor} className="atlas-comments-panel" aria-label="Comments" data-chart-comments="panel">
-    <div className="atlas-comments-head"><h3>Comments</h3><span>{commentCount(thread)}</span></div>
-    <div className="atlas-comments-scroll"><CommentsBody entry={entry} thread={thread} reload={reload} chartRoot={chartRoot} /></div>
+    <div className="atlas-comments-head"><h3>Comments</h3>{thread?.enabled && <span>{commentCount(thread)}</span>}</div>
+    <div className="atlas-comments-scroll" aria-busy={thread === null}>{thread?.enabled
+      ? <CommentsBody entry={entry} thread={thread} reload={reload} chartRoot={chartRoot} />
+      : <p className="atlas-comments-empty" role="status">{thread ? "Comments are unavailable." : "Loading comments…"}</p>}</div>
   </aside>;
 }
 
@@ -241,7 +281,7 @@ export function ChartCommentsDrawer({ entry }: { entry: FieldVelocityGraph }) {
   const close = () => { setOpen(false); trigger.current?.focus({ preventScroll: true }); };
   return <>
     <button ref={trigger} type="button" className="atlas-comments-trigger" aria-haspopup="dialog" aria-expanded={open} data-chart-comments-trigger onClick={() => setOpen(o => !o)}>
-      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7.5H7l-3 2.5V11H2.5z" /></svg>
+      <CommentIcon />
       <span>{count}</span><span className="atlas-visually-hidden"> comments</span></button>
     {mounted && createPortal(<>
       <div className={`atlas-comments-scrim${open ? " is-open" : ""}`} onClick={close} aria-hidden="true" />
