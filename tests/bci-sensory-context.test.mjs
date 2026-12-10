@@ -15,6 +15,7 @@ import { BCI_BITRATE_EVIDENCE } from '../src/data/bci-bitrate.ts';
 import { mount, click } from './modal-helpers.mjs';
 import { beforeNeuronReferences } from './helpers/neuron-reference-baseline.mjs';
 import { beforeBrainGateAddition } from './helpers/recording-hours-coverage-baseline.mjs';
+import { beforeCNeuroModAddition } from './helpers/cneuromod-recording-hours-baseline.mjs';
 
 globalThis.React = React;
 const plot = BCI_BITRATE_EVIDENCE.plots[0];
@@ -159,7 +160,8 @@ test('all default and preview plot SVGs match pinned main plus the isolated acqu
   const expected = { ...frozenMain, ...acquisition.hashes };
   // Remove only the exact fixture-checked addition, preserving the independent
   // historical SVG goldens and every pre-existing recording observation.
-  const plots = [...new Map(Object.values(beforeBrainGateAddition(beforeNeuronReferences(METRIC_CHART_EVIDENCE))).flatMap(evidence => evidence.plots ?? []).map(plot => [plot.id, plot])).values()];
+  const beforeDecember = beforeCNeuroModAddition(METRIC_CHART_EVIDENCE);
+  const plots = [...new Map(Object.values(beforeBrainGateAddition(beforeNeuronReferences(beforeDecember))).flatMap(evidence => evidence.plots ?? []).map(plot => [plot.id, plot])).values()];
   const actual = {};
   for (const plot of plots) for (const preview of [false, true]) {
     const renderer = plot.id === 'neuroai-imagenet' ? DraftChartPlotBeforeAxisCopy : DraftChartPlot;
