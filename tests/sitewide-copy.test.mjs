@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
 import {currentCorTecDateFileHash} from './helpers/cortec-date-current.mjs';
+import {projectCurrentKaonFile} from './helpers/kaon-milestone-current.mjs';
 import {createHash} from 'node:crypto';
 import {restoreReviewedFile,validateReviewedFilesFixture} from '../scripts/qa/build-reviewed-delta.mjs';
 import {parseCsv} from '../scripts/lib/funding-index.mjs';
@@ -14,7 +15,7 @@ const sha=s=>createHash('sha256').update(s).digest('hex');
 const root=new URL('../',import.meta.url);
 test('site-wide reader copy matches every independently reviewed exact source and generated file',()=>{
  for(const [file,digest] of Object.entries(lock.files)) {
-  const current=readFileSync(new URL(file,root),'utf8');
+  const current=projectCurrentKaonFile(readFileSync(new URL(file,root),'utf8'),file);
   const expected=currentPublicationCopyHash(file,currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)));
   const integration=PR144_CURRENT_MAIN_INTEGRATION.files.find(entry=>entry.path===file);
   if(integration)assert.equal(integration.beforeSha256,expected,file+': independent current-main endpoint');

@@ -10,8 +10,9 @@ import { restoreReviewedFile, validateReviewedFilesFixture } from '../scripts/qa
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { beforeLeadershipCorrection } from './helpers/notables-63-leadership-baseline.mjs';
+import { beforeKaonMilestoneFile } from './helpers/kaon-milestone-baseline.mjs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const reviewed = file => beforeLeadershipCorrection(read(file), file);
+const reviewed = file => beforeLeadershipCorrection(beforeKaonMilestoneFile(read(file), file), file);
 const hash = text => createHash('sha256').update(text).digest('hex');
 const fixture = validateReviewedFilesFixture(JSON.parse(read('tests/fixtures/notables-67-delta.json')));
 const timeline = JSON.parse(read('src/data/milestones.json'));
@@ -67,7 +68,7 @@ test('Notables 67 dates, evidence classes, clinical scope and regulatory treatme
 });
 
 test('Notables 67 adds only six classified source links without changing earlier entries', () => {
-  const before=JSON.parse(originals['src/data/methodology-sources.json']);const after=JSON.parse(read('src/data/methodology-sources.json'));
+  const before=JSON.parse(originals['src/data/methodology-sources.json']);const after=JSON.parse(reviewed('src/data/methodology-sources.json'));
   for(const k of Object.keys(before)) assert.deepEqual(after[k].slice(0,before[k].length),before[k]);
   assert.equal(after.disclosures.length-before.disclosures.length,5);
   assert.equal(after.discovery.length-before.discovery.length,1);
