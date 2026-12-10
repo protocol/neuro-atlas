@@ -11,6 +11,7 @@ import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { beforeLeadershipCorrection } from './helpers/notables-63-leadership-baseline.mjs';
 import { beforeKaonMilestoneFile } from './helpers/kaon-milestone-baseline.mjs';
+import { rewindNeoFile } from './helpers/neuracle-neo-delta.mjs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const reviewed = file => beforeLeadershipCorrection(beforeKaonMilestoneFile(read(file), file), file);
 const hash = text => createHash('sha256').update(text).digest('hex');
@@ -62,7 +63,8 @@ test('Notables 67 dates, evidence classes, clinical scope and regulatory treatme
   const markers=funding.milestones.filter(row=>row.sourceUrl===urls[2]);assert.equal(markers.length,1);
   assert.equal(markers[0].marker,'IDE');assert.equal(markers[0].companySlug,'neuralink');
   assert.equal(funding.rounds.filter(row=>urls.includes(row.sourceUrl)).length,0);
-  const canonicalMarkers=parseCsv(read('data/funding-index/milestones.csv'));
+  const path = 'data/funding-index/milestones.csv';
+  const canonicalMarkers=parseCsv(rewindNeoFile(read(path), path));
   const oldMarkers=parseCsv(originals['data/funding-index/milestones.csv']);
   assert.deepEqual(canonicalMarkers.filter(row=>row.source_url!==urls[2]),oldMarkers);
 });
