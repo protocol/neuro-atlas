@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { restoreReviewedFile, sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { restoreReviewedDelta } from '../../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
+import { rewindAcquisitionFile, rewindAcquisitionRows } from './neuromodulation-acquisition-delta.mjs';
 
 const fixtureText = readFileSync(new URL('../fixtures/neuracle-neo-delta-20261210.json', import.meta.url), 'utf8');
 assert.equal(sha256(fixtureText), '99647008a31c4abae822b1c9714952d25b4840047de5bd8934c98fe3dce9faec', 'Immutable Neuracle NEO and ecosystem evidence delta');
@@ -29,6 +30,7 @@ export function rewindNeuroAiCatalog(raw, file) {
 // Only for historical test projections. Rewind before Kaon and keep other
 // mutations visible to their original assertions, or bind the exact raw endpoint.
 export function rewindNeoFile(raw, file, strict = false) {
+  raw = rewindAcquisitionFile(raw, file, strict);
   raw = rewindNeuroAiCatalog(raw, file);
   const entry = entryFor(file);
   if (!entry || !hasNeoDelta(raw.toString())) return raw;
@@ -44,6 +46,7 @@ export function rewindNeoFile(raw, file, strict = false) {
 }
 
 export function rewindNeoRows(value, file) {
+  value = rewindAcquisitionRows(value, file);
   const entry = entryFor(file);
   if (!entry || !hasNeoDelta(JSON.stringify(value))) return value;
   if (entry.encoding === 'json') return restoreReviewedDelta(value, entry.delta);

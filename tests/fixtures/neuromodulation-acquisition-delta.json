@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "baselineSha": "93e284bd2983a747a79ebb72d483f8e934cce084",
+  "files": [
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "6ad180d70fb5a9fe621e0cc44db70f06c8bc9e0b24d5c6e910c9927350bbddc3",
+      "afterSha256": "7d0617439b32b797b647e6fbce4c82d21ca5babc7fcb6074bdb8c78333d7cc40",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 133,
+            "afterLength": 135,
+            "edits": [
+              {
+                "beforeIndex": 132,
+                "afterIndex": 132,
+                "before": [],
+                "after": [
+                  "Noctrix Health,,$335m acquisition,commercial,335,2026-06-01,day,\"ResMed acquired Noctrix Health, which makes a wearable neuromodulation treatment for restless legs syndrome. ResMed’s 10-K reports a preliminary purchase price of $335m.\",https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm#f-1457-1,broader,event,",
+                  "SPR Therapeutics,,$654m acquisition,commercial,654,2026-07-16,day,\"Medtronic acquired SPR Therapeutics, which develops temporary peripheral nerve stimulation for pain. Medtronic’s 10-Q reports $654m in total consideration transferred.\",https://www.sec.gov/Archives/edgar/data/1613103/000162828026076741/mdt-20261030.htm,broader,event,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "80afb874638e132dc36b21ce7d15aafe2d6c8500fb681567751a192a54971446",
+      "afterSha256": "31ea6e4fefa6d844d2072c78ef97567ea47a59c631d2ed6a0b5d6236ef313a0e",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 131,
+            "afterLength": 133,
+            "edits": [
+              {
+                "beforeIndex": 131,
+                "afterIndex": 131,
+                "before": [],
+                "after": [
+                  {
+                    "company": "Noctrix Health",
+                    "slug": "noctrix-health",
+                    "activity": "$335m acquisition",
+                    "stage": "commercial",
+                    "amountUsdM": 335,
+                    "date": "2026-06-01",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "note": "ResMed acquired Noctrix Health, which makes a wearable neuromodulation treatment for restless legs syndrome. ResMed’s 10-K reports a preliminary purchase price of $335m.",
+                    "sourceUrl": "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm#f-1457-1",
+                    "logo": null,
+                    "scope": "broader"
+                  },
+                  {
+                    "company": "SPR Therapeutics",
+                    "slug": "spr-therapeutics",
+                    "activity": "$654m acquisition",
+                    "stage": "commercial",
+                    "amountUsdM": 654,
+                    "date": "2026-07-16",
+                    "datePrecision": "day",
+                    "dateBasis": "event",
+                    "note": "Medtronic acquired SPR Therapeutics, which develops temporary peripheral nerve stimulation for pain. Medtronic’s 10-Q reports $654m in total consideration transferred.",
+                    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026076741/mdt-20261030.htm",
+                    "logo": null,
+                    "scope": "broader"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "d90bffc3fa1d1c658d4dd586ca39c8942bc1d5f14bec3e93a53013b2f4f14550",
+      "afterSha256": "518f226befdd3cd8ee680797e7f363b8315a66753823b179821dccc1f4a60db6",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 287,
+            "afterLength": 289,
+            "edits": [
+              {
+                "beforeIndex": 287,
+                "afterIndex": 287,
+                "before": [],
+                "after": [
+                  [
+                    "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm#f-1457-1",
+                    "ResMed 10-K, Note 18 — Noctrix Health acquisition"
+                  ],
+                  [
+                    "https://www.sec.gov/Archives/edgar/data/1613103/000162828026076741/mdt-20261030.htm",
+                    "Medtronic 10-Q — SPR Therapeutics acquisition"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
