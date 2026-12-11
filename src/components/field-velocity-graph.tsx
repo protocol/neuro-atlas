@@ -8,6 +8,8 @@ import { ChartExplorationContext } from "@/components/chart-exploration-context"
 import { useStandaloneChartSettings } from "@/components/use-standalone-chart-settings";
 import { standaloneChartParams } from "@/lib/standalone-chart-state";
 import { DedicatedChartSupport, InlineChartDetail, StandaloneChartSupport } from "@/components/chart-modal-slots";
+import { ChartCommentsDrawer } from "@/components/comments/chart-comments";
+import { commentsBuildEnabled } from "@/lib/comments-client";
 import { DraftChartMethodology, DraftPanelDetail } from "@/components/draft-chart-panel";
 import { DraftChartPlot, DraftEventTimeline } from "@/components/draft-chart-plot";
 import { PaceReadings } from "@/components/pace-readings";
@@ -76,7 +78,7 @@ export function FieldVelocityGraphDetail({ entry, pageHeading }: { entry: FieldV
     settings, supportsBenchmarkExport, supportsSensoryExport: graph.renderer === "draft" && graph.plot === "bci-bitrate", update,
   }}>
     <InlineChartDetail.Provider value>{pageHeading && !request
-      ? <DedicatedChartSupport key={entry.slug} heading={pageHeading} title={entry.title} state={standaloneChartParams(entry, settings).toString()} view={view} setView={updateView}><SelectedDetail entry={entry} /></DedicatedChartSupport>
+      ? <DedicatedChartSupport key={entry.slug} heading={pageHeading} title={entry.title} state={standaloneChartParams(entry, settings).toString()} view={view} setView={updateView} comments={commentsBuildEnabled() ? <ChartCommentsDrawer entry={entry} /> : undefined}><SelectedDetail entry={entry} /></DedicatedChartSupport>
       : <>{pageHeading && <header>{pageHeading}</header>}<StandaloneChartSupport key={entry.slug} state={request ? "" : standaloneChartParams(entry, settings).toString()}><SelectedDetail entry={entry} /></StandaloneChartSupport></>}
     </InlineChartDetail.Provider>
   </ChartExplorationContext.Provider>;
