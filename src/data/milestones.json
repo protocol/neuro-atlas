@@ -2165,5 +2165,33 @@
     "sourceUrl": "https://www.yicaiglobal.com/news/chinas-braincomputer-interface-industry-gains-momentum-as-implant-numbers-hit-120",
     "logo": "/logos/neuracle.png",
     "scope": "bci"
+  },
+  {
+    "company": "Noctrix Health",
+    "slug": "noctrix-health",
+    "activity": "$335m acquisition",
+    "stage": "commercial",
+    "amountUsdM": 335,
+    "date": "2026-06-01",
+    "datePrecision": "day",
+    "dateBasis": "event",
+    "note": "ResMed acquired Noctrix Health, which makes a wearable neuromodulation treatment for restless legs syndrome. ResMed’s 10-K reports a preliminary purchase price of $335m.",
+    "sourceUrl": "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm#f-1457-1",
+    "logo": null,
+    "scope": "broader"
+  },
+  {
+    "company": "SPR Therapeutics",
+    "slug": "spr-therapeutics",
+    "activity": "$654m acquisition",
+    "stage": "commercial",
+    "amountUsdM": 654,
+    "date": "2026-07-16",
+    "datePrecision": "day",
+    "dateBasis": "event",
+    "note": "Medtronic acquired SPR Therapeutics, which develops temporary peripheral nerve stimulation for pain. Medtronic’s 10-Q reports $654m in total consideration transferred.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026076741/mdt-20261030.htm",
+    "logo": null,
+    "scope": "broader"
   }
 ]
