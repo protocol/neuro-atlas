@@ -38,6 +38,34 @@ dialog.atlas-feedback-layer {
 .atlas-feedback-panel :is(button,textarea):focus-visible,
 [data-feedback-trigger]:focus-visible { outline: 2px solid var(--accent, #115ef7); outline-offset: 2px; }
 [data-feedback-trigger] { cursor: pointer; }
+
+/* Shared by the desktop sidebar and mobile footer; inline page triggers keep their own styles. */
+.atlas-feedback-launcher {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 150ms, border-color 150ms;
+}
+.atlas-feedback-launcher > svg { width: 16px; height: 16px; }
+.atlas-feedback-launcher:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  .atlas-feedback-launcher:hover {
+    background: color-mix(in srgb, var(--accent), var(--foreground) 14%);
+    border-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-feedback-launcher { transition: none; }
+}
+
 .atlas-feedback-panel [data-feedback-close] {
   border: 0; color: var(--muted, #666); font-size: 1.125rem; line-height: 1;
   padding: .2rem; min-width: 32px; flex-shrink: 0;
