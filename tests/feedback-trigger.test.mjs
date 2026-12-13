@@ -26,6 +26,13 @@ for(const [name,Component] of [['sidebar',sidebar],['mobile footer',SiteFooter]]
     assert.equal(trigger.getAttribute('aria-haspopup'),'dialog');
   }finally{dom.window.close();}
 });
+for(const [name,Component] of [['sidebar',sidebar],['mobile footer',SiteFooter]])test(`${name} uses the prominent Feedback launcher treatment`,()=>{
+  const dom=new JSDOM(renderToStaticMarkup(React.createElement(Component)));
+  try{
+    const launcher=dom.window.document.querySelector('button[data-feedback-trigger]');
+    assert.ok(launcher?.classList.contains('atlas-feedback-launcher'));
+  }finally{dom.window.close();}
+});
 for(const [name,Component] of [['mobile header',moduleValue(Nav).MobileBar],['landing',moduleValue(Home)],['plate',hero]])test(`${name} has no duplicate Feedback or contribution action`,()=>{
   const dom=new JSDOM(renderToStaticMarkup(React.createElement(Component)));
   try{

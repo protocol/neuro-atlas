@@ -7,8 +7,6 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FeedbackTrigger } from "./feedback/feedback-trigger";
 
-const sideAction = "flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
 const TABS: { href: string; label: string }[] = [
   { href: "/milestones", label: "Milestones" },
   { href: "/field-velocity", label: "Field Velocity" },
@@ -67,7 +65,7 @@ export function SideNav() {
           ))}
         </div>
         <div className="mt-auto flex flex-col gap-2 pt-4">
-          <FeedbackTrigger className={sideAction} />
+          <FeedbackTrigger className="atlas-feedback-launcher" />
         </div>
       </nav>
     </aside>
