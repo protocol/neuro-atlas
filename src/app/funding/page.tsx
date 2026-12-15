@@ -1,6 +1,8 @@
 import { atlasMetadata } from "@/lib/atlas-metadata";
 import fundingData from "@/data/funding-index.json";
 import { FundingIndexDashboard } from "@/components/funding-index-dashboard";
+import { FundingYearComparison } from "@/components/funding-year-comparison";
+import { buildFundingYearComparisons } from "@/lib/funding-year-comparison";
 import { FundingSourceContext } from "@/components/funding-source-context";
 import { PlateHero } from "@/components/plate-header";
 import { formatCapital, type FundingIndexData } from "@/lib/funding-index";
@@ -32,6 +34,7 @@ export default async function FundingPage(props: {
         ]}
       />
       <FundingSourceContext source={source} />
+      <FundingYearComparison comparisons={buildFundingYearComparisons(data, new Date().toISOString().slice(0, 10))} />
       <FundingIndexDashboard data={data} />
     </>
   );
