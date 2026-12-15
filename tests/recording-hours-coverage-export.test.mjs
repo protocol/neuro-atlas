@@ -23,6 +23,7 @@ const pairedKeys = [
   'JapanEEG descriptor · 1,020 h · 3 participants · ≈60–814 h per participant (calculated from Table 4)',
   'BrainGate T15 · ≈3,800 h · 1 participant · Duration basis: reported BCI-use time',
   'CNeuroMod fMRI · 262.5 h · 4 participants · Duration basis: reported study subset',
+  'Meta FAIR UBM · ≈113,100 h · unique participants not reported · Reused training corpus across five modalities',
 ];
 
 test('the actual recording-hours export callback retains every paired value and strict bound in the visible PNG key and full metadata', async () => {
@@ -33,7 +34,7 @@ test('the actual recording-hours export callback retains every paired value and 
     const dialog = document.querySelector('dialog[open]');
     const spec = (await whenChartRegistered('metric-recording-hours')).getChart();
     assert.equal(spec.svg, dialog.querySelector('svg.draft-plot-svg'), 'Use the real open chart, not a hand-built specification');
-    assert.equal(spec.pointKey?.length, 14, 'Every observation needs a visible paired key');
+    assert.equal(spec.pointKey?.length, 15, 'Every observation needs a visible paired key');
     assert.deepEqual(spec.pointKey.map(entry => entry.label), pairedKeys);
     const before = [...spec.svg.querySelectorAll('[data-source-observation]')].map(mark => [mark.dataset.sourceObservation, mark.getAttribute('cx'), mark.getAttribute('cy')]);
     const image = buildChartImage(spec, window.location.href);
@@ -52,7 +53,7 @@ test('the actual recording-hours export callback retains every paired value and 
     assert.match(metadata, /https:\/\/arxiv.org\/html\/2606.01264v2/);
     assert.doesNotMatch(metadata, /OpenNeuro|CC0|open release claim/);
     assert.deepEqual([...spec.svg.querySelectorAll('[data-source-observation]')].map(mark => [mark.dataset.sourceObservation, mark.getAttribute('cx'), mark.getAttribute('cy')]), before);
-    assert.equal(doc.querySelectorAll('[data-source-observation]').length, 14);
+    assert.equal(doc.querySelectorAll('[data-source-observation]').length, 15);
     assert.ok(image.height < 2600, 'Keep a compact export, not a source-note dump');
     assert.ok(image.url.endsWith('/field-velocity/neural-recording-hours-selected-datasets'), 'Emit the canonical standalone URL while retaining legacy hash navigation');
   } finally { output?.window.close(); await cleanup(); }
@@ -96,8 +97,8 @@ test('the raster input paints proportionate bars, calculated averages and the ex
         assert.deepEqual(visibleBadges, [...badgeMap], `painted numbers match their original plot badge at ${width}px`);
         assert.equal(new Set(visibleBadges.map(([, number]) => number)).size, badgeMap.size);
         const scaleText = [...doc.querySelectorAll('[data-export-point-key] > text')].map(text => text.textContent).join(' ');
-        assert.match(scaleText, /50,000 h \(lower bound\).*692 individuals/);
-        assert.equal(doc.querySelectorAll('[data-export-point-key-bar] rect[data-export-bar-fill]').length, 27);
+        assert.match(scaleText, /113,100 h \(approximate\).*692 individuals/);
+        assert.equal(doc.querySelectorAll('[data-export-point-key-bar] rect[data-export-bar-fill]').length, 28);
         assert.equal(doc.querySelectorAll('path[data-export-bar-lower-bound]').length, 2);
         const checkBar = (index, lane, fraction, lowerBound = false) => {
           const bar = keys[index].querySelectorAll('[data-export-point-key-bar]')[lane];
@@ -107,12 +108,14 @@ test('the raster input paints proportionate bars, calculated averages and the ex
           assert.ok(Math.abs(Number(fill.getAttribute('width')) / Number(track.getAttribute('width')) - fraction) < 1e-10);
           assert.equal(bar.querySelectorAll('path[data-export-bar-lower-bound]').length, Number(lowerBound));
         };
-        checkBar(0, 0, 1, true);
+        checkBar(0, 0, 50000 / 113100, true);
         assert.equal(keys[0].querySelectorAll('[data-export-bar-fill]').length, 1);
-        checkBar(1, 0, 170 / 50000);
+        checkBar(1, 0, 170 / 113100);
         checkBar(8, 1, 1);
-        checkBar(10, 0, 100 / 50000, true);
+        checkBar(10, 0, 100 / 113100, true);
         checkBar(10, 1, 7 / 692);
+        checkBar(14, 0, 1);
+        assert.equal(keys[14].querySelectorAll('[data-export-bar-fill]').length, 1);
         const visibleText = key => [...key.querySelectorAll(':scope > text')].map(text => text.textContent).join(' ');
         assert.match(visibleText(keys[8]), /2020-05-09 · release.*Calculated average: ≈1\.6 h\/patient · ≈24\.7 min\/session/s);
         assert.match(visibleText(keys[10]), /Calculated average: >14\.2 h\/animal · — h\/session \(both values are lower bounds\)/s);

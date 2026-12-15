@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { beforeUbmAddition } from './ubm-recording-hours-baseline.mjs';
 
 const title = 'Neural recording hours collected over time';
 const id = 'cneuromod-fmri-decoder-subset';
@@ -9,7 +10,7 @@ const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('
 
 // Strip only the exact December addition before applying older historical checks.
 export function beforeCNeuroModAddition(evidence) {
-  const copy = structuredClone(evidence);
+  const copy = beforeUbmAddition(evidence);
   const chart = copy[title];
   if (!chart) return copy;
   assert.equal(chart.summary, 'Reported recording durations across selected intracortical, scalp EEG, intracranial, fMRI, and primate training datasets, with access and reuse distinguished.');

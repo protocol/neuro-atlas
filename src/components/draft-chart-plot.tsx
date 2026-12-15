@@ -83,7 +83,7 @@ function ObservationMarker({ marker = "circle", cx, cy, r, ...props }: SVGAttrib
 
 function recordingCoverageLabel(coverage: NonNullable<DraftObservation["recordingCoverage"]>) {
   const unit = coverage.count === 1 ? coverage.unit.replace(/s$/, "") : coverage.unit;
-  const people = coverage.count == null ? `${coverage.unit} not disclosed`
+  const people = coverage.count == null ? coverage.uniqueCountRequired ? `unique ${coverage.unit} not reported` : `${coverage.unit} not disclosed`
     : validRecordingCount(coverage.count) ? `${exactNumber(coverage.count)} ${unit}` : `${coverage.unit} unavailable (invalid count)`;
   const sessions = coverage.sessions === undefined ? "" : validRecordingCount(coverage.sessions)
     ? ` · ${coverage.sessionsQualifier ?? ""}${exactNumber(coverage.sessions)} sessions` : " · sessions unavailable (invalid count)";
@@ -247,7 +247,10 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const qualifiedValue = (point: DraftObservation) => `${point.qualifier ?? ""}${voxels ? point.y.toExponential(2) : acquisition ? acquisitionNumber(point.y, acquisitionMetric) : plot.id === "acquisition-economics" ? countWords(point.y) : exactNumber(plot.valueSignificantDigits ? Number(point.y.toPrecision(plot.valueSignificantDigits)) : point.y)}`;
   const recordingPoints = plot.points.filter(point => point.recordingCoverage);
   const recordingRefs = recordingReferences(recordingPoints);
-  const hoursReference = `Hours (left) · ${exactNumber(recordingRefs.hours)} h${recordingRefs.hoursLowerBound ? " (lower bound)" : ""}`;
+  const leadingHours = recordingPoints.filter(point => point.y === recordingRefs.hours);
+  const referenceQualifier = recordingRefs.hoursLowerBound ? " (lower bound)"
+    : leadingHours.length > 0 && leadingHours.every(point => point.qualifier === "≈") ? " (approximate)" : "";
+  const hoursReference = `Hours (left) · ${exactNumber(recordingRefs.hours)} h${referenceQualifier}`;
   const peopleReference = `Contributors (right) · ${exactNumber(recordingRefs.contributors)} individuals`;
   const hoursBar = (point: DraftObservation) => recordingBar(point.y, recordingRefs.hours, point.qualifier === ">");
   const contributorsBar = (point: DraftObservation) => {

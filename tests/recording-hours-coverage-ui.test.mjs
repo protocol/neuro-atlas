@@ -20,6 +20,7 @@ const pairs = [
   ['japaneeg-scalp-eeg-2026-05-31', '1,020 h · 3 participants'],
   ['braingate-t15-independent-use-2026-06-15', '≈3,800 h · 1 participant'],
   ['cneuromod-fmri-decoder-subset-2026-12-10', '262.5 h · 4 participants'],
+  ['meta-ubm-pretraining-2026-12-09', '≈113,100 h · unique participants not reported'],
 ];
 
 test('the current shared chart exposes matched coverage at rest, on selected points, in the source table and accessible marks, without growing previews', async () => {
@@ -36,7 +37,7 @@ test('the current shared chart exposes matched coverage at rest, on selected poi
     assert.ok(comparison, 'Paired coverage is discoverable at rest in the chart detail, not hidden in Data');
     assert.equal(comparison.closest('details'), null);
     assert.match(comparison.textContent, /linear bars.*largest displayed/i);
-    assert.match(comparison.textContent, /50,000 h \(lower bound\)/);
+    assert.match(comparison.textContent, /113,100 h \(approximate\)/);
     assert.match(comparison.textContent, /692 individuals/);
     assert.match(comparison.textContent, /Contributor bars show the number of individuals; recording quality varies by dataset/i);
     const averages = [
@@ -54,18 +55,21 @@ test('the current shared chart exposes matched coverage at rest, on selected poi
       '≈340.0 h/participant · — h/session (count not reported)',
       '≈3,800.0 h/participant · — h/session (count not reported)',
       '≈65.6 h/participant · — h/session (count not reported)',
+      '— h/participant (unique count not reported) · — h/session (count not reported)',
     ];
-    assert.equal(comparison.querySelectorAll('[data-recording-bar-fill]').length, 27);
+    assert.equal(comparison.querySelectorAll('[data-recording-bar-fill]').length, 28);
     const bar = (id, metric) => comparison.querySelector(`[data-recording-coverage-row="${id}"] [data-recording-bar="${metric}"]`);
     const width = (id, metric) => Number.parseFloat(bar(id, metric).querySelector('[data-recording-bar-fill]').style.width);
-    assert.ok(Math.abs(width(pairs[1][0], 'hours') - 100 * 170 / 50000) < 1e-9);
+    assert.ok(Math.abs(width(pairs[1][0], 'hours') - 100 * 170 / 113100) < 1e-9);
     assert.ok(Math.abs(width(pairs[8][0], 'contributors') - 100) < 1e-9);
-    assert.ok(Math.abs(width(pairs[10][0], 'hours') - 100 * 100 / 50000) < 1e-9);
+    assert.ok(Math.abs(width(pairs[10][0], 'hours') - 100 * 100 / 113100) < 1e-9);
     assert.equal(bar(pairs[0][0], 'contributors').querySelectorAll('[data-recording-bar-fill]').length, 0);
+    assert.equal(width(pairs[14][0], 'hours'), 100);
+    assert.equal(bar(pairs[14][0], 'contributors').querySelectorAll('[data-recording-bar-fill]').length, 0);
     assert.deepEqual([...comparison.querySelectorAll('[data-recording-bar-lower-bound]')].map(fill => fill.closest('li').dataset.recordingCoverageRow), [pairs[0][0], pairs[10][0]]);
     assert.ok(dialog.querySelector('[data-draft-group-legend]').compareDocumentPosition(comparison) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'The modality/access legend stays immediately above the coverage list');
     assert.ok([...dialog.querySelectorAll('thead th')].some(th => th.textContent === 'Recording hours / coverage'));
-    assert.equal(comparison.querySelectorAll('[data-recording-coverage-row]').length, 14);
+    assert.equal(comparison.querySelectorAll('[data-recording-coverage-row]').length, 15);
     const sourceRows = [...dialog.querySelectorAll('tbody tr')];
     for (const [index, [id, pair]] of pairs.entries()) {
       assert.ok(comparison.querySelector(`[data-recording-coverage-row="${id}"]`).textContent.includes(pair), `${id}: comparison`);

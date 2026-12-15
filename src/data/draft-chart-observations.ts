@@ -56,6 +56,32 @@ const cneuromodFmri: DraftPlot = {
   }],
 };
 
+const metaUbm: DraftPlot = {
+  id: "meta-ubm-pretraining",
+  title: "Meta FAIR UBM · pooled human training corpus",
+  xLabel: "Study disclosure year", xKind: "year",
+  yLabel: "Recording hours", scale: "linear",
+  scope: "Meta FAIR pooled previously published human recordings across five modalities for model training. Treat the pooled hours as a separate comparison because they can overlap other datasets.",
+  points: [{
+    id: "meta-ubm-pretraining-2026-12-09",
+    x: 2026 + (Date.UTC(2026, 11, 9) - Date.UTC(2026, 0, 1)) / (Date.UTC(2027, 0, 1) - Date.UTC(2026, 0, 1)),
+    y: 113100, qualifier: "≈", marker: "diamond",
+    label: "Meta FAIR UBM · reused human training corpus",
+    dateLabel: "2026-12-09 · study disclosure",
+    sourceUrl: "https://raw.githubusercontent.com/facebookresearch/universal-brain/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=43",
+    sourceTitle: "Banville et al. (2026) · Universal Brain Model, Table S6",
+    sourceRole: "Reported pretraining hours and study-counting method",
+    quote: "113.1k hours of public recordings from 38.1k subjects and 526 studies",
+    note: "The authors report about 113,100 pretraining hours from 526 studies across EEG, MEG, iEEG, fMRI, and fNIRS. The corpus pools previously published recordings and can overlap hours reported for its constituent datasets. December 9 is the study disclosure date.",
+    recordingCoverage: {
+      count: null, unit: "participants", uniqueCountRequired: true,
+      durationSummary: "Reused training corpus across five modalities",
+      detail: "The paper reports about 38,100 subject entries, counted per study. It does not report a deduplicated participant count across the corpus.",
+    },
+    supportingReferences: [{ role: "Public announcement", title: "Meta FAIR · Universal Brain Model overview", url: "https://aidemos.atmeta.com/universal-brain/blog/" }],
+  }],
+};
+
 // Reader copy is projected separately so source quotations and archived evidence stay exact.
 const summaries: Record<string, Pick<DraftChartEvidence, "summary"> & Partial<Pick<DraftChartEvidence, "gapReason">>> = {
   "Brain tissue mapped over time": {
@@ -81,7 +107,7 @@ const summaries: Record<string, Pick<DraftChartEvidence, "summary"> & Partial<Pi
     summary: "Selected chronic intracortical research cohorts, shown as separate program checkpoints.",
   },
   "Neural recording hours collected over time": {
-    summary: "Reported recording durations across selected intracortical, scalp EEG, intracranial, fMRI, and primate training datasets, with access and reuse distinguished.",
+    summary: "Reported recording durations across selected datasets and disclosures, including human and nonhuman primate training corpora, with access and reuse distinguished.",
   },
   "Paired structure–function dataset scale over time": {
     summary: "Neuronal identities matched between anatomy and activity in the same specimen, using study-specific matching methods.",
@@ -281,7 +307,7 @@ export const DRAFT_CHART_EVIDENCE: Record<string, DraftChartEvidence> = Object.f
           ...additions,
         ],
       };
-    }).concat(title === "Neural recording hours collected over time" ? [braingateT15, cneuromodFmri] : []),
+    }).concat(title === "Neural recording hours collected over time" ? [braingateT15, cneuromodFmri, metaUbm] : []),
     ...(evidence.timeline ? { timeline: {
       ...evidence.timeline,
       scope: "Selected synaptic-connectome research applications, grouped by demonstration or biological-validation stage. Dates identify publications; first-use timing remains uncertain. The selection covers synaptic-connectome studies.",

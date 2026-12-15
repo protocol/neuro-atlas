@@ -59,7 +59,7 @@ export function recordingAverages({ y: hours, qualifier, recordingCoverage: cove
   const unit = coverage.unit === "patients" ? "h/patient" : coverage.unit === "nonhuman primates" ? "h/animal" : "h/participant";
   const lowerBound = qualifier === ">";
   const usableHours = positive(hours) && (!qualifier || qualifier === "≈" || lowerBound);
-  const individual = !validRecordingCount(count) ? `— ${unit} (${count == null ? "count undisclosed" : "invalid count"})`
+  const individual = !validRecordingCount(count) ? `— ${unit} (${count == null ? coverage.uniqueCountRequired ? "unique count not reported" : "count undisclosed" : "invalid count"})`
     : usableHours ? ratio(hours, count, unit, lowerBound) : `— ${unit} (hours unavailable)`;
   const session = !validRecordingCount(sessions) ? `— h/session (${sessions == null ? "count not reported" : "invalid count"})`
     : !usableHours ? "— h/session (hours unavailable)"

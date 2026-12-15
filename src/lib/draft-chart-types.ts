@@ -27,6 +27,8 @@ export type DraftObservation = {
   recordingCoverage?: {
     count: number | null;
     unit: "participants" | "patients" | "nonhuman primates";
+    /** An available per-study headcount cannot stand in for unique contributors. */
+    uniqueCountRequired?: true;
     sessions?: number;
     sessionsQualifier?: ">";
     detail: string;
