@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatCapital, formatFundingRecordDate } from "@/lib/funding-index";
+import { formatCapital, formatFundingDate, formatFundingRecordDate } from "@/lib/funding-index";
 import type { FundingYear, FundingYearComparison as Comparison } from "@/lib/funding-year-comparison";
 
 const percent = new Intl.NumberFormat("en-US", { style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 1 });
@@ -27,7 +27,7 @@ function YearTotal({ total, scale }: { total: FundingYear; scale: number }) {
   );
 }
 
-export function FundingYearComparison({ comparisons }: { comparisons: Comparison[] }) {
+export function FundingYearComparison({ comparisons, reviewedAsOf }: { comparisons: Comparison[]; reviewedAsOf: string }) {
   const [year, setYear] = useState<number | undefined>(comparisons[0]?.selected.year);
   const comparison = comparisons.find(({ selected }) => selected.year === year) ?? comparisons[0];
   if (!comparison) return null;
@@ -70,22 +70,24 @@ export function FundingYearComparison({ comparisons }: { comparisons: Comparison
         </p>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted">Partial public coverage, not total BCI market funding. Dates come from events, announcements, or reports, not necessarily cash received. Totals exclude amounts without a reliable year or with unresolved overlap or timing.</p>
-      {selected.records.length > 0 && (
-        <details className="mt-3 border-t border-border pt-3" key={selected.year}>
-          <summary className="w-fit cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Sources for {selected.year} ({selected.records.length})</summary>
+      <p className="mt-1 text-xs text-muted">Index review checkpoint: <time dateTime={reviewedAsOf}>{formatFundingDate(reviewedAsOf, "day")}</time>.</p>
+      {[selected, previous].filter((total) => total.records.length > 0).map((total) => (
+        <details className="mt-3 border-t border-border pt-3" data-funding-source-year={total.year} key={`${selected.year}/${total.year}`}>
+          <summary className="w-fit cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Sources for {total.year} ({total.records.length})</summary>
           <ul className="mt-2 divide-y divide-border">
-            {selected.records.map((record) => (
+            {total.records.map((record) => (
               <li key={JSON.stringify([record.companySlug, record.announcedOn, record.stage])} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2 text-sm">
                 <div className="min-w-0">
                   <a className="font-medium underline decoration-border underline-offset-2 hover:decoration-current [overflow-wrap:anywhere]" href={record.sourceUrl}>{record.companyName} · {record.stage}</a>
                   <time className="mt-0.5 block text-xs text-muted" dateTime={record.announcedOn.slice(0, record.datePrecision === "year" ? 4 : record.datePrecision === "month" ? 7 : 10)}>{formatFundingRecordDate(record.announcedOn, record.datePrecision, record.dateBasis)}</time>
+                  {record.originalAmount && <span className="block text-xs text-muted">{record.originalAmount}</span>}
                 </div>
                 <span className="tabular-nums">{formatCapital(record.amountUsdM)}</span>
               </li>
             ))}
           </ul>
         </details>
-      )}
+      ))}
     </section>
   );
 }

@@ -9,6 +9,7 @@ type YearRecord = {
   dateBasis: string;
   stage: string;
   amountUsdM: number;
+  originalAmount?: string;
   sourceUrl: string;
 };
 
@@ -23,6 +24,13 @@ export type FundingYearComparison = {
 function daysInMonth(year: number, month: number) {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
+
+// These exact additive index records have no allocation to a single year.
+// Keep them in the lifetime index; their disclosure dates do not date the capital.
+const annualTimingExclusions = new Set([
+  "nia-therapeutics|https://www.sec.gov/Archives/edgar/data/1758725/000175872526000002/xslFormDX01/primary_doc.xml",
+  "bci-sonics|https://www.zidonghua.com.cn/news/Finance/130707.html",
+]);
 
 function availableBy(record: FundingRound, month: number, day: number): boolean {
   const [year, recordMonth, recordDay] = record.announcedOn.split("-").map(Number);
@@ -47,13 +55,12 @@ export function buildFundingYearComparisons(
     const { announcedOn, dateBasis, datePrecision, sourceUrl, stage } = record;
     if (!amount || !companyName || !sourceUrl || !dateBasis || !datePrecision) continue;
     if (!["event", "announcement", "reported"].includes(dateBasis) || !["year", "month", "day"].includes(datePrecision)) continue;
-    // This source stage denotes cumulative sales across an offering (Nia's began in
-    // 2021, filing dated 2026). Count it in the lifetime index, not as new annual capital.
-    if (stage === "Equity offering (cumulative Form D)") continue;
+    if (annualTimingExclusions.has(`${record.companySlug}|${sourceUrl}`)) continue;
     const year = Number(announcedOn.slice(0, 4));
     if (!Number.isInteger(year) || year > currentYear) continue;
     const bucket = byYear.get(year) ?? [];
-    bucket.push({ companyName, companySlug: record.companySlug, announcedOn, dateBasis, datePrecision, stage, amountUsdM: amount, sourceUrl });
+    const originalAmount = record.currency && record.currency !== "USD" ? record.displayAmount : undefined;
+    bucket.push({ companyName, companySlug: record.companySlug, announcedOn, dateBasis, datePrecision, stage, amountUsdM: amount, originalAmount, sourceUrl });
     byYear.set(year, bucket);
   }
 

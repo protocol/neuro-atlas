@@ -34,7 +34,7 @@ export default async function FundingPage(props: {
         ]}
       />
       <FundingSourceContext source={source} />
-      <FundingYearComparison comparisons={buildFundingYearComparisons(data, new Date().toISOString().slice(0, 10))} />
+      <FundingYearComparison comparisons={buildFundingYearComparisons(data, new Date().toISOString().slice(0, 10))} reviewedAsOf={data.summary.asOf} />
       <FundingIndexDashboard data={data} />
     </>
   );
