@@ -24,6 +24,7 @@ export const expectedCoverage = [
   ['japaneeg-scalp-eeg-2026-05-31', 3, 'participants', undefined],
   ['braingate-t15-independent-use-2026-06-15', 1, 'participants', undefined],
   ['cneuromod-fmri-decoder-subset-2026-12-10', 4, 'participants', undefined],
+  ['meta-ubm-pretraining-2026-12-09', null, 'participants', undefined],
 ];
 
 test('each duration has its own matched participant/animal denominator and release-specific sessions', () => {

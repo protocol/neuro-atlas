@@ -8,7 +8,7 @@ import { WHOLE_BRAIN_NEURON_REFERENCES } from "./whole-brain-neuron-references";
 
 // Shared axes change presentation, not source records, dates or measured values.
 const recordingHours = DRAFT_CHART_EVIDENCE["Neural recording hours collected over time"];
-const recordingColors = ["#9275ca", "#238e91", "#cd732f", "#647d3d", "#cb6285", "#4b79b8", "#aa493a"];
+const recordingColors = ["#9275ca", "#238e91", "#cd732f", "#647d3d", "#cb6285", "#4b79b8", "#aa493a", "#68519a"];
 const recordingHoursPlot: DraftPlot = {
   id: "recording-hours", // Internal presentation identity; all dataset links remain aliases.
   title: "Neural recording hours — selected datasets",
@@ -23,7 +23,10 @@ const recordingHoursPlot: DraftPlot = {
   }))),
   // Successive releases of the same corpus; overlapping releases are not additive.
   connections: [{ id: "tusz-releases", label: "TUSZ releases (overlapping corpus snapshots)", pointIds: recordingHours.plots.find(plot => plot.id === "tusz-scalp-eeg")!.points.map(point => point.id) }],
-  legend: recordingHours.plots.map((plot, index) => ({ label: plot.title, color: recordingColors[index] })),
+  legend: recordingHours.plots.map((plot, index) => ({
+    label: plot.title, color: recordingColors[index],
+    ...(plot.points.length === 1 && plot.points[0].marker ? { marker: plot.points[0].marker } : {}),
+  })),
 };
 
 // Keep the source archive in $/voxel; this selected view restores Table A1 voxels/$.

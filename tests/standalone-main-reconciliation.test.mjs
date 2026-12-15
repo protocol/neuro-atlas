@@ -9,7 +9,7 @@ const recordingParents=JSON.parse(readFileSync(new URL('./fixtures/pr144-recordi
 assert.equal(recordingParents.mainSha,'df97d0d70736465657ac50bc9569bbc1b60e6095');
 assert.equal(recordingParents.prSha,'85ceb1a0d55e0d2a139b3d1105a577b2497b0f1c');
 const recordingTitle='Neural recording hours collected over time';
-const recordingIds=[...recordingParents.main.map(point=>point.id),'cneuromod-fmri-decoder-subset-2026-12-10'];
+const recordingIds=[...recordingParents.main.map(point=>point.id),'cneuromod-fmri-decoder-subset-2026-12-10','meta-ubm-pretraining-2026-12-09'];
 const beforeDecember=beforeCNeuroModAddition(METRIC_CHART_EVIDENCE);
 assert.deepEqual(beforeDecember[recordingTitle].plots[0].points,recordingParents.main,'All 13 exact approved-main scientific records');
 assert.deepEqual(beforeBrainGateAddition(beforeDecember)[recordingTitle].plots[0].points,recordingParents.pr,'All 12 exact original PR recording observations survive');
@@ -162,7 +162,7 @@ test('the actual standalone recording-hours SVG export retains merged paired bar
     output = new JSDOM(image.svg, { contentType: 'image/svg+xml' });
     const doc = output.window.document;
     assert.deepEqual([...doc.querySelectorAll('[data-source-observation]')].map(mark=>mark.dataset.sourceObservation),recordingIds);
-    assert.equal(doc.querySelectorAll('[data-export-bar-fill]').length, 27);
+    assert.equal(doc.querySelectorAll('[data-export-bar-fill]').length, 28);
     assert.equal(doc.querySelectorAll('[data-export-bar-lower-bound]').length, 2);
     assert.match(doc.documentElement.textContent, /Calculated average.*340\.0 h\/participant/s);
     assert.match(doc.querySelector('desc').textContent, /P01 ≈813\.8 h, P02 ≈146\.2 h, P03 ≈60\.3 h/);

@@ -12,7 +12,7 @@ const raw = DRAFT_CHART_EVIDENCE[title];
 const sourcePoints = raw.plots.flatMap(plot => plot.points);
 const card = () => document.getElementById('draft-recording-hours');
 
-test('recording hours renders one populated log scatter with seven labeled series and 14 source observations', async () => {
+test('recording hours renders one populated log scatter with eight labeled series and 15 source observations', async () => {
   const before = JSON.stringify(raw);
   const cleanup = await mount(React.createElement(DraftChartsSection));
   try {
@@ -27,7 +27,7 @@ test('recording hours renders one populated log scatter with seven labeled serie
     assert.equal(el.querySelectorAll('[data-copy-draft-link="metric-recording-hours"]').length, 1);
     assert.equal([...el.querySelectorAll('a')].filter(a => a.textContent === 'Direct link').length, 0);
     const points = METRIC_CHART_EVIDENCE[title].plots[0].points;
-    assert.equal(points.length, 14);
+    assert.equal(points.length, 15);
     for (const original of sourcePoints) {
       const projected = points.find(point => point.id === original.id);
       for (const [key, value] of Object.entries(original)) assert.deepEqual(projected[key], value, `${original.id}: ${key}`);
@@ -37,18 +37,18 @@ test('recording hours renders one populated log scatter with seven labeled serie
     assert.deepEqual(marks.map(n => n.dataset.sourceObservation), sourcePoints.map(p => p.id));
     const legend = [...el.querySelectorAll('[data-draft-group-legend] li')];
     assert.deepEqual(legend.map(n => n.textContent.trim()), raw.plots.map(p => p.title));
-    assert.equal(new Set(legend.map(n => n.querySelector('span').style.color)).size, 7);
+    assert.equal(new Set(legend.map(n => n.querySelector('span').style.color)).size, 8);
     assert.match(el.querySelector('.draft-plot-legend').textContent, /Log scale.*Lines connect only TUSZ releases \(overlapping corpus snapshots\); other observations remain separate/);
     const svg = el.querySelector('svg.draft-plot-svg');
     assert.equal(svg.querySelectorAll('path, polyline').length, 1, 'Only the explicit TUSZ release path; no pooled fit');
     assert.equal(svg.querySelector('polyline').dataset.observationSeries, 'tusz-releases');
     const ticks = [...svg.querySelectorAll('.draft-plot-tick')].map(n => n.textContent);
-    for (const tick of ['100', '1,000', '10,000', '100,000', '2017', '2027']) assert.ok(ticks.includes(tick), tick);
+    for (const tick of ['100', '1,000', '10,000', '100,000', '1,000,000', '2017', '2027']) assert.ok(ticks.includes(tick), tick);
     const pos = id => marks.find(n => n.dataset.sourceObservation === id);
     const y = id => Number(pos(id).getAttribute('cy'));
-    assert.ok(Math.abs((y('poyo-primate-training-2023-10-24') - y('neuralink-reported-hours-2026-10-01')) / Math.log10(50000 / 100) - 232 / 3) < 1e-9, 'shared logarithmic hours coordinates');
+    assert.ok(Math.abs((y('poyo-primate-training-2023-10-24') - y('neuralink-reported-hours-2026-10-01')) / Math.log10(50000 / 100) - 232 / 4) < 1e-9, 'shared logarithmic hours coordinates');
     const rows = [...el.querySelectorAll('tbody tr')];
-    assert.equal(rows.length, 14);
+    assert.equal(rows.length, 15);
     sourcePoints.forEach((point, i) => {
       assert.ok(rows[i].textContent.includes(point.dateLabel));
       assert.equal(rows[i].querySelector('a').href, point.sourceUrl);
@@ -92,7 +92,7 @@ test('the real page retires only the duplicate hours reference, its self-link an
     assert.match(document.querySelector('dialog .draft-plot-legend').textContent, /Log scale/);
     await click(document.querySelector('dialog .pc-modal-header button')); await settle(); await settle();
     assert.equal(document.querySelectorAll('#metric-category-3 [data-metric-tile]').length, 4);
-    for (const term of ['Neuralink', 'TUSZ', 'AJILE12', 'POYO', 'JapanEEG', 'CNeuroMod']) {
+    for (const term of ['Neuralink', 'TUSZ', 'AJILE12', 'POYO', 'JapanEEG', 'CNeuroMod', 'Meta FAIR UBM']) {
       await search(term);
       assert.equal(card().closest('[hidden]'), null, term);
       assert.equal(card().querySelectorAll('svg.draft-plot-svg').length, 1);
@@ -124,7 +124,7 @@ for (const anchor of ['neural-recording-hours', ...['draft', 'metric'].flatMap(p
       assert.deepEqual(scrolled, [], 'popup entry does not scroll the page');
       const modal = document.querySelector('dialog[open]');
       assert.ok(modal);
-      assert.equal(modal.querySelectorAll('[data-source-observation]').length, 14);
+      assert.equal(modal.querySelectorAll('[data-source-observation]').length, 15);
       assert.equal(visible('#draft-recording-hours [data-draft-preview] svg.draft-plot-svg').length, 1);
       assert.equal(document.activeElement === modal.querySelector('.pc-modal-header button'), true);
       await click(modal.querySelector('.pc-modal-header button')); await settle(); await settle();

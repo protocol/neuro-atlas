@@ -81,7 +81,7 @@ test('BrainGate T15 is one qualified non-public recording observation throughout
     const key = spec.pointKey.find(entry => entry.pointId === id);
     assert.equal(key.label, `BrainGate T15 · ${pair} · Duration basis: reported BCI-use time`);
     assert.deepEqual(key.details, [point.dateLabel, average]);
-    assert.deepEqual(key.bars.map(bar => bar.fraction), [3800 / 50000, 1 / 692]);
+    assert.deepEqual(key.bars.map(bar => bar.fraction), [3800 / 113100, 1 / 692]);
     assert.ok(key.bars.every(bar => !bar.lowerBound), 'Approximation is distinct from a strict retained-duration lower bound');
     const image = buildChartImage(spec, window.location.href);
     assert.equal(image.url, new URL('/field-velocity/neural-recording-hours-selected-datasets', window.location.href).href);
