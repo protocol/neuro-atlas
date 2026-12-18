@@ -21,7 +21,7 @@ test('reviewed China financings occur exactly once in canonical and generated da
   }
  }
  assert.equal(sources.companies.length,31);
- assert.equal(sources.rounds.length,78); // Exact November 25 source-backed additions; no historical projection.
+ assert.equal(sources.rounds.length,79); // Live inventory includes the December Gestala Pre-A.
 });
 test('China backfill keeps approximate, aggregate, check-size and timing distinctions',async()=>{
  const s=await loadFundingIndexSources('data/funding-index');

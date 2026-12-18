@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
+import { rewindAnnualReviewFile } from './helpers/annual-funding-review-delta.mjs';
 const contract = await import('./helpers/financing-copy-contract.mjs').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
@@ -89,7 +90,11 @@ test('all 53 raw byte locks reject mutations, including scientific source format
 
 test('independently pinned nonprose projection preserves types, presence, all unlisted keys and order', () => {
   assert.equal(typeof contract.projectNonprose, 'function');
-  const file = 'src/data/funding-index.json', raw = JSON.parse(read(file));
+  const file = 'src/data/funding-index.json';
+  // Exercise historical mutations at their own checkpoint. The December
+  // fixture's strict inverse is exercised independently in its current test.
+  const checkpoint = rewindAnnualReviewFile(read(file), file, true);
+  const raw = JSON.parse(checkpoint);
   const project = value => contract.projectNonprose(JSON.stringify(value), file);
   const original = project(raw);
   const prose = structuredClone(raw); prose.rounds[0].note += ' edited';
@@ -109,8 +114,8 @@ test('independently pinned nonprose projection preserves types, presence, all un
     const bad = structuredClone(raw); mutate(bad);
     assert.notEqual(project(bad), original, mutate.toString());
   }
-  assert.deepEqual(raw, JSON.parse(read(file)), 'projection does not mutate raw input');
+  assert.deepEqual(raw, JSON.parse(checkpoint), 'projection does not mutate raw input');
   const csv = 'data/funding-index/rounds.csv';
-  const canonical = read(csv).toString();
+  const canonical = rewindAnnualReviewFile(read(csv), csv, true).toString();
   assert.notEqual(contract.projectNonprose(canonical.replace('amount_usd_m', 'unlisted_amount'), csv), contract.projectNonprose(canonical, csv), 'CSV column identity is not prose');
 });

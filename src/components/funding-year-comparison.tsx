@@ -71,6 +71,14 @@ export function FundingYearComparison({ comparisons, reviewedAsOf }: { compariso
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted">Partial public coverage, not total BCI market funding. Dates come from events, announcements, or reports, not necessarily cash received. Totals exclude amounts without a reliable year or with unresolved overlap or timing.</p>
       <p className="mt-1 text-xs text-muted">Index review checkpoint: <time dateTime={reviewedAsOf}>{formatFundingDate(reviewedAsOf, "day")}</time>.</p>
+      {selected.year === 2026 && (
+        <aside aria-label="2026 market context" data-funding-market-context className="mt-3 border-l-2 border-border pl-3 text-xs leading-relaxed text-muted">
+          <p><span className="font-semibold text-foreground">2026 market context.</span>{" "}
+            <a className="underline decoration-border underline-offset-2 hover:decoration-current" href="https://theneurotechnewsletter.substack.com/p/the-neurotech-funding-review-2026">The Neurotech Newsletter’s Dec. 17 review</a>{" "}
+            reports $3.63B in disclosed private neurotech funding, including $2.55B in its broad BCI category covering retinal and prosthetic interfaces. The comparison above covers documented financing, including labeled commitments, for selected companies in this index.
+          </p>
+        </aside>
+      )}
       {[selected, previous].filter((total) => total.records.length > 0).map((total) => (
         <details className="mt-3 border-t border-border pt-3" data-funding-source-year={total.year} key={`${selected.year}/${total.year}`}>
           <summary className="w-fit cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Sources for {total.year} ({total.records.length})</summary>
