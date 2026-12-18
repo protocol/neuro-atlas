@@ -32,7 +32,7 @@ jobs:
           cache: npm
       - name: Install the committed dependency graph
         run: npm ci --no-audit --no-fund
-      - name: Verify contribution, methodology, navigation, and feedback contracts
+      - name: Verify contribution, methodology, navigation, feedback, sign-in and comment contracts
         run: >-
           node --import tsx --test --test-concurrency=2
           tests/contributor-readiness.test.mjs
@@ -41,6 +41,10 @@ jobs:
           tests/site-footer.test.mjs
           tests/ecosystem-link.test.mjs
           tests/public-data-inventory.test.mjs
+          tests/labos-sign-in.test.mjs
+          tests/chart-comments.test.mjs
+          tests/chart-comments-staging.test.mjs
+          tests/chart-comments-ui.test.mjs
       - name: Typecheck routes and application code
         run: npm run typecheck
       - name: Build the bundled application

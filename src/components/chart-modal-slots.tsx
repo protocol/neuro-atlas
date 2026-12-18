@@ -20,8 +20,8 @@ const graphViews = ["chart", "data"] as const;
 
 /** Only the primary dedicated page uses these targets. The real renderer owns
  * every evidence node, with ModalSlot's inline SSR fallback retained below. */
-export function DedicatedChartSupport({ children, heading, title, state, view, setView }: {
-  children: ReactNode; heading: ReactNode; title: string; state: string; view: ChartView; setView: (view: ChartView) => void;
+export function DedicatedChartSupport({ children, heading, title, state, view, setView, comments }: {
+  children: ReactNode; heading: ReactNode; title: string; state: string; view: ChartView; setView: (view: ChartView) => void; comments?: ReactNode;
 }) {
   const id = useId();
   const [slots, setSlots] = useState<ModalSlots>({});
@@ -61,6 +61,7 @@ export function DedicatedChartSupport({ children, heading, title, state, view, s
                   }}>{item === "chart" ? "Chart" : "Data"}</button>)}
               </div>
               <div className="graph-view-actions" data-primary-view={view} ref={slotRef("actions")} />
+              {comments && <div className="graph-view-comments">{comments}</div>}
             </div>
             <button ref={reopen} type="button" data-inspector-reopen hidden={!hidden} aria-controls={`${id}-inspector`} aria-expanded={!hidden}
               onClick={() => { focusAfterToggle.current = true; setHidden(false); }}>Sources &amp; context ↗</button>

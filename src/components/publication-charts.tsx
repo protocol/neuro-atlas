@@ -5,6 +5,7 @@ import { canonicalPerformanceAnchor } from "@/data/field-velocity-links";
 
 import React, { useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChartModal } from "@/components/chart-modal";
+import { ChartCommentsAvailability } from "@/components/comments/chart-comments";
 import { PublicationSankey } from "@/components/publication-sankey";
 import { ChartExplorationContext } from "@/components/chart-exploration-context";
 import { EmptySeries, SeriesButton, toggleSeries } from "@/components/exploration-legend";
@@ -391,6 +392,7 @@ function PublicationCard({index,snapshot,data,provenance}:{index:number;snapshot
       <DraftChartShare anchor={anchor} label={titles[index]} className="pc-share"/>
       <CardPngButton anchor={anchor} title={titles[index]} disabled={index===3&&!data.endpointTransitions}/>
     </div>
+    {!href && <ChartCommentsAvailability anchor={anchor} />}
     {(open||(!href&&exporting))&&<ChartModal id={anchor} title={titles[index]} returnFocus={trigger} offscreen={!open}><PublicationDetails key={`${anchor}:${snapshot.source.sourceHash}`} index={index} snapshot={snapshot} data={data} anchor={anchor} provenance={provenance}/></ChartModal>}
   </article>;
 }
