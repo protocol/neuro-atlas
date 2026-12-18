@@ -476,5 +476,19 @@
     "rateSource": "European Central Bank euro foreign exchange reference rates",
     "rateSourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
     "reviewedOn": "2026-11-25"
+  },
+  {
+    "sourceUrl": "https://www.gestala.com/news/32",
+    "companySlug": "gestala",
+    "currency": "CNY",
+    "amountNativeM": 300,
+    "investmentDate": null,
+    "announcedOn": "2026-12-04",
+    "dateBasis": "announcement_date",
+    "rateDate": "2026-12-04",
+    "nativePerUsd": 6.6701,
+    "rateSource": "Federal Reserve H.10",
+    "rateSourceUrl": "https://www.federalreserve.gov/releases/h10/20261207/",
+    "reviewedOn": "2026-12-18"
   }
 ]

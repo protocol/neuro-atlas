@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "baselineSha": "bd1ba85daeb0877208e608e41cc38c02b826b3b7",
+  "files": [
+    {
+      "path": "data/funding-index/rounds.csv",
+      "beforeSha256": "ee1d8b6f794a5a8bd4026b76d70a7587bcd8a6eccc1d3a9bc62759e283d404c9",
+      "afterSha256": "bc2bd4a0903f46444329f943c7142f541b50815f4c1578733091fcae8ae39a0a",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 80,
+            "afterLength": 81,
+            "edits": [
+              {
+                "beforeIndex": 79,
+                "afterIndex": 79,
+                "before": [],
+                "after": [
+                  "gestala,2026-12-04,day,Pre-A,,300,CNY,Over RMB 300m (about $45.0m floor),鸿瑞达投资;京东关联基金;顺禧基金;松青资本;典实资本,https://www.gestala.com/news/32,\"Gestala announced its third financing of 2026, a Pre-A led by 鸿瑞达投资 (Horizon Investment in the issuer’s English release), with a JD.com-affiliated fund, Shunxi Fund, Songqing Capital and existing investor DS Capital. The calculation uses the disclosed RMB 300m floor (about $45.0m at CNY 6.6701 per USD on the announcement date, from Federal Reserve H.10). The issuer also reports the round as more than US$45m. The investment date and the exact proceeds were undisclosed.\",primary,2026-12-18,announcement,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/funding-index/fx-conversions.json",
+      "beforeSha256": "0b5eef404693f6a64735391ad438483c04a9048fea807de01a8ba0ef8e9360ed",
+      "afterSha256": "88684a02a4b6ffbd5e1b0147bbd97d21b1bc732dc90bbffa1b96a1f4a1bfd6bf",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 481,
+            "afterLength": 495,
+            "edits": [
+              {
+                "beforeIndex": 478,
+                "afterIndex": 478,
+                "before": [],
+                "after": [
+                  "  },",
+                  "  {",
+                  "    \"sourceUrl\": \"https://www.gestala.com/news/32\",",
+                  "    \"companySlug\": \"gestala\",",
+                  "    \"currency\": \"CNY\",",
+                  "    \"amountNativeM\": 300,",
+                  "    \"investmentDate\": null,",
+                  "    \"announcedOn\": \"2026-12-04\",",
+                  "    \"dateBasis\": \"announcement_date\",",
+                  "    \"rateDate\": \"2026-12-04\",",
+                  "    \"nativePerUsd\": 6.6701,",
+                  "    \"rateSource\": \"Federal Reserve H.10\",",
+                  "    \"rateSourceUrl\": \"https://www.federalreserve.gov/releases/h10/20261207/\",",
+                  "    \"reviewedOn\": \"2026-12-18\""
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "7d0617439b32b797b647e6fbce4c82d21ca5babc7fcb6074bdb8c78333d7cc40",
+      "afterSha256": "8ce137bfbf97cc52c018694f05549620356f0bff5626a57fefe2a0479cc0d394",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 135,
+            "afterLength": 140,
+            "edits": [
+              {
+                "beforeIndex": 134,
+                "afterIndex": 134,
+                "before": [],
+                "after": [
+                  "Gestala,gestala,Over RMB 300m (about $45.0m floor),capital,,2026-12-04,day,\"Gestala announced a Pre-A of more than RMB 300m, its third financing of 2026 after the March Angel and July Angel+ rounds. The calculation uses the disclosed RMB 300m floor (about $45.0m at CNY 6.6701 per USD on the announcement date, from Federal Reserve H.10). The issuer also reports the round as more than US$45m. The investment date and the exact proceeds were undisclosed.\",https://www.gestala.com/news/32,bci,announcement,",
+                  "StairMed,stairmed,implantation,clinical,,2026-10-28,day,\"Wenhui Bao, published on Sina, reported that StairMed had completed 42 long-term implantations to date. October 28 is the report date; the count is cumulative.\",https://finance.sina.cn/stock/jdts/2026-10-28/detail-iniwttse3460362.d.html,bci,reported,",
+                  "ABILITY Neurotech,ability-neurotech,study authorized,clinical,,2026-05-26,day,ABILITY announced approval from the Dutch research ethics committee NedMec to start its first chronic implantation study for people with ALS at UMC Utrecht. The study will evaluate a fully implantable speech and communication interface for use at home. May 26 is the announcement date.,https://www.prnewswire.com/news-releases/ability-neurotech-receives-imdd-approval-to-start-clinical-trial-for-chronic-implantation-of-brain-computer-interface-in-als-patients-302781809.html,bci,announcement,",
+                  "ABILITY Neurotech,ability-neurotech,FIH,clinical,,2026-07-21,day,\"ABILITY announced its first human procedure at TUM University Hospital in Munich. The team recorded neural activity during surgery, in a separate short-duration study from the chronic ALS trial in Utrecht. July 21 is the announcement date.\",https://www.prnewswire.com/news-releases/ability-neurotech-announces-first-in-human-testing-for-novel-brain-computer-interface-technology-302830611.html,bci,announcement,",
+                  "Neuralink,neuralink,CMS coding announcement,clinical,,2026-12-03,day,\"CMS announced an inpatient coding update effective April 1, 2027. The final ICD-10-PCS addendum lists XNH10JC for insertion of the BCI device and X0H008C and X0H009C for single and multiple brain electrode arrays. The index names the Neuralink N1 Implant. Coverage and payment are separate decisions.\",https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-december-3-2026#_Toc247028604,bci,announcement,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/funding-index.json",
+      "beforeSha256": "687ab9e97eb2cab6c598eda900e79876d26537a85d29f33348e39ea67d04f866",
+      "afterSha256": "a8e799faf1b8bb3da9b091de2abcaf6d6c0ffb7520b588d53441fe0a91b48a37",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 0,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "rounds"
+            ],
+            "beforeLength": 78,
+            "afterLength": 79,
+            "edits": [
+              {
+                "beforeIndex": 78,
+                "afterIndex": 78,
+                "before": [],
+                "after": [
+                  {
+                    "companySlug": "gestala",
+                    "announcedOn": "2026-12-04",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "stage": "Pre-A",
+                    "amountUsdM": 44.97683692898158,
+                    "fx": {
+                      "sourceUrl": "https://www.gestala.com/news/32",
+                      "companySlug": "gestala",
+                      "currency": "CNY",
+                      "amountNativeM": 300,
+                      "investmentDate": null,
+                      "announcedOn": "2026-12-04",
+                      "dateBasis": "announcement_date",
+                      "rateDate": "2026-12-04",
+                      "nativePerUsd": 6.6701,
+                      "rateSource": "Federal Reserve H.10",
+                      "rateSourceUrl": "https://www.federalreserve.gov/releases/h10/20261207/",
+                      "reviewedOn": "2026-12-18"
+                    },
+                    "amountNativeM": 300,
+                    "currency": "CNY",
+                    "displayAmount": "Over RMB 300m (about $45.0m floor)",
+                    "investors": [
+                      "鸿瑞达投资",
+                      "京东关联基金",
+                      "顺禧基金",
+                      "松青资本",
+                      "典实资本"
+                    ],
+                    "sourceUrl": "https://www.gestala.com/news/32",
+                    "note": "Gestala announced its third financing of 2026, a Pre-A led by 鸿瑞达投资 (Horizon Investment in the issuer’s English release), with a JD.com-affiliated fund, Shunxi Fund, Songqing Capital and existing investor DS Capital. The calculation uses the disclosed RMB 300m floor (about $45.0m at CNY 6.6701 per USD on the announcement date, from Federal Reserve H.10). The issuer also reports the round as more than US$45m. The investment date and the exact proceeds were undisclosed.",
+                    "sourceKind": "primary",
+                    "reviewedOn": "2026-12-18"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "investors"
+            ],
+            "beforeLength": 328,
+            "afterLength": 333,
+            "edits": [
+              {
+                "beforeIndex": 261,
+                "afterIndex": 261,
+                "before": [],
+                "after": [
+                  {
+                    "name": "京东关联基金",
+                    "roundCount": 1,
+                    "companyCount": 1,
+                    "associatedCapitalUsdM": 44.98
+                  }
+                ]
+              },
+              {
+                "beforeIndex": 266,
+                "afterIndex": 267,
+                "before": [],
+                "after": [
+                  {
+                    "name": "典实资本",
+                    "roundCount": 1,
+                    "companyCount": 1,
+                    "associatedCapitalUsdM": 44.98
+                  }
+                ]
+              },
+              {
+                "beforeIndex": 296,
+                "afterIndex": 298,
+                "before": [],
+                "after": [
+                  {
+                    "name": "松青资本",
+                    "roundCount": 1,
+                    "companyCount": 1,
+                    "associatedCapitalUsdM": 44.98
+                  }
+                ]
+              },
+              {
+                "beforeIndex": 328,
+                "afterIndex": 331,
+                "before": [],
+                "after": [
+                  {
+                    "name": "顺禧基金",
+                    "roundCount": 1,
+                    "companyCount": 1,
+                    "associatedCapitalUsdM": 44.98
+                  },
+                  {
+                    "name": "鸿瑞达投资",
+                    "roundCount": 1,
+                    "companyCount": 1,
+                    "associatedCapitalUsdM": 44.98
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "summary",
+              "indexedRounds"
+            ],
+            "before": {
+              "exists": true,
+              "value": 78
+            },
+            "after": {
+              "exists": true,
+              "value": 79
+            }
+          },
+          {
+            "path": [
+              "summary",
+              "observedCapitalUsdM"
+            ],
+            "before": {
+              "exists": true,
+              "value": 4316.65
+            },
+            "after": {
+              "exists": true,
+              "value": 4361.63
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "31ea6e4fefa6d844d2072c78ef97567ea47a59c631d2ed6a0b5d6236ef313a0e",
+      "afterSha256": "85b9c9ef92defc7fd72f76ccff83f5161955d470a8bc0e5c496110833e2b91dd",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 133,
+            "afterLength": 138,
+            "edits": [
+              {
+                "beforeIndex": 133,
+                "afterIndex": 133,
+                "before": [],
+                "after": [
+                  {
+                    "company": "Gestala",
+                    "slug": "gestala",
+                    "activity": "Over RMB 300m (about $45.0m floor)",
+                    "stage": "capital",
+                    "amountUsdM": 44.97683692898158,
+                    "fx": {
+                      "sourceUrl": "https://www.gestala.com/news/32",
+                      "companySlug": "gestala",
+                      "currency": "CNY",
+                      "amountNativeM": 300,
+                      "investmentDate": null,
+                      "announcedOn": "2026-12-04",
+                      "dateBasis": "announcement_date",
+                      "rateDate": "2026-12-04",
+                      "nativePerUsd": 6.6701,
+                      "rateSource": "Federal Reserve H.10",
+                      "rateSourceUrl": "https://www.federalreserve.gov/releases/h10/20261207/",
+                      "reviewedOn": "2026-12-18"
+                    },
+                    "date": "2026-12-04",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Gestala announced a Pre-A of more than RMB 300m, its third financing of 2026 after the March Angel and July Angel+ rounds. The calculation uses the disclosed RMB 300m floor (about $45.0m at CNY 6.6701 per USD on the announcement date, from Federal Reserve H.10). The issuer also reports the round as more than US$45m. The investment date and the exact proceeds were undisclosed.",
+                    "sourceUrl": "https://www.gestala.com/news/32",
+                    "logo": "/logos/gestala.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "StairMed",
+                    "slug": "stairmed",
+                    "activity": "implantation",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-10-28",
+                    "datePrecision": "day",
+                    "dateBasis": "reported",
+                    "note": "Wenhui Bao, published on Sina, reported that StairMed had completed 42 long-term implantations to date. October 28 is the report date; the count is cumulative.",
+                    "sourceUrl": "https://finance.sina.cn/stock/jdts/2026-10-28/detail-iniwttse3460362.d.html",
+                    "logo": "/logos/stairmed.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "ABILITY Neurotech",
+                    "slug": "ability-neurotech",
+                    "activity": "study authorized",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-05-26",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "ABILITY announced approval from the Dutch research ethics committee NedMec to start its first chronic implantation study for people with ALS at UMC Utrecht. The study will evaluate a fully implantable speech and communication interface for use at home. May 26 is the announcement date.",
+                    "sourceUrl": "https://www.prnewswire.com/news-releases/ability-neurotech-receives-imdd-approval-to-start-clinical-trial-for-chronic-implantation-of-brain-computer-interface-in-als-patients-302781809.html",
+                    "logo": null,
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "ABILITY Neurotech",
+                    "slug": "ability-neurotech",
+                    "activity": "FIH",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-07-21",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "ABILITY announced its first human procedure at TUM University Hospital in Munich. The team recorded neural activity during surgery, in a separate short-duration study from the chronic ALS trial in Utrecht. July 21 is the announcement date.",
+                    "sourceUrl": "https://www.prnewswire.com/news-releases/ability-neurotech-announces-first-in-human-testing-for-novel-brain-computer-interface-technology-302830611.html",
+                    "logo": null,
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Neuralink",
+                    "slug": "neuralink",
+                    "activity": "CMS coding announcement",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-12-03",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "CMS announced an inpatient coding update effective April 1, 2027. The final ICD-10-PCS addendum lists XNH10JC for insertion of the BCI device and X0H008C and X0H009C for single and multiple brain electrode arrays. The index names the Neuralink N1 Implant. Coverage and payment are separate decisions.",
+                    "sourceUrl": "https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-december-3-2026#_Toc247028604",
+                    "logo": "/logos/neuralink.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "518f226befdd3cd8ee680797e7f363b8315a66753823b179821dccc1f4a60db6",
+      "afterSha256": "3a82228a9e192aa89aa960466d5bc3054a6ce3b43b0189e29b945430b6d139c8",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "datasets"
+            ],
+            "beforeLength": 62,
+            "afterLength": 63,
+            "edits": [
+              {
+                "beforeIndex": 62,
+                "afterIndex": 62,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.federalreserve.gov/releases/h10/20261207/",
+                    "Federal Reserve H.10 — December 4, 2026 yuan per U.S. dollar"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 289,
+            "afterLength": 295,
+            "edits": [
+              {
+                "beforeIndex": 289,
+                "afterIndex": 289,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.gestala.com/news/32",
+                    "Gestala — December 2026 Pre-A announcement"
+                  ],
+                  [
+                    "https://www.prnewswire.com/news-releases/ability-neurotech-receives-imdd-approval-to-start-clinical-trial-for-chronic-implantation-of-brain-computer-interface-in-als-patients-302781809.html",
+                    "ABILITY Neurotech, via PR Newswire — ethics approval for first chronic ALS implant study"
+                  ],
+                  [
+                    "https://www.prnewswire.com/news-releases/ability-neurotech-announces-first-in-human-testing-for-novel-brain-computer-interface-technology-302830611.html",
+                    "ABILITY Neurotech, via PR Newswire — first intraoperative human neural recording"
+                  ],
+                  [
+                    "https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-december-3-2026#_Toc247028604",
+                    "CMS Medicare Learning Network — December 3, 2026 announcement of April 2027 ICD-10-PCS update"
+                  ],
+                  [
+                    "https://www.cms.gov/files/zip/april-1-2027-icd-10-pcs-addendum.zip",
+                    "CMS — April 2027 ICD-10-PCS addendum (ZIP), including Neuralink N1 and BCI procedure codes"
+                  ],
+                  [
+                    "https://www.cms.gov/files/zip/april-1-2027-icd-10-pcs-order-file-long-abbreviated-titles.zip",
+                    "CMS — April 2027 ICD-10-PCS order file (ZIP), including BCI procedure-code descriptions"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "discovery"
+            ],
+            "beforeLength": 58,
+            "afterLength": 60,
+            "edits": [
+              {
+                "beforeIndex": 58,
+                "afterIndex": 58,
+                "before": [],
+                "after": [
+                  [
+                    "https://finance.sina.cn/stock/jdts/2026-10-28/detail-iniwttse3460362.d.html",
+                    "Wenhui Bao, via Sina — StairMed long-term implantation count (reporting)"
+                  ],
+                  [
+                    "https://theneurotechnewsletter.substack.com/p/the-neurotech-funding-review-2026",
+                    "The Neurotech Newsletter — 2026 funding review (external market comparison)"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

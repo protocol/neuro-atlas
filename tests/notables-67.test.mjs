@@ -42,7 +42,7 @@ test('Notables 67 is an exact five-file delta with every original byte and unrel
   const oldCanonical = parseCsv(originals['data/market-memo-q1-2026/milestones.csv']);
   assert.deepEqual(parseCsv(reviewed('data/market-memo-q1-2026/milestones.csv')).filter(row => !urls.includes(row.source_url)),oldCanonical);
   const originalFunding = JSON.parse(originals['src/data/funding-index.json']);
-  const restoredFunding = structuredClone(funding);
+  const restoredFunding = JSON.parse(reviewed('src/data/funding-index.json'));
   restoredFunding.milestones = restoredFunding.milestones.filter(row => row.sourceUrl !== urls[2]);
   restoredFunding.summary.regulatoryMilestones--;
   assert.deepEqual(restoredFunding, originalFunding, 'No financing, investor, company, amount, as-of or coverage change');

@@ -247,6 +247,10 @@
     [
       "https://www.federalreserve.gov/releases/h10/20260615/",
       "Federal Reserve H.10 — published 2026-06-15"
+    ],
+    [
+      "https://www.federalreserve.gov/releases/h10/20261207/",
+      "Federal Reserve H.10 — December 4, 2026 yuan per U.S. dollar"
     ]
   ],
   "studies": [
@@ -2495,6 +2499,30 @@
     [
       "https://www.sec.gov/Archives/edgar/data/1613103/000162828026076741/mdt-20261030.htm",
       "Medtronic 10-Q — SPR Therapeutics acquisition"
+    ],
+    [
+      "https://www.gestala.com/news/32",
+      "Gestala — December 2026 Pre-A announcement"
+    ],
+    [
+      "https://www.prnewswire.com/news-releases/ability-neurotech-receives-imdd-approval-to-start-clinical-trial-for-chronic-implantation-of-brain-computer-interface-in-als-patients-302781809.html",
+      "ABILITY Neurotech, via PR Newswire — ethics approval for first chronic ALS implant study"
+    ],
+    [
+      "https://www.prnewswire.com/news-releases/ability-neurotech-announces-first-in-human-testing-for-novel-brain-computer-interface-technology-302830611.html",
+      "ABILITY Neurotech, via PR Newswire — first intraoperative human neural recording"
+    ],
+    [
+      "https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-december-3-2026#_Toc247028604",
+      "CMS Medicare Learning Network — December 3, 2026 announcement of April 2027 ICD-10-PCS update"
+    ],
+    [
+      "https://www.cms.gov/files/zip/april-1-2027-icd-10-pcs-addendum.zip",
+      "CMS — April 2027 ICD-10-PCS addendum (ZIP), including Neuralink N1 and BCI procedure codes"
+    ],
+    [
+      "https://www.cms.gov/files/zip/april-1-2027-icd-10-pcs-order-file-long-abbreviated-titles.zip",
+      "CMS — April 2027 ICD-10-PCS order file (ZIP), including BCI procedure-code descriptions"
     ]
   ],
   "discovery": [
@@ -2729,6 +2757,14 @@
     [
       "https://neurotechnology.substack.com/p/notables-67",
       "Neurotech Futures — Notables #67 (Dec 3, 2026; discovery)"
+    ],
+    [
+      "https://finance.sina.cn/stock/jdts/2026-10-28/detail-iniwttse3460362.d.html",
+      "Wenhui Bao, via Sina — StairMed long-term implantation count (reporting)"
+    ],
+    [
+      "https://theneurotechnewsletter.substack.com/p/the-neurotech-funding-review-2026",
+      "The Neurotech Newsletter — 2026 funding review (external market comparison)"
     ]
   ],
   "ecosystems": [
