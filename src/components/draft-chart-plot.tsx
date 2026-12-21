@@ -398,10 +398,12 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       : Math.max(annotationLeft + 10, Math.min(annotationRight - 10, value));
     const order = overlaps[index].filter(other => shown.indexOf(other) < index).length;
     const side = overlaps[index].length ? (order % 2 ? 1 : -1) : (x(point.x) > (left + right) / 2 ? -1 : 1);
+    // At 2026 the down-left leader crosses the neighboring MICrONS marker.
+    const placeAbove = point.id === "malecns-neurons-2025";
     const preferred = {
-      x: boundKeyX(x(point.x) + side * 24),
+      x: boundKeyX(x(point.x) + (placeAbove ? 0 : side * 24)),
       y: Math.max(top + 10, Math.min(bottom - 10, y(point.y)
-        + (y(point.y) > (top + bottom) / 2 ? -1 : 1) * (24 + Math.floor(order / 2) * 24))),
+        + (placeAbove || y(point.y) > (top + bottom) / 2 ? -1 : 1) * (24 + Math.floor(order / 2) * 24))),
     };
     const segmentSlots = segment ? keySlots.filter(slot => slot.x >= annotationLeft + 10 && slot.x <= annotationRight - 10) : keySlots;
     const position = [preferred, ...segmentSlots]

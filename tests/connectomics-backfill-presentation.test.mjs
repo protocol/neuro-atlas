@@ -68,3 +68,23 @@ test('the actual chart export shows the Eyewire II lower bound and keeps the Neu
     assert.ok(doc.querySelector('[data-export-footer]').textContent.includes('/field-velocity/selected-published-connectomes-neuron-counts'));
   } finally { output?.window.close(); await cleanup(); }
 });
+
+test('the 2026 MaleCNS leader clears the neighboring study markers in the chart export', async () => {
+  const cleanup = await mountNeurons();
+  let output;
+  try {
+    const spec = (await whenChartRegistered(anchor)).getChart();
+    output = new JSDOM(buildChartImage(spec, window.location.href).svg, { contentType: 'image/svg+xml' });
+    const doc = output.window.document;
+    const id = 'malecns-neurons-2025';
+    const leader = doc.querySelector(`[data-annotation-leader="${id}"]`);
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(a => Number(leader.getAttribute(a)));
+    assert.ok(y2 < y1, 'Keep the 2026 MaleCNS callout above its mark and clear of MICrONS');
+    for (const mark of doc.querySelectorAll(`[data-source-observation]:not([data-source-observation="${id}"])`)) {
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map(a => Number(mark.getAttribute(a)));
+      const dx = x2 - x1, dy = y2 - y1;
+      const t = Math.max(0, Math.min(1, ((cx - x1) * dx + (cy - y1) * dy) / (dx * dx + dy * dy)));
+      assert.ok(Math.hypot(cx - x1 - t * dx, cy - y1 - t * dy) > r, mark.getAttribute('data-source-observation'));
+    }
+  } finally { output?.window.close(); await cleanup(); }
+});
