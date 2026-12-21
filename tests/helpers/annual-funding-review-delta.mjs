@@ -12,11 +12,27 @@ const isAnnual = text => /gestala\.com\/news\/32|302781809\.html|302830611\.html
 const timelineFile = 'data/market-memo-q1-2026/milestones.csv';
 const timelineHeader = 'company,nf_slug,activity,stage,amount_usd_m,date,date_precision,note,source_url,scope,date_basis,capital_treatment';
 
+// Reverse this later, independently reviewed source addition only while
+// reconstructing the frozen annual-review endpoint. Its digest checks every
+// other byte, including reordering or mutations to unrelated source rows.
+export function beforeMaleCnsStudy(raw) {
+  const doi = 'https://doi.org/10.1016/j.cell.2026.08.015';
+  if (!raw.includes(doi)) return raw;
+  const catalog = JSON.parse(raw);
+  assert.equal(JSON.stringify(catalog, null, 2) + '\n', raw);
+  assert.equal(Object.values(catalog).flat().filter(([url]) => url === doi).length, 1);
+  const index = catalog.studies.findIndex(([url]) => url === doi);
+  assert.deepEqual(catalog.studies[index], [doi, 'Berg et al. — Sexual dimorphism in the complete Drosophila male central nervous system connectome (Cell, 2026)']);
+  assert.equal(catalog.studies[index - 1][0], 'https://doi.org/10.1016/j.cell.2022.01.023');
+  catalog.studies.splice(index, 1);
+  return JSON.stringify(catalog, null, 2) + '\n';
+}
+
 // Opt in only from historical replays. An unrelated mutation remains visible
 // to its original assertion; changes to a reviewed addition fail in the inverse.
 export function rewindAnnualReviewFile(raw, file, strict = false) {
   const entry = findEntry(file);
-  const text = raw.toString();
+  const text = file === 'src/data/methodology-sources.json' ? beforeMaleCnsStudy(raw.toString()) : raw.toString();
   if (!entry || !isAnnual(text)) return raw;
   if (strict) assert.equal(sha256(text), entry.afterSha256, `${file}: exact annual-review endpoint`);
   if (entry.encoding === 'json') {

@@ -9,7 +9,7 @@ import { buildFundingYearComparisons } from '../src/lib/funding-year-comparison.
 import { FundingYearComparison } from '../src/components/funding-year-comparison.tsx';
 import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
-import { ANNUAL_REVIEW_DELTA, rewindAnnualReviewFile } from './helpers/annual-funding-review-delta.mjs';
+import { ANNUAL_REVIEW_DELTA, beforeMaleCnsStudy, rewindAnnualReviewFile } from './helpers/annual-funding-review-delta.mjs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 
 globalThis.React = React;
@@ -101,19 +101,6 @@ test('the 2026 external market benchmark sits outside the compared totals and fu
   } finally { dom.window.close(); }
 });
 
-// Rewind the later MaleCNS citation before replaying the frozen funding checkpoint.
-// The checkpoint's original digest still verifies every other byte and row.
-function beforeMaleCnsStudy(raw) {
-  const catalog = JSON.parse(raw);
-  assert.equal(JSON.stringify(catalog, null, 2) + '\n', raw);
-  const doi = 'https://doi.org/10.1016/j.cell.2026.08.015';
-  assert.equal(Object.values(catalog).flat().filter(([url]) => url === doi).length, 1);
-  const index = catalog.studies.findIndex(([url]) => url === doi);
-  assert.deepEqual(catalog.studies[index], [doi, 'Berg et al. — Sexual dimorphism in the complete Drosophila male central nervous system connectome (Cell, 2026)']);
-  assert.equal(catalog.studies[index - 1][0], 'https://doi.org/10.1016/j.cell.2022.01.023');
-  catalog.studies.splice(index, 1);
-  return JSON.stringify(catalog, null, 2) + '\n';
-}
 
 test('the scoped historical inverse reconstructs exact prior bytes and rejects changes to the reviewed additions', () => {
   assert.equal(ANNUAL_REVIEW_DELTA.baselineSha, 'bd1ba85daeb0877208e608e41cc38c02b826b3b7');
@@ -122,7 +109,7 @@ test('the scoped historical inverse reconstructs exact prior bytes and rejects c
     const current = readFileSync(new URL('../' + entry.path, import.meta.url), 'utf8');
     const raw = entry.path === 'src/data/methodology-sources.json' ? beforeMaleCnsStudy(current) : current;
     assert.equal(sha256(raw), entry.afterSha256, entry.path);
-    const prior = rewindAnnualReviewFile(raw, entry.path, true);
+    const prior = rewindAnnualReviewFile(current, entry.path, true);
     assert.equal(sha256(prior), entry.beforeSha256, entry.path);
     assert.equal(rewindAnnualReviewFile(prior, entry.path, true), prior, 'historical inputs already at their checkpoint pass through');
     const edited = raw.replaceAll(gestala, `${gestala}?unreviewed`);
@@ -135,6 +122,13 @@ test('the scoped historical inverse reconstructs exact prior bytes and rejects c
   const restored = JSON.parse(rewindAnnualReviewFile(JSON.stringify(changed, null, 2), file));
   assert.equal(restored.length, milestones.length - 5);
   assert.equal(restored[0].note, changed[0].note, 'an older mutation still reaches its own historical assertions');
+});
+
+test('the shared funding replay rejects mutations to the later MaleCNS citation', () => {
+  const file = 'src/data/methodology-sources.json';
+  const current = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  assert.throws(() => rewindAnnualReviewFile(current.replace('connectome (Cell, 2026)', 'connectome (Cell, 2025)'), file, true), assert.AssertionError);
+  assert.throws(() => rewindAnnualReviewFile(current.replace('10.1016/j.cell.2026.08.015', '10.1016/j.cell.2026.08.014'), file, true), assert.AssertionError);
 });
 
 test('the CMS source context links both the dated announcement and the actual code addendum', () => {
