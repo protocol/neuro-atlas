@@ -29,22 +29,22 @@ type ConnectomicsCheckpoint = {
 /** Selected measurements from primary papers; sheet rows identify discovery provenance. */
 export const CONNECTOMICS_BACKFILL: readonly ConnectomicsCheckpoint[] = [
   {
-    id: "malecns-neurons-2025",
+    id: "malecns-neurons-2025", // Keep the existing point identity after the publication update.
     plotId: "largest-connectome-neurons",
     family: "MaleCNS",
     species: "Drosophila melanogaster",
     region: "Adult male brain and nerve cord",
     imagingMethod: "Enhanced focused ion beam scanning electron microscopy (FIB-SEM)",
-    scope: "Proofread and annotated neurons across the central nervous system, including sensory axons.",
+    scope: "Proofread and annotated neurons across the central nervous system, including sensory axons. MaleCNS v0.9 was first released in October 2025.",
     group: "Adult male fly CNS",
     annotation: "MaleCNS · adult male fly CNS",
     sheetRow: 115,
-    sourceVersion: "preprint v2",
-    sourceDate: "2025-10-30",
-    sourceUrl: "https://www.biorxiv.org/content/10.1101/2025.10.09.680999v2.full",
-    sourceTitle: "Berg et al. · MaleCNS (bioRxiv v2)",
-    quote: "In total, we identified, proofread and annotated 166,691 neurons (including sensory axons) across the entire volume",
-    value: 166691,
+    sourceVersion: "Cell publication",
+    sourceDate: "2026-09-03",
+    sourceUrl: "https://doi.org/10.1016/j.cell.2026.08.015",
+    sourceTitle: "Berg et al. · MaleCNS (Cell)",
+    quote: "In total, we identified, proofread, and annotated 166,700 neurons (including sensory axons) across the entire volume",
+    value: 166700,
     unit: "neurons",
   },
   {
