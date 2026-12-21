@@ -45,7 +45,18 @@ export function withoutConnectomicsBackfill(evidence) {
   const plots = Object.values(restored).flatMap(entry => entry.plots);
   for (const change of delta.backfill.points) {
     const plot = one(plots, change.plotId);
-    assert.deepEqual(one(plot.points, change.point.id), change.point, `${change.point.id}: exact PR129 checkpoint`);
+    const checkpoint = change.point.id === 'malecns-neurons-2025' ? {
+      ...change.point,
+      x: 2026,
+      y: 166700,
+      exportAnnotation: 'MaleCNS · adult male fly CNS · 2026 Cell publication · 166,700 neurons',
+      dateLabel: '2026-09-03 · Cell publication',
+      sourceUrl: 'https://doi.org/10.1016/j.cell.2026.08.015',
+      sourceTitle: 'Berg et al. · MaleCNS (Cell)',
+      quote: 'In total, we identified, proofread, and annotated 166,700 neurons (including sensory axons) across the entire volume',
+      note: 'Adult male brain and nerve cord (Drosophila melanogaster). Enhanced focused ion beam scanning electron microscopy (FIB-SEM). Proofread and annotated neurons across the central nervous system, including sensory axons. MaleCNS v0.9 was first released in October 2025. EM Datasets row 115.',
+    } : change.point;
+    assert.deepEqual(one(plot.points, change.point.id), checkpoint, `${change.point.id}: exact approved checkpoint`);
     plot.points = plot.points.filter(point => point.id !== change.point.id);
   }
   for (const change of delta.backfill.plots) restoreFields(one(plots, change.id), change);

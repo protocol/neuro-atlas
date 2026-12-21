@@ -7,16 +7,18 @@ const plots = Object.values(METRIC_CHART_EVIDENCE).flatMap(evidence => evidence.
 const plot = id => plots.find(item => item.id === id);
 const neurons = plot('largest-connectome-neurons');
 const neuronPoint = id => neurons.points.find(point => point.id === id);
-const maleUrl = 'https://www.biorxiv.org/content/10.1101/2025.10.09.680999v2.full';
+const maleUrl = 'https://doi.org/10.1016/j.cell.2026.08.015';
 const eyewireUrl = 'https://www.biorxiv.org/content/10.64898/2026.05.28.727403v1';
 
-test('MaleCNS is a 2025 proofread and annotated CNS neuron checkpoint', () => {
+test('MaleCNS plots the peer-reviewed Cell count once, in its publication year', () => {
   const point = neuronPoint('malecns-neurons-2025');
   assert.ok(point, 'Missing the MaleCNS neuron checkpoint');
-  assert.deepEqual([point.x, point.y, point.qualifier, point.sourceUrl], [2025, 166691, undefined, maleUrl]);
-  assert.match(point.dateLabel, /2025-10-30 · preprint v2/);
-  assert.match(point.quote, /identified, proofread and annotated 166,691 neurons \(including sensory axons\)/);
-  assert.match(point.note, /brain and nerve cord.*electron microscopy.*proofread.*sensory axons.*row 115/i);
+  assert.equal(neurons.points.filter(point => point.label === 'MaleCNS').length, 1);
+  assert.deepEqual([point.x, point.y, point.qualifier, point.sourceUrl], [2026, 166700, undefined, maleUrl]);
+  assert.equal(point.dateLabel, '2026-09-03 · Cell publication');
+  assert.equal(point.quote, 'In total, we identified, proofread, and annotated 166,700 neurons (including sensory axons) across the entire volume');
+  assert.match(point.note, /brain and nerve cord.*electron microscopy.*proofread.*sensory axons.*October 2025.*row 115/i);
+  assert.equal(point.exportAnnotation, 'MaleCNS · adult male fly CNS · 2026 Cell publication · 166,700 neurons');
 });
 
 test('Eyewire II is a derived lower bound across three adult mouse retinal classes', () => {
@@ -31,7 +33,7 @@ test('Eyewire II is a derived lower bound across three adult mouse retinal class
 
 test('recent catalog records retain dataset identity, exact evidence and sheet row separately', () => {
   for (const [id, family, species, region, row, date, version] of [
-    ['malecns-neurons-2025', 'MaleCNS', 'Drosophila melanogaster', 'Adult male brain and nerve cord', 115, '2025-10-30', 'preprint v2'],
+    ['malecns-neurons-2025', 'MaleCNS', 'Drosophila melanogaster', 'Adult male brain and nerve cord', 115, '2026-09-03', 'Cell publication'],
     ['eyewire-ii-neurons-2026', 'Eyewire II', 'Mus musculus', 'Adult mouse retina', 124, '2026-06-01', 'preprint v1'],
   ]) {
     const record = CONNECTOMICS_BACKFILL.find(item => item.id === id);
