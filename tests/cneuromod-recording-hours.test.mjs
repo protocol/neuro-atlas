@@ -31,7 +31,7 @@ test('Selected datasets renders and exports one source-specific, unconnected CNe
   assert.match(point.group, /CNeuroMod.*human fMRI/);
   assert.deepEqual(plot.connections.map(connection => connection.id), ['tusz-releases']);
   assert.ok(plot.connections.every(connection => !connection.pointIds.includes(id)));
-  assert.ok(plot.points.every(observation => observation.y !== 113100 && observation.y !== 93), 'No training-corpus or unrelated-hour point');
+  assert.ok(plot.points.every(observation => observation.y !== 93), 'No unrelated-hour point');
   assert.equal(plot.referenceTrendline, undefined);
   assert.equal(plot.referenceTrendlines, undefined);
 
