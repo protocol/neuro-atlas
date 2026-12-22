@@ -101,11 +101,26 @@ test('the 2026 external market benchmark sits outside the compared totals and fu
   } finally { dom.window.close(); }
 });
 
+// Rewind the later MaleCNS citation before replaying the frozen funding checkpoint.
+// The checkpoint's original digest still verifies every other byte and row.
+function beforeMaleCnsStudy(raw) {
+  const catalog = JSON.parse(raw);
+  assert.equal(JSON.stringify(catalog, null, 2) + '\n', raw);
+  const doi = 'https://doi.org/10.1016/j.cell.2026.08.015';
+  assert.equal(Object.values(catalog).flat().filter(([url]) => url === doi).length, 1);
+  const index = catalog.studies.findIndex(([url]) => url === doi);
+  assert.deepEqual(catalog.studies[index], [doi, 'Berg et al. — Sexual dimorphism in the complete Drosophila male central nervous system connectome (Cell, 2026)']);
+  assert.equal(catalog.studies[index - 1][0], 'https://doi.org/10.1016/j.cell.2022.01.023');
+  catalog.studies.splice(index, 1);
+  return JSON.stringify(catalog, null, 2) + '\n';
+}
+
 test('the scoped historical inverse reconstructs exact prior bytes and rejects changes to the reviewed additions', () => {
   assert.equal(ANNUAL_REVIEW_DELTA.baselineSha, 'bd1ba85daeb0877208e608e41cc38c02b826b3b7');
   assert.equal(ANNUAL_REVIEW_DELTA.files.length, 6);
   for (const entry of ANNUAL_REVIEW_DELTA.files) {
-    const raw = readFileSync(new URL('../' + entry.path, import.meta.url), 'utf8');
+    const current = readFileSync(new URL('../' + entry.path, import.meta.url), 'utf8');
+    const raw = entry.path === 'src/data/methodology-sources.json' ? beforeMaleCnsStudy(current) : current;
     assert.equal(sha256(raw), entry.afterSha256, entry.path);
     const prior = rewindAnnualReviewFile(raw, entry.path, true);
     assert.equal(sha256(prior), entry.beforeSha256, entry.path);

@@ -4,8 +4,6 @@ import React from 'react';
 import { JSDOM } from 'jsdom';
 import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
 import { DraftChartPanel } from '../src/components/draft-chart-panel.tsx';
-import { FieldVelocityGraphDetail } from '../src/components/field-velocity-graph.tsx';
-import { fieldVelocityGraph } from '../src/data/field-velocity-links.ts';
 import { whenChartRegistered } from '../src/lib/chart-export-api.ts';
 import { buildChartImage } from '../src/lib/chart-export.ts';
 import { mount } from './modal-helpers.mjs';
@@ -71,33 +69,22 @@ test('the actual chart export shows the Eyewire II lower bound and keeps the Neu
   } finally { output?.window.close(); await cleanup(); }
 });
 
-test('the standalone neuron chart and its exported image key identify the existing MICrONS point', async () => {
-  const entry = fieldVelocityGraph(anchor);
-  const cleanup = await mount(React.createElement(FieldVelocityGraphDetail, { entry }), '', win => {
-    win.history.replaceState({}, '', `/field-velocity/${entry.slug}`);
-  });
+test('the 2026 MaleCNS leader clears the neighboring study markers in the chart export', async () => {
+  const cleanup = await mountNeurons();
   let output;
   try {
     const spec = (await whenChartRegistered(anchor)).getChart();
-    const point = spec.svg.querySelector('[data-source-observation="microns-neurons"]');
-    assert.ok(point, 'Retain the existing MICrONS source mark');
-    const badge = spec.svg.querySelector('[data-annotation-key="microns-neurons"] text')?.textContent;
-    assert.match(badge ?? '', /^\d+$/, 'Label MICrONS even when it does not overlap a neighboring point');
-    const leader = spec.svg.querySelector('[data-annotation-leader="microns-neurons"]');
-    for (const axis of ['x', 'y']) assert.equal(leader.getAttribute(`${axis}1`), point.getAttribute(`c${axis}`));
-    const maleCnsLeader = spec.svg.querySelector('[data-annotation-leader="malecns-neurons-2025"]');
-    assert.ok(Number(maleCnsLeader.getAttribute('y2')) < Number(maleCnsLeader.getAttribute('y1'))
-      && Number(leader.getAttribute('y2')) > Number(leader.getAttribute('y1')),
-      'Same-year MaleCNS and MICrONS leaders fan away from each other');
-    const label = 'MICrONS · partial mouse visual cortex · 2025 · 84,035 individually segmented neurons';
-    assert.equal(document.querySelector('[data-point-annotation="microns-neurons"]')?.textContent, `${badge}${label}`);
-
     output = new JSDOM(buildChartImage(spec, window.location.href).svg, { contentType: 'image/svg+xml' });
-    const exported = output.window.document;
-    assert.equal(exported.querySelector('[data-annotation-key="microns-neurons"] text')?.textContent, badge);
-    const key = [...exported.querySelectorAll('[data-export-point-key-entry]')].map(row =>
-      [...row.querySelectorAll('text')].map(line => line.textContent).join(' '));
-    assert.deepEqual(key.filter(row => row.includes('MICrONS')), [`${badge}. ${label}`]);
-    assert.equal(exported.querySelectorAll('[data-source-observation]').length, neurons.points.length);
+    const doc = output.window.document;
+    const id = 'malecns-neurons-2025';
+    const leader = doc.querySelector(`[data-annotation-leader="${id}"]`);
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(a => Number(leader.getAttribute(a)));
+    assert.ok(y2 < y1, 'Keep the 2026 MaleCNS callout above its mark and clear of MICrONS');
+    for (const mark of doc.querySelectorAll(`[data-source-observation]:not([data-source-observation="${id}"])`)) {
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map(a => Number(mark.getAttribute(a)));
+      const dx = x2 - x1, dy = y2 - y1;
+      const t = Math.max(0, Math.min(1, ((cx - x1) * dx + (cy - y1) * dy) / (dx * dx + dy * dy)));
+      assert.ok(Math.hypot(cx - x1 - t * dx, cy - y1 - t * dy) > r, mark.getAttribute('data-source-observation'));
+    }
   } finally { output?.window.close(); await cleanup(); }
 });

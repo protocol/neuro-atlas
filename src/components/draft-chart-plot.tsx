@@ -380,22 +380,12 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     right, top: ref.labelY - CHART_PRESENTATION.labelFontSize - 3, bottom: ref.labelY + 3,
   })), ...(showSensory ? [{ left, right, top: sensoryLabelY - 16, bottom: y(humanRetinalScenario) }] : [])];
   const referenceLabelRegions = benchmarkLabelRegions;
-  type Position = { x: number; y: number };
-  const placedKeys: (Position & { mark: Position })[] = [];
+  const placedKeys: { x: number; y: number }[] = [];
   const keySlotStep = referenceLabelRegions.length ? 12 : 24;
   const keySlots = Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>
     Array.from({ length: Math.floor((bottom - top - 24) / keySlotStep) + 1 }, (_, row) => ({ x: left + 12 + column * keySlotStep, y: top + 12 + row * keySlotStep }))).flat();
-  const micronsIndex = plot.id === "largest-connectome-neurons" ? shown.findIndex(point => point.id === "microns-neurons") : -1;
-  const needsMicronsCallout = micronsIndex >= 0 && !overlaps[micronsIndex].length && !shown[micronsIndex].annotation?.trim();
-  const annotationOrder = shown.map((_, index) => index);
-  // Preserve the existing layout when overlap has already given MICrONS a callout.
-  if (needsMicronsCallout) annotationOrder.push(...annotationOrder.splice(micronsIndex, 1));
-  const annotations = annotationOrder.flatMap(index => {
-    const point = shown[index];
-    // Keep this published study named in the chart and PNG even when its marker is isolated.
-    const micronsKey = index === micronsIndex
-      ? `MICrONS · partial mouse visual cortex · ${point.x} · ${qualifiedValue(point)} individually segmented neurons` : "";
-    const text = point.annotation?.trim() || micronsKey || (overlaps[index].length
+  const annotations = shown.flatMap((point, index) => {
+    const text = point.annotation?.trim() || (overlaps[index].length
       ? [point.label, point.group, qualifiedValue(point)].filter(Boolean).join(" · ") : "");
     if (!text) return [];
     // Keep callouts and their leaders in the observation's own linear segment;
@@ -408,36 +398,24 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       : Math.max(annotationLeft + 10, Math.min(annotationRight - 10, value));
     const order = overlaps[index].filter(other => shown.indexOf(other) < index).length;
     const side = overlaps[index].length ? (order % 2 ? 1 : -1) : (x(point.x) > (left + right) / 2 ? -1 : 1);
-    // MaleCNS and MICrONS share a year. Route the higher point's label above it
-    // so the two leaders don't cross as the right-hand cluster compresses.
-    const upperNeighbor = needsMicronsCallout && point.id === "malecns-neurons-2025";
+    // At 2026 the down-left leader crosses the neighboring MICrONS marker.
+    const placeAbove = point.id === "malecns-neurons-2025";
     const preferred = {
-      x: boundKeyX(x(point.x) + (upperNeighbor ? 0 : side * 24)),
+      x: boundKeyX(x(point.x) + (placeAbove ? 0 : side * 24)),
       y: Math.max(top + 10, Math.min(bottom - 10, y(point.y)
-        + (upperNeighbor || y(point.y) > (top + bottom) / 2 ? -1 : 1) * (24 + Math.floor(order / 2) * 24))),
+        + (placeAbove || y(point.y) > (top + bottom) / 2 ? -1 : 1) * (24 + Math.floor(order / 2) * 24))),
     };
     const segmentSlots = segment ? keySlots.filter(slot => slot.x >= annotationLeft + 10 && slot.x <= annotationRight - 10) : keySlots;
-    const slots = [preferred, ...segmentSlots]
-      .sort((a, b) => Math.hypot(a.x - preferred.x, a.y - preferred.y) - Math.hypot(b.x - preferred.x, b.y - preferred.y));
-    const clearsMarksAndBadges = (candidate: Position) => placedKeys.every(other => Math.abs(candidate.x - other.x) >= 23 || Math.abs(candidate.y - other.y) >= 23)
+    const position = [preferred, ...segmentSlots]
+      .sort((a, b) => Math.hypot(a.x - preferred.x, a.y - preferred.y) - Math.hypot(b.x - preferred.x, b.y - preferred.y))
+      .find(candidate => placedKeys.every(other => Math.abs(candidate.x - other.x) >= 23 || Math.abs(candidate.y - other.y) >= 23)
         && referenceLabelRegions.every(region => candidate.x + 12 < region.left || candidate.x - 12 > region.right
           || candidate.y + 12 < region.top || candidate.y - 12 > region.bottom)
         && shown.every((other, otherIndex) => Math.hypot(
           Math.max(0, Math.abs(candidate.x - x(other.x)) - 10),
           Math.max(0, Math.abs(candidate.y - y(other.y)) - 10),
-        ) >= markerRadius(otherIndex) + 3);
-    const mark = { x: x(point.x), y: y(point.y) };
-    const distanceToLeader = (p: Position, start: Position, end: Position) => {
-      const dx = end.x - start.x, dy = end.y - start.y;
-      const t = Math.max(0, Math.min(1, ((p.x - start.x) * dx + (p.y - start.y) * dy) / (dx * dx + dy * dy || 1)));
-      return Math.hypot(p.x - start.x - t * dx, p.y - start.y - t * dy);
-    };
-    // Give the added leader a clear path through the late-year cluster without moving existing keys.
-    const clearMicronsSlot = needsMicronsCallout && index === micronsIndex ? slots.find(candidate => clearsMarksAndBadges(candidate)
-      && placedKeys.every(other => distanceToLeader(other, mark, candidate) > 16 && distanceToLeader(candidate, other.mark, other) > 16)
-      && shown.every((other, i) => i === index || distanceToLeader({ x: x(other.x), y: y(other.y) }, mark, candidate) >= markerRadius(i))) : undefined;
-    const position = clearMicronsSlot ?? slots.find(clearsMarksAndBadges) ?? preferred;
-    placedKeys.push({ ...position, mark });
+        ) >= markerRadius(otherIndex) + 3)) ?? preferred;
+    placedKeys.push(position);
     return [{ point, text, ...position }];
   });
   const annotationNumbers = new Map(annotations.map(({ point }, index) => [point.id, index + 1]));
