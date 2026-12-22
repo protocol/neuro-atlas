@@ -48,7 +48,7 @@ for (const fixture of [PR144_NEURON_MAIN_INTEGRATION, PR144_COPY_RUNTIME_DELTA])
 // Rewind only the two exact presentation files to the immediate pre-label
 // revision. The older PR144 archive and all original goldens remain unchanged.
 const studyLabelText = readFileSync(new URL('../fixtures/connectome-study-label-runtime-delta.json', import.meta.url), 'utf8');
-assert.equal(sha256(studyLabelText), '8adc2def28d5f926ab9485d335229d5e71413066f7d5372ac4035f3ed117c298');
+assert.equal(sha256(studyLabelText), 'a018cd69f2a5b5a87be8dfa4507669627dbc792db44fd67ae56449c812b2888e');
 export const CONNECTOME_STUDY_LABEL_DELTA = validateReviewedFilesFixture(JSON.parse(studyLabelText));
 assert.equal(CONNECTOME_STUDY_LABEL_DELTA.baselineSha, 'c23c6f2eb207378ac985df558952ea834a70ca3c');
 assert.deepEqual(CONNECTOME_STUDY_LABEL_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/lib/chart-export.ts']);

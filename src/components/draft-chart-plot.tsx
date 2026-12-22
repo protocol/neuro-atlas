@@ -616,11 +616,11 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         {...(!preview ? inspectProps(point) : {})}
       />)}
     </svg></InspectorPlot>
-    {studyScope && <p data-study-scope-mobile className="draft-plot-qualifications md:hidden">{studyScope}</p>}
     {referenceControls && <div className="brain-scale-controls">
       <button type="button" role="switch" data-neuron-reference-toggle aria-checked={referencesEnabled}
         onClick={() => { tooltip.clear(); setReferencesEnabled(enabled => !enabled); }}><span className="brain-scale-switch" aria-hidden="true" />Whole-brain references</button>
     </div>}
+    {studyScope && <p data-study-scope-mobile className="draft-plot-qualifications md:hidden">{studyScope}</p>}
     {!preview && acquisition && <p className="draft-plot-qualifications" data-acquisition-scope>Historical acquisition-efficiency estimates at each method’s resolution, scope and cost definition.</p>}
     {!preview && plot.id === "acquisition-economics" && <p className="draft-plot-qualifications">{acquisition && acquisitionMetric === "dollars-per-voxel" ? "SI dollar ticks: n$ = nanodollars · p$ = picodollars · f$ = femtodollars · a$ = attodollars" : acquisition ? "M = million · B = billion · T = trillion · Q = quadrillion; scientific notation above 10¹⁵" : "M = million · B = billion · T = trillion · Q = quadrillion"}</p>}
 

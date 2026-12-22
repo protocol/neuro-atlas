@@ -5,7 +5,7 @@
     {
       "path": "src/components/draft-chart-plot.tsx",
       "beforeSha256": "717c2fb1647e5c8b70303d24cb13c655ffdf79e0604991791502875439871c17",
-      "afterSha256": "1d89eb64fc5b923c7868391620409b45b3d9be44aad60d8b068f0a0bbe68f906",
+      "afterSha256": "1187a6e84c0a2fcabab3df40370a2588104ee52677440510da78df6c11a3a5ee",
       "encoding": "lines",
       "delta": {
         "version": 1,
@@ -155,8 +155,8 @@
                 ]
               },
               {
-                "beforeIndex": 577,
-                "afterIndex": 618,
+                "beforeIndex": 581,
+                "afterIndex": 622,
                 "before": [],
                 "after": [
                   "    {studyScope && <p data-study-scope-mobile className=\"draft-plot-qualifications md:hidden\">{studyScope}</p>}"
