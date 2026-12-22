@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "baselineSha": "c23c6f2eb207378ac985df558952ea834a70ca3c",
+  "files": [
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "717c2fb1647e5c8b70303d24cb13c655ffdf79e0604991791502875439871c17",
+      "afterSha256": "1187a6e84c0a2fcabab3df40370a2588104ee52677440510da78df6c11a3a5ee",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 794,
+            "afterLength": 836,
+            "edits": [
+              {
+                "beforeIndex": 155,
+                "afterIndex": 155,
+                "before": [],
+                "after": [
+                  "// Presentation-only names and offsets for the crowded connectome studies.",
+                  "// Every leader starts at its original source coordinate.",
+                  "const CONNECTOME_STUDY_LABELS: Record<string, readonly [name: string, dx: number, dy: number]> = {",
+                  "  \"white-1986-canonical-neurons\": [\"White (C. elegans)\", 11, 0],",
+                  "  \"helmstaedter-2013-retina-neurons\": [\"Helmstaedter (retina)\", -14, 8],",
+                  "  \"lee-reid-2016-neuronal-targets\": [\"Lee/Reid V1 targets\", 12, 6],",
+                  "  \"ryan-2016-ciona-cns-neurons\": [\"Ryan (Ciona)\", -13, 0],",
+                  "  \"hemibrain-neurons\": [\"Hemibrain\", -16, -2],",
+                  "  \"larval-brain-neurons\": [\"Larval fly brain\", -15, -4],",
+                  "  \"flywire-neurons\": [\"FlyWire\", -27, -9],",
+                  "  \"microns-neurons\": [\"MICrONS\", -26, -1],",
+                  "  \"malecns-neurons-2025\": [\"MaleCNS\", -8, -35],",
+                  "  \"eyewire-ii-neurons-2026\": [\"Eyewire II\", -20, 16],",
+                  "};",
+                  "const CONNECTOME_SCOPE = \"Selected whole brains, CNS maps, and partial reconstructions.\";",
+                  ""
+                ]
+              },
+              {
+                "beforeIndex": 236,
+                "afterIndex": 252,
+                "before": [],
+                "after": [
+                  "  const directStudies = !preview && plot.id === \"largest-connectome-neurons\";"
+                ]
+              },
+              {
+                "beforeIndex": 271,
+                "afterIndex": 288,
+                "before": [
+                  "  const plotHeight = anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232"
+                ],
+                "after": [
+                  "  const plotHeight = directStudies ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232"
+                ]
+              },
+              {
+                "beforeIndex": 339,
+                "afterIndex": 356,
+                "before": [
+                  "  const height = baseHeight + (energyAxis ? breakNote.length * 16 + 12 : 0);"
+                ],
+                "after": [
+                  "  const eyewire = directStudies ? shown.find(point => point.id === \"eyewire-ii-neurons-2026\") : undefined;",
+                  "  const preprintVersion = eyewire?.dateLabel.match(/\\bpreprint\\b.*$/i)?.[0];",
+                  "  const studyScope = directStudies ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : \"\"}` : \"\";",
+                  "  const studyScopeLines = studyScope ? wrapLabel(studyScope, width - 8) : [];",
+                  "  const height = baseHeight + studyScopeLines.length * 16 + (energyAxis ? breakNote.length * 16 + 12 : 0);"
+                ]
+              },
+              {
+                "beforeIndex": 384,
+                "afterIndex": 405,
+                "before": [
+                  "  const keySlots = Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>"
+                ],
+                "after": [
+                  "  const keySlots = directStudies ? [] : Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>"
+                ]
+              },
+              {
+                "beforeIndex": 386,
+                "afterIndex": 407,
+                "before": [
+                  "  const annotations = shown.flatMap((point, index) => {"
+                ],
+                "after": [
+                  "  const annotations = directStudies ? [] : shown.flatMap((point, index) => {"
+                ]
+              },
+              {
+                "beforeIndex": 421,
+                "afterIndex": 442,
+                "before": [],
+                "after": [
+                  "  const studyLabels = directStudies ? shown.map((point, index) => {",
+                  "    const [name, dx, dy] = CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12];",
+                  "    const markX = x(point.x), markY = y(point.y);",
+                  "    return { point, name: point.qualifier ? `${name} ${qualifiedValue(point)}` : name,",
+                  "      markX, markY, labelX: markX + dx, labelY: markY + dy, side: Math.sign(dx),",
+                  "      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 };",
+                  "  }) : [];"
+                ]
+              },
+              {
+                "beforeIndex": 452,
+                "afterIndex": 480,
+                "before": [
+                  "      legend: exportLegend,"
+                ],
+                "after": [
+                  "      legend: directStudies ? undefined : exportLegend,"
+                ]
+              },
+              {
+                "beforeIndex": 460,
+                "afterIndex": 488,
+                "before": [
+                  "      })) : plot.exportPointKey ? annotations.map(({ point, text }, index) => ({"
+                ],
+                "after": [
+                  "      })) : !directStudies && plot.exportPointKey ? annotations.map(({ point, text }, index) => ({"
+                ]
+              },
+              {
+                "beforeIndex": 463,
+                "afterIndex": 491,
+                "before": [
+                  "      pointKeyNote: recordingPoints.length ? \"Recording coverage · counts matched to each dataset/release; releases overlap\" : plot.exportPointKey ? plot.exportPointKeyNote : undefined,"
+                ],
+                "after": [
+                  "      pointKeyNote: recordingPoints.length ? \"Recording coverage · counts matched to each dataset/release; releases overlap\" : !directStudies && plot.exportPointKey ? plot.exportPointKeyNote : undefined,"
+                ]
+              },
+              {
+                "beforeIndex": 570,
+                "afterIndex": 598,
+                "before": [],
+                "after": [
+                  "      {directStudies && <g>",
+                  "        {studyLabels.filter(label => label.leader).map(({ point, markX, markY, labelX, labelY }) =>",
+                  "          <line key={point.id} data-annotation-leader={point.id} x1={markX} y1={markY} x2={labelX} y2={labelY}",
+                  "            stroke={groupColor(point)} strokeWidth={1} vectorEffect=\"non-scaling-stroke\" pointerEvents=\"none\" aria-hidden=\"true\" />)}",
+                  "        {studyLabels.map(({ point, name, labelX, labelY, side, leader }) =>",
+                  "          <text key={point.id} data-study-label={point.id} x={labelX + (leader ? side * 4 : 0)} y={labelY + 4}",
+                  "            textAnchor={side < 0 ? \"end\" : \"start\"} fontSize={13} fontWeight={600} fill=\"var(--foreground)\"",
+                  "            stroke=\"var(--surface)\" strokeWidth={3} paintOrder=\"stroke\" pointerEvents=\"bounding-box\" style={{ cursor: \"pointer\" }}",
+                  "            {...inspectProps(point)} tabIndex={-1}>{name}</text>)}",
+                  "      </g>}",
+                  "      {directStudies && <g className=\"hidden md:block\"><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill=\"var(--muted)\">",
+                  "        {studyScopeLines.map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < studyScopeLines.length - 1 ? \" \" : \"\"}</tspan>)}",
+                  "      </text></g>}"
+                ]
+              },
+              {
+                "beforeIndex": 581,
+                "afterIndex": 622,
+                "before": [],
+                "after": [
+                  "    {studyScope && <p data-study-scope-mobile className=\"draft-plot-qualifications md:hidden\">{studyScope}</p>}"
+                ]
+              },
+              {
+                "beforeIndex": 614,
+                "afterIndex": 656,
+                "before": [
+                  "    {legend.length > 0 && <ul className=\"draft-group-legend\" data-draft-group-legend aria-label=\"Observation scopes\">{legend.map(entry => {"
+                ],
+                "after": [
+                  "    {!directStudies && legend.length > 0 && <ul className=\"draft-group-legend\" data-draft-group-legend aria-label=\"Observation scopes\">{legend.map(entry => {"
+                ]
+              },
+              {
+                "beforeIndex": 655,
+                "afterIndex": 697,
+                "before": [
+                  "    {plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>"
+                ],
+                "after": [
+                  "    {!directStudies && plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/lib/chart-export.ts",
+      "beforeSha256": "cc5985eaf92d91d7122dec436918fdcaba860aef4b7b10f44137829bd0bd787d",
+      "afterSha256": "79169209f0b5f483dbb1466f1f5c859156a016c03e0dc8fd19a3f63a1491b51f",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 454,
+            "afterLength": 454,
+            "edits": [
+              {
+                "beforeIndex": 133,
+                "afterIndex": 133,
+                "before": [
+                  "    if (attributes.has(attr.name) || /^data-(source-observation|curve-point|value|trend-point|date|term|target-line|extrapolation-line|confidence|under-indexed|annotation-key|annotation-leader)$/.test(attr.name)) result.setAttribute(attr.name, attr.value);"
+                ],
+                "after": [
+                  "    if (attributes.has(attr.name) || /^data-(source-observation|curve-point|value|trend-point|date|term|target-line|extrapolation-line|confidence|under-indexed|annotation-key|annotation-leader|study-label|study-scope)$/.test(attr.name)) result.setAttribute(attr.name, attr.value);"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

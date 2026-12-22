@@ -1,0 +1,130 @@
+[
+  {
+    "case": "desktop",
+    "refs": 0,
+    "png": [
+      2400,
+      2238
+    ],
+    "widths": [
+      735,
+      735,
+      1425,
+      1440
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "desktop-refs-on",
+    "refs": 3,
+    "png": [
+      2400,
+      2238
+    ],
+    "widths": [
+      735,
+      735,
+      1425,
+      1440
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "tablet",
+    "refs": 0,
+    "png": [
+      2400,
+      2390
+    ],
+    "widths": [
+      671,
+      671,
+      1009,
+      1024
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "tablet-refs-on",
+    "refs": 3,
+    "png": [
+      2400,
+      2390
+    ],
+    "widths": [
+      671,
+      671,
+      1009,
+      1024
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "mobile-390",
+    "refs": 0,
+    "png": [
+      2400,
+      2794
+    ],
+    "widths": [
+      560,
+      309,
+      375,
+      390
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "mobile-390-refs-on",
+    "refs": 3,
+    "png": [
+      2400,
+      2794
+    ],
+    "widths": [
+      560,
+      309,
+      375,
+      390
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "mobile-320",
+    "refs": 0,
+    "png": [
+      2400,
+      2794
+    ],
+    "widths": [
+      560,
+      239,
+      305,
+      320
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  },
+  {
+    "case": "mobile-320-refs-on",
+    "refs": 3,
+    "png": [
+      2400,
+      2794
+    ],
+    "widths": [
+      560,
+      239,
+      305,
+      320
+    ],
+    "labelCount": 10,
+    "sourceCount": 10
+  }
+]
