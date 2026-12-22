@@ -1,0 +1,9 @@
+# Direct study labels — selected published connectomes
+
+**Runtime:** `d8c44edfdfc939cb426c1ce1bc924e0c5fc6a338`. Production build, `/neuro-atlas` mount, loopback Chrome. No production or article deployment was changed.
+
+- The expanded chart and PNG identify all ten observations without a numbered key or long color legend. The visible Eyewire II preprint status, Eyewire II lower bound, Hemibrain approximation, source records, reference toggle, marker domains, and compact card are preserved.
+- Native replay covers 1440, 1024, 390, and 320 CSS pixels, with and without whole-brain reference lines. It checks label/mark clearance, same source marks in the on-site SVG and native PNG input, the stationary scope note on phones, and all eight native downloads. The desktop copy boundary exposed only PNG, pixel-equal to Download PNG. A native click on MICrONS opens the associated 84,035-neuron source readout. Phone dimensions are browser-emulated.
+- `desktop.png` and `mobile-panned.png` are the mounted site, not renders. `mobile-refs-on.png` is a native PNG from the 390px references-on view and includes the local-origin footer. `year-in-review-connectomes.png` is the article candidate from the native desktop PNG source SVG, with only the footer URL set to the public chart. A decoded pixel comparison verified that the only change was below the footer rule. The published article image and caption were not edited.
+
+For native replay, build with `NEXT_PUBLIC_BASE_PATH=/neuro-atlas`, bind `next start` on loopback, then run `browser-harness < scripts/qa/connectome-study-labels-browser.py` inside a task-owned browser window with `ATLAS_NATIVE_ORIGIN` and `ATLAS_NATIVE_OUT` set. The script journals `native-qa.json` and accepts an optional comma-separated `ATLAS_NATIVE_CASES` list. Clipboard and download testing mutates only the test browser's clipboard and scoped permission, not the app.
