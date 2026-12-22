@@ -153,6 +153,22 @@ function wrapLabel(label: string, width: number) {
   return lines;
 }
 
+// Presentation-only names and offsets for the crowded connectome studies.
+// Every leader starts at its original source coordinate.
+const CONNECTOME_STUDY_LABELS: Record<string, readonly [name: string, dx: number, dy: number]> = {
+  "white-1986-canonical-neurons": ["White (C. elegans)", 11, 0],
+  "helmstaedter-2013-retina-neurons": ["Helmstaedter (retina)", -14, 8],
+  "lee-reid-2016-neuronal-targets": ["Lee/Reid V1 targets", 12, 6],
+  "ryan-2016-ciona-cns-neurons": ["Ryan (Ciona)", -13, 0],
+  "hemibrain-neurons": ["Hemibrain", -16, -2],
+  "larval-brain-neurons": ["Larval fly brain", -15, -4],
+  "flywire-neurons": ["FlyWire", -27, -9],
+  "microns-neurons": ["MICrONS", -26, -1],
+  "malecns-neurons-2025": ["MaleCNS", -8, -35],
+  "eyewire-ii-neurons-2026": ["Eyewire II", -20, 16],
+};
+const CONNECTOME_SCOPE = "Selected whole brains, CNS maps, and partial reconstructions.";
+
 function usePlotWidth(primary = false) {
   const inspector = useContext(DeepInspectorContext);
   const minimumWidth = inspector && primary ? 560 : 120;
@@ -234,6 +250,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     return fit ? [fit] : [];
   });
   const anatomicalReferences = plot.horizontalReferences ?? [];
+  const directStudies = !preview && plot.id === "largest-connectome-neurons";
   const referenceControls = !preview && plot.id === "largest-connectome-neurons" && anatomicalReferences.length > 0;
   const [referencesEnabled, setReferencesEnabled] = useNeuronReferences(referenceControls ? shareAnchor ?? `metric-panel-${plot.id}` : undefined);
   const visibleReferences = referenceControls && !referencesEnabled ? [] : anatomicalReferences;
@@ -269,7 +286,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const compactFit = preview && fittedLabels.length > 0;
   const fitLabelTop = 28 + yTitle.length * 16 + (costMetric ? 16 : 0);
   const top = fitLabelTop + (compactAcquisition ? 16 : fitTextLines.flat().length * 16) + (benchmark && (fittedLabels.length || (tissue && benchmarkProgress > 0)) ? 16 : 0) + (showSensory ? 32 : 0) - (preview && anatomicalReferences.length ? 16 : 0);
-  const plotHeight = anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232
+  const plotHeight = directStudies ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232
     : compactFit ? 56 : preview ? 84 : showSensory ? 464 : 232;
   const bottom = top + plotHeight + previewExtra;
   const baseHeight = bottom + (compactFit ? 28 : (compactAnatomy ? 40 : 64) + (xTitle.length - 1) * 16);
@@ -337,7 +354,10 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const calendarStride = showSensory && xTicks.length > 1 ? Math.max(1, Math.ceil(34 / (x(xTicks[1]) - x(xTicks[0])))) : 1;
   const calendarTicks = calendarStride > 1 ? xTicks.filter((_, index) => index % calendarStride === 0) : xTicks;
   const breakNote = energyAxis ? wrapLabel(energyAxis.note, width - 12) : [];
-  const height = baseHeight + (energyAxis ? breakNote.length * 16 + 12 : 0);
+  const eyewire = directStudies ? shown.find(point => point.id === "eyewire-ii-neurons-2026") : undefined;
+  const preprintVersion = eyewire?.dateLabel.match(/\bpreprint\b.*$/i)?.[0];
+  const studyScopeLines = directStudies ? wrapLabel(`${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : ""}`, width - 8) : [];
+  const height = baseHeight + studyScopeLines.length * 16 + (energyAxis ? breakNote.length * 16 + 12 : 0);
   const scaleNote = energyAxis ? "Piecewise linear x-axis · Linear y-axis" : `${log ? "Log" : "Linear"} scale`;
   const y = (value: number) => bottom - (log
     ? (Math.log10(acquisition ? acquisitionEfficiency(value, acquisitionMetric) : value) - minPower) / (maxPower - minPower)
@@ -382,9 +402,9 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const referenceLabelRegions = benchmarkLabelRegions;
   const placedKeys: { x: number; y: number }[] = [];
   const keySlotStep = referenceLabelRegions.length ? 12 : 24;
-  const keySlots = Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>
+  const keySlots = directStudies ? [] : Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>
     Array.from({ length: Math.floor((bottom - top - 24) / keySlotStep) + 1 }, (_, row) => ({ x: left + 12 + column * keySlotStep, y: top + 12 + row * keySlotStep }))).flat();
-  const annotations = shown.flatMap((point, index) => {
+  const annotations = directStudies ? [] : shown.flatMap((point, index) => {
     const text = point.annotation?.trim() || (overlaps[index].length
       ? [point.label, point.group, qualifiedValue(point)].filter(Boolean).join(" · ") : "");
     if (!text) return [];
@@ -419,6 +439,13 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     return [{ point, text, ...position }];
   });
   const annotationNumbers = new Map(annotations.map(({ point }, index) => [point.id, index + 1]));
+  const studyLabels = directStudies ? shown.map((point, index) => {
+    const [name, dx, dy] = CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12];
+    const markX = x(point.x), markY = y(point.y);
+    return { point, name: point.qualifier ? `${name} ${qualifiedValue(point)}` : name,
+      markX, markY, labelX: markX + dx, labelY: markY + dy, side: Math.sign(dx),
+      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 };
+  }) : [];
   const inspectProps = (point: DraftObservation, anchorToMark = true) => {
     const averages = recordingAverages(point);
     return {
@@ -450,7 +477,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       svg: figure.current!.querySelector("svg")!, title: plot.title, anchor: shareAnchor,
       acquisitionMetric: acquisition ? acquisitionMetric : undefined,
       neuronReferences: referenceControls ? referencesEnabled ? ALL_NEURON_REFERENCES : "none" : undefined,
-      legend: exportLegend,
+      legend: directStudies ? undefined : exportLegend,
       datasetCredit: plot.datasetCredit,
       pointKey: recordingPoints.length ? recordingPoints.map(point => ({
         label: recordingKey(point), color: groupColor(point), marker: point.marker,
@@ -458,10 +485,10 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         details: [point.dateLabel, recordingAverages(point)!],
         bars: [hoursBar(point), contributorsBar(point)],
         barLabels: recordingBarLabels(point),
-      })) : plot.exportPointKey ? annotations.map(({ point, text }, index) => ({
+      })) : !directStudies && plot.exportPointKey ? annotations.map(({ point, text }, index) => ({
         label: `${index + 1}. ${point.exportAnnotation ?? text}`, color: groupColor(point), marker: point.marker,
       })) : undefined,
-      pointKeyNote: recordingPoints.length ? "Recording coverage · counts matched to each dataset/release; releases overlap" : plot.exportPointKey ? plot.exportPointKeyNote : undefined,
+      pointKeyNote: recordingPoints.length ? "Recording coverage · counts matched to each dataset/release; releases overlap" : !directStudies && plot.exportPointKey ? plot.exportPointKeyNote : undefined,
       pointKeyScaleNote: recordingPoints.length ? `Linear bars (largest displayed figures): ${hoursReference}; ${peopleReference}. Arrows mark lower bounds.` : undefined,
       notes: [plot.scope, plot.seriesNote ?? "",
         ...recordingPoints.map(point => `${recordingKey(point)}. ${point.dateLabel}. ${recordingAverages(point)}. ${point.recordingCoverage!.detail}`),
@@ -568,6 +595,19 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
           fontSize={CHART_PRESENTATION.labelFontSize} data-export-font-size={CHART_PRESENTATION.labelFontSize}
           fill="var(--muted)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">{ref.label}</text>
       </g>)}
+      {directStudies && <g>
+        {studyLabels.filter(label => label.leader).map(({ point, markX, markY, labelX, labelY }) =>
+          <line key={point.id} data-annotation-leader={point.id} x1={markX} y1={markY} x2={labelX} y2={labelY}
+            stroke={groupColor(point)} strokeWidth={1} vectorEffect="non-scaling-stroke" pointerEvents="none" aria-hidden="true" />)}
+        {studyLabels.map(({ point, name, labelX, labelY, side, leader }) =>
+          <text key={point.id} data-study-label={point.id} x={labelX + (leader ? side * 4 : 0)} y={labelY + 4}
+            textAnchor={side < 0 ? "end" : "start"} fontSize={13} fontWeight={600} fill="var(--foreground)"
+            stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" pointerEvents="bounding-box" style={{ cursor: "pointer" }}
+            {...inspectProps(point)} tabIndex={-1}>{name}</text>)}
+      </g>}
+      {directStudies && <g><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill="var(--muted)">
+        {studyScopeLines.map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < studyScopeLines.length - 1 ? " " : ""}</tspan>)}
+      </text></g>}
       {shown.map((point, index) => <ObservationMarker key={point.id} marker={point.marker} data-source-observation={point.id} data-acquisition-value={acquisition ? point.y : undefined} cx={x(point.x)} cy={y(point.y)} r={markerRadius(index)}
         fill={markerRadius(index) > baseRadius ? "none" : groupColor(point)} stroke={markerRadius(index) > baseRadius ? groupColor(point) : "var(--surface)"}
         strokeWidth={CHART_PRESENTATION.markerStrokeWidth} vectorEffect="non-scaling-stroke"
@@ -612,7 +652,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       {overlapNote ?? "Rings keep overlapping observations visible at their source positions."}
     </p>}
     {!controlsBeforeSourceKey && studyList}
-    {legend.length > 0 && <ul className="draft-group-legend" data-draft-group-legend aria-label="Observation scopes">{legend.map(entry => {
+    {!directStudies && legend.length > 0 && <ul className="draft-group-legend" data-draft-group-legend aria-label="Observation scopes">{legend.map(entry => {
       // Reader-copy changes must not rename the persisted exploration series.
       const series = isAcquisition && entry.label === "EM · reported-technology estimates" ? "EM · reported-tech estimates" : entry.label;
       const key = <><span aria-hidden="true" style={{ color: entry.color }}>{plot.legend || entry.marker ? <svg width={14} height={14} viewBox="0 0 14 14" aria-hidden="true" focusable="false">
@@ -653,7 +693,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </svg>{referenceTrendline.label}
       {referenceTrendline.methodologyUrl && <> · <a data-fit-methodology href={referenceTrendline.methodologyUrl} target="_blank" rel="noreferrer">{referenceTrendline.methodologyLabel ?? "Data and fit code ↗"}</a></>}
     </p>)}
-    {plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
+    {!directStudies && plot.points.some(point => point.qualifier) && <p className="draft-plot-qualifications" data-visible-qualifications>
       {plot.points.every(point => point.qualifier === "≈") ? "All plotted values are approximate (≈)." : <>
         <span>{plot.yLabel}: </span>
         {plot.points.filter(point => point.qualifier).map((point, index) => <span key={point.id} data-qualified-observation={point.id}>

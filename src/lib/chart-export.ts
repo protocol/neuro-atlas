@@ -131,7 +131,7 @@ function safePlot(source: Element, palette: Map<string, string>): Element | null
   const doc = source.ownerDocument;
   const result = doc.createElementNS(NS, source.localName);
   for (const attr of source.attributes) {
-    if (attributes.has(attr.name) || /^data-(source-observation|curve-point|value|trend-point|date|term|target-line|extrapolation-line|confidence|under-indexed|annotation-key|annotation-leader)$/.test(attr.name)) result.setAttribute(attr.name, attr.value);
+    if (attributes.has(attr.name) || /^data-(source-observation|curve-point|value|trend-point|date|term|target-line|extrapolation-line|confidence|under-indexed|annotation-key|annotation-leader|study-label|study-scope)$/.test(attr.name)) result.setAttribute(attr.name, attr.value);
   }
   const computed = doc.defaultView!.getComputedStyle(source);
   for (const name of styles) {

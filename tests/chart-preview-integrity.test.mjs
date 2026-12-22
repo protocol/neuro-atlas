@@ -14,6 +14,18 @@ test('preview and initially empty modal visibly qualify source-bounded observati
   for (const plot of plots.filter(p => p.points.some(point => point.qualifier))) {
     for (const preview of [true, false]) {
       const dom = new JSDOM(renderToStaticMarkup(React.createElement(DraftChartPlot, { plot, preview })));
+      if (!preview && plot.id === 'largest-connectome-neurons') {
+        const svg = dom.window.document.querySelector('.draft-plot-svg');
+        assert.ok(svg.textContent.includes(plot.yLabel), 'Keep units visible');
+        for (const point of plot.points.filter(p => p.qualifier)) {
+          const label = svg.querySelector(`[data-study-label="${point.id}"]`);
+          assert.ok(label, point.id);
+          assert.ok(label.textContent.includes(point.label), point.id);
+          assert.ok(label.textContent.includes(`${point.qualifier}${point.y.toLocaleString('en-US')}`), point.id);
+        }
+        dom.window.close();
+        continue;
+      }
       const note = dom.window.document.querySelector('[data-visible-qualifications]');
       assert.ok(note, `${plot.id}: qualification must not depend on inspection or opening sources`);
       assert.equal(note.closest('details, .draft-plot-inspector, [hidden]'), null);

@@ -45,7 +45,14 @@ export const PR144_COPY_RUNTIME_DELTA = validateReviewedFilesFixture(JSON.parse(
 assert.equal(PR144_COPY_RUNTIME_DELTA.baselineSha, 'bb8b49293c5f7722f7fb880931d64a60054f5888');
 assert.deepEqual(PR144_COPY_RUNTIME_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/components/draft-chart-plot.css', 'src/components/performance-curves.tsx', 'src/components/publication-charts.tsx', 'src/lib/chart-export.ts']);
 for (const fixture of [PR144_NEURON_MAIN_INTEGRATION, PR144_COPY_RUNTIME_DELTA]) for (const file of fixture.files) assert.equal(file.encoding, 'lines', 'Code-only compatibility edges');
-export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(text, PR144_COPY_RUNTIME_DELTA, file);
+// Rewind only the two exact presentation files to the immediate pre-label
+// revision. The older PR144 archive and all original goldens remain unchanged.
+const studyLabelText = readFileSync(new URL('../fixtures/connectome-study-label-runtime-delta.json', import.meta.url), 'utf8');
+assert.equal(sha256(studyLabelText), '92bd459ef26c3865412f6ba9ff66458e54e1fbed142f18f5d96e48c2423857fb');
+export const CONNECTOME_STUDY_LABEL_DELTA = validateReviewedFilesFixture(JSON.parse(studyLabelText));
+assert.equal(CONNECTOME_STUDY_LABEL_DELTA.baselineSha, 'c23c6f2eb207378ac985df558952ea834a70ca3c');
+assert.deepEqual(CONNECTOME_STUDY_LABEL_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/lib/chart-export.ts']);
+export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(restoreReviewedFile(text, CONNECTOME_STUDY_LABEL_DELTA, file), PR144_COPY_RUNTIME_DELTA, file);
 const credit = JSON.parse(readFileSync(new URL('../fixtures/pr144-source-credit.json', import.meta.url), 'utf8'));
 assert.equal(credit.pr, '85ceb1a0d55e0d2a139b3d1105a577b2497b0f1c');
 assert.equal(credit.main, PR144_MAIN_INTEGRATION.baselineSha);
