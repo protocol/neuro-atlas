@@ -5,7 +5,7 @@
     {
       "path": "src/components/draft-chart-plot.tsx",
       "beforeSha256": "717c2fb1647e5c8b70303d24cb13c655ffdf79e0604991791502875439871c17",
-      "afterSha256": "942973ea95ba40e8b1df1cbb7d9ab3596a1090ef855d915da7a62d68f8f06db1",
+      "afterSha256": "1d89eb64fc5b923c7868391620409b45b3d9be44aad60d8b068f0a0bbe68f906",
       "encoding": "lines",
       "delta": {
         "version": 1,
@@ -13,7 +13,7 @@
           {
             "path": [],
             "beforeLength": 794,
-            "afterLength": 834,
+            "afterLength": 836,
             "edits": [
               {
                 "beforeIndex": 155,
@@ -65,13 +65,14 @@
                 "after": [
                   "  const eyewire = directStudies ? shown.find(point => point.id === \"eyewire-ii-neurons-2026\") : undefined;",
                   "  const preprintVersion = eyewire?.dateLabel.match(/\\bpreprint\\b.*$/i)?.[0];",
-                  "  const studyScopeLines = directStudies ? wrapLabel(`${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : \"\"}`, width - 8) : [];",
+                  "  const studyScope = directStudies ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : \"\"}` : \"\";",
+                  "  const studyScopeLines = studyScope ? wrapLabel(studyScope, width - 8) : [];",
                   "  const height = baseHeight + studyScopeLines.length * 16 + (energyAxis ? breakNote.length * 16 + 12 : 0);"
                 ]
               },
               {
                 "beforeIndex": 384,
-                "afterIndex": 404,
+                "afterIndex": 405,
                 "before": [
                   "  const keySlots = Array.from({ length: Math.max(1, Math.floor((right - left - 24) / keySlotStep) + 1) }, (_, column) =>"
                 ],
@@ -81,7 +82,7 @@
               },
               {
                 "beforeIndex": 386,
-                "afterIndex": 406,
+                "afterIndex": 407,
                 "before": [
                   "  const annotations = shown.flatMap((point, index) => {"
                 ],
@@ -91,7 +92,7 @@
               },
               {
                 "beforeIndex": 421,
-                "afterIndex": 441,
+                "afterIndex": 442,
                 "before": [],
                 "after": [
                   "  const studyLabels = directStudies ? shown.map((point, index) => {",
@@ -105,7 +106,7 @@
               },
               {
                 "beforeIndex": 452,
-                "afterIndex": 479,
+                "afterIndex": 480,
                 "before": [
                   "      legend: exportLegend,"
                 ],
@@ -115,7 +116,7 @@
               },
               {
                 "beforeIndex": 460,
-                "afterIndex": 487,
+                "afterIndex": 488,
                 "before": [
                   "      })) : plot.exportPointKey ? annotations.map(({ point, text }, index) => ({"
                 ],
@@ -125,7 +126,7 @@
               },
               {
                 "beforeIndex": 463,
-                "afterIndex": 490,
+                "afterIndex": 491,
                 "before": [
                   "      pointKeyNote: recordingPoints.length ? \"Recording coverage · counts matched to each dataset/release; releases overlap\" : plot.exportPointKey ? plot.exportPointKeyNote : undefined,"
                 ],
@@ -135,7 +136,7 @@
               },
               {
                 "beforeIndex": 570,
-                "afterIndex": 597,
+                "afterIndex": 598,
                 "before": [],
                 "after": [
                   "      {directStudies && <g>",
@@ -148,14 +149,22 @@
                   "            stroke=\"var(--surface)\" strokeWidth={3} paintOrder=\"stroke\" pointerEvents=\"bounding-box\" style={{ cursor: \"pointer\" }}",
                   "            {...inspectProps(point)} tabIndex={-1}>{name}</text>)}",
                   "      </g>}",
-                  "      {directStudies && <g><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill=\"var(--muted)\">",
+                  "      {directStudies && <g className=\"hidden md:block\"><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill=\"var(--muted)\">",
                   "        {studyScopeLines.map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < studyScopeLines.length - 1 ? \" \" : \"\"}</tspan>)}",
                   "      </text></g>}"
                 ]
               },
               {
+                "beforeIndex": 577,
+                "afterIndex": 618,
+                "before": [],
+                "after": [
+                  "    {studyScope && <p data-study-scope-mobile className=\"draft-plot-qualifications md:hidden\">{studyScope}</p>}"
+                ]
+              },
+              {
                 "beforeIndex": 614,
-                "afterIndex": 654,
+                "afterIndex": 656,
                 "before": [
                   "    {legend.length > 0 && <ul className=\"draft-group-legend\" data-draft-group-legend aria-label=\"Observation scopes\">{legend.map(entry => {"
                 ],
@@ -165,7 +174,7 @@
               },
               {
                 "beforeIndex": 655,
-                "afterIndex": 695,
+                "afterIndex": 697,
                 "before": [
                   "    {plot.points.some(point => point.qualifier) && <p className=\"draft-plot-qualifications\" data-visible-qualifications>"
                 ],

@@ -356,7 +356,8 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const breakNote = energyAxis ? wrapLabel(energyAxis.note, width - 12) : [];
   const eyewire = directStudies ? shown.find(point => point.id === "eyewire-ii-neurons-2026") : undefined;
   const preprintVersion = eyewire?.dateLabel.match(/\bpreprint\b.*$/i)?.[0];
-  const studyScopeLines = directStudies ? wrapLabel(`${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : ""}`, width - 8) : [];
+  const studyScope = directStudies ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : ""}` : "";
+  const studyScopeLines = studyScope ? wrapLabel(studyScope, width - 8) : [];
   const height = baseHeight + studyScopeLines.length * 16 + (energyAxis ? breakNote.length * 16 + 12 : 0);
   const scaleNote = energyAxis ? "Piecewise linear x-axis · Linear y-axis" : `${log ? "Log" : "Linear"} scale`;
   const y = (value: number) => bottom - (log
@@ -605,7 +606,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
             stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" pointerEvents="bounding-box" style={{ cursor: "pointer" }}
             {...inspectProps(point)} tabIndex={-1}>{name}</text>)}
       </g>}
-      {directStudies && <g><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill="var(--muted)">
+      {directStudies && <g className="hidden md:block"><text data-study-scope x={0} y={baseHeight + 4} fontSize={12} fill="var(--muted)">
         {studyScopeLines.map((line, index) => <tspan key={index} x={0} dy={index ? 16 : 0}>{line}{index < studyScopeLines.length - 1 ? " " : ""}</tspan>)}
       </text></g>}
       {shown.map((point, index) => <ObservationMarker key={point.id} marker={point.marker} data-source-observation={point.id} data-acquisition-value={acquisition ? point.y : undefined} cx={x(point.x)} cy={y(point.y)} r={markerRadius(index)}
@@ -615,6 +616,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
         {...(!preview ? inspectProps(point) : {})}
       />)}
     </svg></InspectorPlot>
+    {studyScope && <p data-study-scope-mobile className="draft-plot-qualifications md:hidden">{studyScope}</p>}
     {referenceControls && <div className="brain-scale-controls">
       <button type="button" role="switch" data-neuron-reference-toggle aria-checked={referencesEnabled}
         onClick={() => { tooltip.clear(); setReferencesEnabled(enabled => !enabled); }}><span className="brain-scale-switch" aria-hidden="true" />Whole-brain references</button>
