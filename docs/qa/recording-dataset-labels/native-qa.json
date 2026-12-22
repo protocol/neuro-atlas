@@ -1,0 +1,42 @@
+[
+  {
+    "viewport": 1440,
+    "labels": 7,
+    "marks": 14,
+    "coverageRows": 14,
+    "png": [
+      2400,
+      3994
+    ]
+  },
+  {
+    "viewport": 1024,
+    "labels": 7,
+    "marks": 14,
+    "coverageRows": 14,
+    "png": [
+      2400,
+      4098
+    ]
+  },
+  {
+    "viewport": 390,
+    "labels": 7,
+    "marks": 14,
+    "coverageRows": 14,
+    "png": [
+      2400,
+      4338
+    ]
+  },
+  {
+    "viewport": 320,
+    "labels": 7,
+    "marks": 14,
+    "coverageRows": 14,
+    "png": [
+      2400,
+      4338
+    ]
+  }
+]

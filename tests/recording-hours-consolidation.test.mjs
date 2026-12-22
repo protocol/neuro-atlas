@@ -35,9 +35,10 @@ test('recording hours renders one populated log scatter with seven labeled serie
     assert.equal(JSON.stringify(raw), before, 'archive is not mutated');
     const marks = [...el.querySelectorAll('[data-source-observation]')];
     assert.deepEqual(marks.map(n => n.dataset.sourceObservation), sourcePoints.map(p => p.id));
-    const legend = [...el.querySelectorAll('[data-draft-group-legend] li')];
-    assert.deepEqual(legend.map(n => n.textContent.trim()), raw.plots.map(p => p.title));
-    assert.equal(new Set(legend.map(n => n.querySelector('span').style.color)).size, 7);
+    const plotLabels = [...el.querySelectorAll('[data-study-label]')];
+    assert.deepEqual(plotLabels.map(n => n.textContent), ['Neuralink >50,000 h', 'TUSZ releases', 'AJILE12', 'POYO-1 >100 h', 'JapanEEG', 'BrainGate T15 ≈3,800 h', 'CNeuroMod subset']);
+    assert.equal(el.querySelector('[data-draft-group-legend]'), null);
+    assert.equal(new Set(plotLabels.map(n => marks.find(mark => mark.dataset.sourceObservation === n.dataset.studyLabel).getAttribute('fill'))).size, 7);
     assert.match(el.querySelector('.draft-plot-legend').textContent, /Log scale.*Lines connect only TUSZ releases \(overlapping corpus snapshots\); other observations remain separate/);
     const svg = el.querySelector('svg.draft-plot-svg');
     assert.equal(svg.querySelectorAll('path, polyline').length, 1, 'Only the explicit TUSZ release path; no pooled fit');

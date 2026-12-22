@@ -52,7 +52,14 @@ assert.equal(sha256(studyLabelText), 'a018cd69f2a5b5a87be8dfa4507669627dbc792db4
 export const CONNECTOME_STUDY_LABEL_DELTA = validateReviewedFilesFixture(JSON.parse(studyLabelText));
 assert.equal(CONNECTOME_STUDY_LABEL_DELTA.baselineSha, 'c23c6f2eb207378ac985df558952ea834a70ca3c');
 assert.deepEqual(CONNECTOME_STUDY_LABEL_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/lib/chart-export.ts']);
-export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(restoreReviewedFile(text, CONNECTOME_STUDY_LABEL_DELTA, file), PR144_COPY_RUNTIME_DELTA, file);
+const recordingLabelText = readFileSync(new URL('../fixtures/recording-dataset-label-runtime-delta.json', import.meta.url), 'utf8');
+assert.equal(sha256(recordingLabelText), 'c197eec723d831c4bdbf12e9d8e2554b62548b8610d45532d33eee9dbe763063');
+export const RECORDING_DATASET_LABEL_DELTA = validateReviewedFilesFixture(JSON.parse(recordingLabelText));
+assert.equal(RECORDING_DATASET_LABEL_DELTA.baselineSha, '76de87c97fed6a4d14731757963e8ac96d201577');
+assert.deepEqual(RECORDING_DATASET_LABEL_DELTA.files.map(file => file.path), ['src/components/draft-chart-plot.tsx', 'src/components/chart-modal-slots.tsx']);
+assert.equal(RECORDING_DATASET_LABEL_DELTA.files[0].beforeSha256, CONNECTOME_STUDY_LABEL_DELTA.files[0].afterSha256);
+export const restoreBeforeRecordingLabels = (text, file) => restoreReviewedFile(text, RECORDING_DATASET_LABEL_DELTA, file);
+export const restoreCopyRuntimeSource = (text, file) => restoreReviewedFile(restoreReviewedFile(restoreBeforeRecordingLabels(text, file), CONNECTOME_STUDY_LABEL_DELTA, file), PR144_COPY_RUNTIME_DELTA, file);
 const credit = JSON.parse(readFileSync(new URL('../fixtures/pr144-source-credit.json', import.meta.url), 'utf8'));
 assert.equal(credit.pr, '85ceb1a0d55e0d2a139b3d1105a577b2497b0f1c');
 assert.equal(credit.main, PR144_MAIN_INTEGRATION.baselineSha);

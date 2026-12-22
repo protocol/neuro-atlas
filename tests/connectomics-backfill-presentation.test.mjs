@@ -10,7 +10,7 @@ import { fieldVelocityGraph } from '../src/data/field-velocity-links.ts';
 import { whenChartRegistered } from '../src/lib/chart-export-api.ts';
 import { buildChartImage } from '../src/lib/chart-export.ts';
 import { mount } from './modal-helpers.mjs';
-import { CONNECTOME_STUDY_LABEL_DELTA } from './helpers/pr144-main-integration.mjs';
+import { CONNECTOME_STUDY_LABEL_DELTA, restoreBeforeRecordingLabels } from './helpers/pr144-main-integration.mjs';
 import { restoreReviewedFile, sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
 
 globalThis.React = React;
@@ -25,7 +25,7 @@ const mountNeurons = () => mount(React.createElement(DraftChartPanel, { plot: ne
 
 test('historical presentation replay removes only the direct-label code delta', () => {
   for (const { path, beforeSha256, afterSha256 } of CONNECTOME_STUDY_LABEL_DELTA.files) {
-    const source = readFileSync(path, 'utf8');
+    const source = restoreBeforeRecordingLabels(readFileSync(path, 'utf8'), path);
     assert.equal(sha256(source), afterSha256, path);
     const undo = text => restoreReviewedFile(text, CONNECTOME_STUDY_LABEL_DELTA, path);
     assert.equal(sha256(undo(source)), beforeSha256, path);
