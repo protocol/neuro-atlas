@@ -4,6 +4,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FEEDBACK_OPEN_EVENT } from "./feedback-trigger";
 import { PublicFeedbackClient, PublicFeedbackError } from "../../lib/feedback-public-client";
+import { labosSession, openLabosSignIn } from "../../lib/labos-sign-in-client";
+import type { LabosSessionState } from "../../lib/labos-sign-in/contracts";
 import type { PublicFeedbackInput, PublicFeedbackConfig } from "../../lib/feedback-public/contracts";
 import { allowedTarget, feedbackContext, semanticTargets, elementAt, pickElement, type PickedElement } from "./selection";
 
@@ -33,6 +35,8 @@ export function Feedback() {
   const textarea = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLDivElement>(null);
   const done = useRef<HTMLButtonElement>(null);
+  const signInButton = useRef<HTMLButtonElement>(null);
+  const stopSignIn = useRef<(() => void) | null>(null);
   const outline = useRef<HTMLDivElement>(null);
   const downTarget = useRef<PickedElement | undefined>(undefined);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -54,7 +58,10 @@ export function Feedback() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [reader, setReader] = useState<LabosSessionState | null>(null);
   const available = config?.enabled && config.connected;
+  // LabOS sign-in is optional server configuration. Off or unknown leaves the composer as it was.
+  const needsSignIn = !!available && !!reader?.enabled && !reader.signedIn;
 
   useLayoutEffect(() => {
     const field = textarea.current;
@@ -119,6 +126,7 @@ export function Feedback() {
     return () => {
       mounted.current = false;
       client.current?.dispose(); client.current = null;
+      stopSignIn.current?.(); stopSignIn.current = null;
       window.removeEventListener(FEEDBACK_OPEN_EVENT, start);
       window.removeEventListener("keydown", keyboard, true);
     };
@@ -127,9 +135,23 @@ export function Feedback() {
   }, []);
   async function loadConfig() {
     setConfigLoading(true); setError("");
-    try { const value = await client.current!.config(); if (mounted.current) setConfig(value); }
+    try { const [value, session] = await Promise.all([client.current!.config(), labosSession()]); if (mounted.current) { setConfig(value); setReader(session); } }
     catch (cause) { if (mounted.current) { setError(message(cause)); setConfig(null); } }
     finally { if (mounted.current) setConfigLoading(false); }
+  }
+  function signIn() {
+    stopSignIn.current?.();
+    setError("");
+    // The draft and target stay in this page; only the small window goes to LabOS.
+    stopSignIn.current = openLabosSignIn(() => {
+      void labosSession().then(session => {
+        if (!mounted.current || !session.signedIn) return;
+        stopSignIn.current?.(); stopSignIn.current = null;
+        setReader(session); setError("");
+        textarea.current?.focus({ preventScroll: true });
+      });
+    });
+    if (!stopSignIn.current) setError("Your browser blocked the sign-in window. Allow pop-ups for this site and try again.");
   }
   useLayoutEffect(() => {
     if (!open || selecting) return;
@@ -212,7 +234,7 @@ export function Feedback() {
   }, [open, selecting, hover, pinned, saved]);
 
   async function submit() {
-    if (submitting.current || !available || !comment.trim() || comment.length > 3000) return;
+    if (submitting.current || !available || needsSignIn || !comment.trim() || comment.length > 3000) return;
     submitting.current = true; setBusy(true); setError("");
     // Only intentional note/target edits start a new operation. Viewport, theme and
     // DOM movement must not mutate an uncertain retry or create duplicate issues.
@@ -262,11 +284,12 @@ export function Feedback() {
         </> : <>
         {configLoading ? <p role="status">Checking feedback availability…</p> : !config ? <p>Feedback connection unavailable. <button type="button" onClick={() => void loadConfig()}>Check again</button></p> : !config.enabled ? <p role="status">Feedback is turned off. Your draft is still here.</p> : !config.connected ? <p role="status">Feedback setup is incomplete. Your draft is still here. <button type="button" onClick={() => void loadConfig()}>Check again</button></p> : null}
         {error && <p role="alert">{error}</p>}
-        <textarea ref={textarea} aria-label="Feedback" rows={1} maxLength={3000} placeholder="What should change?" value={comment} readOnly={busy} aria-busy={busy} onChange={event => setComment(event.target.value)} onKeyDown={event => {
+        {needsSignIn && <p data-feedback-sign-in-prompt>Sign in with LabOS to comment. Your name is saved with the feedback. <button ref={signInButton} type="button" data-feedback-sign-in onClick={signIn}>Sign in with LabOS</button></p>}
+        <textarea ref={textarea} aria-label="Feedback" rows={1} maxLength={3000} placeholder={needsSignIn ? "Sign in with LabOS to comment" : "What should change?"} value={comment} readOnly={busy || needsSignIn} aria-busy={busy} onClick={() => { if (needsSignIn) signInButton.current?.focus({ preventScroll: true }); }} onChange={event => setComment(event.target.value)} onKeyDown={event => {
           if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
           event.preventDefault(); void submit();
         }} />
-        <div className="atlas-feedback-actions"><button type="button" disabled={busy} onClick={() => selectArea(true)}>Select element</button><button type="button" aria-label="Send feedback" data-feedback-submit disabled={!available || !comment.trim() || busy} onClick={() => void submit()}>{busy ? "Saving…" : "↑"}</button></div>
+        <div className="atlas-feedback-actions"><button type="button" disabled={busy} onClick={() => selectArea(true)}>Select element</button><button type="button" aria-label="Send feedback" data-feedback-submit disabled={!available || needsSignIn || !comment.trim() || busy} onClick={() => void submit()}>{busy ? "Saving…" : "↑"}</button></div>
 
         </>}
       </section>
