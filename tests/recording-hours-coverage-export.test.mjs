@@ -58,7 +58,7 @@ test('the actual recording-hours export callback retains every paired value and 
   } finally { output?.window.close(); await cleanup(); }
 });
 
-test('the raster input paints proportionate bars, calculated averages and the exact overlap badge key at desktop and phone plot widths', async () => {
+test('the raster input paints proportionate bars, calculated averages and direct dataset names at desktop and phone widths', async () => {
   const observers = [];
   const previous = globalThis.ResizeObserver;
   globalThis.ResizeObserver = class {
@@ -74,13 +74,14 @@ test('the raster input paints proportionate bars, calculated averages and the ex
     const figure = dialog.querySelector('figure.draft-plot');
     const observer = observers.find(o => o.target === figure);
     assert.ok(observer, 'Resize the mounted export plot, not an export-only fixture');
-    const counts = [];
     for (const width of [1100, 322]) {
       await act(async () => observer.callback([{ contentRect: { width } }]));
       const spec = (await whenChartRegistered('metric-recording-hours')).getChart();
-      assert.equal(Number(spec.svg.getAttribute('viewBox').split(' ')[2]), width);
-      const badgeMap = new Map([...spec.svg.querySelectorAll('[data-annotation-key]')].map(badge => [badge.dataset.annotationKey, badge.textContent]));
-      counts.push(badgeMap.size);
+      assert.equal(Number(spec.svg.getAttribute('viewBox').split(' ')[2]), Math.max(width, 560));
+      assert.ok(spec.svg.closest('[data-inspector-plot-scroll]'), 'Phone layout scrolls the plot, not the document');
+      const names = surface => [...surface.querySelectorAll('[data-study-label]')].map(label => [label.getAttribute('data-study-label'), label.textContent]);
+      assert.equal(names(spec.svg).length, 7);
+      assert.equal(spec.svg.querySelectorAll('[data-annotation-key]').length, 0);
       const image = buildChartImage(spec, window.location.href);
       const output = new JSDOM(image.svg, { contentType: 'image/svg+xml' });
       try {
@@ -89,12 +90,8 @@ test('the raster input paints proportionate bars, calculated averages and the ex
         const renderedIds = keys.map(key => key.getAttribute('data-export-point-id'));
         const originalIds = [...spec.svg.querySelectorAll('[data-source-observation]')].map(mark => mark.dataset.sourceObservation);
         assert.deepEqual(renderedIds, originalIds, `same point IDs at ${width}px`);
-        const visibleBadges = keys.flatMap((key, index) => {
-          const badge = key.querySelector('[data-export-point-key-badge] text');
-          return badge ? [[renderedIds[index], badge.textContent]] : [];
-        });
-        assert.deepEqual(visibleBadges, [...badgeMap], `painted numbers match their original plot badge at ${width}px`);
-        assert.equal(new Set(visibleBadges.map(([, number]) => number)).size, badgeMap.size);
+        assert.deepEqual(names(doc), names(spec.svg), `painted names match their original plot label at ${width}px`);
+        assert.equal(doc.querySelectorAll('[data-export-point-key-badge]').length, 0);
         const scaleText = [...doc.querySelectorAll('[data-export-point-key] > text')].map(text => text.textContent).join(' ');
         assert.match(scaleText, /50,000 h \(lower bound\).*692 individuals/);
         assert.equal(doc.querySelectorAll('[data-export-point-key-bar] rect[data-export-bar-fill]').length, 27);
@@ -119,7 +116,7 @@ test('the raster input paints proportionate bars, calculated averages and the ex
         assert.match(visibleText(keys[11]), /≈60–814 h per participant.*≈340\.0 h\/participant/s);
       } finally { output.window.close(); }
     }
-    assert.ok(counts[0] > 0 && counts[1] > counts[0], 'Exercise two different dynamic badge maps');
+
   } finally {
     await cleanup?.();
     if (previous === undefined) delete globalThis.ResizeObserver;

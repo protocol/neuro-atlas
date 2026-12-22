@@ -20,7 +20,7 @@ test('preview cards avoid generic source-status labels while retaining scope, qu
     await click(document.querySelector('[data-draft-popout-trigger="metric-recording-hours"]'));
     const modal = document.querySelector('dialog[open]');
     assert.match(modal.querySelector('.draft-plot-legend').textContent, /Source-reported.*Log scale.*Lines connect only TUSZ releases \(overlapping, not summed\); other observations remain separate/);
-    assert.match(modal.querySelector('[data-visible-qualifications]').textContent, />50,000/);
-    assert.match(modal.querySelector('[data-visible-qualifications]').textContent, />100/);
+    assert.match(modal.querySelector('[data-study-label="neuralink-reported-hours-2026-10-01"]').textContent, /Neuralink >50,000 h/);
+    assert.match(modal.querySelector('[data-study-label="poyo-primate-training-2023-10-24"]').textContent, /POYO-1 >100 h/);
   } finally { await cleanup(); }
 });

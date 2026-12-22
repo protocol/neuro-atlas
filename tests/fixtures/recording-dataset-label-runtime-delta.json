@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "baselineSha": "76de87c97fed6a4d14731757963e8ac96d201577",
+  "files": [
+    {
+      "path": "src/components/draft-chart-plot.tsx",
+      "beforeSha256": "1187a6e84c0a2fcabab3df40370a2588104ee52677440510da78df6c11a3a5ee",
+      "afterSha256": "13822f031c1a86488671ab8c78c940f14d5918116d56cb6d61dcf0c087fe45f9",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 836,
+            "afterLength": 852,
+            "edits": [
+              {
+                "beforeIndex": 170,
+                "afterIndex": 170,
+                "before": [],
+                "after": [
+                  "const RECORDING_DATASET_LABELS: Record<string, readonly [name: string, dx: number, dy: number]> = {",
+                  "  \"neuralink-reported-hours-2026-10-01\": [\"Neuralink\", -16, 0],",
+                  "  // Name the connected series once. Individual versions remain on every mark and in coverage.",
+                  "  \"tusz-scalp-eeg-2020-05-09\": [\"TUSZ releases\", -10, -24],",
+                  "  \"ajile12-intracranial-2022-01-27\": [\"AJILE12\", 14, -10],",
+                  "  \"poyo-primate-training-2023-10-24\": [\"POYO-1\", 14, -9],",
+                  "  \"japaneeg-scalp-eeg-2026-05-31\": [\"JapanEEG\", -14, -2],",
+                  "  \"braingate-t15-independent-use-2026-06-15\": [\"BrainGate T15\", -16, 0],",
+                  "  \"cneuromod-fmri-decoder-subset-2026-12-10\": [\"CNeuroMod subset\", -14, -2],",
+                  "};",
+                  "const RECORDING_SCOPE = \"TUSZ releases overlap. Neuralink is company-held; BrainGate T15 reports BCI use; POYO-1 reuses training data.\";"
+                ]
+              },
+              {
+                "beforeIndex": 171,
+                "afterIndex": 182,
+                "before": [
+                  "function usePlotWidth(primary = false) {"
+                ],
+                "after": [
+                  "function usePlotWidth(primary = false, alwaysUseFullPlot = false) {"
+                ]
+              },
+              {
+                "beforeIndex": 173,
+                "afterIndex": 184,
+                "before": [
+                  "  const minimumWidth = inspector && primary ? 560 : 120;"
+                ],
+                "after": [
+                  "  const minimumWidth = alwaysUseFullPlot || (inspector && primary) ? 560 : 120;"
+                ]
+              },
+              {
+                "beforeIndex": 252,
+                "afterIndex": 263,
+                "before": [
+                  "  const directStudies = !preview && plot.id === \"largest-connectome-neurons\";"
+                ],
+                "after": [
+                  "  const directConnectomes = !preview && plot.id === \"largest-connectome-neurons\";",
+                  "  const directRecording = !preview && plot.id === \"recording-hours\";",
+                  "  const directStudies = directConnectomes || directRecording;"
+                ]
+              },
+              {
+                "beforeIndex": 276,
+                "afterIndex": 289,
+                "before": [
+                  "  const { width, figure } = usePlotWidth(!preview);"
+                ],
+                "after": [
+                  "  const { width, figure } = usePlotWidth(!preview, directRecording);"
+                ]
+              },
+              {
+                "beforeIndex": 288,
+                "afterIndex": 301,
+                "before": [
+                  "  const plotHeight = directStudies ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232"
+                ],
+                "after": [
+                  "  const plotHeight = directConnectomes ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232"
+                ]
+              },
+              {
+                "beforeIndex": 356,
+                "afterIndex": 369,
+                "before": [
+                  "  const eyewire = directStudies ? shown.find(point => point.id === \"eyewire-ii-neurons-2026\") : undefined;"
+                ],
+                "after": [
+                  "  const eyewire = directConnectomes ? shown.find(point => point.id === \"eyewire-ii-neurons-2026\") : undefined;"
+                ]
+              },
+              {
+                "beforeIndex": 358,
+                "afterIndex": 371,
+                "before": [
+                  "  const studyScope = directStudies ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : \"\"}` : \"\";"
+                ],
+                "after": [
+                  "  const studyScope = directConnectomes ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : \"\"}`",
+                  "    : directRecording ? RECORDING_SCOPE : \"\";"
+                ]
+              },
+              {
+                "beforeIndex": 442,
+                "afterIndex": 456,
+                "before": [
+                  "  const studyLabels = directStudies ? shown.map((point, index) => {",
+                  "    const [name, dx, dy] = CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12];"
+                ],
+                "after": [
+                  "  const studyLabels = directStudies ? shown.flatMap((point, index) => {",
+                  "    const placement = directRecording ? RECORDING_DATASET_LABELS[point.id] : CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12] as const;",
+                  "    if (!placement) return [];",
+                  "    const [name, dx, dy] = placement;"
+                ]
+              },
+              {
+                "beforeIndex": 445,
+                "afterIndex": 461,
+                "before": [
+                  "    return { point, name: point.qualifier ? `${name} ${qualifiedValue(point)}` : name,"
+                ],
+                "after": [
+                  "    return [{ point, name: point.qualifier ? `${name} ${qualifiedValue(point)}${directRecording ? \" h\" : \"\"}` : name,"
+                ]
+              },
+              {
+                "beforeIndex": 447,
+                "afterIndex": 463,
+                "before": [
+                  "      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 };"
+                ],
+                "after": [
+                  "      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 }];"
+                ]
+              },
+              {
+                "beforeIndex": 524,
+                "afterIndex": 540,
+                "before": [
+                  "    <InspectorPlot enabled={!preview} label={`${plot.title} chart`}><svg data-metric-preview-extra={preview ? previewExtra : undefined} className=\"draft-plot-svg\" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}"
+                ],
+                "after": [
+                  "    <InspectorPlot enabled={!preview} forceScroll={directRecording} label={`${plot.title} chart`}><svg data-metric-preview-extra={preview ? previewExtra : undefined} className=\"draft-plot-svg\" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/components/chart-modal-slots.tsx",
+      "beforeSha256": "8639b40e0cdc1cb7250367ed91f83fce9773197a5f8280d8f6527cdbb3f2c7b0",
+      "afterSha256": "751f0ba9345d1d272e26cd2e88b7a7fdea8d1f74fc74dd910bfe5d47a110f8ec",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 185,
+            "afterLength": 185,
+            "edits": [
+              {
+                "beforeIndex": 173,
+                "afterIndex": 173,
+                "before": [
+                  "export function InspectorPlot({ children, label, enabled = true }: { children: ReactNode; label: string; enabled?: boolean }) {"
+                ],
+                "after": [
+                  "export function InspectorPlot({ children, label, enabled = true, forceScroll = false }: { children: ReactNode; label: string; enabled?: boolean; forceScroll?: boolean }) {"
+                ]
+              },
+              {
+                "beforeIndex": 175,
+                "afterIndex": 175,
+                "before": [
+                  "  return inspector && enabled ? <div className=\"graph-plot-scroll\" data-inspector-plot-scroll role=\"region\" aria-label={label} tabIndex={0}>{children}</div> : <>{children}</>;"
+                ],
+                "after": [
+                  "  return enabled && (inspector || forceScroll) ? <div className=\"graph-plot-scroll\" data-inspector-plot-scroll role=\"region\" aria-label={label} tabIndex={0}>{children}</div> : <>{children}</>;"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

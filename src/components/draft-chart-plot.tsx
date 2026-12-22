@@ -168,10 +168,21 @@ const CONNECTOME_STUDY_LABELS: Record<string, readonly [name: string, dx: number
   "eyewire-ii-neurons-2026": ["Eyewire II", -20, 16],
 };
 const CONNECTOME_SCOPE = "Selected whole brains, CNS maps, and partial reconstructions.";
+const RECORDING_DATASET_LABELS: Record<string, readonly [name: string, dx: number, dy: number]> = {
+  "neuralink-reported-hours-2026-10-01": ["Neuralink", -16, 0],
+  // Name the connected series once. Individual versions remain on every mark and in coverage.
+  "tusz-scalp-eeg-2020-05-09": ["TUSZ releases", -10, -24],
+  "ajile12-intracranial-2022-01-27": ["AJILE12", 14, -10],
+  "poyo-primate-training-2023-10-24": ["POYO-1", 14, -9],
+  "japaneeg-scalp-eeg-2026-05-31": ["JapanEEG", -14, -2],
+  "braingate-t15-independent-use-2026-06-15": ["BrainGate T15", -16, 0],
+  "cneuromod-fmri-decoder-subset-2026-12-10": ["CNeuroMod subset", -14, -2],
+};
+const RECORDING_SCOPE = "TUSZ releases overlap. Neuralink is company-held; BrainGate T15 reports BCI use; POYO-1 reuses training data.";
 
-function usePlotWidth(primary = false) {
+function usePlotWidth(primary = false, alwaysUseFullPlot = false) {
   const inspector = useContext(DeepInspectorContext);
-  const minimumWidth = inspector && primary ? 560 : 120;
+  const minimumWidth = alwaysUseFullPlot || (inspector && primary) ? 560 : 120;
   const [width, setWidth] = useState(560);
   const figure = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -250,7 +261,9 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     return fit ? [fit] : [];
   });
   const anatomicalReferences = plot.horizontalReferences ?? [];
-  const directStudies = !preview && plot.id === "largest-connectome-neurons";
+  const directConnectomes = !preview && plot.id === "largest-connectome-neurons";
+  const directRecording = !preview && plot.id === "recording-hours";
+  const directStudies = directConnectomes || directRecording;
   const referenceControls = !preview && plot.id === "largest-connectome-neurons" && anatomicalReferences.length > 0;
   const [referencesEnabled, setReferencesEnabled] = useNeuronReferences(referenceControls ? shareAnchor ?? `metric-panel-${plot.id}` : undefined);
   const visibleReferences = referenceControls && !referencesEnabled ? [] : anatomicalReferences;
@@ -274,7 +287,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const recordingPair = (point: DraftObservation) => point.recordingCoverage
     ? `${qualifiedValue(point)} h · ${recordingCoverageLabel(point.recordingCoverage)}` : undefined;
   const recordingKey = (point: DraftObservation) => `${point.label.split(" · ")[0]} · ${recordingPair(point)}${point.recordingCoverage?.durationSummary ? ` · ${point.recordingCoverage.durationSummary}` : ""}`;
-  const { width, figure } = usePlotWidth(!preview);
+  const { width, figure } = usePlotWidth(!preview, directRecording);
   const previewExtra = useMetricPreviewSpace(figure, preview);
   const yLabel = preview && plot.previewYLabel ? plot.previewYLabel : preview && plot.scale === "log" && !/\blog\b/i.test(plot.yLabel) ? `${plot.yLabel} · log` : plot.yLabel;
   const yTitle = wrapLabel(voxels ? `${yLabel} · ${observationBasis}` : yLabel, width - 12);
@@ -286,7 +299,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const compactFit = preview && fittedLabels.length > 0;
   const fitLabelTop = 28 + yTitle.length * 16 + (costMetric ? 16 : 0);
   const top = fitLabelTop + (compactAcquisition ? 16 : fitTextLines.flat().length * 16) + (benchmark && (fittedLabels.length || (tissue && benchmarkProgress > 0)) ? 16 : 0) + (showSensory ? 32 : 0) - (preview && anatomicalReferences.length ? 16 : 0);
-  const plotHeight = directStudies ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232
+  const plotHeight = directConnectomes ? 408 : anatomicalReferences.length ? preview ? 84 : width < 280 ? 464 : 232
     : compactFit ? 56 : preview ? 84 : showSensory ? 464 : 232;
   const bottom = top + plotHeight + previewExtra;
   const baseHeight = bottom + (compactFit ? 28 : (compactAnatomy ? 40 : 64) + (xTitle.length - 1) * 16);
@@ -354,9 +367,10 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
   const calendarStride = showSensory && xTicks.length > 1 ? Math.max(1, Math.ceil(34 / (x(xTicks[1]) - x(xTicks[0])))) : 1;
   const calendarTicks = calendarStride > 1 ? xTicks.filter((_, index) => index % calendarStride === 0) : xTicks;
   const breakNote = energyAxis ? wrapLabel(energyAxis.note, width - 12) : [];
-  const eyewire = directStudies ? shown.find(point => point.id === "eyewire-ii-neurons-2026") : undefined;
+  const eyewire = directConnectomes ? shown.find(point => point.id === "eyewire-ii-neurons-2026") : undefined;
   const preprintVersion = eyewire?.dateLabel.match(/\bpreprint\b.*$/i)?.[0];
-  const studyScope = directStudies ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : ""}` : "";
+  const studyScope = directConnectomes ? `${CONNECTOME_SCOPE}${eyewire && preprintVersion ? ` Eyewire II: ${eyewire.x} ${preprintVersion}.` : ""}`
+    : directRecording ? RECORDING_SCOPE : "";
   const studyScopeLines = studyScope ? wrapLabel(studyScope, width - 8) : [];
   const height = baseHeight + studyScopeLines.length * 16 + (energyAxis ? breakNote.length * 16 + 12 : 0);
   const scaleNote = energyAxis ? "Piecewise linear x-axis · Linear y-axis" : `${log ? "Log" : "Linear"} scale`;
@@ -440,12 +454,14 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
     return [{ point, text, ...position }];
   });
   const annotationNumbers = new Map(annotations.map(({ point }, index) => [point.id, index + 1]));
-  const studyLabels = directStudies ? shown.map((point, index) => {
-    const [name, dx, dy] = CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12];
+  const studyLabels = directStudies ? shown.flatMap((point, index) => {
+    const placement = directRecording ? RECORDING_DATASET_LABELS[point.id] : CONNECTOME_STUDY_LABELS[point.id] ?? [point.label, -14, -12] as const;
+    if (!placement) return [];
+    const [name, dx, dy] = placement;
     const markX = x(point.x), markY = y(point.y);
-    return { point, name: point.qualifier ? `${name} ${qualifiedValue(point)}` : name,
+    return [{ point, name: point.qualifier ? `${name} ${qualifiedValue(point)}${directRecording ? " h" : ""}` : name,
       markX, markY, labelX: markX + dx, labelY: markY + dy, side: Math.sign(dx),
-      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 };
+      leader: Math.abs(dy) > 4 || Math.abs(dx) > markerRadius(index) + 8 }];
   }) : [];
   const inspectProps = (point: DraftObservation, anchorToMark = true) => {
     const averages = recordingAverages(point);
@@ -522,7 +538,7 @@ export function DraftChartPlot({ plot: sourcePlot, shareAnchor, preview = false 
       </div>
       {benchmarkToggle}
     </div>}
-    <InspectorPlot enabled={!preview} label={`${plot.title} chart`}><svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}
+    <InspectorPlot enabled={!preview} forceScroll={directRecording} label={`${plot.title} chart`}><svg data-metric-preview-extra={preview ? previewExtra : undefined} className="draft-plot-svg" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title`} aria-describedby={energyAxis ? `${id}-axis-break` : undefined}
       data-brain-scale-progress={benchmark ? benchmarkProgress : undefined} data-brain-scale-log-min={benchmark ? minPower : undefined} data-brain-scale-log-max={benchmark ? maxPower : undefined}>
       <text className="draft-plot-axis-title" x={0} y={18}
         {...(!preview && axisHelp ? { "data-erl-axis-help": true, tabIndex: 0, role: "button", "aria-label": `About ${axisHelp.label}`, ...axisTooltip.pointProps(axisHelp.hover) } : {})}>

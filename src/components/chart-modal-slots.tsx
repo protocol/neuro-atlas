@@ -171,9 +171,9 @@ export function InspectorData({ children }: { children: ReactNode }) {
 }
 
 /** Scrolling belongs to the real plot, not the document or the export SVG. */
-export function InspectorPlot({ children, label, enabled = true }: { children: ReactNode; label: string; enabled?: boolean }) {
+export function InspectorPlot({ children, label, enabled = true, forceScroll = false }: { children: ReactNode; label: string; enabled?: boolean; forceScroll?: boolean }) {
   const inspector = useContext(DeepInspectorContext);
-  return inspector && enabled ? <div className="graph-plot-scroll" data-inspector-plot-scroll role="region" aria-label={label} tabIndex={0}>{children}</div> : <>{children}</>;
+  return enabled && (inspector || forceScroll) ? <div className="graph-plot-scroll" data-inspector-plot-scroll role="region" aria-label={label} tabIndex={0}>{children}</div> : <>{children}</>;
 }
 
 /** A source table with a native disclosure fallback outside the dedicated Data view. */
