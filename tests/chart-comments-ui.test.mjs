@@ -143,7 +143,7 @@ test('a temporary thread failure leaves the open drawer usable and retries expli
   }, { page: deepPage });
 });
 
-test('signed-out chart readers are offered account creation first and can still sign in', async t => {
+test('signed-out chart readers get Google and GitHub first, then email, in one path', async t => {
   await withCatalog(t, 'true', async (_calls, delayed) => {
     await click(document.querySelector('[data-chart-comments-trigger]'));
     await act(async () => delayed.resolve({enabled:true,signedIn:false,teaser:{count:0,people:[]}}));
@@ -151,13 +151,15 @@ test('signed-out chart readers are offered account creation first and can still 
     assert.match(gate.querySelector('p').textContent, /LabOS is the Protocol Labs network’s member platform/);
     assert.match(gate.querySelector('p').textContent, /Your name is shown with your comments/);
     const buttons = [...gate.querySelectorAll('button')];
-    assert.deepEqual(buttons.map(button => button.textContent), ['Create a free account', 'Already have an account? Sign in']);
+    assert.deepEqual(buttons.map(button => button.textContent), ['Continue with Google', 'Continue with GitHub', 'Continue with email'], 'one path: providers first, then email, no separate sign-up');
+    assert.equal(gate.querySelectorAll('input').length, 1, 'only the email field');
+    assert.match(gate.querySelector('.atlas-labos-terms').textContent, /By continuing, you agree to the Protocol Labs Terms of Service and Privacy Policy/);
     const opened = [];
-    window.open = url => { opened.push(url); return null; };
+    window.open = url => { opened.push(url); return {}; };
     await click(buttons[0]);
-    await click(buttons[1]);
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-    assert.deepEqual(opened, [`${base}/api/labos/start?mode=signup`, `${base}/api/labos/start`]);
+    assert.equal(opened.length, 1);
+    assert.ok(opened[0].startsWith(`${base}/api/labos/start?provider=google&agreed=1&return=`), opened[0]);
   }, { page: deepPage });
 });
 

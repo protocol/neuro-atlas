@@ -19,6 +19,24 @@ export async function labosSession(win: Window = window): Promise<LabosSessionSt
   } catch { return off; }
 }
 
+/** Hears the sign-in window finish, and tells it to close: after a provider page it may not know who opened it. */
+function whenReported(done: () => void, win: Window): () => void {
+  const message = (event: MessageEvent) => { if (event.origin === win.location.origin && event.data?.type === LABOS_SIGN_IN_MESSAGE) done(); };
+  let channel: BroadcastChannel | null = null;
+  try {
+    const opened = new BroadcastChannel(LABOS_SIGN_IN_MESSAGE);
+    opened.onmessage = event => { if (event.data === 'done') { opened.postMessage('close'); done(); } };
+    channel = opened;
+  } catch { /* optional */ }
+  win.addEventListener('message', message);
+  win.addEventListener('focus', done);
+  return () => { win.removeEventListener('message', message); win.removeEventListener('focus', done); channel?.close(); };
+}
+
+/** Window features that centre a pop-up over the page's own window, on whichever screen that is. */
+const centred = (win: Window, width: number, height: number) =>
+  `popup,width=${width},height=${height},left=${Math.round(win.screenX + Math.max(0, (win.outerWidth - width) / 2))},top=${Math.round(win.screenY + Math.max(0, (win.outerHeight - height) / 2))}`;
+
 /**
  * Opens LabOS sign-in in a small window, from a click. `done` runs when that window reports back, and again
  * whenever this page regains focus: a provider page may cut the link to the opener, and the caller re-reads
@@ -26,28 +44,20 @@ export async function labosSession(win: Window = window): Promise<LabosSessionSt
  */
 export function openLabosSignIn(entry: LabosEntry, done: () => void, win: Window = window): (() => void) | null {
   const start = atlasPath('/api/labos/start');
-  const popup = win.open(entry === 'signup' ? `${start}?mode=signup` : start, LABOS_SIGN_IN_MESSAGE, 'popup,width=480,height=720');
+  const popup = win.open(entry === 'signup' ? `${start}?mode=signup` : start, LABOS_SIGN_IN_MESSAGE, centred(win, 480, 720));
   if (!popup) return null;
-  const message = (event: MessageEvent) => { if (event.origin === win.location.origin && event.data?.type === LABOS_SIGN_IN_MESSAGE) done(); };
-  let channel: BroadcastChannel | null = null;
-  try { const opened = new BroadcastChannel(LABOS_SIGN_IN_MESSAGE); opened.onmessage = () => done(); channel = opened; } catch { /* optional */ }
-  win.addEventListener('message', message);
-  win.addEventListener('focus', done);
-  return () => { win.removeEventListener('message', message); win.removeEventListener('focus', done); channel?.close(); };
+  return whenReported(done, win);
 }
 
 export type LabosProvider = 'google' | 'github';
 
 /** Google or GitHub sign-in in one small window that shows only the provider's page; same reporting as above. */
-export function openLabosProvider(provider: LabosProvider, done: () => void, agreed = false, win: Window = window): (() => void) | null {
-  const popup = win.open(`${atlasPath('/api/labos/start')}?provider=${provider}${agreed ? '&agreed=1' : ''}&return=${encodeURIComponent(win.location.pathname + win.location.search + win.location.hash)}`, LABOS_SIGN_IN_MESSAGE, 'popup,width=500,height=640');
-  if (!popup) return null;
-  const message = (event: MessageEvent) => { if (event.origin === win.location.origin && event.data?.type === LABOS_SIGN_IN_MESSAGE) done(); };
-  let channel: BroadcastChannel | null = null;
-  try { const opened = new BroadcastChannel(LABOS_SIGN_IN_MESSAGE); opened.onmessage = () => done(); channel = opened; } catch { /* optional */ }
-  win.addEventListener('message', message);
-  win.addEventListener('focus', done);
-  return () => { win.removeEventListener('message', message); win.removeEventListener('focus', done); channel?.close(); };
+export function openLabosProvider(provider: LabosProvider, done: () => void, agreed = false, win: Window = window): () => void {
+  const url = `${atlasPath('/api/labos/start')}?provider=${provider}${agreed ? '&agreed=1' : ''}&return=${encodeURIComponent(win.location.pathname + win.location.search + win.location.hash)}`;
+  const popup = win.open(url, LABOS_SIGN_IN_MESSAGE, centred(win, 500, 640));
+  // A blocked window (pop-up blocker, in-app browser): sign in in this tab; the callback page brings the reader back here.
+  if (!popup) { win.location.assign(url); return () => {}; }
+  return whenReported(done, win);
 }
 
 export type LabosEmailResult =
