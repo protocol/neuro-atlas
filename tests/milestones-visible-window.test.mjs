@@ -16,20 +16,21 @@ const headerContract = html => {
   try {
     const hero = dom.window.document.querySelector('section');
     assert.ok(hero, 'actual page hero');
-    assert.match(hero.textContent, /2024–26visible timeline years/);
+    assert.match(hero.textContent, /2024–26on one continuous timeline/);
     assert.doesNotMatch(hero.textContent, /2022–26years on the timeline/);
     assert.match(hero.textContent, new RegExp(`${rows.length}tracked events`));
     const metadata = [...hero.firstElementChild.children].filter(element => element.tagName === 'SPAN');
     assert.equal(metadata.at(-1).textContent, `${knownYears.size} years`, 'undated records do not add a source-coverage year');
-    const strip = dom.window.document.querySelector('.milestone-year-strip');
-    assert.ok(strip, 'actual timeline year controls');
-    const visibleYears = [...strip.children].map(element => {
-      const label = element.getAttribute('aria-label') ?? element.querySelector('[aria-label*=" timeline."]')?.getAttribute('aria-label');
-      const match = /^(?:Focus )?(\d{4})(?::| timeline\.)/.exec(label ?? '');
-      assert.ok(match, 'every plot-year column has its real accessible year');
+    const overview = dom.window.document.querySelector('[data-milestone-overview]');
+    assert.ok(overview, 'actual timeline year controls');
+    const visibleYears = [...overview.querySelectorAll('button[aria-label^="Focus "]')].map(element => {
+      const match = /^Focus (\d{4}):/.exec(element.getAttribute('aria-label') ?? '');
+      assert.ok(match, 'every plotted year has its real accessible year');
       return Number(match[1]);
     });
     assert.deepEqual(visibleYears, [2024, 2025, 2026], 'badge agrees with actual plot-year controls, not source-coverage years');
+    const yearLines = [...dom.window.document.querySelectorAll('[data-milestone-plot] [data-milestone-year]')].map(el => Number(el.getAttribute('data-milestone-year')));
+    assert.deepEqual(yearLines, [2024, 2025, 2026], 'the one plotted axis spans exactly the badge years');
   } finally { dom.window.close(); }
 };
 
@@ -38,7 +39,7 @@ test('Milestones page badge matches the native 2024–26 plotting window while s
   assert.ok([...knownYears].some(year => Number(year) < 2024), 'raw source coverage is wider than the visible plotting horizon');
   const html = renderToStaticMarkup(await MilestonesPage());
   headerContract(html);
-  for (const [before, after] of [['2024–26', '2022–26'], ['visible timeline years', 'years on the timeline'], [`${knownYears.size} years`, `${knownYears.size + 1} years`]]) {
+  for (const [before, after] of [['2024–26', '2022–26'], ['>on one continuous timeline<', '>years on the timeline<'], [`${knownYears.size} years`, `${knownYears.size + 1} years`]]) {
     assert.ok(html.includes(before), 'negative control must mutate real rendered output: ' + before);
     assert.throws(() => headerContract(html.replace(before, after)), assert.AssertionError, 'regression rejects: ' + after);
   }

@@ -19,12 +19,12 @@ export default async function MilestonesPage(props: {
         kicker="Field events"
         meta={[`${years} years`]}
         title="Milestones"
-        description="Deals, partnerships, first-in-human trials, and regulatory milestones across neural interfaces and the broader neurotechnology field, shown year by year."
+        description="Deals, partnerships, first-in-human trials, and regulatory milestones across neural interfaces and the broader neurotechnology field, on one continuous timeline."
         stats={[
           { value: String(MILESTONES.length), label: "tracked events" },
           { value: String(companies), label: "companies" },
           { value: "3", label: "lanes · capital, clinical/regulatory, commercial" },
-          { value: "2024–26", label: "visible timeline years" },
+          { value: "2024–26", label: "on one continuous timeline" },
         ]}
       />
       <MilestoneSourceContext source={source} />

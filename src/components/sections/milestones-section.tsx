@@ -7,7 +7,7 @@ export function MilestonesSection() {
       <SectionIntro title="Milestone timeline">
         Financing, acquisitions, partnerships, first-in-human trials, and regulatory milestones across
         neural interfaces and neurotechnology. Choose BCI only or all neurotech.
-        Click a year to explore it.
+        Scroll or drag the overview to move through time; drag across the lanes to summarize a window.
       </SectionIntro>
       <MilestoneTimeline />
       <p className="mt-4 text-xs leading-relaxed text-faint">
