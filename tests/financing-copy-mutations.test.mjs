@@ -7,9 +7,11 @@ import { FINANCING_COPY_COMPOSITE, beforeFinancingFixesFile } from './helpers/fi
 import { FINANCING_OVER_COPY, SITEWIDE_COPY_DELTA, restoreCopyMainFile, restoreMerged151Copy } from './helpers/sitewide-copy-baseline.mjs';
 import { restoreBeforeNeuronLinesFile } from './helpers/neuron-reference-baseline.mjs';
 import { restoreBeforeCorTecDateFile } from './helpers/cortec-date-baseline.mjs';
+import { restoreBeforeContinuousMilestonesFile } from './helpers/continuous-milestones-revision.mjs';
 
 const read = file => {
-  const text = restoreBeforeCorTecDateFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
+  const live = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const text = restoreBeforeCorTecDateFile(restoreBeforeContinuousMilestonesFile(live, file), file);
   return file === 'src/data/methodology-sources.json' ? restoreBeforeNeuronLinesFile(text, file) : text;
 };
 const at = (value, keys) => keys.reduce((parent, key) => parent[key], value);

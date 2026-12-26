@@ -13,7 +13,7 @@
 // (acronyms carry a tooltip; ✕ collapses). Month- or year-precision records
 // and genuinely undated milestones have separate shelves.
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import MILESTONES from "@/data/milestones.json";
 import { FirmLogo } from "@/components/firm-logo";
 import { lookupAcronym } from "@/components/abbr";
@@ -189,9 +189,8 @@ export function MilestoneTimeline() {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
   const dragged = useRef(false);
-  // Where to put the viewport after the next layout change: a date and how to align it.
-  const pendingPlace = useRef<{ t: number; align: "year" | "center" } | null>(null);
-  const placedInitially = useRef(false);
+  const lastViewport = useRef<{ width: number; plotWidth: number; left: number } | null>(null);
+  const overviewDrag = useRef<{ pointerId: number; grabbedDate: number; left: number } | null>(null);
 
   useEffect(() => {
     const utcToday = () => {
@@ -213,41 +212,35 @@ export function MilestoneTimeline() {
     : DETAIL_YEAR_W * ((T1 - T0) / (365.25 * DAY)));
   const frameW = plotW + 2 * PLOT_INSET;
 
-  const centerT = () => {
-    const el = scrollRef.current;
-    if (!el || el.clientWidth === 0) return yearStart(focusYear) + 182 * DAY;
-    return clampT(tOfPct(((el.scrollLeft + el.clientWidth / 2 - PLOT_INSET) / plotW) * 100));
-  };
-  const scrollTargetFor = (t: number, align: "year" | "center", width = plotW) => {
-    const el = scrollRef.current;
-    const clientW = el?.clientWidth ?? 0;
-    const left = align === "year"
-      ? (pctOf(yearStart(new Date(t).getUTCFullYear())) / 100) * width
-      : PLOT_INSET + (pctOf(t) / 100) * width - clientW / 2;
-    return Math.max(0, Math.min(width + 2 * PLOT_INSET - clientW, left));
+  const clampScroll = (el: HTMLDivElement, left: number) => Math.max(0, Math.min(el.scrollWidth - el.clientWidth, left));
+  const centeredLeft = (t: number, width: number) => PLOT_INSET + (pctOf(t) / 100) * plotW - width / 2;
+  const syncScroll = (el: HTMLDivElement) => {
+    // A resize can clamp the native scroll position before ResizeObserver runs.
+    // Keep the last position measured with the plot's matching viewport width.
+    if (!viewW || el.clientWidth !== viewW) return;
+    lastViewport.current = { width: viewW, plotWidth: plotW, left: el.scrollLeft };
+    setScrollLeft(el.scrollLeft);
+    const year = new Date(clampT(tOfPct(((el.scrollLeft + viewW / 2 - PLOT_INSET) / plotW) * 100))).getUTCFullYear();
+    if (year !== focusYear) setFocusYearRaw(year);
   };
   const scrollToT = (t: number, align: "year" | "center", smooth = true) => {
     const el = scrollRef.current;
     if (!el) return;
-    const left = scrollTargetFor(t, align);
+    const left = clampScroll(el, align === "year"
+      ? (pctOf(yearStart(new Date(t).getUTCFullYear())) / 100) * plotW
+      : centeredLeft(t, el.clientWidth));
     if (smooth && typeof el.scrollTo === "function") el.scrollTo({ left, behavior: "smooth" });
     else el.scrollLeft = left;
-    setScrollLeft(left);
+    syncScroll(el);
   };
 
-  // Measure the scroller and the overview; re-anchor the viewport on resizes.
+  // Observe sizes only; the layout pass below has the committed geometry.
   useEffect(() => {
     const el = scrollRef.current;
     const ov = overviewRef.current;
     if (!el) return;
     const measure = () => {
-      const w = el.clientWidth;
-      setViewW((prev) => {
-        if (prev !== w && prev > 0 && placedInitially.current) {
-          pendingPlace.current = { t: centerT(), align: viewMode === "fit" ? "year" : "center" };
-        }
-        return w;
-      });
+      setViewW(el.clientWidth);
       if (ov) setOverviewW(ov.getBoundingClientRect().width);
     };
     measure();
@@ -256,23 +249,20 @@ export function MilestoneTimeline() {
     observer.observe(el);
     if (ov) observer.observe(ov);
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewMode, railOpen]);
+  }, []);
 
-  // Open on today: the current year fitted to the width, or centred in Detail.
-  useEffect(() => {
-    if (now == null || placedInitially.current) return;
-    placedInitially.current = true;
-    pendingPlace.current = { t: clampT(now), align: viewMode === "fit" ? "year" : "center" };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [now]);
-
-  // Apply a pending placement once the axis width for the new layout is known.
-  useEffect(() => {
-    const target = pendingPlace.current;
-    if (!target) return;
-    pendingPlace.current = null;
-    scrollToT(target.t, target.align, false);
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el || !viewW || el.clientWidth !== viewW || now == null) return;
+    const previous = lastViewport.current;
+    if (!previous) {
+      scrollToT(clampT(now), viewMode === "fit" ? "year" : "center", false);
+    } else if (previous.width !== viewW || previous.plotWidth !== plotW) {
+      const oldCenter = (previous.left + previous.width / 2 - PLOT_INSET) / previous.plotWidth;
+      overviewDrag.current = null;
+      // Cancel any smooth scroll in flight before placing the old center.
+      scrollToT(clampT(tOfPct(oldCenter * 100)), "center", false);
+    }
   });
 
   // Hairline under the pinned controls once they stick.
@@ -284,28 +274,11 @@ export function MilestoneTimeline() {
     return () => io.disconnect();
   }, []);
 
-  const scrollFrame = useRef<number | null>(null);
-  const onScroll = () => {
-    if (scrollFrame.current != null) return;
-    const run = () => { scrollFrame.current = null; syncScroll(); };
-    if (typeof window.requestAnimationFrame === "function") scrollFrame.current = window.requestAnimationFrame(run);
-    else run();
-  };
-  const syncScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setScrollLeft(el.scrollLeft);
-    if (el.clientWidth === 0) return;
-    const year = new Date(centerT()).getUTCFullYear();
-    if (YEARS.some((y) => y === year) && year !== focusYear) setFocusYearRaw(year);
-  };
-
-  // The window currently on screen. Unmeasured (SSR, tests): the year in view.
+  // Project the scroller's actual clip edges onto the same axis as the marks.
   const visible = useMemo(() => {
     if (!viewW) return { a: yearStart(focusYear), b: yearEnd(focusYear) };
-    const a = clampT(tOfPct(((scrollLeft + 3) / plotW) * 100));
-    const b = clampT(tOfPct(((scrollLeft + viewW - 2 * PLOT_INSET) / plotW) * 100) - 1.5 * DAY);
-    return { a, b: Math.max(a, b) };
+    const at = (x: number) => clampT(tOfPct(((scrollLeft + x - PLOT_INSET) / plotW) * 100));
+    return { a: at(0), b: at(viewW) };
   }, [scrollLeft, plotW, viewW, focusYear]);
 
   const focusOn = (year: number) => {
@@ -315,12 +288,7 @@ export function MilestoneTimeline() {
   };
   const changeMode = (mode: "fit" | "detail") => {
     if (mode === viewMode) return;
-    pendingPlace.current = { t: centerT(), align: mode === "fit" ? "year" : "center" };
     setViewMode(mode); setDock(null); setHovered(null); setTip(null);
-  };
-  const changeRail = (open: boolean) => {
-    pendingPlace.current = { t: centerT(), align: viewMode === "fit" ? "year" : "center" };
-    setRailOpen(open);
   };
 
   const matches = (m: Milestone) => {
@@ -427,24 +395,31 @@ export function MilestoneTimeline() {
   const ovX = (t: number) => OVERVIEW_PAD + (pctOf(t) / 100) * ovInner;
   const ovT = (clientX: number) => {
     const r = overviewRef.current!.getBoundingClientRect();
-    return clampT(T0 + ((clientX - r.left - OVERVIEW_PAD) / ovInner) * (T1 - T0));
+    // A captured pointer can leave the overview. Clamp the resulting scroll,
+    // not the pointer, so a grab from either edge can pan the full timeline.
+    return T0 + ((clientX - r.left - OVERVIEW_PAD) / ovInner) * (T1 - T0);
   };
-  const ovDrag = useRef<{ offset: number } | null>(null);
   const onOverviewDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    const el = scrollRef.current;
+    if (!el || e.button !== 0 || overviewDrag.current) return;
     const t = ovT(e.clientX);
-    const width = visible.b - visible.a;
     const onBrush = t >= visible.a && t <= visible.b;
-    ovDrag.current = { offset: onBrush ? t - visible.a : width / 2 };
+    // Take over from any in-flight year jump without moving the grabbed brush.
+    el.scrollTo?.({ left: el.scrollLeft, behavior: "instant" });
+    overviewDrag.current = { pointerId: e.pointerId, grabbedDate: t, left: onBrush ? el.scrollLeft : centeredLeft(t, el.clientWidth) };
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    onOverviewMove(e);
+    if (!onBrush) onOverviewMove(e);
   };
   const onOverviewMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!ovDrag.current) return;
+    const drag = overviewDrag.current;
     const el = scrollRef.current;
-    if (!el) return;
-    const left = (pctOf(ovT(e.clientX) - ovDrag.current.offset) / 100) * plotW;
-    el.scrollLeft = Math.max(0, Math.min(frameW - el.clientWidth, left));
-    syncScroll();
+    if (!el || !drag || drag.pointerId !== e.pointerId) return;
+    const shift = (ovT(e.clientX) - drag.grabbedDate) / (T1 - T0) * plotW;
+    el.scrollLeft = clampScroll(el, drag.left + shift);
+    syncScroll(el);
+  };
+  const onOverviewEnd = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (overviewDrag.current?.pointerId === e.pointerId) overviewDrag.current = null;
   };
   const plotted = lanes.flatMap((l) => l.placed.map((p) => ({ ...p, stage: l.stage })));
   const eventsInYear = (year: number) => plotted.filter((p) => yearOf(p.m.date!) === year).length;
@@ -453,7 +428,8 @@ export function MilestoneTimeline() {
     <div data-milestone-overview className="mt-3">
       <div ref={overviewRef} className="relative">
         <svg width="100%" height={OVERVIEW_H} className="block cursor-pointer touch-none select-none"
-          onPointerDown={onOverviewDown} onPointerMove={onOverviewMove} onPointerUp={() => { ovDrag.current = null; }}
+          onPointerDown={onOverviewDown} onPointerMove={onOverviewMove} onPointerUp={onOverviewEnd}
+          onPointerCancel={onOverviewEnd} onLostPointerCapture={onOverviewEnd}
           aria-hidden>
           {YEARS.map((year, i) => (
             <rect key={year} x={ovX(yearStart(year))} y={0} width={ovX(i === YEARS.length - 1 ? T1 : yearStart(year + 1)) - ovX(yearStart(year))}
@@ -468,7 +444,7 @@ export function MilestoneTimeline() {
           {now != null && now >= T0 && now <= T1 && (
             <line x1={ovX(now)} x2={ovX(now)} y1={0} y2={OVERVIEW_H} stroke="var(--accent)" strokeWidth={1.5} strokeDasharray="3 3" />
           )}
-          <rect data-milestone-brush x={ovX(visible.a)} y={1} width={Math.max(6, ovX(visible.b) - ovX(visible.a))} height={OVERVIEW_H - 2}
+          <rect data-milestone-brush x={ovX(visible.a)} y={1} width={ovX(visible.b) - ovX(visible.a)} height={OVERVIEW_H - 2}
             rx={6} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.5} style={{ cursor: "grab" }} />
         </svg>
         <div className="relative mt-1 h-5">
@@ -488,7 +464,7 @@ export function MilestoneTimeline() {
   const plot = (
     <div
       ref={scrollRef}
-      onScroll={onScroll}
+      onScroll={(e) => syncScroll(e.currentTarget)}
       className="milestone-year-scroll"
       style={{ height: totalH + 8 }}
       tabIndex={0}
@@ -622,7 +598,7 @@ export function MilestoneTimeline() {
 
   const foldHandle = (open: boolean) => (
     <div className="pointer-events-none absolute -left-[13px] top-0 h-full">
-      <button type="button" onClick={() => changeRail(!open)}
+      <button type="button" onClick={() => setRailOpen(!open)}
         aria-label={open ? "Fold side panel" : "Open side panel"} title={open ? "Fold the panel to widen the timeline" : "Show the summary panel"}
         className="pointer-events-auto sticky top-[46vh] grid h-[26px] w-[26px] place-items-center rounded-full border border-border-strong bg-surface text-muted shadow-sm transition-colors hover:border-accent hover:text-accent">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

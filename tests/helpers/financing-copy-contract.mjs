@@ -3,6 +3,7 @@ import { sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-rev
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 import { currentNeuronFileHash, withoutCurrentNeuronStudies } from './neuron-reference-current.mjs';
 import { currentCorTecDateFileHash, projectCurrentCorTecDate } from './cortec-date-current.mjs';
+import { currentContinuousMilestonesHash } from './continuous-milestones-revision.mjs';
 import { projectCurrentKaonFile, projectCurrentKaonRows } from './kaon-milestone-current.mjs';
 import { rewindKaonPresentation } from './kaon-presentation-delta.mjs';
 import { rewindFundingYearComparison } from './funding-year-comparison-delta.mjs';
@@ -106,7 +107,9 @@ export function validateCurrentContract(lock, read) {
   assert.equal(union.length, 53); assert.equal(copy.files.length, 49);
   inventory(Object.keys(lock.files), union);
   for (const [file, hash] of Object.entries(lock.files)) {
-    digest(hash); assert.equal(sha256(projectCurrentKaonFile(rewindFundingYearComparison(read(file), file), file)), currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash)), file + ': raw frozen M bytes plus exact approved neuron feature and CorTec signing-date correction');
+    digest(hash);
+    const parentHash = currentCorTecDateFileHash(file, currentNeuronFileHash(file, hash));
+    assert.equal(sha256(projectCurrentKaonFile(rewindFundingYearComparison(read(file), file), file)), currentContinuousMilestonesHash(file, parentHash), file + ': accepted raw revision plus exact presentation delta');
   }
   const composite = validateReviewedFilesFixture(load('financing-copy-composite'));
   const bridge = validateReviewedFilesFixture(load('merge-financing-over-copy'));
