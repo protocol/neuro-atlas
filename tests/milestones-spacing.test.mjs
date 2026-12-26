@@ -77,7 +77,7 @@ test('Milestone timeline intro renders exactly the owner-approved replacement pa
     const heading = [...dom.window.document.querySelectorAll('h2')].find(el => el.textContent === 'Milestone timeline');
     assert.ok(heading);
     assert.equal(heading.nextElementSibling.textContent,
-      'Financing, acquisitions, partnerships, first-in-human trials, and regulatory milestones across neural interfaces and neurotechnology. Choose BCI only or all neurotech. Click a year to explore it.');
+      'Financing, acquisitions, partnerships, first-in-human trials, and regulatory milestones across neural interfaces and neurotechnology. Choose BCI only or all neurotech. Scroll or drag the overview to move through time; drag across the lanes to summarize a window.');
   } finally {
     dom.window.close();
   }
@@ -95,6 +95,6 @@ test('Milestones omits the entire Memo cut comparison while retaining the source
   }
   assert.match(panel.textContent, /Indexed financing/);
   assert.match(panel.textContent, /Sum of disclosed financing, including labeled commitments/);
-  assert.match(panel.textContent, /Full period/);
-  assert.ok(panel.querySelector('button[aria-label="Fold side panel to show the full year"]'));
+  assert.match(panel.textContent, /Full year/);
+  assert.ok(panel.querySelector('button[aria-label="Fold side panel"]'));
 });

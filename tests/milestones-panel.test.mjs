@@ -24,13 +24,13 @@ function assertInitialSummary(document) {
   const annual = [...panel.querySelectorAll('button')].find(button => button.querySelector('span.tnum > span')?.textContent === '2026');
   assert.ok(annual, 'Existing 2026 annual capital row is present');
   assert.equal(annual.querySelector('span.tnum').lastElementChild.textContent, formatUsd(usd2026));
-  assert.match(panel.textContent, /Full period/);
+  assert.match(panel.textContent, /Full year/);
   assert.match(panel.textContent, /Jan 1 – Dec 31, 2026/);
   const capital = [...panel.querySelectorAll('.space-y-3 > div')].find(row => row.querySelector('span.text-\\[12px\\]')?.textContent === 'Capital');
-  assert.equal(capital.querySelector('.tnum').textContent, formatUsd(usd2026), 'Full-period capital independently sums included 2026 financing, not held source amounts');
+  assert.equal(capital.querySelector('.tnum').textContent, formatUsd(usd2026), 'Full-year capital independently sums included 2026 financing, not held source amounts');
   assert.match(panel.textContent, /Indexed financing/);
   assert.match(panel.textContent, /Sum of disclosed financing, including labeled commitments\./);
-  assert.ok(panel.querySelector('button[aria-label="Fold side panel to show the full year"]'));
+  assert.ok(panel.querySelector('button[aria-label="Fold side panel"]'));
   assert.equal(document.querySelector('button[aria-label="Open side panel"]'), null);
   return panel;
 }
@@ -50,7 +50,7 @@ test('Milestones starts open and retains manual Fold → Open with unchanged cap
   try {
     await act(async () => root.render(React.createElement(MilestoneTimeline)));
     const initial = assertInitialSummary(document).textContent;
-    await act(async () => document.querySelector('button[aria-label="Fold side panel to show the full year"]').click());
+    await act(async () => document.querySelector('button[aria-label="Fold side panel"]').click());
     assert.equal(document.querySelector('aside'), null, 'Manual Fold still removes the summary');
     const open = document.querySelector('button[aria-label="Open side panel"]');
     assert.ok(open, 'Folded panel retains its explicit opener');

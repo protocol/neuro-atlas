@@ -5,11 +5,15 @@ import { sha256, restoreReviewedFile } from '../scripts/qa/build-reviewed-delta.
 import { applyReviewedDelta } from '../scripts/qa/reviewed-delta.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { projectCurrentKaonFile } from './helpers/kaon-milestone-current.mjs';
+import { restoreBeforeContinuousMilestonesFile } from './helpers/continuous-milestones-revision.mjs';
 const current = await import('./helpers/cortec-date-current.mjs').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
 });
-const read = file => projectCurrentKaonFile(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
+const read = file => {
+  const live = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  return projectCurrentKaonFile(restoreBeforeContinuousMilestonesFile(live, file), file);
+};
 
 test('CorTec extends only exact pre-correction hashes; immutable old endpoints cannot be replaced by regenerated allowances', () => {
   assert.equal(typeof current.currentCorTecDateFileHash, 'function', 'An independently pinned current-only CorTec acceptance is required');

@@ -91,12 +91,15 @@ test('the real annual ATM amount stays in annual totals and off the day-dated cu
   const datedFinancing = milestones.filter(row => row.stage === 'capital' && row.date?.startsWith('2024-')
     && row.datePrecision === 'day' && !row.capitalTreatment && row.amountUsdM > 0
     && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
+  const axisFinancing = milestones.filter(row => row.stage === 'capital' && /^202[456]-/.test(row.date ?? '')
+    && row.datePrecision === 'day' && !row.capitalTreatment && row.amountUsdM > 0
+    && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
   const line = document.querySelector('[data-milestone-plot] polyline');
   const points = line.getAttribute('points').split(' ').map(point => point.split(',').map(Number));
-  assert.equal(points.length, datedFinancing.length + 1, 'Only the baseline and supported day-dated financing belong on this curve');
+  assert.equal(points.length, axisFinancing.length + 1, 'Only the baseline and supported day-dated financing belong on this curve');
   assert.equal(points[0][0], 0);
   assert.ok(points[1][0] > 0, 'No annual aggregate jump at January 1');
-  assert.match(document.querySelector('[data-milestone-period-records]').textContent, /cumulative line uses day-dated financing/i);
+  assert.match(document.querySelector('[data-milestone-period-records]').textContent, /not toward the cumulative line/i);
   const supported = milestones.filter(row => row.stage === 'capital' && row.date?.startsWith('2024-')
     && !row.capitalTreatment && !['grant', 'award'].includes(row.activity.trim().toLowerCase()));
   const annualTotal = supported.reduce((sum, row) => sum + (row.amountUsdM ?? 0), 0);
@@ -112,7 +115,13 @@ test('the real annual ATM amount stays in annual totals and off the day-dated cu
 
 const stageSummary = label => [...document.querySelectorAll('aside .space-y-3 > div')]
   .find(row => row.firstElementChild?.textContent === label);
-async function selectWindow(a, b) {
+// The plot is one continuous axis (Jan 1, 2024 → Dec 31, 2026). Windows below
+// are given in % of the 2024 calendar year and mapped onto that axis.
+const AXIS_T0 = Date.UTC(2024, 0, 1), AXIS_T1 = Date.UTC(2026, 11, 31);
+const axisPct = t => (t - AXIS_T0) / (AXIS_T1 - AXIS_T0) * 100;
+const yearPctToAxis = (p, year = 2024) => axisPct(Date.UTC(year, 0, 1) + p / 100 * (Date.UTC(year, 11, 31) - Date.UTC(year, 0, 1)));
+async function selectWindow(yearA, yearB) {
+  const [a, b] = [yearPctToAxis(yearA), yearPctToAxis(yearB)];
   const plot = document.querySelector('[data-milestone-plot]');
   plot.getBoundingClientRect = () => ({ left: 0, width: 1000, top: 0, bottom: 400, right: 1000, height: 400, x: 0, y: 0, toJSON() {} });
   await act(async () => {
@@ -156,9 +165,10 @@ test('all actual month-level milestones retain their disclosed month and exact-d
       assert.equal(anchor.getAttribute('href'), record.sourceUrl);
     }
     const daily = milestones.filter(row => row.date?.startsWith(`${year}-`) && row.datePrecision === 'day');
-    assert.equal(document.querySelectorAll('[data-milestone-plot] a').length, daily.length);
+    const allDaily = milestones.filter(row => /^202[456]-/.test(row.date ?? '') && row.datePrecision === 'day');
+    assert.equal(document.querySelectorAll('[data-milestone-plot] a').length, allDaily.length);
     for (const record of daily) {
-      const expected = (Date.parse(`${record.date}T00:00:00Z`) - Date.UTC(year, 0, 1)) / (Date.UTC(year, 11, 31) - Date.UTC(year, 0, 1)) * 100;
+      const expected = axisPct(Date.parse(`${record.date}T00:00:00Z`));
       const anchor = [...document.querySelectorAll('[data-milestone-plot] a')].find(anchor =>
         anchor.getAttribute('aria-label') === `${record.company} — ${record.activity}`
         && anchor.getAttribute('href') === record.sourceUrl && Math.abs(parseFloat(anchor.style.left) - expected) < 1e-9);

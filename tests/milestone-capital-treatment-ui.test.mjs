@@ -65,10 +65,12 @@ test('the cumulative financing line advances only for additive disclosures and s
   await renderTimeline(t);
   const line = document.querySelector('.milestone-year-scroll polyline');
   const points = line.getAttribute('points').split(' ');
-  assert.equal(points.length, 4, 'Baseline plus three additive financing disclosures; held markers stay off the capital line');
-  const [baseline, first, committed, last] = points.map(point => Number(point.split(',')[1]));
-  assert.ok(Math.abs((baseline - first) / (baseline - last) - 1 / 6) < 0.001);
-  assert.ok(Math.abs((baseline - committed) / (baseline - last) - 1 / 2) < 0.001);
+  // One continuous line across the whole axis: the 2025 disclosure, then 2026's.
+  assert.equal(points.length, 5, 'Baseline plus four additive financing disclosures; held markers stay off the capital line');
+  const [baseline, prior, first, committed, last] = points.map(point => Number(point.split(',')[1]));
+  assert.ok(Math.abs((baseline - prior) / (baseline - last) - 1 / 7) < 0.001);
+  assert.ok(Math.abs((baseline - first) / (baseline - last) - 2 / 7) < 0.001);
+  assert.ok(Math.abs((baseline - committed) / (baseline - last) - 4 / 7) < 0.001);
 });
 
 

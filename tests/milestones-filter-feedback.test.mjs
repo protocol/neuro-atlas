@@ -53,7 +53,7 @@ test('category disclosure identifies its panel and preserves real filtering acro
 test('filter feedback is bounded, motion-safe, and above the overlapping timeline hit layer', () => {
   const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
   const source = readFileSync(new URL('../src/components/milestone-timeline.tsx', import.meta.url), 'utf8');
-  assert.match(source, /className="relative z-10 mb-3 flex flex-wrap items-center gap-2"/, 'timeline padding must not intercept category clicks');
+  assert.match(source, /className=\{`relative z-20 [^`]*bg-surface/, 'pinned filter row sits above the timeline hit layer and must not let it intercept category clicks');
   assert.match(css, /\.milestone-filter-chevron\s*\{[^}]*transition:\s*transform 120ms ease-out/s);
   assert.match(css, /\[aria-expanded="true"\] > \.milestone-filter-chevron\s*\{[^}]*rotate\(90deg\)/s);
   assert.match(css, /\.milestone-filter-options[^}]*animation:\s*milestone-filter-reveal 120ms ease-out/s);

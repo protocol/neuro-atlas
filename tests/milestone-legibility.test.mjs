@@ -14,12 +14,10 @@ async function mount(t) {
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/' });
   const keys = ['window', 'document', 'ResizeObserver', 'requestAnimationFrame', 'cancelAnimationFrame', 'IS_REACT_ACT_ENVIRONMENT'];
   const original = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  // The continuous axis is sized from the scroller's visible width.
   let width = 1360;
   const observers = new Set();
-  const rect = dom.window.HTMLElement.prototype.getBoundingClientRect;
-  dom.window.HTMLElement.prototype.getBoundingClientRect = function () {
-    return this.classList.contains('cursor-crosshair') ? { width, height: 600, left: 0, top: 0, right: width, bottom: 600 } : rect.call(this);
-  };
+  Object.defineProperty(dom.window.HTMLElement.prototype, 'clientWidth', { configurable: true, get() { return this.matches('.milestone-year-scroll') ? width : 0; } });
   Object.assign(globalThis, {
     window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true,
     requestAnimationFrame: callback => setTimeout(callback, 0), cancelAnimationFrame: clearTimeout,
@@ -52,11 +50,12 @@ async function mount(t) {
 test('folded and resized plots repack full-size logos without shifting their date centers', async t => {
   const { doc, click, resize } = await mount(t);
   const plot = () => doc.querySelector('.cursor-crosshair');
+  const plotWidth = () => parseFloat(doc.querySelector('[data-milestone-frame]').style.width) - 56;
   const marks = () => [...plot().querySelectorAll('a[aria-label]')];
   const dates = () => marks().map(el => [el.getAttribute('aria-label'), el.style.left]);
   const originalDates = dates();
   const originalHeight = parseFloat(plot().style.height);
-  await click(doc.querySelector('button[aria-label="Fold side panel to show the full year"]'));
+  await click(doc.querySelector('button[aria-label="Fold side panel"]'));
   await resize(800);
   assert.deepEqual(dates(), originalDates, 'Repacking must not nudge any actual date');
   const rows = new Map();
@@ -64,7 +63,7 @@ test('folded and resized plots repack full-size logos without shifting their dat
     assert.equal(mark.style.height, '34px', 'Categorical brand tokens remain 34px');
     const row = mark.style.top;
     if (!rows.has(row)) rows.set(row, []);
-    rows.get(row).push(parseFloat(mark.style.left) / 100 * 800);
+    rows.get(row).push(parseFloat(mark.style.left) / 100 * plotWidth());
   }
   for (const positions of rows.values()) {
     positions.sort((a, b) => a - b);
@@ -88,25 +87,38 @@ test('expanded Clinical subcategory legend wraps within the available width', as
   assert.match(sub.parentElement.parentElement.className, /min-w-0/);
 });
 
-test('January text anchors inside the plot without moving any month date coordinate', () => {
+test('month and year labels sit at their exact dates on the one continuous axis', () => {
   const dom = render();
-  const labels = [...dom.window.document.querySelectorAll('div')].filter(el => el.childElementCount === 0 && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.test(el.textContent));
-  const start = Date.UTC(2026, 0, 1), end = Date.UTC(2026, 11, 31);
-  labels.forEach((label, i) => assert.equal(parseFloat(label.parentElement.style.left), (Date.UTC(2026, i, 1) - start) / (end - start) * 100));
-  assert.doesNotMatch(labels[0].className, /-translate-x-1\/2/);
-  assert.match(labels[1].className, /-translate-x-1\/2/);
+  const doc = dom.window.document;
+  const start = Date.UTC(2024, 0, 1), end = Date.UTC(2026, 11, 31);
+  const pct = t => (t - start) / (end - start) * 100;
+  const labels = [...doc.querySelectorAll('[data-milestone-plot] div')].filter(el => el.childElementCount === 0 && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.test(el.textContent));
+  assert.ok(labels.length >= 24, 'months across all three years are labeled');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  for (const label of labels) {
+    const left = parseFloat(label.parentElement.style.left);
+    const match = [2024, 2025, 2026].flatMap(y => months.map((m, i) => [m, pct(Date.UTC(y, i, 1))])).find(([m, p]) => m === label.textContent && Math.abs(p - left) < 1e-9);
+    assert.ok(match, `${label.textContent} label sits on the first of its month`);
+    assert.match(label.className, /-translate-x-1\/2/);
+  }
+  const years = [...doc.querySelectorAll('[data-milestone-year]')];
+  assert.deepEqual(years.map(el => Number(el.getAttribute('data-milestone-year'))), [2024, 2025, 2026]);
+  for (const year of years) {
+    assert.equal(parseFloat(year.style.left), pct(Date.UTC(Number(year.getAttribute('data-milestone-year')), 0, 1)));
+    assert.doesNotMatch(year.lastElementChild.className, /-translate-x-1\/2/, 'year text anchors inside the plot');
+  }
   dom.window.close();
 });
 
-test('collapsed years reserve readable labels inside a locally scrolling year strip', () => {
+test('every plotted year has a focus control in the overview above the lanes', () => {
   const dom = render();
   const years = [...dom.window.document.querySelectorAll('button[aria-label^="Focus "]')];
-  assert.equal(years.length, 2);
+  assert.deepEqual(years.map(el => el.getAttribute('aria-label').slice(6, 10)), ['2024', '2025', '2026']);
   for (const year of years) {
-    assert.ok(parseFloat(year.style.minWidth) >= 72, 'Year and capital must fit without clipping at 320px');
-    assert.match(year.parentElement.className, /overflow-x-auto/);
-    assert.ok(parseFloat(year.parentElement.lastElementChild.style.minWidth) >= 240);
+    assert.ok(year.closest('[data-milestone-overview]'), 'year controls live in the overview strip');
+    assert.match(year.textContent, /\d+ events/);
   }
+  assert.ok(dom.window.document.querySelector('.milestone-year-scroll [data-milestone-plot]'), 'the plot scrolls locally');
   dom.window.close();
 });
 

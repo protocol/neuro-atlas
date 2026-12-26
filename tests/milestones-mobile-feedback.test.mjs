@@ -28,18 +28,23 @@ function timelineGeometry(window, viewportWidth = 480) {
   globalThis.ResizeObserver = class { observe() {} disconnect() {} };
 }
 
-test('detail opens centered on the actual current date with the summary rail still expanded', async t => {
+// One continuous axis: Jan 1, 2024 → Dec 31, 2026.
+const T0 = Date.UTC(2024, 0, 1), T1 = Date.UTC(2026, 11, 31);
+const axisPct = t => (t - T0) / (T1 - T0) * 100;
+const plotWidth = () => Number.parseFloat(document.querySelector('[data-milestone-frame]').style.width) - 56;
+
+test('the timeline opens on the current year with today in view and the summary rail still expanded', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 17, 13));
   const cleanup = await mount(React.createElement(MilestoneTimeline), '', timelineGeometry);
   try {
     await settle();
     const scroll = document.querySelector('.milestone-year-scroll');
-    assert.ok(scroll.scrollLeft > 700, 'initial viewport must move to November, not remain at January');
+    assert.match(scroll.getAttribute('aria-label'), /^2026 timeline/);
+    assert.ok(scroll.scrollLeft > 700, 'initial viewport moves to the current year, not the start of the axis');
     assert.ok(document.querySelector('aside'), 'expanded side panel remains the default');
     const today = document.querySelector('[data-milestone-today]');
-    assert.ok(today, 'today marker is exposed for the current year');
-    const plot = document.querySelector('[data-milestone-plot]');
-    const x = 28 + Number.parseFloat(today.style.left) / 100 * plot.getBoundingClientRect().width - scroll.scrollLeft;
+    assert.ok(today, 'today marker is exposed');
+    const x = 28 + Number.parseFloat(today.style.left) / 100 * plotWidth() - scroll.scrollLeft;
     assert.ok(x > 24 && x < scroll.clientWidth - 24, 'today is inside the visible plot, not underneath the summary rail');
     assert.match(today.getAttribute('aria-label'), /Nov 17, 2026/);
   } finally { await cleanup(); delete globalThis.ResizeObserver; }
@@ -53,41 +58,45 @@ test('current-date focus follows the clock across supported years, including the
     await settle();
     assert.match(document.querySelector('.milestone-year-scroll').getAttribute('aria-label'), /^2025 timeline/);
     const today = document.querySelector('[data-milestone-today]');
-    assert.ok(today, 'a live current-year marker is not restricted to 2026');
-    assert.equal(Number.parseFloat(today.style.left), 100, 'the whole final UTC calendar day belongs to Dec 31');
+    assert.ok(today, 'a live today marker is not restricted to 2026');
+    assert.equal(Number.parseFloat(today.style.left), axisPct(Date.UTC(2025, 11, 31)), 'the whole final UTC calendar day belongs to Dec 31');
     assert.match(today.getAttribute('aria-label'), /Dec 31, 2025/);
   } finally { await cleanup(); delete globalThis.ResizeObserver; }
 });
 
 
-test('Fit year keeps every dated source at its precise x position, packing full-size marks into extra rows', async t => {
+test('Fit year fits one calendar year to the width and keeps every dated source at its precise x position', async t => {
   t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 17));
   const cleanup = await mount(React.createElement(MilestoneTimeline), '', win => timelineGeometry(win, 320));
   try {
-    const detail = [...document.querySelector('[data-milestone-plot]').querySelectorAll('a')].map(el => [el.href, el.style.left]);
+    await settle();
     const fit = button('Fit year');
     assert.ok(fit, 'explicit Fit year control exists independently of the summary rail');
-    await click(fit);
-    await settle();
-    assert.equal(fit.getAttribute('aria-pressed'), 'true');
+    assert.equal(fit.getAttribute('aria-pressed'), 'true', 'Fit year is the default layout');
     const scroll = document.querySelector('.milestone-year-scroll');
-    assert.equal(scroll.scrollWidth, scroll.clientWidth, 'the full Jan–Dec axis fits without horizontal scrolling');
-    assert.match(scroll.getAttribute('aria-label'), /full year visible/i);
+    const yearPx = (Date.UTC(2026, 11, 31) - Date.UTC(2026, 0, 1) + 864e5) / (T1 - T0) * plotWidth();
+    assert.ok(Math.abs(yearPx - (scroll.clientWidth - 56)) < 1.5, 'one calendar year spans the visible plot width');
+    assert.ok(Math.abs(scroll.scrollLeft - axisPct(Date.UTC(2026, 0, 1)) / 100 * plotWidth()) < 1.5, 'the current year starts at the left edge');
+    assert.match(scroll.getAttribute('aria-label'), /One calendar year fits the width/);
     assert.ok(document.querySelector('aside'), 'fitting the year does not collapse the summary panel');
-    const marks = [...document.querySelector('[data-milestone-plot]').querySelectorAll('a')];
-    assert.deepEqual(marks.map(el => [el.href, el.style.left]), detail, 'no sources or exact date-derived x positions disappear');
-    for (const mark of marks) assert.equal(mark.style.height, '34px', 'logos and source targets are not shrunk');
-    const width = document.querySelector('[data-milestone-plot]').getBoundingClientRect().width;
-    for (let i = 0; i < marks.length; i++) for (let j = i + 1; j < marks.length; j++) {
-      if (marks[i].style.top !== marks[j].style.top) continue;
-      assert.ok(Math.abs(Number.parseFloat(marks[i].style.left) - Number.parseFloat(marks[j].style.left)) / 100 * width >= 37.99, 'same-row marks have a readable gap');
+    const marks = () => [...document.querySelector('[data-milestone-plot]').querySelectorAll('a')];
+    const fitPositions = marks().map(el => [el.href, el.style.left]);
+    for (const mark of marks()) assert.equal(mark.style.height, '34px', 'logos and source targets are not shrunk');
+    const width = plotWidth();
+    const all = marks();
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      if (all[i].style.top !== all[j].style.top) continue;
+      assert.ok(Math.abs(Number.parseFloat(all[i].style.left) - Number.parseFloat(all[j].style.left)) / 100 * width >= 37.99, 'same-row marks have a readable gap');
     }
     const fitHeight = Number.parseFloat(document.querySelector('[data-milestone-plot]').style.height);
     await click(button('Detail'));
     await settle();
-    assert.ok(document.querySelector('.milestone-year-scroll').scrollWidth > 320, 'detail mode remains available');
+    assert.deepEqual(marks().map(el => [el.href, el.style.left]), fitPositions, 'no sources or exact date-derived x positions change between layouts');
+    assert.ok(document.querySelector('.milestone-year-scroll').scrollWidth > 3 * 320, 'detail spreads the axis wider');
     assert.ok(fitHeight > Number.parseFloat(document.querySelector('[data-milestone-plot]').style.height), 'fit trades extra rows for horizontal room');
-    assert.ok(document.querySelector('.milestone-year-scroll').scrollLeft > 700, 'returning to detail returns to the current date');
+    const center = document.querySelector('.milestone-year-scroll').scrollLeft + 320 / 2 - 28;
+    const centerT = T0 + center / plotWidth() * (T1 - T0);
+    assert.equal(new Date(centerT).getUTCFullYear(), 2026, 'switching layout keeps the year in view');
   } finally { await cleanup(); delete globalThis.ResizeObserver; }
 });
 

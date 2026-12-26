@@ -46,15 +46,15 @@ test('the exact-source link shows the signed date as a real time element with th
   } finally { dom.window.close(); }
 });
 
-test('the corrected 2023 grant remains visible as a dated record beside the unchanged plotting window', () => {
+test('the corrected 2023 grant stays dated and off the 2024–2026 timeline rather than being shown as undated', () => {
+  // The continuous timeline starts on Jan 1, 2024; records dated earlier are
+  // no longer listed on the Milestones page (their source context still is).
   const dom = new JSDOM(renderToStaticMarkup(React.createElement(MilestoneTimeline)));
   try {
-    const cards = [...dom.window.document.querySelectorAll('[data-milestone-outside-years] a')];
-    const grant = cards.find(card => card.getAttribute('href') === baseline.sourceUrl);
-    assert.ok(grant, 'The dated grant must stay accessible outside the 2024–2026 plot');
-    assert.match(grant.textContent, /CorTec.*grant/);
-    assert.match(grant.textContent, /Apr 6, 2023/);
-    assert.doesNotMatch(grant.getAttribute('aria-label') ?? '', /date unknown/);
+    const links = [...dom.window.document.querySelectorAll('a')].filter(card => card.getAttribute('href') === baseline.sourceUrl);
+    assert.equal(links.length, 0, 'A 2023 record is neither plotted nor shelved on the 2024–2026 timeline');
+    assert.equal(dom.window.document.querySelector('[data-milestone-outside-years]'), null);
+    assert.equal(record.date, '2023-04-06', 'The grant keeps its documented signing date');
   } finally { dom.window.close(); }
 });
 
