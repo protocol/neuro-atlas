@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { restoreReviewedFile, sha256, validateReviewedFilesFixture } from '../../scripts/qa/build-reviewed-delta.mjs';
 import { restoreReviewedDelta } from '../../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
+import { beforeNotables68File, beforeNotables68Rows } from './notables-68-baseline.mjs';
 
 const fixture = readFileSync(new URL('../fixtures/annual-funding-review-20261218-delta.json', import.meta.url), 'utf8');
 assert.equal(sha256(fixture), '3184433a5b54ba76f268b590f991eec8101943b0401b6ba86807f154e3041428', 'Immutable December funding-review delta');
@@ -15,6 +16,7 @@ const timelineHeader = 'company,nf_slug,activity,stage,amount_usd_m,date,date_pr
 // Opt in only from historical replays. An unrelated mutation remains visible
 // to its original assertion; changes to a reviewed addition fail in the inverse.
 export function rewindAnnualReviewFile(raw, file, strict = false) {
+  raw = beforeNotables68File(raw, file, strict);
   const entry = findEntry(file);
   const text = raw.toString();
   if (!entry || !isAnnual(text)) return raw;
@@ -29,6 +31,7 @@ export function rewindAnnualReviewFile(raw, file, strict = false) {
 }
 
 export function rewindAnnualReviewRows(value, file) {
+  value = beforeNotables68Rows(value, file);
   const entry = findEntry(file);
   if (!entry || !isAnnual(JSON.stringify(value))) return value;
   if (entry.encoding === 'json') return restoreReviewedDelta(value, entry.delta);

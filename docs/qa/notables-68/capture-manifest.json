@@ -1,0 +1,74 @@
+[
+  {
+    "path": "docs/qa/notables-68/after-1-neuroxess-390.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 390,
+    "height": 950,
+    "bytes": 88726,
+    "sha256": "97c6d79c511973c0c1955788d80a4dac6bf56e1bb64517ea661ecc9b4b65b4c3"
+  },
+  {
+    "path": "docs/qa/notables-68/after-2-neuralink-1440.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 221752,
+    "sha256": "63874890978553892111c3440e97bcd35e763ed65601511adbaf3b001a82a449"
+  },
+  {
+    "path": "docs/qa/notables-68/after-3-axoft-1440.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 261717,
+    "sha256": "1912301142af098fd1de38d42a7383c744cfbe1eccbba21bb809554e9dfa6ed9"
+  },
+  {
+    "path": "docs/qa/notables-68/after-4-neurobionics-390.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 390,
+    "height": 950,
+    "bytes": 106734,
+    "sha256": "f2a54c77b0a9270b0b5337d5848cd01fc2f15438d3e7c714b9fc2f43273896b5"
+  },
+  {
+    "path": "docs/qa/notables-68/after-5-neuralink-1440.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 245479,
+    "sha256": "734de94094892dcceaf5e4f91686843296ca700e4c14f36b4db668710363dbc3"
+  },
+  {
+    "path": "docs/qa/notables-68/after-6-paradromics-1440.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 222746,
+    "sha256": "9c6cc3146660fc85ec8490d38c24c24e8bcc82b401b8b3c32faf237ccef2e5d1"
+  },
+  {
+    "path": "docs/qa/notables-68/after-milestone-timeline-1440.png",
+    "source_sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1400,
+    "bytes": 280744,
+    "sha256": "713e77ce8764a02ffd6c9c6b7ea152e6bb3e2300c90ab5ce37bba054cc093d7c"
+  },
+  {
+    "path": "docs/qa/notables-68/before-milestone-timeline-1440.png",
+    "source_sha": "75485269cb885e90ffb664b4caff31dfd2bcbd2b",
+    "origin": "local production build",
+    "width": 1440,
+    "height": 1400,
+    "bytes": 267475,
+    "sha256": "3d5efbf6b2326aeb82ce95d083b7c55adc10a1f7778bb41fd59c218340914534"
+  }
+]

@@ -11,6 +11,7 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { MilestoneSourceContext } from '../src/components/milestone-source-context.tsx';
 import { ANNUAL_REVIEW_DELTA, rewindAnnualReviewFile } from './helpers/annual-funding-review-delta.mjs';
 import { sha256 } from '../scripts/qa/build-reviewed-delta.mjs';
+import { beforeNotables68File } from './helpers/notables-68-baseline.mjs';
 
 globalThis.React = React;
 const data = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}.json`, import.meta.url), 'utf8'));
@@ -119,7 +120,7 @@ test('the scoped historical inverse reconstructs exact prior bytes and rejects c
   assert.equal(ANNUAL_REVIEW_DELTA.baselineSha, 'bd1ba85daeb0877208e608e41cc38c02b826b3b7');
   assert.equal(ANNUAL_REVIEW_DELTA.files.length, 6);
   for (const entry of ANNUAL_REVIEW_DELTA.files) {
-    const current = readFileSync(new URL('../' + entry.path, import.meta.url), 'utf8');
+    const current = beforeNotables68File(readFileSync(new URL('../' + entry.path, import.meta.url), 'utf8'), entry.path);
     const raw = entry.path === 'src/data/methodology-sources.json' ? beforeMaleCnsStudy(current) : current;
     assert.equal(sha256(raw), entry.afterSha256, entry.path);
     const prior = rewindAnnualReviewFile(raw, entry.path, true);
@@ -130,10 +131,11 @@ test('the scoped historical inverse reconstructs exact prior bytes and rejects c
     assert.throws(() => rewindAnnualReviewFile(edited, entry.path), assert.AssertionError);
   }
   const file = 'src/data/milestones.json';
-  const changed = structuredClone(milestones);
+  const historicalMilestones = JSON.parse(beforeNotables68File(JSON.stringify(milestones, null, 2), 'src/data/milestones.json'));
+  const changed = structuredClone(historicalMilestones);
   changed[0].note += ' Unrelated mutation.';
   const restored = JSON.parse(rewindAnnualReviewFile(JSON.stringify(changed, null, 2), file));
-  assert.equal(restored.length, milestones.length - 5);
+  assert.equal(restored.length, historicalMilestones.length - 5);
   assert.equal(restored[0].note, changed[0].note, 'an older mutation still reaches its own historical assertions');
 });
 

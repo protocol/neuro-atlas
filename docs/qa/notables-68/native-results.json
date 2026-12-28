@@ -1,0 +1,156 @@
+[
+  {
+    "label": "before",
+    "sha": "75485269cb885e90ffb664b4caff31dfd2bcbd2b",
+    "origin": "local production build",
+    "screenshot": "docs/qa/notables-68/before-milestone-timeline-1440.png",
+    "aside": "Indexed financing\n2024\n$329m\n2025\n$1.2b\n2026\n$2.0b\nSum of disclosed financing, including labeled commitments. Click a year to jump to it.\nFull year\nJan 1 – Dec 31, 2026\nCapital\n$2.0b\n31 financing records · 3 award\nClinical / regulatory\n35\n4 IDE · 4 BDD · 4 trial · 4 research · 3 FIH · 3 partner · 2 implantation · 2 preclinical · 1 pivotal planned · 1 TAP · 1 FIH approved · 1 clinical case · 1 HUD · 1 study · 1 pivotal · 1 enrollment paused · 1 study authorized · 1 CMS coding announcement\nCommercial\n16· $15.5b transaction value\n6 partner · 1 approval · 1 spinout · 1 CE · 1 sales · 1 adoption · 1 first commercial implant · 1 14 commercial implants",
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "path": "/neuro-atlas/milestones"
+  },
+  {
+    "label": "after",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "screenshot": "docs/qa/notables-68/after-milestone-timeline-1440.png",
+    "aside": "Indexed financing\n2024\n$329m\n2025\n$1.2b\n2026\n$2.0b\nSum of disclosed financing, including labeled commitments. Click a year to jump to it.\nFull year\nJan 1 – Dec 31, 2026\nCapital\n$2.0b\n31 financing records · 6 award\nClinical / regulatory\n38\n4 IDE · 4 BDD · 4 trial · 4 research · 3 FIH · 3 partner · 2 implantation · 2 preclinical · 1 pivotal planned · 1 TAP · 1 FIH approved · 1 clinical case · 1 HUD · 1 study · 1 pivotal · 1 enrollment paused · 1 study authorized · 1 CMS coding announcement · 1 speech BCI trial · 1 independent arm use · 1 eligibility amendment approved\nCommercial\n16· $15.5b transaction value\n6 partner · 1 approval · 1 spinout · 1 CE · 1 sales · 1 adoption · 1 first commercial implant · 1 14 commercial implants",
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "path": "/neuro-atlas/milestones"
+  },
+  {
+    "label": "NeuroXess speech BCI trial",
+    "screenshot": "docs/qa/notables-68/after-1-neuroxess-390.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "NeuroXess\nBCI\nclinical\nspeech BCI trial · Announced Dec 8, 2026\nNeuroXess announced the launch of a multicenter GCP registrational clinical trial of its fully implanted, fully wireless speech-function compensation BCI, led by Huashan Hospital at Fudan University, for severe speech impairment associated with stroke and related diseases. The trial will evaluate safety and effectiveness for a later medical-device registration submission. Marketing authorization and a first-participant implantation date were not disclosed. December 8 is the company announcement date.\nOpen source ↗",
+    "rect": {
+      "x": 90,
+      "y": 117.703125,
+      "width": 288,
+      "height": 332,
+      "top": 117.703125,
+      "right": 378,
+      "bottom": 449.703125,
+      "left": 90
+    },
+    "inner": 390,
+    "client": 390,
+    "scroll": 390,
+    "height": 950
+  },
+  {
+    "label": "Neuralink independent arm use",
+    "screenshot": "docs/qa/notables-68/after-2-neuralink-1440.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "Neuralink\nBCI\nclinical\nindependent arm use · Announced Dec 8, 2026\nNeuralink reported that CONVOY participants can control seven degrees of freedom simultaneously and that some have begun independent robotic-arm use at home following FDA permission to investigate that use. This is a company-reported engineering and clinical-use update; the regulator decision date, cohort size and generalizability were not disclosed. December 8 is the publication date, not the original CONVOY launch or a new device marketing approval. N1 and the robotic-arm system remain investigational.\nOpen source ↗",
+    "rect": {
+      "x": 925.09375,
+      "y": 143,
+      "width": 288,
+      "height": 332,
+      "top": 143,
+      "right": 1213.09375,
+      "bottom": 475,
+      "left": 925.09375
+    },
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "height": 1000
+  },
+  {
+    "label": "Axoft grant",
+    "screenshot": "docs/qa/notables-68/after-3-axoft-1440.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "Axoft\nBCI\ncapital\ngrant · Announced Dec 9, 2026\nMassachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft for BCI manufacturing and a nanofabrication cleanroom. In the same-day MLSC release, its CEO separately reported an opened ISO 7 cleanroom foundry and said the funding would scale the pilot line. The opening day and relationship to the full funded project were not established; this note does not date the opening to December 9 or claim project completion. December 9 is the grant-announcement date; disbursement was not established. This standalone grant is excluded from indexed financing totals and the Funding index.\nOpen source ↗",
+    "rect": {
+      "x": 927.3125,
+      "y": 84.5,
+      "width": 288,
+      "height": 390.5,
+      "top": 84.5,
+      "right": 1215.3125,
+      "bottom": 475,
+      "left": 927.3125
+    },
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "height": 1000
+  },
+  {
+    "label": "NeuroBionics grant",
+    "screenshot": "docs/qa/notables-68/after-4-neurobionics-390.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "NeuroBionics\nNeuro\ncapital\ngrant · Announced Dec 9, 2026\nMassachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.\nOpen source ↗",
+    "rect": {
+      "x": 90,
+      "y": 156.703125,
+      "width": 288,
+      "height": 293,
+      "top": 156.703125,
+      "right": 378,
+      "bottom": 449.703125,
+      "left": 90
+    },
+    "inner": 390,
+    "client": 390,
+    "scroll": 390,
+    "height": 950
+  },
+  {
+    "label": "Neuralink grant",
+    "screenshot": "docs/qa/notables-68/after-5-neuralink-1440.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "Neuralink\nBCI\ncapital\ngrant · Announced Dec 10, 2026\nThe Texas Governor announced a $5,842,037 Texas Semiconductor Innovation Fund grant to Neuralink for a new advanced-manufacturing and semiconductor R&D facility in Del Valle. December 10 is the announcement date; disbursement and facility completion were not established. The separately stated more than $100m project investment is not the grant amount or a newly disclosed equity round. This standalone grant is excluded from indexed financing totals and the Funding index.\nOpen source ↗",
+    "rect": {
+      "x": 929.53125,
+      "y": 162.5,
+      "width": 288,
+      "height": 312.5,
+      "top": 162.5,
+      "right": 1217.53125,
+      "bottom": 475,
+      "left": 929.53125
+    },
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "height": 1000
+  },
+  {
+    "label": "Paradromics eligibility amendment approved",
+    "screenshot": "docs/qa/notables-68/after-6-paradromics-1440.png",
+    "sha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+    "origin": "local production build",
+    "pointer_hover": true,
+    "text": "Paradromics\nBCI\nclinical\neligibility amendment approved · Announced Dec 17, 2026\nParadromics announced FDA approval of a Connect-One protocol amendment removing wheelchair dependency and a tetraplegia/tetraparesis diagnosis as eligibility requirements and refining speech-impairment assessment. People who can walk but have severe speech and upper-limb impairment may be considered. Site investigator and IRB approvals and implementation were still to follow. December 17 is the company announcement date; the FDA decision day was not disclosed. Connexus remains investigational; this is not marketing approval or the earlier October nationwide-recruitment expansion.\nOpen source ↗",
+    "rect": {
+      "x": 945.015625,
+      "y": 66.5,
+      "width": 288,
+      "height": 408.5,
+      "top": 66.5,
+      "right": 1233.015625,
+      "bottom": 475,
+      "left": 945.015625
+    },
+    "inner": 1440,
+    "client": 1425,
+    "scroll": 1425,
+    "height": 1000
+  }
+]

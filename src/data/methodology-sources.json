@@ -1345,6 +1345,10 @@
     [
       "https://doi.org/10.1038/s41551-022-00941-y",
       "Zhao et al. — DOI 10.1038/s41551-022-00941-y"
+    ],
+    [
+      "https://clinicaltrials.gov/study/NCT07990801",
+      "ClinicalTrials.gov — LINK pivotal study (first posted Dec 14, 2026; sponsor-submitted primary registry)"
     ]
   ],
   "disclosures": [
@@ -2527,6 +2531,38 @@
     [
       "https://www.cms.gov/files/zip/april-1-2027-icd-10-pcs-order-file-long-abbreviated-titles.zip",
       "CMS — April 2027 ICD-10-PCS order file (ZIP), including BCI procedure-code descriptions"
+    ],
+    [
+      "https://www.neuroxess.com/news/quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/",
+      "NeuroXess — speech-BCI GCP registrational trial launch (Dec 8, 2026; primary issuer announcement)"
+    ],
+    [
+      "https://neuralink.com/updates/robotic-arm-embodiment/",
+      "Neuralink — independent robotic-arm use and engineering update (Dec 8, 2026; primary company report)"
+    ],
+    [
+      "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+      "Massachusetts — Axoft and NeuroBionics Business Builds grant awards (Dec 9, 2026; primary award announcement)"
+    ],
+    [
+      "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink",
+      "Texas Governor — Neuralink TSIF grant (Dec 10, 2026; primary award announcement)"
+    ],
+    [
+      "https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/",
+      "Paradromics — Connect-One eligibility amendment (Dec 17, 2026; primary company announcement)"
+    ],
+    [
+      "https://science.xyz/news/biohybrid-parkinsons/",
+      "Science — proposed Parkinson’s biohybrid indication (Dec 15, 2026; primary research-strategy announcement, not a clinical milestone)"
+    ],
+    [
+      "https://cibr.ac.cn/detail/cibrNewsnews/a3830e76700a4e9b831cde0cdd034fec",
+      "CIBR — NeuCyber production-line construction start (Dec 8, 2026; primary institutional report, not operating capacity)"
+    ],
+    [
+      "https://www.masslifesciences.com/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts/",
+      "Massachusetts Life Sciences Center — award list and Axoft CEO foundry-opening report (Dec 9, 2026; primary award announcement/company statement)"
     ]
   ],
   "discovery": [
@@ -2769,6 +2805,10 @@
     [
       "https://theneurotechnewsletter.substack.com/p/the-neurotech-funding-review-2026",
       "The Neurotech Newsletter — 2026 funding review (external market comparison)"
+    ],
+    [
+      "https://neurotechnology.substack.com/p/notables-68",
+      "Neurotech Futures — Notables #68 (Dec 23, 2026; discovery)"
     ]
   ],
   "ecosystems": [
