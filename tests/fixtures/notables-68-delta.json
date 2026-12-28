@@ -5,7 +5,7 @@
     {
       "path": "data/market-memo-q1-2026/milestones.csv",
       "beforeSha256": "8ce137bfbf97cc52c018694f05549620356f0bff5626a57fefe2a0479cc0d394",
-      "afterSha256": "a9ed4733505c29ee48097b6c3a4cd0dc95a0048ff0af872e458a844d3cec8bcc",
+      "afterSha256": "39b6d661258c2572e92979b8351a23879a5e85e72462657a37eccd373cb15b52",
       "encoding": "lines",
       "delta": {
         "version": 1,
@@ -22,10 +22,10 @@
                 "after": [
                   "NeuroXess,neuroxess,speech BCI trial,clinical,,2026-12-08,day,\"NeuroXess announced the launch of a multicenter GCP registrational clinical trial of its fully implanted, fully wireless speech-function compensation BCI, led by Huashan Hospital at Fudan University, for severe speech impairment associated with stroke and related diseases. The trial will evaluate safety and effectiveness for a later medical-device registration submission. Marketing authorization and a first-participant implantation date were not disclosed. December 8 is the company announcement date.\",https://www.neuroxess.com/news/quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/,bci,announcement,",
                   "Neuralink,neuralink,independent arm use,clinical,,2026-12-08,day,\"Neuralink reported that CONVOY participants can control seven degrees of freedom simultaneously and that some have begun independent robotic-arm use at home following FDA permission to investigate that use. This is a company-reported engineering and clinical-use update; the regulator decision date, cohort size and generalizability were not disclosed. December 8 is the publication date, not the original CONVOY launch or a new device marketing approval. N1 and the robotic-arm system remain investigational.\",https://neuralink.com/updates/robotic-arm-embodiment/,bci,announcement,",
-                  "Axoft,axoft,grant,capital,1,2026-12-09,day,\"Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft to establish a manufacturing and nanofabrication cleanroom for advanced BCI technologies. December 9 is the award-announcement date; disbursement and facility completion were not established. This standalone grant is excluded from indexed financing totals and the Funding index.\",https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts,bci,announcement,",
-                  "NeuroBionics,neurobionics,grant,capital,0.85,2026-12-09,day,\"Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.\",https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts,bci,announcement,",
+                  "Axoft,axoft,grant,capital,1,2026-12-09,day,\"Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft for BCI manufacturing and a nanofabrication cleanroom. In the same-day MLSC release, its CEO separately reported an opened ISO 7 cleanroom foundry and said the funding would scale the pilot line. The opening day and relationship to the full funded project were not established; this note does not date the opening to December 9 or claim project completion. December 9 is the grant-announcement date; disbursement was not established. This standalone grant is excluded from indexed financing totals and the Funding index.\",https://www.masslifesciences.com/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts/,bci,announcement,",
+                  "NeuroBionics,neurobionics,grant,capital,0.85,2026-12-09,day,\"Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.\",https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts,broader,announcement,",
                   "Neuralink,neuralink,grant,capital,5.842037,2026-12-10,day,\"The Texas Governor announced a $5,842,037 Texas Semiconductor Innovation Fund grant to Neuralink for a new advanced-manufacturing and semiconductor R&D facility in Del Valle. December 10 is the announcement date; disbursement and facility completion were not established. The separately stated more than $100m project investment is not the grant amount or a newly disclosed equity round. This standalone grant is excluded from indexed financing totals and the Funding index.\",https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink,bci,announcement,",
-                  "Paradromics,paradromics,eligibility expanded,clinical,,2026-12-17,day,Paradromics announced FDA approval of a Connect-One protocol amendment removing wheelchair dependency and a tetraplegia/tetraparesis diagnosis as eligibility requirements and refining speech-impairment assessment. People who can walk but have severe speech and upper-limb impairment may be considered. Site investigator and IRB approvals and implementation were still to follow. December 17 is the company announcement date; the FDA decision day was not disclosed. Connexus remains investigational; this is not marketing approval or the earlier October nationwide-recruitment expansion.,https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/,bci,announcement,"
+                  "Paradromics,paradromics,eligibility amendment approved,clinical,,2026-12-17,day,Paradromics announced FDA approval of a Connect-One protocol amendment removing wheelchair dependency and a tetraplegia/tetraparesis diagnosis as eligibility requirements and refining speech-impairment assessment. People who can walk but have severe speech and upper-limb impairment may be considered. Site investigator and IRB approvals and implementation were still to follow. December 17 is the company announcement date; the FDA decision day was not disclosed. Connexus remains investigational; this is not marketing approval or the earlier October nationwide-recruitment expansion.,https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/,bci,announcement,"
                 ]
               }
             ]
@@ -36,7 +36,7 @@
     {
       "path": "src/data/milestones.json",
       "beforeSha256": "85b9c9ef92defc7fd72f76ccff83f5161955d470a8bc0e5c496110833e2b91dd",
-      "afterSha256": "992821336281f96812472c972ce659076ec613eda6792290d40ac614013f73de",
+      "afterSha256": "b48e80b77be40fe35e5a509b3262eb81efb9b73f37a0765f024d74e654c4fece",
       "encoding": "json",
       "beforeFormat": {
         "space": 2,
@@ -96,8 +96,8 @@
                     "date": "2026-12-09",
                     "datePrecision": "day",
                     "dateBasis": "announcement",
-                    "note": "Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft to establish a manufacturing and nanofabrication cleanroom for advanced BCI technologies. December 9 is the award-announcement date; disbursement and facility completion were not established. This standalone grant is excluded from indexed financing totals and the Funding index.",
-                    "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+                    "note": "Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft for BCI manufacturing and a nanofabrication cleanroom. In the same-day MLSC release, its CEO separately reported an opened ISO 7 cleanroom foundry and said the funding would scale the pilot line. The opening day and relationship to the full funded project were not established; this note does not date the opening to December 9 or claim project completion. December 9 is the grant-announcement date; disbursement was not established. This standalone grant is excluded from indexed financing totals and the Funding index.",
+                    "sourceUrl": "https://www.masslifesciences.com/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts/",
                     "logo": "/logos/axoft.png",
                     "scope": "bci"
                   },
@@ -113,7 +113,7 @@
                     "note": "Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.",
                     "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
                     "logo": "/logos/neurobionics.png",
-                    "scope": "bci"
+                    "scope": "broader"
                   },
                   {
                     "company": "Neuralink",
@@ -132,7 +132,7 @@
                   {
                     "company": "Paradromics",
                     "slug": "paradromics",
-                    "activity": "eligibility expanded",
+                    "activity": "eligibility amendment approved",
                     "stage": "clinical",
                     "amountUsdM": null,
                     "date": "2026-12-17",
@@ -153,7 +153,7 @@
     {
       "path": "src/data/methodology-sources.json",
       "beforeSha256": "70496a33f67e33ac6df2b8c2443be18d1f9ff98fc1f2d89af3c371ce0747de7f",
-      "afterSha256": "96b4eb154a86deed63bebe3f2746dd63dcf997634a526bf8f11eb7b7e66e118f",
+      "afterSha256": "8237c16b8c8c998baa0deac47e16ff2562ba67bd7bfdea0ce0bd35d84f97bfb4",
       "encoding": "json",
       "beforeFormat": {
         "space": 2,
@@ -191,7 +191,7 @@
               "disclosures"
             ],
             "beforeLength": 295,
-            "afterLength": 302,
+            "afterLength": 303,
             "edits": [
               {
                 "beforeIndex": 295,
@@ -225,6 +225,10 @@
                   [
                     "https://cibr.ac.cn/detail/cibrNewsnews/a3830e76700a4e9b831cde0cdd034fec",
                     "CIBR — NeuCyber production-line construction start (Dec 8, 2026; primary institutional report, not operating capacity)"
+                  ],
+                  [
+                    "https://www.masslifesciences.com/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts/",
+                    "Massachusetts Life Sciences Center — award list and Axoft CEO foundry-opening report (Dec 9, 2026; primary award announcement/company statement)"
                   ]
                 ]
               }

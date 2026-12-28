@@ -5,18 +5,27 @@ import { restoreReviewedDelta } from '../../scripts/qa/reviewed-delta.mjs';
 import { parseCsv } from '../../scripts/lib/funding-index.mjs';
 
 const fixtureText = readFileSync(new URL('../fixtures/notables-68-delta.json', import.meta.url), 'utf8');
-assert.equal(sha256(fixtureText), '1419f44caae41998357e2ba5c1a8b560fdf830b7d3f589c347f8776619c477a8', 'Immutable Notables 68 six-record and citation delta');
+assert.equal(sha256(fixtureText), 'd7ffff05c440bc6a7f4a6fcb690beeac37a8d0bcbfce242319eff94504ce86ec', 'Immutable Notables 68 six-record and citation delta');
 export const NOTABLES_68_DELTA = validateReviewedFilesFixture(JSON.parse(fixtureText));
 const entryFor = file => NOTABLES_68_DELTA.files.find(entry => entry.path === file);
 const current = text => /robotic-arm-embodiment\/|texas-semiconductor-innovation-fund-grant-to-neuralink|quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/.test(text);
 const header = 'company,nf_slug,activity,stage,amount_usd_m,date,date_precision,note,source_url,scope,date_basis,capital_treatment';
 
-// Historical replay only: exact reviewed inverse before every earlier edge.
-// Raw application data/render tests never import this helper. Prior hashes stay fixed.
-export function beforeNotables68File(raw, file) {
+// Exact test-only conservation edge before every earlier checkpoint. Strict
+// current-lock callers bind both full endpoints; non-strict historical mutation
+// probes retain unrelated edits. Runtime and actual rendering always read raw data.
+export function beforeNotables68File(raw, file, strict = false) {
   const entry = entryFor(file);
   if (!entry || !current(raw.toString())) return raw;
-  return restoreReviewedFile(raw.toString(), NOTABLES_68_DELTA, file);
+  const text = raw.toString();
+  if (strict) assert.equal(sha256(text), entry.afterSha256, file + ': exact #68 current endpoint');
+  if (entry.encoding === 'json') {
+    const { space, finalNewline } = entry.afterFormat;
+    assert.equal(JSON.stringify(JSON.parse(text), null, space) + (finalNewline ? '\n' : ''), text, file + ': preserve raw JSON byte/format guards before historical projection');
+  }
+  const prior = restoreReviewedFile(text, NOTABLES_68_DELTA, file);
+  if (strict) assert.equal(sha256(prior), entry.beforeSha256, file + ': exact pre-#68 endpoint');
+  return prior;
 }
 export function beforeNotables68Rows(value, file) {
   const entry = entryFor(file);

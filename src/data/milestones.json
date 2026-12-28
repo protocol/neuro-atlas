@@ -2315,8 +2315,8 @@
     "date": "2026-12-09",
     "datePrecision": "day",
     "dateBasis": "announcement",
-    "note": "Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft to establish a manufacturing and nanofabrication cleanroom for advanced BCI technologies. December 9 is the award-announcement date; disbursement and facility completion were not established. This standalone grant is excluded from indexed financing totals and the Funding index.",
-    "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+    "note": "Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft for BCI manufacturing and a nanofabrication cleanroom. In the same-day MLSC release, its CEO separately reported an opened ISO 7 cleanroom foundry and said the funding would scale the pilot line. The opening day and relationship to the full funded project were not established; this note does not date the opening to December 9 or claim project completion. December 9 is the grant-announcement date; disbursement was not established. This standalone grant is excluded from indexed financing totals and the Funding index.",
+    "sourceUrl": "https://www.masslifesciences.com/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts/",
     "logo": "/logos/axoft.png",
     "scope": "bci"
   },
@@ -2332,7 +2332,7 @@
     "note": "Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.",
     "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
     "logo": "/logos/neurobionics.png",
-    "scope": "bci"
+    "scope": "broader"
   },
   {
     "company": "Neuralink",
@@ -2351,7 +2351,7 @@
   {
     "company": "Paradromics",
     "slug": "paradromics",
-    "activity": "eligibility expanded",
+    "activity": "eligibility amendment approved",
     "stage": "clinical",
     "amountUsdM": null,
     "date": "2026-12-17",

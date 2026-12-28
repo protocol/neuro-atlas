@@ -17,6 +17,9 @@ const historicalNames = [
 ];
 const historical = historicalNames.map(name => 'tests/helpers/' + name + '.mjs');
 const allowlist = {
+  'tests/helpers/annual-funding-review-delta.mjs': ['notables-68-baseline'],
+  'tests/annual-funding-review-2026.test.mjs': ['notables-68-baseline'],
+  'tests/notables-68.test.mjs': ['notables-68-baseline'],
   'tests/kaon-milestone-compatibility.test.mjs': ['kaon-milestone-baseline'],
   'tests/helpers/notables-67-baseline.mjs': ['kaon-milestone-baseline'],
   'tests/notables-67.test.mjs': ['kaon-milestone-baseline'],
@@ -118,6 +121,16 @@ test('Kaon historical reads are reachable only through their exact test-only edg
   const files = readRepository();
   const kaonHistory = 'tests/helpers/kaon-milestone-baseline.mjs';
   boundary.assertHistoricalImportBoundaries(files, [kaonHistory], fullAllowlist, rawEntrypoints(files));
+});
+
+test('Notables 68 conservation edge has exactly three test-only callers and no application import', () => {
+  const files = readRepository();
+  // Existing current-conservation locks deliberately traverse the exact strict
+  // endpoint edge. They are not application/render reads or legacy readers.
+  boundary.assertHistoricalImportBoundaries(files, ['tests/helpers/notables-68-baseline.mjs'], fullAllowlist,
+    [...files.keys()].filter(file => file.startsWith('src/') || file.startsWith('scripts/')));
+  const incoming = [...files].filter(([,source]) => /from ['"][^'"]*notables-68-baseline\.mjs['"]/.test(source)).map(([file])=>file).sort();
+  assert.deepEqual(incoming,['tests/annual-funding-review-2026.test.mjs','tests/helpers/annual-funding-review-delta.mjs','tests/notables-68.test.mjs']);
 });
 
 test('repository historical imports stay on an exact explicit allowlist; all native/runtime/source graphs remain raw', () => {

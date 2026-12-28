@@ -16,7 +16,7 @@ const timelineHeader = 'company,nf_slug,activity,stage,amount_usd_m,date,date_pr
 // Opt in only from historical replays. An unrelated mutation remains visible
 // to its original assertion; changes to a reviewed addition fail in the inverse.
 export function rewindAnnualReviewFile(raw, file, strict = false) {
-  raw = beforeNotables68File(raw, file);
+  raw = beforeNotables68File(raw, file, strict);
   const entry = findEntry(file);
   const text = raw.toString();
   if (!entry || !isAnnual(text)) return raw;

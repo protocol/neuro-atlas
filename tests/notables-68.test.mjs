@@ -9,6 +9,7 @@ import { MilestoneTimeline } from '../src/components/milestone-timeline.tsx';
 import { restoreReviewedFile, validateReviewedFilesFixture } from '../scripts/qa/build-reviewed-delta.mjs';
 import { parseCsv } from '../scripts/lib/funding-index.mjs';
 import { beforeNotables68File, beforeNotables68Rows } from './helpers/notables-68-baseline.mjs';
+import { rewindAnnualReviewFile } from './helpers/annual-funding-review-delta.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const sha = s => createHash('sha256').update(s).digest('hex');
 const fixture = validateReviewedFilesFixture(JSON.parse(read('tests/fixtures/notables-68-delta.json')));
@@ -21,7 +22,7 @@ const expected = [
  ['Axoft','grant','capital','2026-12-09',1],
  ['NeuroBionics','grant','capital','2026-12-09',0.85],
  ['Neuralink','grant','capital','2026-12-10',5.842037],
- ['Paradromics','eligibility expanded','clinical','2026-12-17',null],
+ ['Paradromics','eligibility amendment approved','clinical','2026-12-17',null],
 ];
 
 test('Notables 68 is an exact three-file append-only delta from untouched main', () => {
@@ -42,7 +43,9 @@ test('Notables 68 is an exact three-file append-only delta from untouched main',
 
 test('Notables 68 dates, USD award amounts and trial semantics remain source-qualified',()=>{
  assert.deepEqual(added.map(m=>[m.company,m.activity,m.stage,m.date,m.amountUsdM]),expected);
- for(const m of added){assert.equal(m.dateBasis,'announcement');assert.equal(m.datePrecision,'day');assert.equal(m.scope,'bci');assert.equal(m.fx,undefined);}
+ for(const m of added){assert.equal(m.dateBasis,'announcement');assert.equal(m.datePrecision,'day');assert.equal(m.scope,m.company==='NeuroBionics'?'broader':'bci');assert.equal(m.fx,undefined);}
+ assert.match(added[2].note,/CEO separately reported an opened ISO 7 cleanroom foundry/);
+ assert.match(added[2].note,/opening day and relationship to the full funded project were not established/);
  assert.match(added[0].note,/later medical-device registration/);assert.match(added[0].note,/first-participant implantation date were not disclosed/);
  assert.match(added[1].note,/company-reported/i);assert.match(added[1].note,/seven degrees/);assert.match(added[1].note,/remain investigational/);
  assert.match(added[3].note,/separate from the November ARIA award/);
@@ -101,4 +104,14 @@ test('Notables 68 exact inverse rejects edited additions while retaining prior-r
  const restored=JSON.parse(beforeNotables68File(JSON.stringify(changed,null,2),'src/data/milestones.json'));
  assert.equal(restored.length,prior.length);assert.equal(restored[0].note,changed[0].note);
  assert.notEqual(sha(JSON.stringify(restored,null,2)),fixture.files.find(f=>f.path==='src/data/milestones.json').beforeSha256);
+});
+
+test('Notables 68 retains original JSON byte guards through strict and non-strict historical readers',()=>{
+ for(const file of ['src/data/milestones.json','src/data/methodology-sources.json']){
+  const raw=read(file);
+  for(const bad of [' '+raw,raw+'\n',raw.replaceAll('\n','\r\n')]){
+   assert.throws(()=>beforeNotables68File(bad,file),assert.AssertionError,file);
+   for(const strict of [false,true])assert.throws(()=>rewindAnnualReviewFile(bad,file,strict),assert.AssertionError,file);
+  }
+ }
 });
