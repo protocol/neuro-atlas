@@ -6,6 +6,7 @@ import { canonicalPerformanceAnchor } from "@/data/field-velocity-links";
 
 import { useRef, type ReactNode } from "react";
 import { ChartModal } from "@/components/chart-modal";
+import { ChartCommentsAvailability } from "@/components/comments/chart-comments";
 import { DraftChartPlot, DraftEventTimeline } from "@/components/draft-chart-plot";
 import type { DraftChartEvidence, DraftPlot } from "@/lib/draft-chart-types";
 import { ACQUISITION_CHART_TITLE, supportsAcquisitionMetrics } from "@/lib/acquisition-metric";
@@ -34,6 +35,7 @@ function DraftPanel({ anchor, aliases = [], title, preview, previewContext, meth
         aria-label={`Enlarge ${title}`} aria-haspopup="dialog" aria-expanded={open} title={previewHelp}
         onClick={() => navigatePerformance(anchor)} />}
     </div>
+    {!href && <ChartCommentsAvailability anchor={anchor} />}
     {(open || (!href && exporting)) && <ChartModal id={`${anchor}-popout`} title={title} returnFocus={trigger} offscreen={!open}>
       <DraftPanelDetail methodology={methodology}>{children}</DraftPanelDetail>
     </ChartModal>}

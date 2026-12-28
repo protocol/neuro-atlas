@@ -11,6 +11,7 @@ import { useTrendsView } from '@/components/google-trends-provider';
 import type { TrendsData } from '@/lib/field-velocity/google-trends';
 import { atlasPath } from '@/lib/atlas-path';
 import { ChartModal } from '@/components/chart-modal';
+import { ChartCommentsAvailability } from '@/components/comments/chart-comments';
 import { ChartShare } from '@/components/chart-share';
 import { ChartExplorationContext } from '@/components/chart-exploration-context';
 import { EmptySeries, SeriesButton, toggleSeries } from '@/components/exploration-legend';
@@ -151,6 +152,7 @@ function TrendCard({ group, revision }: { group: Group; revision: string }) {
       {share}
       <CardPngButton anchor={id} title={group.title} />
     </div>
+    {!href && <ChartCommentsAvailability anchor={id} />}
     {(open || (!href && exporting)) && <ChartModal id={id} title={group.title} returnFocus={ref} offscreen={!open}>
       <TrendDetail group={group} revision={revision} link={share} />
     </ChartModal>}
