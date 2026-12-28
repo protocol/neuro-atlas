@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "baselineSha": "75485269cb885e90ffb664b4caff31dfd2bcbd2b",
+  "files": [
+    {
+      "path": "data/market-memo-q1-2026/milestones.csv",
+      "beforeSha256": "8ce137bfbf97cc52c018694f05549620356f0bff5626a57fefe2a0479cc0d394",
+      "afterSha256": "a9ed4733505c29ee48097b6c3a4cd0dc95a0048ff0af872e458a844d3cec8bcc",
+      "encoding": "lines",
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 140,
+            "afterLength": 146,
+            "edits": [
+              {
+                "beforeIndex": 139,
+                "afterIndex": 139,
+                "before": [],
+                "after": [
+                  "NeuroXess,neuroxess,speech BCI trial,clinical,,2026-12-08,day,\"NeuroXess announced the launch of a multicenter GCP registrational clinical trial of its fully implanted, fully wireless speech-function compensation BCI, led by Huashan Hospital at Fudan University, for severe speech impairment associated with stroke and related diseases. The trial will evaluate safety and effectiveness for a later medical-device registration submission. Marketing authorization and a first-participant implantation date were not disclosed. December 8 is the company announcement date.\",https://www.neuroxess.com/news/quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/,bci,announcement,",
+                  "Neuralink,neuralink,independent arm use,clinical,,2026-12-08,day,\"Neuralink reported that CONVOY participants can control seven degrees of freedom simultaneously and that some have begun independent robotic-arm use at home following FDA permission to investigate that use. This is a company-reported engineering and clinical-use update; the regulator decision date, cohort size and generalizability were not disclosed. December 8 is the publication date, not the original CONVOY launch or a new device marketing approval. N1 and the robotic-arm system remain investigational.\",https://neuralink.com/updates/robotic-arm-embodiment/,bci,announcement,",
+                  "Axoft,axoft,grant,capital,1,2026-12-09,day,\"Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft to establish a manufacturing and nanofabrication cleanroom for advanced BCI technologies. December 9 is the award-announcement date; disbursement and facility completion were not established. This standalone grant is excluded from indexed financing totals and the Funding index.\",https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts,bci,announcement,",
+                  "NeuroBionics,neurobionics,grant,capital,0.85,2026-12-09,day,\"Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.\",https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts,bci,announcement,",
+                  "Neuralink,neuralink,grant,capital,5.842037,2026-12-10,day,\"The Texas Governor announced a $5,842,037 Texas Semiconductor Innovation Fund grant to Neuralink for a new advanced-manufacturing and semiconductor R&D facility in Del Valle. December 10 is the announcement date; disbursement and facility completion were not established. The separately stated more than $100m project investment is not the grant amount or a newly disclosed equity round. This standalone grant is excluded from indexed financing totals and the Funding index.\",https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink,bci,announcement,",
+                  "Paradromics,paradromics,eligibility expanded,clinical,,2026-12-17,day,Paradromics announced FDA approval of a Connect-One protocol amendment removing wheelchair dependency and a tetraplegia/tetraparesis diagnosis as eligibility requirements and refining speech-impairment assessment. People who can walk but have severe speech and upper-limb impairment may be considered. Site investigator and IRB approvals and implementation were still to follow. December 17 is the company announcement date; the FDA decision day was not disclosed. Connexus remains investigational; this is not marketing approval or the earlier October nationwide-recruitment expansion.,https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/,bci,announcement,"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/milestones.json",
+      "beforeSha256": "85b9c9ef92defc7fd72f76ccff83f5161955d470a8bc0e5c496110833e2b91dd",
+      "afterSha256": "992821336281f96812472c972ce659076ec613eda6792290d40ac614013f73de",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": false
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [],
+            "beforeLength": 138,
+            "afterLength": 144,
+            "edits": [
+              {
+                "beforeIndex": 138,
+                "afterIndex": 138,
+                "before": [],
+                "after": [
+                  {
+                    "company": "NeuroXess",
+                    "slug": "neuroxess",
+                    "activity": "speech BCI trial",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-12-08",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "NeuroXess announced the launch of a multicenter GCP registrational clinical trial of its fully implanted, fully wireless speech-function compensation BCI, led by Huashan Hospital at Fudan University, for severe speech impairment associated with stroke and related diseases. The trial will evaluate safety and effectiveness for a later medical-device registration submission. Marketing authorization and a first-participant implantation date were not disclosed. December 8 is the company announcement date.",
+                    "sourceUrl": "https://www.neuroxess.com/news/quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/",
+                    "logo": "/logos/neuroxess.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Neuralink",
+                    "slug": "neuralink",
+                    "activity": "independent arm use",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-12-08",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Neuralink reported that CONVOY participants can control seven degrees of freedom simultaneously and that some have begun independent robotic-arm use at home following FDA permission to investigate that use. This is a company-reported engineering and clinical-use update; the regulator decision date, cohort size and generalizability were not disclosed. December 8 is the publication date, not the original CONVOY launch or a new device marketing approval. N1 and the robotic-arm system remain investigational.",
+                    "sourceUrl": "https://neuralink.com/updates/robotic-arm-embodiment/",
+                    "logo": "/logos/neuralink.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Axoft",
+                    "slug": "axoft",
+                    "activity": "grant",
+                    "stage": "capital",
+                    "amountUsdM": 1,
+                    "date": "2026-12-09",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Massachusetts announced a $1,000,000 Business Builds: Life Sciences grant to Axoft to establish a manufacturing and nanofabrication cleanroom for advanced BCI technologies. December 9 is the award-announcement date; disbursement and facility completion were not established. This standalone grant is excluded from indexed financing totals and the Funding index.",
+                    "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+                    "logo": "/logos/axoft.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "NeuroBionics",
+                    "slug": "neurobionics",
+                    "activity": "grant",
+                    "stage": "capital",
+                    "amountUsdM": 0.85,
+                    "date": "2026-12-09",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Massachusetts announced an $850,000 Business Builds: Life Sciences grant to NeuroBionics to establish its first manufacturing line and cleanroom for minimally invasive neural interface devices. December 9 is the award-announcement date; disbursement and facility completion were not established. This is separate from the November ARIA award and is excluded from indexed financing totals and the Funding index.",
+                    "sourceUrl": "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+                    "logo": "/logos/neurobionics.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Neuralink",
+                    "slug": "neuralink",
+                    "activity": "grant",
+                    "stage": "capital",
+                    "amountUsdM": 5.842037,
+                    "date": "2026-12-10",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "The Texas Governor announced a $5,842,037 Texas Semiconductor Innovation Fund grant to Neuralink for a new advanced-manufacturing and semiconductor R&D facility in Del Valle. December 10 is the announcement date; disbursement and facility completion were not established. The separately stated more than $100m project investment is not the grant amount or a newly disclosed equity round. This standalone grant is excluded from indexed financing totals and the Funding index.",
+                    "sourceUrl": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink",
+                    "logo": "/logos/neuralink.png",
+                    "scope": "bci"
+                  },
+                  {
+                    "company": "Paradromics",
+                    "slug": "paradromics",
+                    "activity": "eligibility expanded",
+                    "stage": "clinical",
+                    "amountUsdM": null,
+                    "date": "2026-12-17",
+                    "datePrecision": "day",
+                    "dateBasis": "announcement",
+                    "note": "Paradromics announced FDA approval of a Connect-One protocol amendment removing wheelchair dependency and a tetraplegia/tetraparesis diagnosis as eligibility requirements and refining speech-impairment assessment. People who can walk but have severe speech and upper-limb impairment may be considered. Site investigator and IRB approvals and implementation were still to follow. December 17 is the company announcement date; the FDA decision day was not disclosed. Connexus remains investigational; this is not marketing approval or the earlier October nationwide-recruitment expansion.",
+                    "sourceUrl": "https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/",
+                    "logo": "/logos/paradromics.png",
+                    "scope": "bci"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/data/methodology-sources.json",
+      "beforeSha256": "70496a33f67e33ac6df2b8c2443be18d1f9ff98fc1f2d89af3c371ce0747de7f",
+      "afterSha256": "96b4eb154a86deed63bebe3f2746dd63dcf997634a526bf8f11eb7b7e66e118f",
+      "encoding": "json",
+      "beforeFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "afterFormat": {
+        "space": 2,
+        "finalNewline": true
+      },
+      "delta": {
+        "version": 1,
+        "changes": [
+          {
+            "path": [
+              "studies"
+            ],
+            "beforeLength": 273,
+            "afterLength": 274,
+            "edits": [
+              {
+                "beforeIndex": 273,
+                "afterIndex": 273,
+                "before": [],
+                "after": [
+                  [
+                    "https://clinicaltrials.gov/study/NCT07990801",
+                    "ClinicalTrials.gov — LINK pivotal study (first posted Dec 14, 2026; sponsor-submitted primary registry)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "disclosures"
+            ],
+            "beforeLength": 295,
+            "afterLength": 302,
+            "edits": [
+              {
+                "beforeIndex": 295,
+                "afterIndex": 295,
+                "before": [],
+                "after": [
+                  [
+                    "https://www.neuroxess.com/news/quanqiushoukuannaohukejisanquanyanyunaojijiekouzhengshiqidonggcpzhucelinchuang/",
+                    "NeuroXess — speech-BCI GCP registrational trial launch (Dec 8, 2026; primary issuer announcement)"
+                  ],
+                  [
+                    "https://neuralink.com/updates/robotic-arm-embodiment/",
+                    "Neuralink — independent robotic-arm use and engineering update (Dec 8, 2026; primary company report)"
+                  ],
+                  [
+                    "https://www.mass.gov/news/healey-driscoll-administration-awards-41-million-to-support-business-growth-and-job-creation-across-massachusetts",
+                    "Massachusetts — Axoft and NeuroBionics Business Builds grant awards (Dec 9, 2026; primary award announcement)"
+                  ],
+                  [
+                    "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink",
+                    "Texas Governor — Neuralink TSIF grant (Dec 10, 2026; primary award announcement)"
+                  ],
+                  [
+                    "https://paradromics.com/news/paradromics-receives-fda-approval-to-remove-wheelchair-dependency-requirement-for-connexus-brain-computer-interface-clinical-study/",
+                    "Paradromics — Connect-One eligibility amendment (Dec 17, 2026; primary company announcement)"
+                  ],
+                  [
+                    "https://science.xyz/news/biohybrid-parkinsons/",
+                    "Science — proposed Parkinson’s biohybrid indication (Dec 15, 2026; primary research-strategy announcement, not a clinical milestone)"
+                  ],
+                  [
+                    "https://cibr.ac.cn/detail/cibrNewsnews/a3830e76700a4e9b831cde0cdd034fec",
+                    "CIBR — NeuCyber production-line construction start (Dec 8, 2026; primary institutional report, not operating capacity)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "path": [
+              "discovery"
+            ],
+            "beforeLength": 60,
+            "afterLength": 61,
+            "edits": [
+              {
+                "beforeIndex": 60,
+                "afterIndex": 60,
+                "before": [],
+                "after": [
+                  [
+                    "https://neurotechnology.substack.com/p/notables-68",
+                    "Neurotech Futures — Notables #68 (Dec 23, 2026; discovery)"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
