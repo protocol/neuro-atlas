@@ -1,0 +1,35 @@
+{
+  "baselineSha": "75485269cb885e90ffb664b4caff31dfd2bcbd2b",
+  "reviewedAndTestedSha": "f7d4b52683b07cae70556fa0a56eded8619d20df",
+  "fullSuite": {
+    "runner": "node --import tsx --test --test-concurrency=2 tests/*.test.mjs",
+    "baseline": {"tests": 2080, "pass": 1962, "fail": 118, "cancelled": 0, "skipped": 0},
+    "candidate": {"tests": 2087, "pass": 1969, "fail": 118, "cancelled": 0, "skipped": 0},
+    "wholeSuiteGreen": false,
+    "sameFailureIdentities": true,
+    "newSemanticDiagnostics": 0,
+    "qualification": "All 118 failing test identities and assertion diagnostics match untouched main. The only raw diagnostic difference is one React randomized Fiber-property suffix, proven identical after the exact single-token replacement. No failures were skipped or broadly normalized."
+  },
+  "newIssueRegressions": {"pass": 6, "fail": 0},
+  "newConservationImportEdgeRegression": "passed",
+  "deterministicRegeneration": "passed twice with zero tracked diff",
+  "typecheck": "passed",
+  "candidateProductionBuild": "passed, native Turbopack",
+  "baselineProductionBuild": "passed with webpack after Turbopack rejected sibling-symlinked dependencies",
+  "sourceInventory": {"baselineMissing": ["https://atlas.neuro2.ai/"], "candidateMissing": ["https://atlas.neuro2.ai/"], "newMissing": []},
+  "independentCritic": "PASS on corrected bounded proposal; not whole-product, merge or production approval",
+  "nativeBrowser": {
+    "actualLocalProductionBuilds": true,
+    "beforeAfterTimelineAndSixTooltips": true,
+    "screenshots": 8,
+    "newNeuroBionicsAwardAbsentInBciOnly": true,
+    "otherFiveAdditionsRemainInBciOnly": true,
+    "allNeurotech2026Financing": "$2.0b / 31 financing records, unchanged",
+    "allNeurotech2026Awards": "3 to 6",
+    "allNeurotech2026ClinicalRecords": "35 to 38",
+    "mobileQualification": "390px viewport/pointer emulation, not physical-phone testing"
+  },
+  "unchangedScope": ["Funding index", "company roster", "FX", "methodology definitions", "coverage/as-of dates", "application code", "auth", "noindex", "base path", "field-velocity series", "implant-count series"],
+  "approvalRequired": true,
+  "autoMergeAuthorized": false
+}
