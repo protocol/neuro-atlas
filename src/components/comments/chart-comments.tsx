@@ -251,7 +251,7 @@ function CommentsBody({ entry, thread, reload, chartRoot, onApplyView, onWantOpe
         </div></div>
         <p>LabOS is the Protocol Labs network’s member platform. A free account lets you read discussions, pin notes to charts, and reply. Your name is shown with your comments.</p>
         {labosInCard
-          ? <LabosSignInCard initial="signup" onSignedIn={() => { void reload().then(() => textarea.current?.focus()); }} />
+          ? <LabosSignInCard onSignedIn={() => { void reload().then(() => textarea.current?.focus()); }} />
           : <>
             <button type="button" className="atlas-comments-labos" data-comments-sign-up onClick={() => signIn("signup")}><LabosMark size={18} />Create a free account</button>
             <button type="button" className="atlas-comments-existing" data-comments-sign-in onClick={() => signIn("signin")}>Already have an account? <u>Sign in</u></button>

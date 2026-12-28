@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createLabosSignIn} from '../src/lib/labos-sign-in/server.ts';
-import {labosSession} from '../src/lib/labos-sign-in-client.ts';
+import {labosSession, openLabosProvider} from '../src/lib/labos-sign-in-client.ts';
 
 const origin = 'https://www.plneuro.xyz';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -211,6 +211,48 @@ test('a sign-in opened as a tab, not a pop-up, goes back to the Atlas page it ca
   for (const bad of ['//evil.example/x', 'https://evil.example/', '/\\\\evil.example']) {
     assert.match(await run(bad), new RegExp(`location\\.replace\\("${origin}${base}/"\\)`));
   }
+});
+
+test('a blocked sign-in window falls back to signing in in the same tab', () => {
+  const assigned = [];
+  const win = Object.assign(new EventTarget(), {location:Object.assign(new URL(`${origin}${base}/field-velocity#citation-latency`), {assign:url => assigned.push(url)}), screenX:0, screenY:0, outerWidth:1200, outerHeight:800, open:() => null});
+  const stop = openLabosProvider('google', () => {}, true, win);
+  assert.equal(typeof stop, 'function');
+  assert.deepEqual(assigned, [`${base}/api/labos/start?provider=google&agreed=1&return=${encodeURIComponent(`${base}/field-velocity#citation-latency`)}&presentation=tab`]);
+});
+
+test('a successful same-tab callback returns to the chart without asking any window to close', async () => {
+  const labos = redeemer();
+  const signIn = createLabosSignIn({env, fetch:labos.fetch});
+  const chart = `${base}/field-velocity/latency-compression?chartView=data#overview`;
+  const started = await signIn.start(get(`start?provider=github&return=${encodeURIComponent(chart)}&presentation=tab`));
+  const provider = new URL(started.headers.get('location'));
+  assert.equal(provider.searchParams.has('presentation'), false);
+  const state = provider.searchParams.get('state');
+  const jar = cookies(started).filter(value => !value.includes('Max-Age=0')).map(pair).join('; ');
+  const done = await signIn.callback(get(`callback?state=${state}&code=c`, {Cookie:jar}));
+  assert.equal(done.status, 303);
+  assert.equal(done.headers.get('location'), `${origin}${chart}`);
+  assert.equal(await done.text(), '');
+  const session = pair(cookies(done).find(value => value.startsWith('__Secure-atlas-labos=')));
+  assert.deepEqual(signIn.reader(get('session', {Cookie:session})), {memberUid:'member-1', name:'Ada Reader'});
+  assert.ok(cookies(done).some(value => value.startsWith('__Secure-atlas-labos-presentation=;') && value.includes('Max-Age=0')));
+  assert.equal(labos.calls.length, 1);
+});
+
+test('the page that opened the sign-in window tells it to close, and centres it over itself', async () => {
+  const opened = [];
+  const win = Object.assign(new EventTarget(), {location:new URL(`${origin}${base}/field-velocity`), screenX:1000, screenY:100, outerWidth:1500, outerHeight:840, open:(url, name, features) => { opened.push(features); return {}; }});
+  let reported = 0;
+  const stop = openLabosProvider('github', () => { reported++; }, false, win);
+  const popup = new BroadcastChannel('atlas-labos-sign-in');
+  try {
+    const answer = new Promise(resolve => { popup.onmessage = event => resolve(event.data); });
+    popup.postMessage('done');
+    assert.equal(await answer, 'close');
+    assert.equal(reported, 1);
+    assert.deepEqual(opened, ['popup,width=500,height=640,left=1500,top=200']);
+  } finally { popup.close(); stop(); }
 });
 
 test('Google or GitHub passes the Terms consent on, and a new reader without it is asked to create an account', async () => {
