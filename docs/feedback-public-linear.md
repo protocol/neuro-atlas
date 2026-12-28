@@ -2,6 +2,8 @@
 
 Every visitor who can access Atlas can send feedback **without a Linear or GitHub account/sign-in**. Existing site Basic Auth/noindex remains unchanged. The mounted UI is a compact single-field chat-like composer after structural element selection, launched beside the existing PR actions; there is no public feedback list, history, owner identity, model, proposal automation, PR or deployment promise.
 
+> Optional since the LabOS sign-in change: an operator can require readers to sign in with LabOS before sending. It is off by default and everything below describes that default. See [labos-sign-in.md](labos-sign-in.md).
+
 ## Operator configuration
 
 - `FEEDBACK_PUBLIC_INTAKE_ENABLED=true` — dedicated server-only switch; unset/anything else disables this intake.
