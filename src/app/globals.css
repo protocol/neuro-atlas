@@ -153,6 +153,12 @@ body {
   .milestone-filter-options:not(.hidden) { animation: none; }
 }
 
+/* Tint the selected window without covering event dots or fading its outline. */
+[data-milestone-overview] [data-milestone-brush] {
+  fill: var(--accent);
+  fill-opacity: 0.10;
+}
+
 /* The overview strip above the lanes is the scroll indicator, so the
    browser's own (often invisible on phones) scrollbar is hidden. */
 .milestone-year-scroll {
